@@ -1,0 +1,126 @@
+# Verification
+
+This page lists what has been checked on the reference host, how to repeat each check, and what has not been checked. Labels follow [POSTURE.md](POSTURE.md). Structured records: [`evidence/host.json`](../evidence/host.json) (host tools and the reference sample) and [`evidence/fixtures.json`](../evidence/fixtures.json) (synthetic fixture manifest).
+
+**No upload to any platform has been attempted or verified.** Nothing below establishes that a platform accepts a file.
+
+## Scratch location
+
+Tests and the fixture generator never write to the host `/tmp` on their own. pytest's `tmp_path` follows `TMPDIR`, so point it at a scratch directory:
+
+```sh
+export TMPDIR=/fast/scratch/<assignment>/tmp   # any writable scratch directory
+mkdir -p "$TMPDIR"
+```
+
+## Synthetic fixtures
+
+`tests/fixtures/generate.py` is a stdlib-only script that drives the host FFmpeg. The fixtures come only from FFmpeg's `lavfi` test sources; no recorded media is used or published.
+
+```sh
+python tests/fixtures/generate.py --out "$TMPDIR/fixtures" [--rgb24] [--overwrite]
+```
+
+| File | Content |
+| --- | --- |
+| `fixture-landscape.mp4` | `testsrc2=size=160x90:rate=30:duration=1` H.264 yuv420p + `sine` 1000 Hz AAC-LC 48 kHz stereo, 1.0 s |
+| `fixture-captions.srt` | Two SubRip cues, 0–0.5 s and 0.5–1.0 s |
+| `fixture-rgb24.mov` (`--rgb24`) | `testsrc` 64x36 PNG rgb24, no audio; a source that has to be transcoded, not stream-copied |
+| `fixtures.json` | FFmpeg version line, exact argv, sha256, byte size and ffprobe facts per file; basenames only |
+
+`--out` is required and has no default. An existing target is refused unless `--overwrite` is given. A target that is a symlink or not a regular file is always refused. Each file is written to a hidden `.partial` sibling and then renamed into place.
+
+Output is bit-exact for a given FFmpeg/libx264 build (`+bitexact`, `-threads 1`, `-map_metadata -1`). Two runs on the reference host produced identical sha256 values for every file. Hashes in `evidence/fixtures.json` describe that build; tests compare each run against its own manifest and never against the committed hashes.
+
+Generation takes about 0.2 s on the reference host.
+
+## Integration tests
+
+`tests/test_integration.py` runs the CLI as a subprocess; it never imports the package.
+
+- Command prefix: `MEDIA_CLI` (shell-split), e.g. `MEDIA_CLI=media`. If unset, the prefix is `<current python> -m trndsttr_media`, so the package must be installed or on `PYTHONPATH`.
+- Before the first CLI assertion, the tests require `<prefix> --help` to exit 0. A missing or broken CLI makes the CLI tests **fail**; it never skips them and never lets a "must exit nonzero" test pass vacuously.
+- Fixture self-checks (manifest hashes, stream facts, refusal to overwrite) do not depend on the CLI.
+
+| Test | Asserts |
+| --- | --- |
+| `test_probe_json` | `probe --json` reports h264 160x90 and aac with a 1.0 s duration. The output is expected to keep ffprobe's `streams[]`/`format` shape. |
+| `test_plan_is_local_only` | `plan --clip 0.25:0.5 --json` succeeds, echoes the clip, and emits no remote-result keys (`video_id`, `uploaded`, `published`, …) |
+| `test_plan_rejects_invalid` | Nonzero exit for clip `-1:0.5`, `0:0`, `0.25`, fit `squash`, frame `diagonal` |
+| `test_plan_rejects_unknown_platform` | Nonzero exit for an unknown platform ID |
+| `test_render_manifest_and_overwrite` | `render` creates the nested output directory; stdout and `OUT.manifest.json` have `kind: media-render`, `schema_version: 1`, argv as a list, input/output sha256 that match the files, `decisions.{frame,fit,clip}`, `evidence: empirically_tested`; output keeps the one AAC track and adds none; a second render without `--overwrite` fails and leaves the file unchanged |
+| `test_render_portrait_contain` | `--frame portrait --fit contain` produces 1080x1920 in under 30 s; `verify --platform youtube` exits 0 |
+| `test_render_clip_duration` | `--clip 0.25:0.5` produces 0.5 s ±0.1 s |
+| `test_render_rgb24_is_transcoded` | An rgb24 PNG source is not stream-copied and comes out as h264 yuv420p |
+| `test_loudness_json` | `loudness --json` returns JSON with an integrated-loudness field |
+| `test_sample_youtube_remux` | Opt-in (see below). A compatible 1920x1080 h264 yuv420p source is stream-copied (`-c:v copy` or equivalent in the manifest argv) in under 60 s; dimensions, audio track count and duration (±0.2 s) are preserved |
+| `test_sample_portrait_clip` | Opt-in. `--frame portrait --fit contain --clip 0:2` gives 1080x1920 at 2.0 s ±0.2 s |
+
+Run everything except the opt-in sample checks:
+
+```sh
+PYTHONPATH=src uv run --with pytest --no-project pytest tests/test_integration.py
+```
+
+Run the real-sample checks against a local file (nothing is uploaded; the source is only read):
+
+```sh
+MEDIA_SAMPLE=/path/to/HM5EiroYW1MYwYj9.mp4 PYTHONPATH=src \
+  uv run --with pytest --no-project pytest tests/test_integration.py -k sample
+```
+
+### Status on the reference host
+
+| Check | Result | Label |
+| --- | --- | --- |
+| Fixture generation, two runs, sha256 identical | passed | `empirically_tested` |
+| Fixture self-checks (4 tests) | passed | `empirically_tested` |
+| CLI tests (13) | failed: `No module named trndsttr_media`, the core package was not yet merged into this worktree | `unavailable` until the integrated run |
+| Real-sample tests (2) | failed for the same reason when `MEDIA_SAMPLE` was set; skipped when it was not | `unavailable` until the integrated run |
+
+These results are from the verification worktree before integration. The integrated run is recorded by the parent after merge.
+
+## Reference sample
+
+Local file, referenced by basename only and not stored in the repository: `HM5EiroYW1MYwYj9.mp4`, sha256 `f252989549bc930f36e0d713c0e407f8dccc040eeeea1ebd0ec39768dd764493`, 123,967,673 bytes.
+
+| Fact | Value | Source |
+| --- | --- | --- |
+| Container duration | 141.568 s | ffprobe |
+| Overall bit rate | 7,005,406 bit/s (about 7.0 Mbit/s) | ffprobe `format.bit_rate` |
+| Video | H.264 High, 1920x1080, yuv420p, 30/1 fps | ffprobe |
+| Audio | AAC-LC, 48 kHz, stereo | ffprobe |
+| Integrated loudness | −15.6 LUFS | FFmpeg `ebur128=peak=true` |
+| Loudness range | 5.9 LU | same |
+| True peak | −1.5 dBFS | same |
+
+The parent and the verification writer measured these independently with the commands listed in `evidence/host.json` and got the same values (`empirically_tested` for the measurement only). The loudness numbers are measurements; no platform loudness target is implied.
+
+## Host tools
+
+Versions were read from the tools; presence only, unless stated. Details are in `evidence/host.json`.
+
+| Tool | Observed | Label |
+| --- | --- | --- |
+| FFmpeg / ffprobe | n9.0.2; libx264, libx264rgb, aac, png encoders | `environment_observed` |
+| agent-browser | 0.38.2 (`--version`) | `environment_observed` |
+| Kimi WebBridge | 2.0.36; daemon started and extension connected (parent) | `environment_observed` |
+| MLT `melt` | 7.42.0 | `environment_observed` |
+| OpenTimelineIO `otioconvert`/`otiotool` | help output only | `environment_observed` |
+| `whisper-cli` | help output only | `environment_observed` |
+| adb | one emulator in state `device` | `environment_observed` |
+| Andypip | v20.10.41, 540x960; no platform apps installed (parent) | `environment_observed` |
+
+## Browser and Android probes (parent observations)
+
+- **WebBridge:** the parent opened YouTube Studio through the WebBridge HTTP CLI. One click toward the upload control left the accessibility tree unchanged. No upload dialog or file selector was observed, and nothing was uploaded. No other platform was opened through WebBridge.
+- **agent-browser:** version only. No platform flow was driven.
+- **Android:** a Share (`ACTION_SEND`) intent naming a nonexistent file was dispatched as a demonstration. Getting through the activity resolver does not show delivery. No file was transferred, and no receiving app was shown to read the URI. Android documents that content URIs need a read-permission grant; that grant was not verified. No Pornhub app was installed on the emulator.
+- All automation used direct CLIs and HTTP endpoints (WebBridge HTTP, `agent-browser` shell, `adb`). No MCP server was involved.
+
+## Not verified
+
+- Any upload, publication, processing status or playback on YouTube, Vimeo, Pornhub, TikTok or X.
+- Any platform's acceptance of a rendered file.
+- Rendering of the reference sample by the `media` CLI (pending the integrated run).
+- Caption burn-in. The SRT fixture is checked only for validity; the CLI v1 contract has no caption option.
