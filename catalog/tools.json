@@ -1,0 +1,870 @@
+{
+  "schema_version": 1,
+  "accessed": "2026-12-09",
+  "tools": [
+    {
+      "id": "ffmpeg",
+      "version": "n9.0.2 (Arch 2:9.0.2-2)",
+      "license": "LGPL-2.1-or-later core; this build GPL-3.0 (--enable-gpl)",
+      "source_url": "https://git.ffmpeg.org/ffmpeg.git",
+      "docs_url": "https://ffmpeg.org/ffmpeg-filters.html",
+      "niche": "Baseline for decode, filter, encode, mux, probe, burn-in subtitles (libass), EBU R128 measurement and stream-copy remux. Every other entry is judged against this build.",
+      "verdict": "adopt",
+      "evidence": [
+        {
+          "tier": "environment_observed",
+          "detail": "Build enables libass, libvmaf, libzimg, libplacebo, libsvtav1, librav1e, libx265, libsoxr, vapoursynth.",
+          "command": "ffmpeg -hide_banner -buildconf",
+          "result": "all nine --enable flags present"
+        },
+        {
+          "tier": "empirically_tested",
+          "detail": "Burned an SRT onto a generated 2 s fixture; duration preserved.",
+          "command": "ffmpeg -hide_banner -y -i src.mp4 -vf subtitles=t.srt -c:v libx264 -pix_fmt yuv420p -c:a copy sub.mp4 && ffprobe -v error -show_entries format=duration -of csv=p=0 sub.mp4",
+          "result": "exit 0; 2.000000"
+        },
+        {
+          "tier": "empirically_tested",
+          "detail": "EBU R128 integrated loudness and true peak measured (measurement only; no platform target implied).",
+          "command": "ffmpeg -hide_banner -nostats -i src.mp4 -af ebur128=peak=true -f null -",
+          "result": "I: -21.1 LUFS; Peak: -16.5 dBFS"
+        },
+        {
+          "tier": "environment_observed",
+          "detail": "Upstream whisper filter needs --enable-whisper; this build lacks it.",
+          "command": "ffmpeg -hide_banner -h filter=whisper",
+          "result": "Unknown filter 'whisper'."
+        },
+        {
+          "tier": "environment_observed",
+          "detail": "MP4 muxer encryption limited to CENC AES-CTR.",
+          "command": "ffmpeg -hide_banner -h muxer=mp4",
+          "result": "encryption_scheme: none, cenc-aes-ctr"
+        }
+      ],
+      "cli": true
+    },
+    {
+      "id": "lavfi",
+      "version": "FFmpeg n9.0.2 built-in",
+      "license": "LGPL-2.1-or-later",
+      "source_url": "https://git.ffmpeg.org/ffmpeg.git",
+      "docs_url": "https://ffmpeg.org/ffmpeg-devices.html#lavfi",
+      "niche": "Deterministic synthetic fixtures (testsrc2, sine) without committing binary media; the fixture source for every test here.",
+      "verdict": "adopt",
+      "evidence": [
+        {
+          "tier": "empirically_tested",
+          "detail": "Generated a 2 s 320x240 H.264/AAC fixture.",
+          "command": "ffmpeg -hide_banner -y -f lavfi -i testsrc2=size=320x240:rate=24:duration=2 -f lavfi -i sine=frequency=1000:duration=2 -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest src.mp4",
+          "result": "exit 0"
+        }
+      ],
+      "cli": true
+    },
+    {
+      "id": "ffmpeg-libvmaf",
+      "version": "libvmaf 3.2.0 CLI / FFmpeg libvmaf filter (Arch vmaf 3.2.1-1)",
+      "license": "BSD-2-Clause-Patent",
+      "source_url": "https://github.com/Netflix/vmaf",
+      "docs_url": "https://ffmpeg.org/ffmpeg-filters.html#libvmaf",
+      "niche": "Full-reference perceptual comparison of an output against its source. A measurement for a specific pair, not a quality badge or platform requirement; the standalone vmaf CLI adds nothing the filter lacks here.",
+      "verdict": "adopt",
+      "evidence": [
+        {
+          "tier": "empirically_tested",
+          "detail": "Subtitle burn-in output vs. untouched source scored below 100, as expected for altered pixels.",
+          "command": "ffmpeg -hide_banner -nostats -i sub.mp4 -i src.mp4 -lavfi libvmaf -f null -",
+          "result": "VMAF score: 96.171503"
+        },
+        {
+          "tier": "environment_observed",
+          "detail": "Standalone CLI present.",
+          "command": "vmaf --version",
+          "result": "3.2.0"
+        }
+      ],
+      "cli": true
+    },
+    {
+      "id": "zscale",
+      "version": "FFmpeg n9.0.2 filter (libzimg)",
+      "license": "WTFPL (zimg); FFmpeg LGPL",
+      "source_url": "https://github.com/sekrit-twc/zimg",
+      "docs_url": "https://ffmpeg.org/ffmpeg-filters.html#zscale",
+      "niche": "zimg-based colorspace, transfer, primaries and bit-depth conversion with explicit HDR-to-SDR handling that swscale scale does not offer.",
+      "verdict": "optional",
+      "fallback": "scale with out_color_matrix plus setparams for SDR BT.709 tagging",
+      "evidence": [
+        {
+          "tier": "documented",
+          "detail": "Filter documents matrix/transfer/primaries/range conversion parameters."
+        },
+        {
+          "tier": "empirically_tested",
+          "detail": "Resized fixture through zscale.",
+          "command": "ffmpeg -hide_banner -y -i src.mp4 -vf zscale=w=160:h=120 -c:v libx264 zs.mp4",
+          "result": "exit 0; 160,120"
+        }
+      ],
+      "cli": true
+    },
+    {
+      "id": "libplacebo",
+      "version": "FFmpeg n9.0.2 filter",
+      "license": "LGPL-2.1-or-later",
+      "source_url": "https://code.videolan.org/videolan/libplacebo",
+      "docs_url": "https://ffmpeg.org/ffmpeg-filters.html#libplacebo",
+      "niche": "Vulkan GPU scaling, debanding and HDR tone mapping inside the FFmpeg graph. No standalone batch CLI exists; keep it out of measurement paths.",
+      "verdict": "optional",
+      "fallback": "CPU scale/zscale",
+      "evidence": [
+        {
+          "tier": "documented",
+          "detail": "Filter options cover tone mapping, deband and GPU upscalers."
+        },
+        {
+          "tier": "empirically_tested",
+          "detail": "Scaled fixture on this host's Vulkan device.",
+          "command": "ffmpeg -hide_banner -y -i src.mp4 -vf libplacebo=w=160:h=120 -c:v libx264 pl.mp4",
+          "result": "exit 0; width 160"
+        }
+      ],
+      "cli": true
+    },
+    {
+      "id": "ffmpeg-nvenc",
+      "version": "FFmpeg n9.0.2 h264/hevc/av1_nvenc",
+      "license": "FFmpeg LGPL; NVIDIA driver proprietary",
+      "source_url": "https://developer.nvidia.com/video-codec-sdk",
+      "docs_url": "https://docs.nvidia.com/video-technologies/video-codec-sdk/13.0/nvenc-application-note/index.html",
+      "niche": "Hardware encode throughput on the host RTX GPU. Rate-control model differs from libx264 CRF; quality parity is unmeasured, so use for speed, not as a default.",
+      "verdict": "optional",
+      "fallback": "libx264",
+      "evidence": [
+        {
+          "tier": "empirically_tested",
+          "detail": "Encoded 24 frames with h264_nvenc.",
+          "command": "ffmpeg -hide_banner -y -f lavfi -i testsrc2=size=320x240:rate=24 -frames:v 24 -c:v h264_nvenc nv.mp4",
+          "result": "exit 0; codec h264"
+        },
+        {
+          "tier": "documented",
+          "detail": "Consumer GPUs limit concurrent NVENC sessions (application note)."
+        }
+      ],
+      "cli": true
+    },
+    {
+      "id": "ffmpeg-vaapi",
+      "version": "FFmpeg n9.0.2 h264_vaapi",
+      "license": "LGPL-2.1-or-later",
+      "source_url": "https://git.ffmpeg.org/ffmpeg.git",
+      "docs_url": "https://trac.ffmpeg.org/wiki/Hardware/VAAPI",
+      "niche": "AMD iGPU (renderD129) hardware H.264 encode. Same FFmpeg binary; no CRF, two-pass or lookahead. Runtime option, not a separate dependency.",
+      "verdict": "optional",
+      "fallback": "libx264 or h264_nvenc",
+      "evidence": [
+        {
+          "tier": "empirically_tested",
+          "detail": "Encoded 24 frames on the AMD render node.",
+          "command": "ffmpeg -hide_banner -y -init_hw_device vaapi=va:/dev/dri/renderD129 -filter_hw_device va -f lavfi -i testsrc2=size=320x240:rate=24 -frames:v 24 -vf format=nv12,hwupload -c:v h264_vaapi va.mp4",
+          "result": "exit 0; codec h264"
+        },
+        {
+          "tier": "documented",
+          "detail": "Rate-control modes CQP/CBR/VBR/ICQ/QVBR only (FFmpeg VAAPI encoder docs)."
+        }
+      ],
+      "cli": true
+    },
+    {
+      "id": "svt-av1",
+      "version": "4.2.0 (library and SvtAv1EncApp)",
+      "license": "BSD-3-Clause + AOM patent license",
+      "source_url": "https://gitlab.com/AOMediaCodec/SVT-AV1",
+      "docs_url": "https://gitlab.com/AOMediaCodec/SVT-AV1/-/blob/master/Docs/Parameters.md",
+      "niche": "AV1 encode via FFmpeg libsvtav1 with -svtav1-params pass-through. Standalone SvtAv1EncApp duplicates that surface; none of the five targets requires AV1.",
+      "verdict": "optional",
+      "fallback": "libx264 H.264",
+      "evidence": [
+        {
+          "tier": "empirically_tested",
+          "detail": "Encoded fixture with libsvtav1.",
+          "command": "ffmpeg -hide_banner -y -i src.mp4 -c:v libsvtav1 -preset 12 -an av1.mkv",
+          "result": "exit 0; codec av1"
+        },
+        {
+          "tier": "environment_observed",
+          "detail": "Standalone CLI version.",
+          "command": "SvtAv1EncApp --version",
+          "result": "SVT-AV1 v4.2.0 (debug)"
+        }
+      ],
+      "cli": true
+    },
+    {
+      "id": "rav1e",
+      "version": "0.8.1",
+      "license": "BSD-2-Clause",
+      "source_url": "https://github.com/xiph/rav1e",
+      "docs_url": "https://github.com/xiph/rav1e#usage",
+      "niche": "Standalone CLI exposes AV1 film-grain synthesis (--film-grain-table, --photon-noise) that FFmpeg's librav1e wrapper does not list. Y4M in, IVF out.",
+      "verdict": "optional",
+      "fallback": "libsvtav1 film-grain parameters via FFmpeg",
+      "evidence": [
+        {
+          "tier": "environment_observed",
+          "detail": "Grain options present in CLI help.",
+          "command": "rav1e --help",
+          "result": "--photon-noise, --film-grain-table listed"
+        },
+        {
+          "tier": "environment_observed",
+          "detail": "FFmpeg wrapper exposes only generic params.",
+          "command": "ffmpeg -hide_banner -h encoder=librav1e",
+          "result": "-rav1e-params; no grain option"
+        }
+      ],
+      "cli": true
+    },
+    {
+      "id": "x265",
+      "version": "4.3",
+      "license": "GPL-2.0-or-later",
+      "source_url": "https://bitbucket.org/multicoreware/x265_git",
+      "docs_url": "https://x265.readthedocs.io/en/master/cli.html",
+      "niche": "HEVC encode through FFmpeg libx265 with -x265-params pass-through; standalone CLI adds raw-ES output only. HEVC is accepted by some targets but H.264 remains the default.",
+      "verdict": "optional",
+      "fallback": "libx264",
+      "evidence": [
+        {
+          "tier": "environment_observed",
+          "detail": "Library enabled in FFmpeg and CLI present.",
+          "command": "x265 --version",
+          "result": "HEVC encoder version 4.3"
+        }
+      ],
+      "cli": true
+    },
+    {
+      "id": "x264",
+      "version": "0.165.3222",
+      "license": "GPL-2.0-only",
+      "source_url": "https://code.videolan.org/videolan/x264",
+      "docs_url": "https://www.videolan.org/developers/x264.html",
+      "niche": "Default H.264 encoder, used through FFmpeg libx264. The standalone CLI only duplicates -x264-params and would add a second option convention.",
+      "verdict": "adopt",
+      "evidence": [
+        {
+          "tier": "empirically_tested",
+          "detail": "libx264 produced the baseline fixture.",
+          "command": "ffmpeg -hide_banner -y -f lavfi -i testsrc2=size=320x240:rate=24:duration=2 -f lavfi -i sine=frequency=1000:duration=2 -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest src.mp4",
+          "result": "exit 0"
+        },
+        {
+          "tier": "environment_observed",
+          "detail": "Standalone CLI version.",
+          "command": "x264 --version",
+          "result": "x264 0.165.3222 b35605a"
+        }
+      ],
+      "cli": true
+    },
+    {
+      "id": "mkvtoolnix",
+      "version": "102.0 upstream (not installed)",
+      "license": "GPL-2.0-only",
+      "source_url": "https://codeberg.org/mbunkus/mkvtoolnix",
+      "docs_url": "https://mkvtoolnix.download/doc/mkvpropedit.html",
+      "niche": "mkvpropedit edits Matroska header properties (title, language, default track, chapters, tags) in place without a remux; FFmpeg always rewrites the file. Deliverables here are MP4, so only relevant for MKV intermediates.",
+      "verdict": "optional",
+      "evidence": [
+        {
+          "tier": "documented",
+          "detail": "mkvpropedit: modify properties of existing Matroska files without a complete remux."
+        },
+        {
+          "tier": "unavailable",
+          "detail": "Not installed on this host.",
+          "command": "command -v mkvpropedit",
+          "result": "no output"
+        }
+      ],
+      "cli": true
+    },
+    {
+      "id": "shaka-packager",
+      "version": "3.9.3 upstream (not installed)",
+      "license": "BSD-3-Clause",
+      "source_url": "https://github.com/shaka-project/shaka-packager",
+      "docs_url": "https://shaka-project.github.io/shaka-packager/html/documentation.html",
+      "niche": "Packaging-only DASH+HLS output with multi-DRM signalling (Widevine, PlayReady, FairPlay), cbcs/cens schemes, key rotation and multi-audio renditions. Not needed for platform uploads; relevant for self-hosted delivery.",
+      "verdict": "optional",
+      "evidence": [
+        {
+          "tier": "documented",
+          "detail": "Documents CENC cenc/cbc1/cens/cbcs, SAMPLE-AES and DRM system signalling."
+        },
+        {
+          "tier": "environment_observed",
+          "detail": "FFmpeg MP4 muxer only offers cenc-aes-ctr.",
+          "command": "ffmpeg -hide_banner -h muxer=mp4",
+          "result": "encryption_scheme: none, cenc-aes-ctr"
+        },
+        {
+          "tier": "unavailable",
+          "detail": "Not installed.",
+          "command": "command -v packager",
+          "result": "no output"
+        }
+      ],
+      "cli": true
+    },
+    {
+      "id": "bento4",
+      "version": "1.6.0.641 upstream (not installed)",
+      "license": "GPL-2.0 or commercial (dual)",
+      "source_url": "https://github.com/axiomatic-systems/Bento4",
+      "docs_url": "https://www.bento4.com/documentation/",
+      "niche": "mp4dump box-tree inspection and mp4dash/mp42hls with I-frame playlists; ffprobe shows no box tree. Diagnostic use only; dual licence needs review before redistribution.",
+      "verdict": "optional",
+      "evidence": [
+        {
+          "tier": "documented",
+          "detail": "Documents mp4dump, mp4info, mp4fragment, mp4dash, mp42hls."
+        },
+        {
+          "tier": "unavailable",
+          "detail": "Not installed.",
+          "command": "command -v mp4dump",
+          "result": "no output"
+        }
+      ],
+      "cli": true
+    },
+    {
+      "id": "gpac",
+      "version": "26.07 upstream (not installed)",
+      "license": "LGPL-2.1-or-later",
+      "source_url": "https://github.com/gpac/gpac",
+      "docs_url": "https://wiki.gpac.io/",
+      "niche": "gpac filter CLI for dual DASH/HLS CMAF output from one packaging run and live DASH sessions; FFmpeg has cmaf movflags and dash hls_playlist but no shared-segment dual manifest workflow.",
+      "verdict": "optional",
+      "evidence": [
+        {
+          "tier": "documented",
+          "detail": "GPAC wiki documents -o live.m3u8:dual:cmaf style dual output."
+        },
+        {
+          "tier": "unavailable",
+          "detail": "Not installed.",
+          "command": "command -v gpac",
+          "result": "no output"
+        }
+      ],
+      "cli": true
+    },
+    {
+      "id": "mp4box",
+      "version": "GPAC 26.07 upstream (not installed)",
+      "license": "LGPL-2.1-or-later",
+      "source_url": "https://github.com/gpac/gpac",
+      "docs_url": "https://wiki.gpac.io/MP4Box/MP4Box/",
+      "niche": "ISOBMFF track add/remove/info edits and resumable DASH via -dash-ctx; no FFmpeg equivalent for context-resumed segmentation.",
+      "verdict": "optional",
+      "evidence": [
+        {
+          "tier": "documented",
+          "detail": "MP4Box documents -add, -rem, -info, -dash and -dash-ctx."
+        },
+        {
+          "tier": "unavailable",
+          "detail": "Not installed.",
+          "command": "command -v MP4Box",
+          "result": "no output"
+        }
+      ],
+      "cli": true
+    },
+    {
+      "id": "ab-av1",
+      "version": "0.12.0 upstream (not installed)",
+      "license": "MIT",
+      "source_url": "https://github.com/alexheretic/ab-av1",
+      "docs_url": "https://github.com/alexheretic/ab-av1#readme",
+      "niche": "crf-search: samples, encodes and VMAF-scores to find the CRF meeting a target score; FFmpeg scores but has no search loop. Still a measured target, not a guarantee.",
+      "verdict": "optional",
+      "evidence": [
+        {
+          "tier": "documented",
+          "detail": "README documents crf-search, auto-encode and --min-vmaf."
+        },
+        {
+          "tier": "unavailable",
+          "detail": "Not installed.",
+          "command": "command -v ab-av1",
+          "result": "no output"
+        }
+      ],
+      "cli": true
+    },
+    {
+      "id": "gstreamer",
+      "version": "1.28.8",
+      "license": "LGPL-2.1-or-later",
+      "source_url": "https://gitlab.freedesktop.org/gstreamer/gstreamer",
+      "docs_url": "https://gstreamer.freedesktop.org/documentation/tools/gst-launch.html",
+      "niche": "Live and low-latency pipelines with clocking/QoS, plus dashsink/hlssink. Upstream calls gst-launch a debugging tool, so it is not a production orchestrator for offline renders.",
+      "verdict": "optional",
+      "evidence": [
+        {
+          "tier": "documented",
+          "detail": "gst-launch-1.0 is 'primarily a debugging tool'; applications should use the API."
+        },
+        {
+          "tier": "empirically_tested",
+          "detail": "Encoded 24 test frames to MP4.",
+          "command": "gst-launch-1.0 -q videotestsrc num-buffers=24 ! x264enc ! mp4mux ! filesink location=gst.mp4 && ffprobe -v error -show_entries stream=codec_name -of csv=p=0 gst.mp4",
+          "result": "exit 0; h264"
+        },
+        {
+          "tier": "environment_observed",
+          "detail": "dashsink element present.",
+          "command": "gst-inspect-1.0 dashsink",
+          "result": "Long-name DASH Sink"
+        }
+      ],
+      "cli": true
+    },
+    {
+      "id": "ges",
+      "version": "gst-editing-services 1.28.8-1 in Arch extra (not installed)",
+      "license": "LGPL-2.1-or-later",
+      "source_url": "https://gitlab.freedesktop.org/gstreamer/gstreamer/-/tree/main/subprojects/gst-editing-services",
+      "docs_url": "https://gstreamer.freedesktop.org/documentation/tools/ges-launch.html",
+      "niche": "ges-launch-1.0 multitrack timelines with xges project save/load and encoding profiles, on GStreamer instead of MLT.",
+      "verdict": "defer",
+      "evidence": [
+        {
+          "tier": "documented",
+          "detail": "ges-launch documents --save/--load, -o render and encoding profiles."
+        },
+        {
+          "tier": "unavailable",
+          "detail": "ges-launch-1.0 and the ges plugin are absent, so the timeline overlap with MLT cannot be compared here.",
+          "command": "gst-inspect-1.0 ges",
+          "result": "No such element or plugin 'ges'"
+        }
+      ],
+      "cli": true
+    },
+    {
+      "id": "mlt-melt",
+      "version": "7.42.0",
+      "license": "LGPL-2.1-only (some modules GPL)",
+      "source_url": "https://github.com/mltframework/mlt",
+      "docs_url": "https://www.mltframework.org/docs/melt/",
+      "niche": "Serializable multitrack project (MLT XML, shared with Shotcut/Kdenlive) with per-property keyframes, rendered headless by melt. FFmpeg filtergraphs have no editable project file.",
+      "verdict": "optional",
+      "fallback": "ffmpeg -filter_complex",
+      "evidence": [
+        {
+          "tier": "documented",
+          "detail": "Property animation syntax 0=0;24=1 and xml consumer documented."
+        },
+        {
+          "tier": "empirically_tested",
+          "detail": "Rendered a hand-written MLT XML with a keyframed brightness filter.",
+          "command": "melt -quiet proj.mlt -consumer avformat:melt.mp4 vcodec=libx264 acodec=aac && ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames:format=duration -of csv=p=0 melt.mp4",
+          "result": "exit 0; 48 frames; 1.920000 s"
+        },
+        {
+          "tier": "empirically_tested",
+          "detail": "Serialized a two-clip luma mix to MLT XML.",
+          "command": "melt -quiet src.mp4 src.mp4 -mix 12 -mixer luma -consumer xml:rt.mlt && grep -cE '<(tractor|transition|playlist)' rt.mlt",
+          "result": "exit 0; 4"
+        }
+      ],
+      "cli": true
+    },
+    {
+      "id": "opentimelineio",
+      "version": "0.18.1",
+      "license": "Apache-2.0",
+      "source_url": "https://github.com/AcademySoftwareFoundation/OpenTimelineIO",
+      "docs_url": "https://opentimelineio.readthedocs.io/en/latest/tutorials/adapters.html",
+      "niche": "Editorial cut-list interchange (OTIO JSON, otioz bundles; EDL/FCP XML/AAF through plugin adapters). Handoff to an NLE, not a renderer or FFmpeg replacement.",
+      "verdict": "optional",
+      "evidence": [
+        {
+          "tier": "empirically_tested",
+          "detail": "Wrote a one-clip timeline, bundled to otioz and read it back.",
+          "command": "otioconvert -i t.otio -o t.otioz && otiocat t.otioz | grep -c '\"OTIO_SCHEMA\": \"Clip'",
+          "result": "exit 0; 1"
+        },
+        {
+          "tier": "unavailable",
+          "detail": "FCP XML adapter not installed (needs OpenTimelineIO-Plugins).",
+          "command": "otioconvert -i t.otio -o t.fcpxml",
+          "result": "NoKnownAdapterForExtensionError; exit 1"
+        },
+        {
+          "tier": "environment_observed",
+          "detail": "Built-in adapters only.",
+          "command": "otioconvert -h",
+          "result": "['otio_json', 'otioz', 'otiod']"
+        }
+      ],
+      "cli": true
+    },
+    {
+      "id": "remotion",
+      "version": "4.0.549 upstream (not installed)",
+      "license": "Remotion License (non-OSI; company licence above 3 people)",
+      "source_url": "https://github.com/remotion-dev/remotion",
+      "docs_url": "https://www.remotion.dev/docs/cli/render",
+      "niche": "React/CSS/DOM motion graphics rendered through headless Chrome; drawtext/ASS cannot express CSS layout.",
+      "verdict": "defer",
+      "evidence": [
+        {
+          "tier": "documented",
+          "detail": "LICENSE.md free tier limited to individuals, companies up to 3 people and non-profits; otherwise a company licence."
+        },
+        {
+          "tier": "unavailable",
+          "detail": "Not installed; first render downloads Chrome Headless Shell. Licence eligibility is an operator/business input.",
+          "command": "npx --no-install remotion --version",
+          "result": "not installed"
+        }
+      ],
+      "cli": true
+    },
+    {
+      "id": "moviepy",
+      "version": "2.2.1 upstream (not installed)",
+      "license": "MIT",
+      "source_url": "https://github.com/Zulko/moviepy",
+      "docs_url": "https://zulko.github.io/moviepy/",
+      "cli": false,
+      "niche": "Python library wrapping FFmpeg with per-frame NumPy compositing. No CLI and no media capability FFmpeg lacks.",
+      "verdict": "reject",
+      "evidence": [
+        {
+          "tier": "documented",
+          "detail": "Install docs require FFmpeg; library API only."
+        },
+        {
+          "tier": "documented",
+          "detail": "MoneyPrinterTurbo pins moviepy==2.2.1 for its compositor (prior art, see moneyprinterturbo)."
+        }
+      ]
+    },
+    {
+      "id": "losslesscut",
+      "version": "3.70.3 upstream (not installed)",
+      "license": "GPL-2.0-only",
+      "source_url": "https://github.com/mifi/lossless-cut",
+      "docs_url": "https://losslesscut.app/docs/cli",
+      "niche": "Keyframe-aware stream-copy cutting in an Electron GUI; its CLI/HTTP API remote-controls a running GUI. Headless agents get the same cuts from ffmpeg -ss/-t -c copy.",
+      "verdict": "reject",
+      "evidence": [
+        {
+          "tier": "documented",
+          "detail": "CLI and HTTP API documented as controls for the running app."
+        },
+        {
+          "tier": "unavailable",
+          "detail": "Not installed.",
+          "command": "command -v losslesscut",
+          "result": "no output"
+        }
+      ],
+      "cli": true
+    },
+    {
+      "id": "vapoursynth",
+      "version": "R80 (vspipe API R4.3)",
+      "license": "LGPL-2.1-or-later",
+      "source_url": "https://github.com/vapoursynth/vapoursynth",
+      "docs_url": "https://www.vapoursynth.com/doc/output.html",
+      "niche": "Python frame-server script graph with random frame access, piped to FFmpeg as Y4M. This host has only std/resize/text plugins, so it cannot decode media without a source plugin.",
+      "verdict": "optional",
+      "evidence": [
+        {
+          "tier": "empirically_tested",
+          "detail": "Piped a 24-frame BlankClip script into FFmpeg.",
+          "command": "vspipe -c y4m b.vpy - | ffmpeg -hide_banner -y -f yuv4mpegpipe -i - -c:v libx264 vs.mp4",
+          "result": "exit 0; 24 frames"
+        },
+        {
+          "tier": "environment_observed",
+          "detail": "Loaded plugin namespaces.",
+          "command": "python3 -c \"import vapoursynth as vs; print(sorted(p.namespace for p in vs.core.plugins()))\"",
+          "result": "['resize', 'std', 'text']"
+        }
+      ],
+      "cli": true
+    },
+    {
+      "id": "mediainfo",
+      "version": "upstream (not installed)",
+      "license": "BSD-2-Clause",
+      "source_url": "https://github.com/MediaArea/MediaInfo",
+      "docs_url": "https://mediaarea.net/en/MediaInfo/Support/CLI",
+      "niche": "EBUCore/PBCore exports and MediaTrace box-level detail that ffprobe JSON does not emit.",
+      "verdict": "optional",
+      "evidence": [
+        {
+          "tier": "documented",
+          "detail": "CLI documents --Output=JSON/XML/EBUCore/PBCore."
+        },
+        {
+          "tier": "unavailable",
+          "detail": "Not installed.",
+          "command": "command -v mediainfo",
+          "result": "no output"
+        }
+      ],
+      "cli": true
+    },
+    {
+      "id": "exiftool",
+      "version": "13.55",
+      "license": "Artistic-1.0-Perl OR GPL-3.0-or-later",
+      "source_url": "https://github.com/exiftool/exiftool",
+      "docs_url": "https://exiftool.org/exiftool_pod.html",
+      "niche": "Writes XMP/QuickTime metadata into an existing MP4 in place; FFmpeg -metadata needs a full remux and cannot write XMP.",
+      "verdict": "optional",
+      "evidence": [
+        {
+          "tier": "empirically_tested",
+          "detail": "Wrote and read back an XMP title; duration unchanged.",
+          "command": "exiftool -overwrite_original -XMP-dc:Title='catalog probe' xmp.mp4 && exiftool -s -XMP-dc:Title xmp.mp4",
+          "result": "exit 0; Title: catalog probe; duration 2.000000"
+        }
+      ],
+      "cli": true
+    },
+    {
+      "id": "imagemagick",
+      "version": "7.1.2-34 Q16-HDRI",
+      "license": "ImageMagick",
+      "source_url": "https://github.com/ImageMagick/ImageMagick",
+      "docs_url": "https://imagemagick.org/script/command-line-options.php",
+      "niche": "Poster/thumbnail typesetting and contact sheets (montage, annotate, caption) and still-image compare metrics; FFmpeg has drawtext but no montage layout.",
+      "verdict": "optional",
+      "evidence": [
+        {
+          "tier": "empirically_tested",
+          "detail": "Built a two-tile contact sheet from an extracted frame.",
+          "command": "magick montage f1.png f1.png -geometry 160x120+2+2 sheet.png && magick identify -format '%wx%h' sheet.png",
+          "result": "exit 0; 328x124"
+        },
+        {
+          "tier": "empirically_tested",
+          "detail": "Self-compare SSIM distance.",
+          "command": "magick compare -metric SSIM f1.png f1.png null:",
+          "result": "0 (0)"
+        }
+      ],
+      "cli": true
+    },
+    {
+      "id": "libvips",
+      "version": "8.18.7",
+      "license": "LGPL-2.1-or-later",
+      "source_url": "https://github.com/libvips/libvips",
+      "docs_url": "https://www.libvips.org/API/current/method.Image.dzsave.html",
+      "niche": "Attention-based smart crop for thumbnails and dzsave tile pyramids with low memory; FFmpeg has neither.",
+      "verdict": "optional",
+      "evidence": [
+        {
+          "tier": "empirically_tested",
+          "detail": "Attention crop to 100x100.",
+          "command": "vips thumbnail f1.png thumb.png 100 --height 100 --crop attention && vipsheader thumb.png",
+          "result": "exit 0; 100x100"
+        },
+        {
+          "tier": "empirically_tested",
+          "detail": "DeepZoom pyramid.",
+          "command": "vips dzsave f1.png tiles",
+          "result": "exit 0; tiles.dzi written"
+        },
+        {
+          "tier": "environment_observed",
+          "detail": "openslide module fails to load (affects only slide inputs).",
+          "command": "vips --version",
+          "result": "VIPS-WARNING libopenslide.so.1 missing"
+        }
+      ],
+      "cli": true
+    },
+    {
+      "id": "sox",
+      "version": "SoX_ng 14.8.0.1",
+      "license": "GPL-2.0-only",
+      "source_url": "https://codeberg.org/sox_ng/sox_ng",
+      "docs_url": "https://codeberg.org/sox_ng/sox_ng",
+      "niche": "None in this pipeline: synthesis, stats, silence and resampling are covered by lavfi sine, astats/ebur128, silencedetect and aresample (libsoxr is linked into FFmpeg). Its loudness effect is not EBU R128 normalization.",
+      "verdict": "reject",
+      "evidence": [
+        {
+          "tier": "empirically_tested",
+          "detail": "Works when needed.",
+          "command": "sox -n -r 48000 -c 1 tone.wav synth 1 sine 1000 vol 0.5 && sox tone.wav -n stat",
+          "result": "exit 0; length 1.000000 s; max amplitude 0.500000"
+        },
+        {
+          "tier": "environment_observed",
+          "detail": "FFmpeg links the same resampler.",
+          "command": "ffmpeg -hide_banner -buildconf",
+          "result": "--enable-libsoxr"
+        }
+      ],
+      "cli": true
+    },
+    {
+      "id": "bs1770gain",
+      "version": "not installed",
+      "license": "unverified (not installed; upstream licence not read)",
+      "source_url": "https://sourceforge.net/projects/bs1770gain/",
+      "docs_url": "https://bs1770gain.sourceforge.net/",
+      "niche": "ITU-R BS.1770 loudness scan and tagging, which FFmpeg ebur128/loudnorm already measure and apply in this build.",
+      "verdict": "reject",
+      "evidence": [
+        {
+          "tier": "empirically_tested",
+          "detail": "Equivalent measurement via baseline.",
+          "command": "ffmpeg -hide_banner -nostats -i src.mp4 -af ebur128=peak=true -f null -",
+          "result": "I: -21.1 LUFS"
+        },
+        {
+          "tier": "unavailable",
+          "detail": "Not installed.",
+          "command": "command -v bs1770gain",
+          "result": "no output"
+        }
+      ],
+      "cli": true
+    },
+    {
+      "id": "whisper-cpp",
+      "version": "1.9.5-dev (Arch 1.9.5-1)",
+      "license": "MIT",
+      "source_url": "https://github.com/ggml-org/whisper.cpp",
+      "docs_url": "https://github.com/ggml-org/whisper.cpp/blob/master/examples/cli/README.md",
+      "niche": "Local speech-to-text writing SRT/VTT/JSON with word and token timestamps; this FFmpeg has no whisper filter. Transcription needs a ggml model file, which is not present.",
+      "verdict": "optional",
+      "evidence": [
+        {
+          "tier": "environment_observed",
+          "detail": "Binary present.",
+          "command": "whisper-cli --version",
+          "result": "whisper.cpp version: 1.9.5-dev"
+        },
+        {
+          "tier": "unavailable",
+          "detail": "No model file: transcription not possible until one is provisioned with -m.",
+          "command": "whisper-cli -f a16.wav -osrt",
+          "result": "error: model file not found 'models/ggml-base.en.bin'; exit 3"
+        },
+        {
+          "tier": "documented",
+          "detail": "CLI README documents -osrt, -ovtt, -oj, -ml, -dtw and --vad."
+        }
+      ],
+      "cli": true
+    },
+    {
+      "id": "whisperkit",
+      "version": "1.1.1 upstream",
+      "license": "MIT",
+      "source_url": "https://github.com/argmaxinc/argmax-oss-swift",
+      "docs_url": "https://github.com/argmaxinc/argmax-oss-swift#readme",
+      "niche": "CoreML speech recognition for Apple Silicon. No supported Linux x86_64 build; the Android/Linux path is an archived repository.",
+      "verdict": "reject",
+      "evidence": [
+        {
+          "tier": "documented",
+          "detail": "README prerequisites: macOS 14+ and Xcode 16."
+        },
+        {
+          "tier": "unavailable",
+          "detail": "Not installed.",
+          "command": "command -v whisperkit-cli",
+          "result": "no output"
+        }
+      ],
+      "cli": true
+    },
+    {
+      "id": "subtitleedit-seconv",
+      "version": "5.4.0 upstream (not installed)",
+      "license": "GPL-3.0",
+      "source_url": "https://github.com/SubtitleEdit/subtitleedit",
+      "docs_url": "https://subtitleedit.github.io/subtitleedit/reference/command-line.html",
+      "niche": "Headless subtitle format matrix conversion and OCR of image subtitles (PGS/VobSub); FFmpeg cannot OCR.",
+      "verdict": "optional",
+      "evidence": [
+        {
+          "tier": "documented",
+          "detail": "seconv documents conversion targets and OCR engines; needs the .NET runtime."
+        },
+        {
+          "tier": "unavailable",
+          "detail": "Not installed.",
+          "command": "command -v seconv",
+          "result": "no output"
+        }
+      ],
+      "cli": true
+    },
+    {
+      "id": "aeneas",
+      "version": "1.7.3.0 on PyPI (2017; not installed)",
+      "license": "AGPL-3.0",
+      "source_url": "https://github.com/readbeyond/aeneas",
+      "docs_url": "https://www.readbeyond.it/aeneas/docs/",
+      "niche": "Forced alignment of known text to audio without speech recognition, writing SRT/VTT/TTML.",
+      "verdict": "defer",
+      "evidence": [
+        {
+          "tier": "documented",
+          "detail": "Latest PyPI release 1.7.3.0 dates from 2017; build uses numpy.distutils."
+        },
+        {
+          "tier": "unavailable",
+          "detail": "Not installed; build on current Python/NumPy unverified.",
+          "command": "command -v aeneas_execute_task",
+          "result": "no output"
+        }
+      ],
+      "cli": true
+    },
+    {
+      "id": "moneyprinterturbo",
+      "version": "main (accessed 2026-12-09)",
+      "license": "MIT",
+      "source_url": "https://github.com/harry0703/MoneyPrinterTurbo",
+      "docs_url": "https://github.com/harry0703/MoneyPrinterTurbo/blob/main/docs/video-projects.md",
+      "niche": "Prior art only. Adopt ideas: local JSON manifest, immutable revisions, SHA-256-verified artifact reuse, atomic replacement, no API calls in the project CLI. Do not adopt runtime: MoviePy compositor, edge-tts, third-party Upload-Post publishing with public default privacy.",
+      "verdict": "reject",
+      "evidence": [
+        {
+          "tier": "documented",
+          "detail": "docs/video-projects.md: immutable revisions, SHA-256 reuse, 'makes no API calls and does not publish videos'."
+        },
+        {
+          "tier": "documented",
+          "detail": "app/services/upload_post.py: API_BASE https://api.upload-post.com; YouTube privacy default 'public'; containsSyntheticMedia sent as true."
+        },
+        {
+          "tier": "documented",
+          "detail": "requirements.txt pins moviepy==2.2.1, edge_tts==7.3.1, imageio-ffmpeg==0.6.0."
+        }
+      ],
+      "cli": true
+    }
+  ]
+}
