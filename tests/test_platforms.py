@@ -15,6 +15,11 @@ TOP_KEYS = {
     "schema_version", "id", "sources", "accepted_containers", "video_codecs", "audio_codecs",
     "max_bytes", "max_duration_seconds", "metadata", "profiles", "default_frame", "api", "notes",
 }
+OPTIONAL_KEYS = {"surfaces"}
+SURFACE_KEYS = {
+    "accepted_containers", "video_codecs", "max_bytes", "max_duration_seconds", "min_frame",
+    "max_side_px", "fps_range", "source", "section", "claims", "note",
+}
 METADATA_KEYS = {"title_max_chars", "description_max_chars", "tags_max_chars"}
 FRAMES = {"landscape", "portrait", "square"}
 CLAIMS = {"documented", "environment_observed", "empirically_tested", "unavailable"}
@@ -45,7 +50,7 @@ class PlatformCatalogTest(unittest.TestCase):
     def test_contract_shape(self):
         for pid, data in self.platforms.items():
             with self.subTest(platform=pid):
-                self.assertEqual(set(data), TOP_KEYS)
+                self.assertEqual(set(data) - OPTIONAL_KEYS, TOP_KEYS)
                 self.assertEqual(data["schema_version"], 1)
                 self.assertEqual(data["id"], pid)
                 self.assertEqual(set(data["metadata"]), METADATA_KEYS)
@@ -120,6 +125,38 @@ class PlatformCatalogTest(unittest.TestCase):
                 for note in data["notes"]:
                     self.assertIsInstance(note, str)
                     self.assertTrue(note.strip())
+
+    def test_surfaces_are_cited_bounded_and_api_matches_top_level(self):
+        for pid, data in self.platforms.items():
+            surfaces = data.get("surfaces")
+            if surfaces is None:
+                continue
+            source_urls = {s["url"] for s in data["sources"]}
+            for name, surface in surfaces.items():
+                with self.subTest(platform=pid, surface=name):
+                    self.assertEqual(set(surface), SURFACE_KEYS)
+                    self.assertIn(surface["source"], source_urls)
+                    self.assertIn(surface["claims"], CLAIMS)
+                    for key in ("accepted_containers", "video_codecs"):
+                        for value in surface[key]:
+                            self.assertRegex(value, TOKEN_NAME)
+                    for key in ("max_bytes", "max_duration_seconds", "max_side_px"):
+                        self.assertTrue(surface[key] is None or is_positive_int(surface[key]), key)
+                    frame = surface["min_frame"]
+                    if frame is not None:
+                        self.assertEqual(set(frame), {"width", "height"})
+                        self.assertTrue(is_positive_int(frame["width"]) and is_positive_int(frame["height"]))
+                    fps = surface["fps_range"]
+                    if fps is not None:
+                        self.assertEqual(len(fps), 2)
+                        self.assertTrue(0 < fps[0] <= fps[1])
+            if "api" in surfaces:
+                with self.subTest(platform=pid, surface="api-vs-top-level"):
+                    api = surfaces["api"]
+                    self.assertEqual(api["max_bytes"], data["max_bytes"])
+                    self.assertEqual(api["max_duration_seconds"], data["max_duration_seconds"])
+                    self.assertEqual(sorted(api["accepted_containers"]), sorted(data["accepted_containers"]))
+                    self.assertEqual(sorted(api["video_codecs"]), sorted(data["video_codecs"]))
 
 
 class PlatformDocsTest(unittest.TestCase):

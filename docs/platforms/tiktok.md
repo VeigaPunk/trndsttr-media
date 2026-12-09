@@ -33,7 +33,7 @@ Other platform caps: about 15 Direct Posts per day per creator, shared across al
 | Video stream | Re-encoded | — | H.264 (recommended), H.265, VP8, VP9; 23–60 fps; 360–4096 px per side | documented |
 | Audio stream | — | — | **not documented** | unavailable |
 | Size / duration | — | `video_size`, `chunk_size`, `total_chunk_count` | ≤4GB. API sends ≤10 min. Creator limit is `max_video_post_duration_sec` (3, 5 or 10 min). | documented |
-| Chunks | Byte ranges | `Content-Range` | 5–64 MB each, final ≤128 MB; 1–1000 chunks in order; <5 MB sent whole; >64 MB must be chunked | documented |
+| Chunks | Byte ranges | `Content-Range` | 5–64 MB each, final ≤128 MB; 1–1000 chunks in order; `total_chunk_count = floor(video_size / chunk_size)`; <5 MB sent whole; >64 MB must be chunked | documented |
 | Pull | Verified URL | `source=PULL_FROM_URL`, `video_url` | Domain or URL prefix verified in the app; https; no 3xx; 1 h timeout; best-effort `/v2/post/publish/cancel/` | documented |
 | Caption (title) | Text with #hashtags and @mentions | `post_info.title` | ≤2200 UTF-16 runes | documented |
 | Description / tags / category | — | none (hashtags live inside the caption) | — | unavailable |
@@ -46,6 +46,18 @@ Other platform caps: about 15 Direct Posts per day per creator, shared across al
 | Consent / rights | UX declaration | "By posting, you agree to TikTok's Music Usage Confirmation" (+ Branded Content Policy) | must appear before publish | documented / `operator_required` |
 | Watermark | — | — | Clients must not add logos, watermarks or promo text | documented |
 | Schedule | — | none | — | unavailable |
+
+## Surface limits
+
+Each surface has its own limits, so do not validate one surface against another's numbers. `platforms/tiktok.json` keeps the API values at top level and all three in `surfaces`.
+
+| Surface | Containers | Max size | Max duration | Frame | Other |
+| --- | --- | --- | --- | --- | --- |
+| API (Content Posting) | MP4, MOV, WebM | 4GB | 10 min, or `max_video_post_duration_sec` if lower | each side 360–4096 px | H.264/H.265/VP8/VP9, 23–60 fps |
+| Web, TikTok Studio Upload | MP4, WebM | less than 10 GB | 30 min | "720x1280 resolution or higher" | caption, cover image, who can watch, Duet/Stitch/stickers/Stories, comments, copyright check |
+| App upload | not stated | not stated | 60 min (10 min when recorded in-app) | not stated | a selected sound can bound length |
+
+The 1920x1080 supplied sample fits the API surface as-is. For the web surface, render portrait 1080x1920: the page's 720x1280 minimum states no orientation, and a landscape upload is untested.
 
 ## API commands
 
@@ -69,7 +81,8 @@ For Direct Post, the init body adds `post_info` (`title`, `privacy_level` chosen
 
 ## UI and fallbacks
 
-- **Web/app upload** `[UNVERIFIED UI]`: no TikTok selectors or app flow were observed. Per the parent's observation, the TikTok app is **not** installed on Andypip `emulator-5590`. Installing it, logging in and consenting are `operator_required`.
+- **Web, TikTok Studio** (documented route, selectors `[UNVERIFIED UI]`): log in at `https://www.tiktok.com` → **Upload** at the top → file → caption, cover, who can watch, interactions, copyright check → post. Whoever posts in the browser is the operator; that is `operator_required`.
+- **Android**: per the parent's observation, the TikTok app is **not** installed on Andypip `emulator-5590`. Installing it, logging in and consenting are `operator_required`.
 - An inbox draft is completed in the TikTok app's editing flow, where caption, cover, sounds and privacy are set. Success is `PUBLISH_COMPLETE` (or the webhook), and public visibility needs `publicly_available`.
 
 ## Conflicts and open items
@@ -86,3 +99,5 @@ For Direct Post, the init body adds `post_info` (`title`, `privacy_level` chosen
 - https://developers.tiktok.com/doc/content-posting-api-media-transfer-guide: chunk restrictions, pull from URL, video restrictions
 - https://developers.tiktok.com/doc/content-posting-api-reference-query-creator-info: request/response, error codes
 - https://developers.tiktok.com/doc/content-posting-api-reference-get-video-status: status overview, fetch, webhooks, fail reasons
+- https://www.tiktok.com/support/faq_detail?id=7581820704895703564: Features in TikTok Studio, web Upload
+- https://www.tiktok.com/support/faq_detail?id=7581821547946580492: Video length
