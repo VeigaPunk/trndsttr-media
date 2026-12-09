@@ -1,0 +1,35 @@
+{
+  "kind": "live-upload",
+  "schema_version": 1,
+  "date": "2026-12-09",
+  "platform": "youtube",
+  "surface": "kimi-webbridge",
+  "observed_by": "parent",
+  "source": {
+    "name": "tc3SnoFMU9ydZPBs.mp4",
+    "bytes": 31675097,
+    "probe": "h264 2756x1268 24.25 fps, aac, 121.162 s",
+    "transform": "none; media plan proposed a 1920x1080 transcode only because of the profile's editorial default_frame, while YouTube ingests the native geometry, so the original was uploaded"
+  },
+  "steps": [
+    "click #upload-icon, upload input[type=file]",
+    "fill ytcp-uploads-dialog #title-textarea #textbox and #description-textarea #textbox (CSS selectors; the ARIA snapshot does not expose the dialog, and the title box's accessible name changes once Studio pre-fills the filename)",
+    "audience tp-yt-paper-radio-button[name=VIDEO_MADE_FOR_KIDS_NOT_MFK]",
+    "#next-button x3, tp-yt-paper-radio-button[name=UNLISTED], #done-button"
+  ],
+  "metadata": {
+    "title": "The Widespreading Begins — after the Great Understanding",
+    "description_kind": "operator-requested fictional lore framing, ending with '(Lore and commentary. Footage belongs to its original creators.)'",
+    "made_for_kids": false,
+    "visibility": "unlisted"
+  },
+  "result": {
+    "video_id": "dwbhFFT08D8",
+    "url": "https://youtu.be/dwbhFFT08D8",
+    "verified": "oEmbed returns the title without login; Studio edit page shows Unlisted with title and description saved"
+  },
+  "not_done": [
+    "No processing or checks status string was captured for this upload.",
+    "Rights to reupload third-party stream footage are the operator's responsibility."
+  ]
+}
