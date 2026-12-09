@@ -23,7 +23,7 @@
     "title": "A gentle singularity (animation by donaldjewkes)",
     "description": "Original post by donaldjewkes on X:\nhttps://x.com/donaldjewkes/status/2102801274173587569?a=n5RPHnPQ4agKbbbjqP8&s=20\n\nAll credit to the original creator. Reuploaded with attribution.",
     "made_for_kids": false,
-    "visibility": "unlisted"
+    "visibility": "public"
   },
   "result": {
     "video_id": "RBD5lHL7S9M",
@@ -31,7 +31,7 @@
     "tiers": {
       "transferred": "empirically_tested: Studio upload dialog showed 'Saved as private' and the 2:22 preview",
       "processed": "empirically_tested: Studio 'Checks complete. No issues found.'; oEmbed returns the hqdefault thumbnail",
-      "public": "not applicable: visibility is Unlisted by choice; https://www.youtube.com/oembed?url=https://youtu.be/RBD5lHL7S9M returns the title without login"
+      "public": "empirically_tested: switched Unlisted -> Public on the Studio edit page; video is in the channel RSS feed (logged-out fetch), which lists public videos only"
     }
   },
   "not_done": [

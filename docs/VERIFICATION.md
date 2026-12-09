@@ -102,7 +102,7 @@ A successful upload means the platform-side Processed and Public tiers in each p
 
 | Date | Platform | Surface | Result | Record |
 | --- | --- | --- | --- | --- |
-| 2026-12-09 | YouTube | Kimi WebBridge, Studio upload dialog | Unlisted, checks complete, no issues: https://youtu.be/RBD5lHL7S9M | [`evidence/youtube-upload-2026-12-09.json`](../evidence/youtube-upload-2026-12-09.json) |
+| 2026-12-09 | YouTube | Kimi WebBridge, Studio upload dialog | Public (switched from Unlisted), in the channel RSS feed: https://youtu.be/RBD5lHL7S9M | [`evidence/youtube-upload-2026-12-09.json`](../evidence/youtube-upload-2026-12-09.json) |
 | 2026-12-09 | YouTube | Kimi WebBridge, Studio upload dialog | Public (switched from Unlisted), listed on the channel page and RSS feed: https://youtu.be/dwbhFFT08D8 | [`evidence/youtube-upload-2026-12-09b.json`](../evidence/youtube-upload-2026-12-09b.json) |
 
 Studio notes from that run: the upload dialog did not appear in the WebBridge ARIA snapshot (use `evaluate` or a screenshot to confirm it), and `@name` in the title or description becomes a YouTube channel mention, so credit external creators without the `@`.
