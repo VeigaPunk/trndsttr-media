@@ -8,7 +8,7 @@ An agent-operable media toolchain, not another video editor. Standard local CLIs
 - No inferred private endpoints, patch for a vendor's missing API, credential extraction, or CAPTCHA bypass.
 - A command executed is not necessarily a successful upload. Each integration states what actually ran.
 
-**Status:** initial catalog and reproducible local transformations; platform API/UI verification is itemized, not presumed. No uploads have been completed by this toolchain yet.
+**Status:** catalog, profiles and local transformations are tested; one live upload done (YouTube, Unlisted, via Kimi WebBridge). Other platforms are itemized, not presumed.
 
 ## Quick start
 

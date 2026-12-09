@@ -98,7 +98,15 @@ Portrait `contain` keeps the whole 16:9 frame with black bars; it was checked by
 
 ### Live uploads
 
-None has been performed. A successful upload means the platform-side Processed and Public tiers in each platform doc, not a local render, an HTTP 200, an opened upload page or an attached file. Observed reachability without posting is recorded in [`FALLBACKS.md`](FALLBACKS.md).
+A successful upload means the platform-side Processed and Public tiers in each platform doc, not a local render, an HTTP 200, an opened upload page or an attached file. Observed reachability without posting is recorded in [`FALLBACKS.md`](FALLBACKS.md).
+
+| Date | Platform | Surface | Result | Record |
+| --- | --- | --- | --- | --- |
+| 2026-12-09 | YouTube | Kimi WebBridge, Studio upload dialog | Unlisted, checks complete, no issues: https://youtu.be/RBD5lHL7S9M | [`evidence/youtube-upload-2026-12-09.json`](../evidence/youtube-upload-2026-12-09.json) |
+
+Studio notes from that run: the upload dialog did not appear in the WebBridge ARIA snapshot (use `evaluate` or a screenshot to confirm it), and `@name` in the title or description becomes a YouTube channel mention, so credit external creators without the `@`.
+
+Vimeo, Pornhub, TikTok and X: no live upload yet.
 
 ## Reference sample
 

@@ -69,10 +69,10 @@ Rejected for this contract, with reasons in [TOOLING.md](TOOLING.md): MoviePy, L
 
 | Platform | Official API | Kimi WebBridge | agent-browser | Android (Andypip/ADB) |
 | --- | --- | --- | --- | --- |
-| YouTube | documented resumable `curl` flow (not implemented in this CLI) | upload control found on Studio dashboard (no file attached) | not tried | YouTube 20.10.41 on the emulator does not accept a shared video |
+| YouTube | documented resumable `curl` flow (not implemented in this CLI) | **live upload done** 2026-12-09, Unlisted ([record](../evidence/youtube-upload-2026-12-09.json)) | not tried | YouTube 20.10.41 on the emulator does not accept a shared video |
 | Vimeo | `media upload api --platform vimeo` (tus), tested against a local fake server only | one file input found on the upload page | one file input found on the upload page | app not installed |
 | TikTok | documented `curl` flow; Direct Post unaudited = `SELF_ONLY` | not tried | not tried | app not installed; share handoff only, no post ID |
 | X | documented `curl` flow; official CLI `xurl` (not installed) | not tried | not tried | app not installed |
 | Pornhub | none | not tried | not tried | not applicable |
 
-"Found" means the page was read and the control located without attaching or posting. No live upload has been made. Full commands and stop conditions: [FALLBACKS.md](FALLBACKS.md).
+"Found" means the page was read and the control located without attaching or posting. The only live upload so far is the YouTube one. Full commands and stop conditions: [FALLBACKS.md](FALLBACKS.md).

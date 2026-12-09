@@ -1,0 +1,41 @@
+{
+  "kind": "live-upload",
+  "schema_version": 1,
+  "date": "2026-12-09",
+  "platform": "youtube",
+  "surface": "kimi-webbridge",
+  "observed_by": "parent",
+  "source": {
+    "name": "HM5EiroYW1MYwYj9.mp4",
+    "sha256": "f252989549bc930f36e0d713c0e407f8dccc040eeeea1ebd0ec39768dd764493",
+    "bytes": 123967673,
+    "transform": "none; plan said passthrough, original file uploaded"
+  },
+  "steps": [
+    "navigate https://studio.youtube.com/ in an owned tab of session upload-youtube",
+    "click 'Upload videos'; the dialog's input[type=file] appeared (the ARIA snapshot did not show the dialog; evaluate and screenshot did)",
+    "upload {selector: input[type=file], files:[source]} -> Studio: 'Saved as private', 'Checks complete. No issues found.'",
+    "fill title and description (contenteditable #textbox); '@name' removed because YouTube turns it into a channel mention",
+    "audience: 'No, it's not made for kids'",
+    "Next x3 -> Visibility: Unlisted -> Save -> 'Video published', link https://youtu.be/RBD5lHL7S9M"
+  ],
+  "metadata": {
+    "title": "A gentle singularity (animation by donaldjewkes)",
+    "description": "Original post by donaldjewkes on X:\nhttps://x.com/donaldjewkes/status/2102801274173587569?a=n5RPHnPQ4agKbbbjqP8&s=20\n\nAll credit to the original creator. Reuploaded with attribution.",
+    "made_for_kids": false,
+    "visibility": "unlisted"
+  },
+  "result": {
+    "video_id": "RBD5lHL7S9M",
+    "url": "https://youtu.be/RBD5lHL7S9M",
+    "tiers": {
+      "transferred": "empirically_tested: Studio upload dialog showed 'Saved as private' and the 2:22 preview",
+      "processed": "empirically_tested: Studio 'Checks complete. No issues found.'; oEmbed returns the hqdefault thumbnail",
+      "public": "not applicable: visibility is Unlisted by choice; https://www.youtube.com/oembed?url=https://youtu.be/RBD5lHL7S9M returns the title without login"
+    }
+  },
+  "not_done": [
+    "No custom thumbnail, captions, playlist or altered/synthetic-content declaration were set.",
+    "Rights to reupload a third-party animation are the operator's responsibility; attribution is not a license."
+  ]
+}
