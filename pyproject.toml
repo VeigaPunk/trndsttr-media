@@ -1,0 +1,25 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "trndsttr-media"
+version = "0.1.0"
+description = "Evidence-graded CLI for reproducible media deliverables and native upload workflows"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "trndsttr-media contributors" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+media = "trndsttr_media.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/trndsttr_media"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

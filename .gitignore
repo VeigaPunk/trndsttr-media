@@ -1,0 +1,25 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+dist/
+build/
+*.egg-info/
+
+# Generated media and host-specific credentials stay outside version control.
+out/
+work/
+*.media-state.json
+.env
+.env.*
+!.env.example
+*token*
+*secret*
+*qemu*
+
+# Only sanitized fixture manifests and commands belong in evidence/.
+evidence/*.mp4
+evidence/*.mov
+evidence/*.mkv
+evidence/*.wav
+evidence/*.srt
