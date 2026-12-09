@@ -1,0 +1,97 @@
+# YouTube
+
+[Lifecycle](#lifecycle) · [Deliverables](#deliverables) · [API commands](#api-commands) · [UI and fallbacks](#ui-and-fallbacks) · [Conflicts and open items](#conflicts-and-open-items) · [Sources](#sources)
+
+## Lifecycle
+
+1. **Access.** The operator creates a Google Cloud project and OAuth client and grants a scope. `youtube.upload` covers `videos.insert` and `thumbnails.set`. Captions need `youtube.force-ssl` or `youtubepartner`. `playlistItems.insert` needs `youtube`, `youtube.force-ssl` or `youtubepartner`. [documented]
+2. **Quota.** `videos.insert` draws on its own Video Uploads bucket: 1 unit per call, with a default of 100 uploads per day and 100 per minute per project. Other methods share the general bucket. [documented, granular buckets since 2026-06-01]
+3. **Upload.** A resumable session starts with `POST …/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status,…`. The session URI comes back in `Location`. Send the bytes with `PUT`. A `308` with `Range` means resume is possible. Retry 500/502/503/504 with backoff. An expired session returns 404. Any chunks must be multiples of 256 KB, and chunking is discouraged. [documented]
+4. **Processing.** Poll `videos.list?part=status,processingDetails` (owner-only). `status.uploadStatus` is one of `uploaded|processed|failed|rejected|deleted`, with `failureReason` and `rejectionReason`. `processingDetails.processingStatus` is one of `processing|succeeded|failed|terminated`. `fileDetails` becomes available after processing. [documented]
+5. **Post-processing parts.** These follow processing: `thumbnails.set` (required order for Shorts), `captions.insert` and `playlistItems.insert`.
+6. **Visibility.** **Revision history 2026-11-02:** videos from unverified API projects are no longer locked to private, which reverses the 2020-07-28 rule. If `status.privacyStatus` is omitted, the video defaults to `public`. Some creator account settings can default uploads to `private` instead. The CLI must send privacy explicitly. Public success is confirmed only by the platform's `privacyStatus` plus processing `succeeded`. [documented]
+
+## Deliverables
+
+| Part | Native representation | API field / endpoint | Documented bound | Evidence |
+| --- | --- | --- | --- | --- |
+| Container | File; YouTube re-encodes | `videos.insert` media, MIME `video/*` or `application/octet-stream` | MOV, MPEG-1/2, MP4, MPG, AVI, WMV, MPEGPS, FLV, 3GPP, WebM, DNxHR, ProRes, CineForm, HEVC | documented |
+| Video stream | Re-encoded | n/a | Recommended H.264 High, progressive, closed GOP (half the frame rate), 4:2:0, VBR, native frame rate (24–60 common), BT.709 SDR; full range is converted to limited | documented (recommendation) |
+| Audio stream | Re-encoded | n/a | Recommended AAC-LC or Opus, 48 kHz, stereo or stereo + 5.1 | documented (recommendation) |
+| Size / duration | — | — | API: 256 GiB. Help: 256 GB or 12 h, whichever is less. 15 min unless the account is verified. | documented |
+| Shorts | Classified automatically | no flag | Square/vertical and ≤3 min. Over 1 min with an active claim is blocked globally. | documented |
+| Title | Text | `snippet.title` | ≤100 chars, no `<` `>`. Defaults to the `Slug` header or "unknown". | documented |
+| Description | Text | `snippet.description` | ≤5000 chars, no `<` `>`. Clickable links depend on channel eligibility. | documented |
+| Chapters | Timestamps in the description, starting `00:00` | `snippet.description` | — | documented |
+| Tags | String list | `snippet.tags[]` | 500 total, counted with separators, +2 for quoted spaces. Long, 1-char Latin and duplicate tags are dropped silently. | documented |
+| Category | ID | `snippet.categoryId` (`videoCategories.list`) | Omitted → default category | documented |
+| Language | BCP-47 | `snippet.defaultLanguage`, `snippet.defaultAudioLanguage`, `localizations` | `defaultLanguage` is required when setting localizations | documented |
+| Cover | JPEG/PNG bytes, separate upload | `POST …/upload/youtube/v3/thumbnails/set?videoId=` | ≤50 MiB (2 MiB Movies, ≥4 bytes). Shorts: after `processingStatus=succeeded`. | documented (50 MiB since 2026-09-14; Shorts since 2026-11-03) |
+| Captions | Sidecar file per language track | `POST …/upload/youtube/v3/captions` with `snippet.videoId`, `language`, `name` (≤150 bytes), `isDraft` | ≤20 MiB and must include timing. Formats: SRT, SBV/SUB, WebVTT, TTML/DFXP, SCC, SAMI and others. | documented |
+| Playlist | Separate resource | `playlistItems.insert` `snippet.playlistId`, `resourceId.videoId`, `position` | Not settable through `videos.insert` | documented |
+| Privacy | Enum | `status.privacyStatus` `public|unlisted|private` | Omitted → public (2026-11-02) | documented |
+| Schedule | ISO 8601 | `status.publishAt` | Needs `private` on a never-published video. A past time publishes immediately. | documented |
+| Audience | Boolean | `status.selfDeclaredMadeForKids` (`madeForKids` is output only) | Omitted values are not overwritten (2026-10-15) | documented |
+| Age restriction | `contentDetails.contentRating.ytRating=ytAgeRestricted` | **not writable** via `videos.insert` (writable parts are brandPartner, localizations, paidProductPlacementDetails, recordingDetails, snippet, status) | Set it in YouTube Studio | documented / `operator_required` |
+| Disclosures | Booleans | `status.containsSyntheticMedia`, `paidProductPlacementDetails.hasPaidProductPlacement`, `brandPartner.channelId|channelHandle` | Paid placement **no longer defaults to false** (2026-11-16). Send `false` explicitly. | documented |
+| Rights / licence | Enum | `status.license` `youtube|creativeCommon`, `status.embeddable`, `status.publicStatsViewable` | Content ID claims arrive after upload | documented |
+| Notify | Query parameter | `notifySubscribers=true|false` | Default true | documented |
+| Recording | ISO date | `recordingDetails.recordingDate` | Location fields are deprecated and cleared | documented |
+
+## API commands
+
+Each command reads its token from the environment, so no secret is ever inlined. None of them was executed by this writer.
+
+```bash
+# 1) start resumable session (metadata + explicit privacy)
+curl -sS -D - -o /dev/null -X POST \
+  "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status,paidProductPlacementDetails" \
+  -H "Authorization: Bearer $YOUTUBE_ACCESS_TOKEN" \
+  -H "Content-Type: application/json; charset=UTF-8" \
+  -H "X-Upload-Content-Length: $(stat -c%s OUT.mp4)" \
+  -H "X-Upload-Content-Type: video/mp4" \
+  -d '{"snippet":{"title":"T","description":"00:00 Intro\n01:10 Part 2","tags":["a"],"categoryId":"22","defaultLanguage":"en"},
+       "status":{"privacyStatus":"private","selfDeclaredMadeForKids":false,"containsSyntheticMedia":false,"license":"youtube"},
+       "paidProductPlacementDetails":{"hasPaidProductPlacement":false}}'
+# 2) PUT bytes to the Location URI
+curl -sS -X PUT "$SESSION_URI" -H "Authorization: Bearer $YOUTUBE_ACCESS_TOKEN" \
+  -H "Content-Type: video/mp4" --data-binary @OUT.mp4
+# 3) poll processing
+curl -sS "https://www.googleapis.com/youtube/v3/videos?part=status,processingDetails&id=$VIDEO_ID" \
+  -H "Authorization: Bearer $YOUTUBE_ACCESS_TOKEN"
+# 4) thumbnail, caption
+curl -sS -X POST "https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=$VIDEO_ID" \
+  -H "Authorization: Bearer $YOUTUBE_ACCESS_TOKEN" -H "Content-Type: image/jpeg" --data-binary @poster.jpg
+```
+
+`captions.insert` is a multipart upload: a JSON `snippet` part plus the file part. Use a Google API client library, or build `multipart/related` by hand. No official YouTube upload CLI was found, so the maintained route is the official client libraries.
+
+## UI and fallbacks
+
+- **YouTube Studio web** at `https://studio.youtube.com` → Create → Upload videos → file dialog. This is the place for age restriction, the altered-content toggle, Shorts thumbnail checks and Studio-only checks. `[UNVERIFIED UI]`: no selectors were recorded.
+  - *parent-observed:* the Kimi WebBridge daemon is connected, and a YouTube Studio tab was opened for recon with no upload started.
+  - *parent/lead-observed:* `agent-browser read https://www.youtube.com/upload` in an isolated profile landed on Google sign-in.
+- **Android (Andypip):** *parent-observed:* `emulator-5590` runs the official YouTube app 20.10.41 and Chrome. The upload flow was not exercised.
+- **Upload success** requires the video ID with `processingStatus=succeeded` and the expected `privacyStatus`, or the Studio Content row showing the same.
+
+## Conflicts and open items
+
+- Older tools assume the July 2020 private lock and treat a missing privacy value as private. That is now false: a missing value means public.
+- Help says "256 GB"; the API says "256 GiB". `max_bytes` uses the API's GiB value.
+- Custom-thumbnail feature eligibility was not re-verified.
+- The caption MIME list (`text/xml`, `*/*`) is broader than the format help list. Formats beyond SRT/VTT are untested.
+
+## Sources
+
+- https://developers.google.com/youtube/v3/revision_history: Nov 16, Nov 3, Nov 2, Oct 15, Sep 14, Jun 1, 2026
+- https://developers.google.com/youtube/v3/docs/videos/insert: method description, query parameters, scopes
+- https://developers.google.com/youtube/v3/docs/videos: Video resource fields
+- https://developers.google.com/youtube/v3/docs/thumbnails/set: method description, scopes
+- https://developers.google.com/youtube/v3/docs/captions/insert: method description, scopes
+- https://developers.google.com/youtube/v3/docs/playlistItems/insert: method description, scopes
+- https://developers.google.com/youtube/v3/guides/using_resumable_upload_protocol: steps 1–4, chunks
+- https://support.google.com/youtube/answer/71673?hl=en: length limit, maximum upload size
+- https://support.google.com/youtube/answer/1722171?hl=en: encoding settings, color space
+- https://support.google.com/youtube/troubleshooter/2888402?hl=en: supported formats
+- https://support.google.com/youtube/answer/2734698?hl=en: caption formats
+- https://support.google.com/youtube/answer/15424877?hl=en: three-minute Shorts

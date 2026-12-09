@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "tiktok",
+  "sources": [
+    {"url": "https://developers.tiktok.com/doc/content-sharing-guidelines", "accessed": "2026-12-09", "section": "Direct Post API - Developer Guidelines (unaudited restrictions, caps); Intended Use; Required UX Implementation; Technical Considerations (client_secret, PULL_FROM_URL); Watermark Guidelines (page last updated November 30, 2026)", "claims": "documented"},
+    {"url": "https://developers.tiktok.com/doc/content-posting-api-reference-direct-post", "accessed": "2026-12-09", "section": "Initialize the posting request: post_info and source_info body fields; Response; note on unaudited clients (last updated November 25, 2026)", "claims": "documented"},
+    {"url": "https://developers.tiktok.com/doc/content-posting-api-reference-upload-video", "accessed": "2026-12-09", "section": "Initialize Video Upload (/v2/post/publish/inbox/video/init/, video.upload); Error codes (5 pending shares/24h); Send Video to TikTok Servers", "claims": "documented"},
+    {"url": "https://developers.tiktok.com/doc/content-posting-api-media-transfer-guide", "accessed": "2026-12-09", "section": "Chunk restrictions; Pull from URL prerequisites; Video restrictions", "claims": "documented"},
+    {"url": "https://developers.tiktok.com/doc/content-posting-api-reference-query-creator-info", "accessed": "2026-12-09", "section": "Request (20/min); Response fields privacy_level_options, *_disabled, max_video_post_duration_sec; Error codes", "claims": "documented"},
+    {"url": "https://developers.tiktok.com/doc/content-posting-api-reference-get-video-status", "accessed": "2026-12-09", "section": "Content Status Overview; Fetch Status endpoint (30/min); status values; Content Posting webhooks; Fail reasons", "claims": "documented"}
+  ],
+  "accepted_containers": ["mp4", "webm", "mov"],
+  "video_codecs": ["h264", "hevc", "vp8", "vp9"],
+  "audio_codecs": [],
+  "max_bytes": 4000000000,
+  "max_duration_seconds": 600,
+  "metadata": {"title_max_chars": 2200, "description_max_chars": null, "tags_max_chars": null},
+  "profiles": {
+    "landscape": {"width": 1920, "height": 1080},
+    "portrait": {"width": 1080, "height": 1920},
+    "square": {"width": 1080, "height": 1080}
+  },
+  "default_frame": "portrait",
+  "api": {"documented": true, "docs_url": "https://developers.tiktok.com/doc/content-posting-api-reference-direct-post"},
+  "notes": [
+    "Two documented API modes. Direct Post: scope video.publish; creator_info/query (mandatory, 20/min) -> /v2/post/publish/video/init/ (6/min) -> PUT chunks to upload_url (valid 1 hour) -> status/fetch (30/min) PROCESSING_UPLOAD|PROCESSING_DOWNLOAD -> PUBLISH_COMPLETE|FAILED. Upload to inbox: scope video.upload; /v2/post/publish/inbox/video/init/ -> SEND_TO_USER_INBOX; the creator finishes caption, cover and privacy in the TikTok app; at most 5 pending shares per 24h.",
+    "Unaudited Direct Post: all content SELF_ONLY, at most 5 posting users per 24h, posting accounts must be private (public account fails at init with 403). Audited and unaudited clients share a per-creator posting cap (typically about 15/day across all Direct Post clients) and an active-creator cap.",
+    "Audit eligibility (content-sharing guidelines, 2026-11-30): 'A utility tool to help upload contents to the account(s) you or your team manages' and internal/private-use clients are listed as not acceptable. A personal uploader is technically able to Direct Post privately but should not expect audit approval; public Direct Post from this CLI is treated as unavailable.",
+    "client_secret must not be embedded in open-source projects; this repository can only read operator-supplied tokens from the environment.",
+    "Required UX: show creator nickname; privacy chosen manually from privacy_level_options with no default; Comment/Duet/Stitch unchecked by default and greyed when disabled; commercial-content disclosure off by default (Your brand / Branded content; branded content cannot be SELF_ONLY); Music Usage Confirmation consent before publish; preview; explicit consent before sending bytes; editable preset text; no added watermarks/branding.",
+    "Direct Post fields: post_info.title (caption incl. hashtags/mentions, max 2200 UTF-16 runes, stored as title_max_chars), privacy_level (required), disable_duet, disable_stitch, disable_comment, video_cover_timestamp_ms (cover is a frame time in ms, default/invalid -> first frame; no cover image upload), brand_content_toggle (required), brand_organic_toggle, is_aigc. No subtitle, chapter, tag-list, schedule or description field.",
+    "Transfer: FILE_UPLOAD chunks 5-64 MB (final up to 128 MB), 1-1000 chunks, sequential; <5 MB whole; >64 MB must be chunked. PULL_FROM_URL requires a verified domain/URL prefix, https, no redirects, 1-hour download timeout.",
+    "Video restrictions: MP4 (recommended)/WebM/MOV; H.264 (recommended)/H.265/VP8/VP9; 23-60 fps; 360-4096 px per side; up to 4GB (stored as 4000000000 bytes, conservative decimal); API maximum 10 minutes, actual creator maximum from max_video_post_duration_sec (commonly 3, some 5 or 10 minutes). Audio codec is not documented, so audio_codecs is empty (unknown, not 'none').",
+    "Public posts pass moderation before post_id is returned (usually about a minute, sometimes hours); webhooks post.publish.publicly_available / no_longer_publicaly_available signal visibility.",
+    "Portrait default is an editorial working choice for TikTok's vertical feed, not a documented requirement; any 360-4096 px frame is accepted."
+  ]
+}

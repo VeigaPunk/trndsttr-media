@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "pornhub",
+  "sources": [
+    {"url": "https://help.pornhub.lifestyle/hc/en-us/articles/34927506861843-Verification-Upload-and-Content-Moderation-Process", "accessed": "2026-12-09", "section": "Step 1 - Becoming a Verified Content Creator; Step 2 - Verifying Other Performers; Step 3 - Uploading and Moderating Content; Step by Step Content Approval Process (April 2026)", "claims": "documented"},
+    {"url": "https://bs.phncdn.com/misc/Pornhub_Playbook_2025_1.pdf", "accessed": "2026-12-09", "section": "1.6 Technical Specifications; 2.1 How to Upload a Video; 2.2 Video Titles; 2.3 Video Categories; 2.4 Video Tags; 2.5 Pornstar Tags; 2.6 Action Tags; 2.7 Video Thumbnails; 2.8 Scheduled Releases", "claims": "documented"}
+  ],
+  "accepted_containers": ["avi", "wmv", "mp4", "mpg", "mov"],
+  "video_codecs": [],
+  "audio_codecs": [],
+  "max_bytes": 10000000000,
+  "max_duration_seconds": null,
+  "metadata": {"title_max_chars": 65, "description_max_chars": null, "tags_max_chars": null},
+  "profiles": {
+    "landscape": {"width": 1920, "height": 1080},
+    "portrait": {"width": 1080, "height": 1920},
+    "square": {"width": 1080, "height": 1080}
+  },
+  "default_frame": "landscape",
+  "api": {"documented": false, "docs_url": "https://help.pornhub.lifestyle/hc/en-us/articles/34927506861843-Verification-Upload-and-Content-Moderation-Process"},
+  "notes": [
+    "No public official upload API was found. Upload is the logged-in web uploader only; GitHub wrappers and private endpoints are unofficial and rejected. docs_url points at the official lifecycle article, not an API.",
+    "Eligibility: only verified creators publish (Model Program age/identity verification via third party plus human review, or Content Partner Program with business verification and 18 U.S.C. 2257 record-keeping attestation). Every co-performer needs government ID and consent/release documentation, or a verified Collaborator tag, before moderation can pass. These are operator/rights steps that media editing cannot satisfy.",
+    "Lifecycle: upload -> title/tag banned-word scan -> automated CSAM/non-consensual hash and tool scans -> human moderation (audio must be understandable) -> performer documentation check -> typically published within 24 hours; content cannot go live before moderation completes. Missing documentation blocks approval until supplied.",
+    "Playbook 1.6 (partner guide, recommendations unless stated): formats AVI, WMV, MP4, MPG, MOV; maximum 10GB (stored conservatively as 10000000000 bytes); optimal 30-60 fps; bitrate min 1500 kb/s, recommended 8000 kb/s; 16:9; 1080p recommended, 4K optimum; Shorties 9:16. Codecs are not named, so codec lists are empty (unknown).",
+    "Upload page (playbook 2.1, web UI, unverified here): play-button icon next to search -> drag-and-drop or 'Select videos to upload', or upload via URL; then video type, visibility, metadata; optional 'share to network' to YouPorn/Redtube.",
+    "Metadata (playbook): title up to 65 characters; up to 8 categories; up to 16 tags; up to 4 pornstar tags; 60 FPS/HD/pornstar categories added automatically; Virtual Reality category unlocks VR settings. Description length is not documented here.",
+    "Thumbnail: choose system-generated thumbnails after processing notification or 'Regenerate', or upload a custom thumbnail subject to rules (overlay text/logos <=1/3, no borders, actions must appear in the video, no deceptive UI elements).",
+    "Chapters: Action Tags on the player bar are added automatically by the system, not editable chapters. Subtitles/caption sidecars: no official documentation found (unavailable).",
+    "Scheduling: 'When will this be published' date/time on the upload page (playbook 2.8).",
+    "Landscape default follows the playbook's 16:9 recommendation; portrait is only for Shorties."
+  ]
+}

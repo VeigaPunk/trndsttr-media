@@ -1,0 +1,88 @@
+# TikTok
+
+[Access verdict](#access-verdict) · [Lifecycle](#lifecycle) · [Deliverables](#deliverables) · [API commands](#api-commands) · [UI and fallbacks](#ui-and-fallbacks) · [Conflicts and open items](#conflicts-and-open-items) · [Sources](#sources)
+
+## Access verdict
+
+- **Direct Post works technically before audit, but only privately.** All content from an unaudited client is `SELF_ONLY`. At most 5 users may post per 24 h, and their accounts must be private at posting time; a public account fails at init with `403 unaudited_client_can_only_post_to_private_accounts`. To make content public later, the owner switches the account to public and then sets each post to "Everyone". [documented]
+- **The audit would likely reject this tool's purpose.** The content-sharing guidelines (updated 2026-11-30) list two uses as not acceptable:
+  - "A utility tool to help upload contents to the account(s) you or your team manages"
+  - clients limited to internal or private use
+
+  So the technical possibility of Direct Post is **not** permission to post publicly. Public Direct Post from this CLI is `unavailable`. [documented]
+- **`client_secret` must not be embedded in open-source projects.** This public repository reads only tokens the operator supplies through the environment. [documented]
+- **Honest automated route: Upload to inbox** (scope `video.upload`). The video arrives as an inbox draft, and the creator finishes and publishes it in the TikTok app (`operator_required`). [documented]
+
+## Lifecycle
+
+| Stage | Direct Post (`video.publish`) | Upload to inbox (`video.upload`) |
+| --- | --- | --- |
+| Creator info | `POST /v2/post/publish/creator_info/query/` (mandatory before rendering; 20/min). Returns `privacy_level_options`, `comment/duet/stitch_disabled`, `max_video_post_duration_sec`, cap errors. | n/a |
+| Init | `POST /v2/post/publish/video/init/` with `post_info` + `source_info` (6/min) | `POST /v2/post/publish/inbox/video/init/` with `source_info` only (6/min); ≤5 pending shares per 24 h |
+| Transfer | `PUT upload_url`; `upload_url` is valid 1 h; `206` per chunk, `201` when complete | same |
+| Status | `POST /v2/post/publish/status/fetch/` (30/min): `PROCESSING_UPLOAD` / `PROCESSING_DOWNLOAD` → `PUBLISH_COMPLETE` or `FAILED` + `fail_reason` | `SEND_TO_USER_INBOX` → `PUBLISH_COMPLETE` once the user posts |
+| Public | Public posts pass moderation first (usually about 1 min, sometimes hours). `publicaly_available_post_id` appears only then. Webhook `post.publish.publicly_available`. | same, after the user posts |
+
+Other platform caps: about 15 Direct Posts per day per creator, shared across all clients; an active-creator cap per client; `spam_risk_too_many_posts`. Processing time is roughly 30 s for 512 MB and over 2 min for 4 GB.
+
+## Deliverables
+
+| Part | Native representation | API field | Documented bound | Evidence |
+| --- | --- | --- | --- | --- |
+| Container | File | `Content-Type` `video/mp4`, `video/quicktime` or `video/webm` | MP4 (recommended), WebM, MOV | documented |
+| Video stream | Re-encoded | — | H.264 (recommended), H.265, VP8, VP9; 23–60 fps; 360–4096 px per side | documented |
+| Audio stream | — | — | **not documented** | unavailable |
+| Size / duration | — | `video_size`, `chunk_size`, `total_chunk_count` | ≤4GB. API sends ≤10 min. Creator limit is `max_video_post_duration_sec` (3, 5 or 10 min). | documented |
+| Chunks | Byte ranges | `Content-Range` | 5–64 MB each, final ≤128 MB; 1–1000 chunks in order; <5 MB sent whole; >64 MB must be chunked | documented |
+| Pull | Verified URL | `source=PULL_FROM_URL`, `video_url` | Domain or URL prefix verified in the app; https; no 3xx; 1 h timeout; best-effort `/v2/post/publish/cancel/` | documented |
+| Caption (title) | Text with #hashtags and @mentions | `post_info.title` | ≤2200 UTF-16 runes | documented |
+| Description / tags / category | — | none (hashtags live inside the caption) | — | unavailable |
+| Cover | **Frame time, not image bytes** | `post_info.video_cover_timestamp_ms` | Invalid or unset → first frame | documented |
+| Subtitles / chapters | — | none | — | unavailable |
+| Privacy | Enum | `post_info.privacy_level` (required, must be one of `privacy_level_options`; the UX must have no default) | `PUBLIC_TO_EVERYONE`, `MUTUAL_FOLLOW_FRIENDS`, `FOLLOWER_OF_CREATOR`, `SELF_ONLY` | documented |
+| Interactions | Booleans | `disable_comment`, `disable_duet`, `disable_stitch` (UX: unchecked by default; greyed when disabled) | — | documented |
+| Commercial disclosure | Booleans | `brand_content_toggle` (required), `brand_organic_toggle`; branded content cannot be `SELF_ONLY` | — | documented |
+| AI label | Boolean | `is_aigc` | — | documented |
+| Consent / rights | UX declaration | "By posting, you agree to TikTok's Music Usage Confirmation" (+ Branded Content Policy) | must appear before publish | documented / `operator_required` |
+| Watermark | — | — | Clients must not add logos, watermarks or promo text | documented |
+| Schedule | — | none | — | unavailable |
+
+## API commands
+
+These are not executed. Live Direct Post is restricted (see above). Tokens come from the environment.
+
+```bash
+curl -sS -X POST https://open.tiktokapis.com/v2/post/publish/creator_info/query/ \
+  -H "Authorization: Bearer $TIKTOK_ACCESS_TOKEN" -H "Content-Type: application/json; charset=UTF-8"
+SIZE=$(stat -c%s OUT.mp4)   # < 64 MB example: one whole chunk
+curl -sS -X POST https://open.tiktokapis.com/v2/post/publish/inbox/video/init/ \
+  -H "Authorization: Bearer $TIKTOK_ACCESS_TOKEN" -H "Content-Type: application/json; charset=UTF-8" \
+  -d "{\"source_info\":{\"source\":\"FILE_UPLOAD\",\"video_size\":$SIZE,\"chunk_size\":$SIZE,\"total_chunk_count\":1}}"
+curl -sS -X PUT "$UPLOAD_URL" -H "Content-Type: video/mp4" -H "Content-Length: $SIZE" \
+  -H "Content-Range: bytes 0-$((SIZE-1))/$SIZE" --data-binary @OUT.mp4
+curl -sS -X POST https://open.tiktokapis.com/v2/post/publish/status/fetch/ \
+  -H "Authorization: Bearer $TIKTOK_ACCESS_TOKEN" -H "Content-Type: application/json; charset=UTF-8" \
+  -d "{\"publish_id\":\"$PUBLISH_ID\"}"
+```
+
+For Direct Post, the init body adds `post_info` (`title`, `privacy_level` chosen by the user, `disable_*`, `video_cover_timestamp_ms`, `brand_content_toggle`, `brand_organic_toggle`, `is_aigc`). There is no official TikTok CLI.
+
+## UI and fallbacks
+
+- **Web/app upload** `[UNVERIFIED UI]`: no TikTok selectors or app flow were observed. Per the parent's observation, the TikTok app is **not** installed on Andypip `emulator-5590`. Installing it, logging in and consenting are `operator_required`.
+- An inbox draft is completed in the TikTok app's editing flow, where caption, cover, sounds and privacy are set. Success is `PUBLISH_COMPLETE` (or the webhook), and public visibility needs `publicly_available`.
+
+## Conflicts and open items
+
+- The Direct Post reference example sets `MUTUAL_FOLLOW_FRIENDS` and `video_cover_timestamp_ms`, but unaudited clients can only use `SELF_ONLY`.
+- "4GB" is not specified as decimal or binary. `max_bytes` uses 4,000,000,000.
+- Audio codec requirements are undocumented.
+
+## Sources
+
+- https://developers.tiktok.com/doc/content-sharing-guidelines: Direct Post developer guidelines, intended use, required UX, technical considerations, watermark (updated 2026-11-30)
+- https://developers.tiktok.com/doc/content-posting-api-reference-direct-post: initialize posting request fields, response (updated 2026-11-25)
+- https://developers.tiktok.com/doc/content-posting-api-reference-upload-video: inbox init, error codes, send video
+- https://developers.tiktok.com/doc/content-posting-api-media-transfer-guide: chunk restrictions, pull from URL, video restrictions
+- https://developers.tiktok.com/doc/content-posting-api-reference-query-creator-info: request/response, error codes
+- https://developers.tiktok.com/doc/content-posting-api-reference-get-video-status: status overview, fetch, webhooks, fail reasons
