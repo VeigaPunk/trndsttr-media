@@ -104,6 +104,9 @@ curl -sS -X POST https://open.tiktokapis.com/v2/post/publish/status/fetch/ \
 - The Direct Post reference example sets `MUTUAL_FOLLOW_FRIENDS` and `video_cover_timestamp_ms`, but unaudited clients can only use `SELF_ONLY`.
 - "4GB" is not specified as decimal or binary. `max_bytes` uses 4,000,000,000.
 - Audio codec requirements are undocumented.
+- **Web limits disagree.** Help Center Upload section: MP4/WebM, under 10 GB, 30 min. Creator Academy "Reaching your content goals with TikTok Studio Web" (updated 2026-08-18): up to 60 min, 1080p/2K/4K, up to 30 GB. The catalog stores the smaller Help Center values; read the upload control's errors at runtime. https://www.tiktok.com/creator-academy/article/tool-web-creation-intro
+- **Web scheduling window disagrees.** Creator Academy: up to 30 days ahead. TikTok for Business Video Scheduler: 15 minutes to 10 days, desktop scheduling for Business accounts. A scheduled post cannot be edited (video, caption or time); delete and re-upload instead.
+- **Web privacy carries over.** A new web post inherits the previous post's "Who can watch" setting (Help Center "Making a post", web browser section). Set it explicitly on every post; never assume a default.
 
 ## Sources
 

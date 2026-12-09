@@ -65,20 +65,40 @@ PYTHONPATH=src uv run --with pytest --no-project pytest tests/test_integration.p
 Run the real-sample checks against a local file (nothing is uploaded; the source is only read):
 
 ```sh
-MEDIA_SAMPLE=/path/to/HM5EiroYW1MYwYj9.mp4 PYTHONPATH=src \
-  uv run --with pytest --no-project pytest tests/test_integration.py -k sample
+MEDIA_SAMPLE=/path/to/HM5EiroYW1MYwYj9.mp4 \
+  uv run --with pytest pytest tests/test_integration.py -k sample
 ```
 
-### Status on the reference host
+Run tests with the project installed (`uv run --with pytest pytest`, no `--no-project`): the integration tests start the CLI as a subprocess, so `PYTHONPATH` in pytest alone does not reach it.
+
+### Status on the reference host (integrated tree, 2026-12-09)
 
 | Check | Result | Label |
 | --- | --- | --- |
+| Whole suite `uv run --with pytest pytest -q` | 146 passed, 2 skipped (real-sample tests need `MEDIA_SAMPLE`), 215 subtests passed, 4.9 s | `empirically_tested` |
+| Real-sample tests `MEDIA_SAMPLE=… -k sample` | 2 passed | `empirically_tested` |
 | Fixture generation, two runs, sha256 identical | passed | `empirically_tested` |
-| Fixture self-checks (4 tests) | passed | `empirically_tested` |
-| CLI tests (13) | failed: `No module named trndsttr_media`, the core package was not yet merged into this worktree | `unavailable` until the integrated run |
-| Real-sample tests (2) | failed for the same reason when `MEDIA_SAMPLE` was set; skipped when it was not | `unavailable` until the integrated run |
 
-These results are from the verification worktree before integration. The integrated run is recorded by the parent after merge.
+### Sample deliverables (default editorial choices)
+
+`media plan` against each profile, then `media render` and `media verify` where a deliverable file is produced. Record: [`evidence/sample-deliverables.json`](../evidence/sample-deliverables.json).
+
+| Platform | Plan | Output | Bytes | Render | `verify` |
+| --- | --- | --- | --- | --- | --- |
+| YouTube | passthrough (remux, faststart) | 1920x1080 h264/aac | 123,985,667 | <2 s | pass, all checks evaluated |
+| Vimeo | passthrough | source as-is | 123,967,673 | none | plan only |
+| Pornhub | passthrough | source as-is | 123,967,673 | none | plan only; codec and duration checks skipped (undocumented) |
+| TikTok | transcode to portrait 1080x1920, `fit=contain` | h264 yuv420p/aac | 89,297,164 | 15.8 s | pass; audio codec skipped (undocumented) |
+| TikTok (API, landscape) | source already accepted | 1920x1080 | 123,967,673 | none | pass |
+| X | transcode to portrait 1080x1920, `fit=contain` | h264 yuv420p/aac | 89,297,164 | 15.9 s | pass; size and duration skipped (depend on the poster's Premium tier) |
+
+Loudness after the portrait transcode: −15.7 LUFS integrated, 5.9 LU range, −1.4 dBTP (source −15.6 / 5.9 / −1.5). Measurement only; no platform loudness target is asserted.
+
+Portrait `contain` keeps the whole 16:9 frame with black bars; it was checked by eye on a frame at 30 s. `--fit cover` fills the frame by center-cropping instead. Which one to ship is an editorial decision, not a platform requirement.
+
+### Live uploads
+
+None has been performed. A successful upload means the platform-side Processed and Public tiers in each platform doc, not a local render, an HTTP 200, an opened upload page or an attached file. Observed reachability without posting is recorded in [`FALLBACKS.md`](FALLBACKS.md).
 
 ## Reference sample
 

@@ -26,7 +26,7 @@
 | Folder / showcase | Container | Showcases methods; folder dropdown on the upload page | — | documented |
 | Cover | JPEG/PNG bytes, or a frame time | `POST {pictures_uri}`, then `PUT {link}`, then `PATCH active=true`; or `POST /videos/{id}/pictures {"time":s,"active":true}` | one active thumbnail | documented |
 | Captions / subtitles | WebVTT sidecar per language | `POST {texttracks_uri}` `{type,language,name}`, then `PUT {link}`, then `PATCH active=true` | `type` is one of subtitles, captions, descriptions, metadata; one active per language; 400 Invalid Caption File | documented |
-| Chapters | Timecode + title | `POST /videos/{video_id}/chapters` `{timecode,title}` (upload scope) — **conflicts** with the guide | — | conflicting docs |
+| Chapters | Timecode (s) + title ≤50 chars, ≤80 per video | `POST /videos/{video_id}/chapters` `{title,timecode}` (upload scope); separate from text-track `type=chapters` | — | documented, not live-tested |
 | Credits | User credits | Credits methods | — | documented (methods exist) |
 | Privacy | Enum | `privacy.view` anybody, unlisted, nobody, password (+`password` ≤32), disable, team; `contacts` and `users` deprecated | Some values are unavailable on Free | documented |
 | Embed / download / comments | Settings | `privacy.embed` public/private/whitelist, `privacy.download` (not on Free), `privacy.comments`, `privacy.add`, `embed.*` | — | documented |
@@ -79,7 +79,7 @@ Source: https://developer.vimeo.com/api/reference/response/video (`upload.status
 
 ## Conflicts and open items
 
-- **Chapters:** the text-track guide says chapters "can't currently" be added via the API, but the reference documents `POST /videos/{video_id}/chapters`. Unverified until a disposable live test.
+- **Chapters:** the text-track guide says chapters "can't currently" be added via the API. That refers to text tracks of type `chapters`; the reference documents a separate chapters resource, `POST /videos/{video_id}/chapters` (`{title, timecode}`, upload scope), and the help center caps it at 80 chapters, 50-character titles, one per second, shown only in Vimeo's player and embeds. Unverified until a disposable live test.
 - **Storage quotas:** the upload-guide table (Free 500 MB/week, 5 GB total, 10/day) may be outdated next to current help plans. This is a research-lane claim that I did not reopen. Quotas are not media rules.
 - Rate limits were not encoded.
 

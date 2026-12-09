@@ -35,13 +35,15 @@ The `render` command never uploads. It encodes to a small, explicit working prof
 | Path | Authority |
 | --- | --- |
 | [`docs/POSTURE.md`](docs/POSTURE.md) | The adoption gate and evidence vocabulary |
+| [`docs/TOPOLOGY.md`](docs/TOPOLOGY.md) | Component → tool → transport map across all five platforms |
 | [`docs/TOOLING.md`](docs/TOOLING.md) | Selected capabilities, exact commands, rejected redundancy |
-| [`docs/platforms/`](docs/platforms/) | Five platform deliverable/component/upload playbooks |
+| [`docs/platforms/`](docs/platforms/) | Five platform deliverable/component/upload playbooks, each with Transferred / Processed / Public success checks |
 | [`platforms/`](platforms/) | Versioned, source-backed machine-readable delivery profiles |
 | [`catalog/`](catalog/) | Tools and capabilities, including those not adopted |
-| [`docs/FALLBACKS.md`](docs/FALLBACKS.md) | API and three direct-browser/Android automation surfaces |
-| [`docs/VERIFICATION.md`](docs/VERIFICATION.md) | Reproduction matrix, local fixture results, external gates |
-| [`evidence/`](evidence/) | Sanitized host observations and generated artifact manifests |
+| [`docs/FALLBACKS.md`](docs/FALLBACKS.md) | Official API and the three direct browser/Android surfaces, with stop conditions |
+| [`docs/VERIFICATION.md`](docs/VERIFICATION.md) | Test commands, results on the reference host, sample deliverables |
+| [`evidence/`](evidence/) | Sanitized host observations and render manifests |
+| [`research/`](research/) | Raw research-lane reports (Simplified Chinese) behind the profiles and catalog; provenance, not authority |
 
 ## If an agent points you at this repository
 

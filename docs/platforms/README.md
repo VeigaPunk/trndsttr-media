@@ -16,4 +16,4 @@ One page per target. Each page maps every native deliverable part: streams, cont
 - Frame profiles (1920x1080, 1080x1920, 1080x1080) are rendering options. They are not platform maxima. `default_frame` is an editorial working choice.
 - Numbers stated in decimal "GB" are stored in conservative decimal bytes. `null` means unknown or account-dependent. It does not mean unlimited.
 - Upload receipt, processing success and public visibility are three separate states. A doc page, an open upload dialog, an HTTP 200 or a finished progress bar is not a publication.
-- Fallback order when the API is not usable: Kimi WebBridge HTTP CLI → `agent-browser` CLI → Andypip/ADB (`/home/vgpnk/Projects/andypip/bin/andypip`). Login, 2FA, CAPTCHA, consent and rights declarations stay `operator_required`.
+- Fallback order when the API is not usable: Kimi WebBridge HTTP CLI → `agent-browser` CLI → an Android guest driven over `adb` (on the reference host, the Andypip emulator CLI). Login, 2FA, CAPTCHA, consent and rights declarations stay `operator_required`.
