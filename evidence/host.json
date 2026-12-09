@@ -1,0 +1,109 @@
+{
+  "kind": "host-evidence",
+  "schema_version": 1,
+  "observed_on": "2026-12-09",
+  "privacy": "Host paths, account names, channel identity and credentials are omitted. The source asset is referenced by basename only and is not stored in this repository.",
+  "observers": {
+    "parent": "Integration lead session; read-only commands on the operator workstation.",
+    "verification": "Verification writer; commands below re-run read-only in the verification worktree."
+  },
+  "tools": [
+    {
+      "name": "ffmpeg",
+      "version_line": "ffmpeg version n9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+      "command": ["ffmpeg", "-version"],
+      "observed_by": ["parent", "verification"],
+      "evidence": "environment_observed",
+      "notes": "Encoders libx264, libx264rgb, aac and png listed by `ffmpeg -hide_banner -encoders`."
+    },
+    {
+      "name": "ffprobe",
+      "version_line": "ffprobe version n9.0.2 Copyright (c) 2007-2026 the FFmpeg developers",
+      "command": ["ffprobe", "-version"],
+      "observed_by": ["verification"],
+      "evidence": "environment_observed"
+    },
+    {
+      "name": "agent-browser",
+      "version_line": "agent-browser 0.38.2",
+      "command": ["agent-browser", "--version"],
+      "observed_by": ["parent", "verification"],
+      "evidence": "environment_observed",
+      "notes": "Version only. No upload flow was driven."
+    },
+    {
+      "name": "kimi-webbridge",
+      "version_line": "2.0.36",
+      "observed_by": ["parent"],
+      "evidence": "environment_observed",
+      "notes": "Daemon started and the browser extension connected. YouTube Studio was opened; one click toward the upload panel left the accessibility tree unchanged. No upload dialog or file selector was observed."
+    },
+    {
+      "name": "melt (MLT)",
+      "version_line": "melt 7.42.0",
+      "command": ["melt", "--version"],
+      "observed_by": ["parent", "verification"],
+      "evidence": "environment_observed"
+    },
+    {
+      "name": "OpenTimelineIO (otioconvert, otiotool)",
+      "observed_by": ["parent", "verification"],
+      "evidence": "environment_observed",
+      "notes": "Executables present; only help output was observed. No timeline was converted."
+    },
+    {
+      "name": "whisper-cli",
+      "observed_by": ["parent", "verification"],
+      "evidence": "environment_observed",
+      "notes": "Executable present; only help output was observed. No transcription was run."
+    },
+    {
+      "name": "adb",
+      "command": ["adb", "devices"],
+      "result": "one emulator device in state `device`",
+      "observed_by": ["parent", "verification"],
+      "evidence": "environment_observed"
+    },
+    {
+      "name": "Andypip (Android emulator)",
+      "version_line": "v20.10.41",
+      "observed_by": ["parent"],
+      "evidence": "environment_observed",
+      "notes": "Display 540x960. No platform app (YouTube, Vimeo, Pornhub, TikTok, X) installed."
+    }
+  ],
+  "android_share_probe": {
+    "observed_by": ["parent"],
+    "evidence": "environment_observed",
+    "summary": "A Share (ACTION_SEND) intent naming a nonexistent file was dispatched as a demonstration. Resolver acceptance is not delivery: no file was transferred, no receiving app read the URI, and URI read-permission grants (documented by Android) were not verified."
+  },
+  "sample": {
+    "basename": "HM5EiroYW1MYwYj9.mp4",
+    "stored_in_repo": false,
+    "sha256": "f252989549bc930f36e0d713c0e407f8dccc040eeeea1ebd0ec39768dd764493",
+    "bytes": 123967673,
+    "observed_by": ["parent", "verification"],
+    "evidence": "empirically_tested",
+    "commands": [
+      ["sha256sum", "HM5EiroYW1MYwYj9.mp4"],
+      ["ffprobe", "-v", "error", "-show_entries", "format=duration,size,bit_rate:stream=codec_type,codec_name,profile,width,height,pix_fmt,avg_frame_rate,r_frame_rate,sample_rate,channels,channel_layout", "-of", "json", "HM5EiroYW1MYwYj9.mp4"],
+      ["ffmpeg", "-hide_banner", "-nostats", "-nostdin", "-i", "HM5EiroYW1MYwYj9.mp4", "-map", "0:a:0", "-af", "ebur128=peak=true", "-f", "null", "-"]
+    ],
+    "probe": {
+      "format": {"duration_seconds": 141.568, "size_bytes": 123967673, "bit_rate_bps": 7005406},
+      "video": {"codec": "h264", "profile": "High", "width": 1920, "height": 1080, "pix_fmt": "yuv420p", "frame_rate": "30/1"},
+      "audio": {"codec": "aac", "profile": "LC", "sample_rate_hz": 48000, "channels": 2, "channel_layout": "stereo"}
+    },
+    "loudness_ebur128": {
+      "integrated_lufs": -15.6,
+      "loudness_range_lu": 5.9,
+      "true_peak_dbfs": -1.5,
+      "notes": "Measurement only; no platform normalization target is implied."
+    }
+  },
+  "not_observed": [
+    "Any completed upload, publication, processing status or public playback on any platform.",
+    "A platform upload dialog or file selector in WebBridge, agent-browser or Android.",
+    "Rendering of the sample by the media CLI (pending core integration; see docs/VERIFICATION.md)."
+  ]
+}
