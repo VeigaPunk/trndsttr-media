@@ -186,6 +186,15 @@ class PlatformDocsTest(unittest.TestCase):
         for pid in self.platforms:
             self.assertIn(f"({pid}.md)", index)
 
+    def test_each_platform_doc_defines_three_success_tiers(self):
+        for pid in self.platforms:
+            with self.subTest(platform=pid):
+                text = (DOCS_DIR / f"{pid}.md").read_text(encoding="utf-8")
+                self.assertIn("## Success evidence", text)
+                section = text.split("## Success evidence", 1)[1].split("\n## ", 1)[0]
+                for tier in ("| Transferred |", "| Processed |", "| Public |"):
+                    self.assertIn(tier, section)
+
 
 if __name__ == "__main__":
     unittest.main()

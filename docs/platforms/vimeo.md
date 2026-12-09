@@ -1,6 +1,6 @@
 # Vimeo
 
-[Lifecycle](#lifecycle) · [Deliverables](#deliverables) · [API commands](#api-commands) · [UI and fallbacks](#ui-and-fallbacks) · [Conflicts and open items](#conflicts-and-open-items) · [Sources](#sources)
+[Lifecycle](#lifecycle) · [Deliverables](#deliverables) · [API commands](#api-commands) · [UI and fallbacks](#ui-and-fallbacks) · [Success evidence](#success-evidence) · [Conflicts and open items](#conflicts-and-open-items) · [Sources](#sources)
 
 ## Lifecycle
 
@@ -60,6 +60,22 @@ Official SDKs exist for PHP, Python and Node.js. There is no official Vimeo CLI.
   - *research-lane observation (anonymous HTTP, not run by this writer):* `/upload` returns 308 to `/video-uploader`, titled "Join Vimeo". `/upload/videos` returns 302 to `/join`. `/manage/videos` returns 302 to `/log_in`.
 - **Android** `[UNVERIFIED UI]`: package `com.vimeo.android.videoapp` (Android 8+). New Video → Upload a video → trim → Done → title/description/folder/privacy → Upload. Not installed on Andypip, per the parent's observation.
 - **Success** means the video is listed in the Library, or `GET /videos/{id}` with no error status. The end of a progress bar does not count.
+
+## Success evidence
+
+| Tier | Official signal (Video response reference) |
+| --- | --- |
+| Transferred | `upload.status=complete`, or tus `HEAD` showing `Upload-Offset == Upload-Length` |
+| Processed | `transcode.status=complete` ("Transcoding is complete. The video is available.") **and** `status=available`. `transcode.status` may also be `in_progress` or `error`, or null. |
+| Public | `privacy.view=anybody`, which the Vimeo front end shows as Public. `unlisted` means reachable by link, not public. |
+
+```bash
+curl -sS -G "https://api.vimeo.com/videos/$VIDEO_ID" \
+  -H "Authorization: bearer $VIMEO_ACCESS_TOKEN" -H "Accept: application/vnd.vimeo.*+json;version=3.4" \
+  --data-urlencode 'fields=uri,link,status,upload.status,transcode.status,privacy.view'
+```
+
+Source: https://developer.vimeo.com/api/reference/response/video (`upload.status`, `transcode.status`, `status`, `privacy.view`).
 
 ## Conflicts and open items
 

@@ -1,6 +1,6 @@
 # X
 
-[Lifecycle](#lifecycle) · [Deliverables](#deliverables) · [API commands](#api-commands) · [UI and fallbacks](#ui-and-fallbacks) · [Conflicts and open items](#conflicts-and-open-items) · [Sources](#sources)
+[Lifecycle](#lifecycle) · [Deliverables](#deliverables) · [API commands](#api-commands) · [UI and fallbacks](#ui-and-fallbacks) · [Success evidence](#success-evidence) · [Conflicts and open items](#conflicts-and-open-items) · [Sources](#sources)
 
 ## Lifecycle
 
@@ -62,6 +62,22 @@ curl -sS "https://api.x.com/2/media/upload?command=STATUS&media_id=$MEDIA_ID" -H
 ## UI and fallbacks
 
 - **Web composer** `[UNVERIFIED UI]`: no X selectors were observed. The X app is not installed on Andypip, per the parent's observation. Login and Premium entitlement are `operator_required`.
+
+## Success evidence
+
+| Tier | Official signal |
+| --- | --- |
+| Transferred | Finalize returns 200 for the media session. `POST /2/tweets` returns 201 + `data.id`, which means the Post was accepted. |
+| Processed | Media `processing_info.state=succeeded` (`pending`, `in_progress`, `succeeded`, `failed`; wait `check_after_secs` between polls). `failed` media cannot be used. |
+| Public | App-only `GET /2/tweets/{id}` returns 200 and `data.attachments.media_keys` contains the uploaded `media_key` (`13_…`, which is not the `media_id`). This does not hold for `nullcast`, super-follower-only or protected accounts, which can return 200 without being publicly visible. |
+
+```bash
+curl -sS "https://api.x.com/2/media/upload?command=STATUS&media_id=$MEDIA_ID" -H "Authorization: Bearer $X_USER_ACCESS_TOKEN"
+curl -sS "https://api.x.com/2/tweets/$TWEET_ID?tweet.fields=attachments&expansions=attachments.media_keys&media.fields=media_key,type" \
+  -H "Authorization: Bearer $X_APP_BEARER_TOKEN"
+```
+
+Sources: https://docs.x.com/x-api/media/get-media-upload-status (processing_info.state); https://docs.x.com/x-api/posts/get-post-by-id (BearerToken security, attachments.media_keys).
 
 ## Conflicts and open items
 

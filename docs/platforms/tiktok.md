@@ -1,6 +1,6 @@
 # TikTok
 
-[Access verdict](#access-verdict) · [Lifecycle](#lifecycle) · [Deliverables](#deliverables) · [API commands](#api-commands) · [UI and fallbacks](#ui-and-fallbacks) · [Conflicts and open items](#conflicts-and-open-items) · [Sources](#sources)
+[Access verdict](#access-verdict) · [Lifecycle](#lifecycle) · [Deliverables](#deliverables) · [API commands](#api-commands) · [UI and fallbacks](#ui-and-fallbacks) · [Success evidence](#success-evidence) · [Conflicts and open items](#conflicts-and-open-items) · [Sources](#sources)
 
 ## Access verdict
 
@@ -84,6 +84,20 @@ For Direct Post, the init body adds `post_info` (`title`, `privacy_level` chosen
 - **Web, TikTok Studio** (documented route, selectors `[UNVERIFIED UI]`): log in at `https://www.tiktok.com` → **Upload** at the top → file → caption, cover, who can watch, interactions, copyright check → post. Whoever posts in the browser is the operator; that is `operator_required`.
 - **Android**: per the parent's observation, the TikTok app is **not** installed on Andypip `emulator-5590`. Installing it, logging in and consenting are `operator_required`.
 - An inbox draft is completed in the TikTok app's editing flow, where caption, cover, sounds and privacy are set. Success is `PUBLISH_COMPLETE` (or the webhook), and public visibility needs `publicly_available`.
+
+## Success evidence
+
+| Tier | Official signal (`/v2/post/publish/status/fetch/`) |
+| --- | --- |
+| Transferred | `uploaded_bytes` equals the file size (`downloaded_bytes` for pull uploads). The status moves past `PROCESSING_UPLOAD` / `PROCESSING_DOWNLOAD`. |
+| Processed | `status=PUBLISH_COMPLETE`. For an inbox draft this means the creator posted it in the app. `FAILED` comes with a `fail_reason`. |
+| Public | `publicaly_available_post_id` (official spelling) is non-empty, which happens only after public viewership passes moderation; or the webhook `post.publish.publicly_available`. `PUBLISH_COMPLETE` alone is **not** public. |
+
+```bash
+curl -sS -X POST https://open.tiktokapis.com/v2/post/publish/status/fetch/ \
+  -H "Authorization: Bearer $TIKTOK_ACCESS_TOKEN" -H "Content-Type: application/json; charset=UTF-8" \
+  -d "{\"publish_id\":\"$PUBLISH_ID\"}"
+```
 
 ## Conflicts and open items
 

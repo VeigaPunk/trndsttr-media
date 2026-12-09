@@ -1,6 +1,6 @@
 # YouTube
 
-[Lifecycle](#lifecycle) · [Deliverables](#deliverables) · [API commands](#api-commands) · [UI and fallbacks](#ui-and-fallbacks) · [Conflicts and open items](#conflicts-and-open-items) · [Sources](#sources)
+[Lifecycle](#lifecycle) · [Deliverables](#deliverables) · [API commands](#api-commands) · [UI and fallbacks](#ui-and-fallbacks) · [Success evidence](#success-evidence) · [Conflicts and open items](#conflicts-and-open-items) · [Sources](#sources)
 
 ## Lifecycle
 
@@ -73,6 +73,26 @@ curl -sS -X POST "https://www.googleapis.com/upload/youtube/v3/thumbnails/set?vi
   - *parent/lead-observed:* `agent-browser read https://www.youtube.com/upload` in an isolated profile landed on Google sign-in.
 - **Android (Andypip):** *parent-observed:* `emulator-5590` runs the official YouTube app 20.10.41 and Chrome. The upload flow was not exercised.
 - **Upload success** requires the video ID with `processingStatus=succeeded` and the expected `privacyStatus`, or the Studio Content row showing the same.
+
+## Success evidence
+
+| Tier | Official signal |
+| --- | --- |
+| Transferred | `videos.insert` returns a `Video.id`, and `status.uploadStatus=uploaded` |
+| Processed | `status.uploadStatus=processed` **and** `processingDetails.processingStatus=succeeded`, with no `failureReason`, `rejectionReason` or `processingFailureReason` |
+| Public | `status.privacyStatus=public` and any `publishAt` has passed. A lookup with only an API key must still return the item. `unlisted` does not count as public. |
+
+```bash
+# Processed (owner OAuth; processingDetails is visible to the owner only; videos.list costs 1 unit, so do not poll every second)
+curl -sS -G https://youtube.googleapis.com/youtube/v3/videos \
+  --data-urlencode 'part=status,processingDetails' --data-urlencode "id=$VIDEO_ID" \
+  -H "Authorization: Bearer $YOUTUBE_ACCESS_TOKEN"
+# Public (API key only: proves the video is visible to anyone)
+curl -sS -G https://youtube.googleapis.com/youtube/v3/videos \
+  --data-urlencode 'part=status' --data-urlencode "id=$VIDEO_ID" --data-urlencode "key=$YOUTUBE_API_KEY"
+```
+
+Source: https://developers.google.com/youtube/v3/docs/videos/list (Authorization, Query parameters), together with the `status.*` and `processingDetails.*` fields above.
 
 ## Conflicts and open items
 
