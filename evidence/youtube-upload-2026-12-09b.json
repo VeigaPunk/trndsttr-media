@@ -21,12 +21,12 @@
     "title": "The Widespreading Begins — after the Great Understanding",
     "description_kind": "operator-requested fictional lore framing, ending with '(Lore and commentary. Footage belongs to its original creators.)'",
     "made_for_kids": false,
-    "visibility": "unlisted"
+    "visibility": "public"
   },
   "result": {
     "video_id": "dwbhFFT08D8",
     "url": "https://youtu.be/dwbhFFT08D8",
-    "verified": "oEmbed returns the title without login; Studio edit page shows Unlisted with title and description saved"
+    "verified": "oEmbed returns the title without login; Studio edit page shows Unlisted with title and description saved; later switched Unlisted -> Public on the Studio edit page, and the video appears on the public channel /videos page and the channel RSS feed (logged-out fetch)"
   },
   "not_done": [
     "No processing or checks status string was captured for this upload.",
