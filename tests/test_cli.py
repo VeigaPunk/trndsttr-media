@@ -1,0 +1,289 @@
+"""End-to-end tests for the `media` CLI on FFmpeg lavfi microfixtures (<2 s each)."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+from trndsttr_media import __version__
+from trndsttr_media.cli import main
+
+PLATFORM = {
+    "schema_version": 1,
+    "id": "fixture",
+    "sources": [],
+    "accepted_containers": ["mp4", "mov"],
+    "video_codecs": ["h264"],
+    "audio_codecs": ["aac"],
+    "max_bytes": None,
+    "max_duration_seconds": None,
+    "metadata": {"title_max_chars": 20, "description_max_chars": 50, "tags_max_chars": None},
+    "profiles": {
+        "landscape": {"width": 320, "height": 180},
+        "portrait": {"width": 180, "height": 320},
+        "square": {"width": 240, "height": 240},
+    },
+    "default_frame": "landscape",
+    "api": {"documented": False, "docs_url": ""},
+    "notes": [],
+}
+
+
+@pytest.fixture(autouse=True)
+def platforms_env(tmp_path, monkeypatch):
+    directory = tmp_path / "platforms"
+    directory.mkdir()
+    (directory / "fixture.json").write_text(json.dumps(PLATFORM))
+    (directory / "short.json").write_text(json.dumps({**PLATFORM, "id": "short", "max_duration_seconds": 1.0}))
+    (directory / "tiny.json").write_text(json.dumps({**PLATFORM, "id": "tiny", "max_bytes": 1000}))
+    monkeypatch.setenv("TRNDSTTR_MEDIA_PLATFORMS", str(directory))
+    return directory
+
+
+@pytest.fixture(scope="session")
+def src(tmp_path_factory):
+    """2 s 320x240 (4:3) h264/aac mp4: compatible codecs, but not any fixture frame."""
+    out = tmp_path_factory.mktemp("cli-fixtures") / "src.mp4"
+    subprocess.run(
+        ["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc2=size=320x240:rate=25:duration=2",
+         "-f", "lavfi", "-i", "sine=frequency=440:sample_rate=48000:duration=2",
+         "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest", str(out)],
+        check=True,
+    )
+    return out
+
+
+def run(capsys, *argv):
+    code = main([str(a) for a in argv])
+    captured = capsys.readouterr()
+    return code, captured.out, captured.err
+
+
+def run_json(capsys, *argv):
+    code, out, err = run(capsys, *argv)
+    assert code == 0, err
+    return json.loads(out)
+
+
+def ffprobe(path: Path) -> dict:
+    result = subprocess.run(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", str(path)],
+                            capture_output=True, text=True, check=True)
+    return json.loads(result.stdout)
+
+
+def video(probe: dict) -> dict:
+    return next(s for s in probe["streams"] if s["codec_type"] == "video")
+
+
+# ---------------------------------------------------------------- surface
+
+
+def test_version(capsys):
+    code, out, _ = run(capsys, "--version")
+    assert code == 0 and __version__ in out
+
+
+@pytest.mark.parametrize("command", ["probe", "plan", "render", "verify", "loudness", "metadata"])
+def test_help_for_every_subcommand(capsys, command):
+    code, out, _ = run(capsys, command, "--help")
+    assert code == 0 and f"media {command}" in out
+
+
+def test_python_dash_m_entrypoint():
+    env = {**os.environ, "PYTHONPATH": str(Path(__file__).resolve().parents[1] / "src")}
+    result = subprocess.run([sys.executable, "-m", "trndsttr_media", "--version"], capture_output=True, text=True,
+                            env=env)
+    assert result.returncode == 0 and __version__ in result.stdout
+
+
+def test_unknown_platform_lists_ids(capsys, src):
+    code, _, err = run(capsys, "plan", src, "--platform", "nope")
+    assert code == 2 and "available: fixture, short, tiny" in err
+
+
+def test_missing_input(capsys, tmp_path):
+    code, _, err = run(capsys, "probe", tmp_path / "missing.mp4", "--json")
+    assert code != 0 and "input not found" in err
+
+
+def test_probe_keeps_ffprobe_layout(capsys, src):
+    data = run_json(capsys, "probe", src, "--json")
+    assert set(data) == {"streams", "format"}
+    v = video(data)
+    assert (v["codec_name"], v["width"], v["height"], v["pix_fmt"]) == ("h264", 320, 240, "yuv420p")
+    audio = next(s for s in data["streams"] if s["codec_type"] == "audio")
+    assert audio["sample_rate"] == 48000
+    assert data["format"]["duration"] == pytest.approx(2.0, abs=0.1)
+    assert "filename" not in data["format"]
+
+
+# ---------------------------------------------------------------- plan
+
+
+def test_plan_echoes_decisions(capsys, src):
+    plan = run_json(capsys, "plan", src, "--platform", "fixture", "--frame", "square", "--fit", "cover",
+                    "--clip", "0.25:1.5", "--poster-at", "0.5", "--json")
+    assert plan["action"] == "transcode"
+    assert plan["decisions"] == {
+        "frame": "square", "fit": "cover", "clip": {"start": 0.25, "duration": 1.5}, "poster_at": 0.5,
+        "target": {"width": 240, "height": 240}, "scale": True,
+    }
+
+
+@pytest.mark.parametrize("clip", ["abc", "-1:1", "0:0", "0:-1", "3:1"])
+def test_plan_rejects_bad_clip(capsys, src, clip):
+    code, _, err = run(capsys, "plan", src, "--platform", "fixture", f"--clip={clip}")
+    assert code == 2 and "clip" in err
+
+
+def test_plan_max_duration(capsys, src):
+    code, _, err = run(capsys, "plan", src, "--platform", "short")
+    assert code == 2 and "max_duration_seconds" in err
+    assert run(capsys, "plan", src, "--platform", "short", "--clip", "0:0.8")[0] == 0
+    assert run(capsys, "plan", src, "--platform", "fixture")[0] == 0
+
+
+# ---------------------------------------------------------------- render
+
+
+def test_render_remux_manifest(capsys, tmp_path):
+    source = tmp_path / "land.mkv"
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc2=size=320x180:rate=25:duration=1",
+                    "-f", "lavfi", "-i", "sine=duration=1", "-c:v", "libx264", "-pix_fmt", "yuv420p",
+                    "-c:a", "aac", "-shortest", str(source)], check=True)
+    out = tmp_path / "deep" / "dir" / "out.mp4"
+    manifest = run_json(capsys, "render", source, "--platform", "fixture", "--out", out)
+    assert manifest["action"] == "remux"
+    args = manifest["command"]["args"]
+    for flag in (["-map", "0:v:0"], ["-map", "0:a:0?"], ["-c", "copy"], ["-movflags", "+faststart"]):
+        assert any(args[i:i + 2] == flag for i in range(len(args)))
+    on_disk = json.loads((tmp_path / "deep" / "dir" / "out.mp4.manifest.json").read_text())
+    assert on_disk == manifest
+    assert manifest["kind"] == "media-render" and manifest["schema_version"] == 1
+    assert manifest["evidence"] == "empirically_tested"
+    assert manifest["command"]["program"] == "ffmpeg"
+    assert manifest["input"]["name"] == "land.mkv" and manifest["output"]["name"] == "out.mp4"
+    assert manifest["output"]["sha256"] == hashlib.sha256(out.read_bytes()).hexdigest()
+    assert manifest["input"]["sha256"] == hashlib.sha256(source.read_bytes()).hexdigest()
+    assert manifest["platform"] == "fixture"
+    assert manifest["decisions"]["frame"] == "landscape" and manifest["decisions"]["clip"] is None
+    assert manifest["ffmpeg_version"].startswith("ffmpeg version")
+    assert str(tmp_path) not in json.dumps(manifest)
+    assert not [p for p in out.parent.iterdir() if p.name.startswith(".")]
+
+
+@pytest.mark.parametrize("fit", ["contain", "cover", "stretch"])
+def test_render_geometry_exact(capsys, src, tmp_path, fit):
+    out = tmp_path / f"{fit}.mp4"
+    manifest = run_json(capsys, "render", src, "--platform", "fixture", "--frame", "portrait", "--fit", fit,
+                        "--out", out)
+    assert manifest["action"] == "transcode"
+    v = video(ffprobe(out))
+    assert (v["width"], v["height"], v["codec_name"], v["pix_fmt"]) == (180, 320, "h264", "yuv420p")
+    assert v.get("sample_aspect_ratio", "1:1") in ("1:1", "0:1")
+    args = manifest["command"]["args"]
+    assert "-vf" in args and args[args.index("-vf") + 1].endswith("setsar=1")
+    assert {"libx264", "aac", "192k", "48000", "+faststart"} <= set(args)
+
+
+def test_render_clip_exact(capsys, src, tmp_path):
+    out = tmp_path / "clip.mp4"
+    manifest = run_json(capsys, "render", src, "--platform", "fixture", "--clip", "0.5:1", "--out", out)
+    args = manifest["command"]["args"]
+    assert args.index("-ss") < args.index("-i") < args.index("-t")
+    assert float(ffprobe(out)["format"]["duration"]) == pytest.approx(1.0, abs=0.1)
+    assert manifest["decisions"]["clip"] == {"start": 0.5, "duration": 1.0}
+
+
+def test_render_refuses_overwrite(capsys, src, tmp_path):
+    out = tmp_path / "out.mp4"
+    out.write_bytes(b"keep")
+    code, _, err = run(capsys, "render", src, "--platform", "fixture", "--out", out)
+    assert code == 2 and "--overwrite" in err and out.read_bytes() == b"keep"
+    assert not (tmp_path / "out.mp4.manifest.json").exists()
+    run_json(capsys, "render", src, "--platform", "fixture", "--out", out, "--overwrite")
+    assert out.read_bytes() != b"keep"
+
+
+def test_render_verification_failure_writes_no_manifest(capsys, src, tmp_path):
+    out = tmp_path / "render" / "big.mp4"
+    code, stdout, err = run(capsys, "render", src, "--platform", "tiny", "--out", out)
+    assert code == 1 and "verification" in err
+    report = json.loads(stdout)
+    assert report["ok"] is False and "evidence" not in report
+    assert not out.exists() and not (out.parent / "big.mp4.manifest.json").exists()
+    assert list(out.parent.iterdir()) == []
+
+
+def test_render_poster(capsys, src, tmp_path):
+    out, poster = tmp_path / "o.mp4", tmp_path / "p" / "poster.png"
+    manifest = run_json(capsys, "render", src, "--platform", "fixture", "--frame", "square", "--out", out,
+                        "--poster-at", "0.5", "--poster-out", poster)
+    v = video(ffprobe(poster))
+    assert (v["width"], v["height"]) == (240, 240)
+    assert manifest["poster"]["sha256"] == hashlib.sha256(poster.read_bytes()).hexdigest()
+
+
+def test_render_without_video_fails(capsys, tmp_path):
+    audio = tmp_path / "a.m4a"
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "sine=duration=0.5", "-c:a", "aac", str(audio)],
+                   check=True)
+    code, _, err = run(capsys, "render", audio, "--platform", "fixture", "--out", tmp_path / "x.mp4")
+    assert code == 2 and "no video stream" in err
+
+
+# ---------------------------------------------------------------- verify / loudness / metadata
+
+
+def test_verify(capsys, src):
+    report = run_json(capsys, "verify", src, "--platform", "fixture", "--json")
+    assert report["ok"] is True
+    assert {c["name"] for c in report["checks"]} >= {"container", "video_codec", "pix_fmt", "audio_codec"}
+    code, out, _ = run(capsys, "verify", src, "--platform", "tiny", "--json")
+    failed = [c["name"] for c in json.loads(out)["checks"] if not c["ok"]]
+    assert code == 1 and failed == ["max_bytes"]
+
+
+def test_loudness_json(capsys, src):
+    data = run_json(capsys, "loudness", src, "--json")
+    for key in ("integrated_lufs", "loudness_range_lu", "true_peak_dbfs", "integrated_threshold_lufs",
+                "lra_threshold_lufs"):
+        assert key in data
+    assert isinstance(data["integrated_lufs"], float)
+
+
+def test_metadata_written(capsys, src, tmp_path):
+    chapters = tmp_path / "ch.json"
+    chapters.write_text(json.dumps([{"time": "00:00", "title": "Start"}, {"time": "00:01", "title": "End"}]))
+    tags = tmp_path / "tags.json"
+    tags.write_text(json.dumps(["a", "b"]))
+    out = tmp_path / "meta" / "m.json"
+    doc = run_json(capsys, "metadata", src, "--platform", "fixture", "--title", "Hello", "--description", "Desc",
+                   "--chapters", chapters, "--tags", tags, "--out", out)
+    assert json.loads(out.read_text()) == doc
+    assert doc["description"] == "Desc"
+    assert [c["seconds"] for c in doc["chapters"]] == [0, 1]
+    assert doc["tags"] == ["a", "b"]
+
+
+@pytest.mark.parametrize(
+    "extra,match",
+    [
+        (["--title", "x" * 21], "title_max_chars"),
+        (["--title", "ok", "--description", "y" * 51], "description_max_chars"),
+        (["--title", "ok", "--chapters", "BAD"], "strictly"),
+    ],
+)
+def test_metadata_rejects(capsys, src, tmp_path, extra, match):
+    bad = tmp_path / "bad.json"
+    bad.write_text(json.dumps([{"time": "00:00", "title": "a"}, {"time": "00:00", "title": "b"}]))
+    extra = [str(bad) if a == "BAD" else a for a in extra]
+    out = tmp_path / "m.json"
+    code, _, err = run(capsys, "metadata", src, "--platform", "fixture", *extra, "--out", out)
+    assert code == 2 and match in err and not out.exists()
