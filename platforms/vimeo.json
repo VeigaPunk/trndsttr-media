@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "vimeo",
+  "sources": [
+    {"url": "https://developer.vimeo.com/api/upload/videos", "accessed": "2026-12-09", "section": "Before you begin (300 GB, 24 hours, upload+edit scopes, upload access, Free subscriber approval); Using the resumable approach; Using the pull approach; Setting video metadata; Replacing the source file; Handling errors (Table 8 quotas)", "claims": "documented"},
+    {"url": "https://developer.vimeo.com/api/upload/texttracks", "accessed": "2026-12-09", "section": "Text track kinds (chapters note); Uploading a text track steps 1-4; Error code 2204 table", "claims": "documented"},
+    {"url": "https://developer.vimeo.com/api/upload/thumbnails", "accessed": "2026-12-09", "section": "Uploading a thumbnail to a video steps 1-4; Creating a thumbnail (time parameter)", "claims": "documented"},
+    {"url": "https://developer.vimeo.com/api/reference/videos#edit_video", "accessed": "2026-12-09", "section": "Edit a video body (name 128, description 5000, content_rating, license, locale, password 32, privacy.*, review_page.active, hide_from_vimeo); method index (Chapters, Credits, Showcases, Tags, Text tracks, Thumbnails, Versions)", "claims": "documented"},
+    {"url": "https://developer.vimeo.com/api/reference/videos#create_chapter", "accessed": "2026-12-09", "section": "Add a chapter to a video (POST /videos/{video_id}/chapters, upload scope, timecode, title)", "claims": "documented"},
+    {"url": "https://help.vimeo.com/hc/en-us/articles/12426043233169-Video-and-audio-compression-guidelines", "accessed": "2026-12-09", "section": "Compression quickstart guide; Codecs; Frame rate; Bit depth; Audio guidelines", "claims": "documented"},
+    {"url": "https://help.vimeo.com/hc/en-us/articles/12426058107409-About-preparing-video-file-for-upload", "accessed": "2026-12-09", "section": "What are the acceptable file formats?; What upload methods are available?", "claims": "documented"},
+    {"url": "https://help.vimeo.com/hc/en-us/articles/18774922216721-How-to-upload-a-video-to-Vimeo", "accessed": "2026-12-09", "section": "What to know before uploading a video; How to upload a video from your computer", "claims": "documented"}
+  ],
+  "accepted_containers": ["mp4", "mov"],
+  "video_codecs": ["h264", "hevc", "prores"],
+  "audio_codecs": ["aac"],
+  "max_bytes": 300000000000,
+  "max_duration_seconds": 86400,
+  "metadata": {"title_max_chars": 128, "description_max_chars": 5000, "tags_max_chars": null},
+  "profiles": {
+    "landscape": {"width": 1920, "height": 1080},
+    "portrait": {"width": 1080, "height": 1920},
+    "square": {"width": 1080, "height": 1080}
+  },
+  "default_frame": "landscape",
+  "api": {"documented": true, "docs_url": "https://developer.vimeo.com/api/upload/videos"},
+  "notes": [
+    "Lifecycle (documented): POST https://api.vimeo.com/me/videos creates a persistent placeholder (create only when the file is ready) -> tus PATCH to upload.upload_link -> HEAD compares Upload-Length vs Upload-Offset -> GET /videos/{id}; status may report uploading_error or transcoding_error. Receiving all bytes is not the same as playable transcoded video.",
+    "Access: API app needs upload access; token needs upload and edit scopes; Vimeo Free subscribers must request API upload access through support.",
+    "Containers: help says MP4 and MOV are preferred and many types are accepted; the list is preferred containers, not an exhaustive reject list. Codecs H.264 High (to 4K), H.265 (to 8K), ProRes 422 HQ; AAC-LC 48 kHz recommended.",
+    "Recommendations, not rejects: constant native frame rate (>60 fps is reduced), square pixels, progressive, bit depth 10+ recommended, BT.709/BT.2020, HDR only PQ or HLG.",
+    "Size: API hard maximum 300 GB (stored decimal); help advises files under 200 GB for a successful upload. Duration maximum 24 hours.",
+    "Metadata at create or PATCH /videos/{id}: name (<=128, Untitled default), description (<=5000), privacy.view anybody|unlisted|nobody|password|disable|team (contacts/users deprecated), password (<=32), privacy.embed/download/comments/add, content_rating array (/contentratings), license CC values, locale, review_page.active, hide_from_vimeo. Tags, credits, showcases use separate reference methods.",
+    "Thumbnail: separate picture resource, PUT JPEG/PNG bytes to returned link then PATCH active=true, or POST /videos/{id}/pictures with time seconds to grab a frame.",
+    "Text tracks: WebVTT only; type subtitles|captions|descriptions|metadata, language code, optional name; PUT file to returned link; one active track per language.",
+    "Conflict (both documented 2026-12-09): the text-track guide says chapters cannot be added through the API, while the API reference lists POST /videos/{video_id}/chapters with timecode and title (upload scope). Treat chapter API as unverified until a live disposable test.",
+    "Scheduled publication: no publish-at field found in the Edit a video body; treat as unavailable via API.",
+    "Quota table in the upload guide (Free 500 MB/week, 5 GB total, 10/day; paid tiers) may be stale versus current help storage plans [research-lane claim, not re-opened]; never encode as a media rule.",
+    "Profiles are rendering options; Vimeo displays any aspect ratio correctly. Landscape default is editorial."
+  ]
+}

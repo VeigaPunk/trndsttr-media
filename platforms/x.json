@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "x",
+  "sources": [
+    {"url": "https://docs.x.com/x-api/media/quickstart/media-upload-chunked", "accessed": "2026-12-09", "section": "Steps 1-5 (initialize JSON body, append <=8 MB segments, finalize, STATUS polling states, Create Post); note that command=INIT/APPEND/FINALIZE is the previous protocol", "claims": "documented"},
+    {"url": "https://docs.x.com/x-api/media/introduction", "accessed": "2026-12-09", "section": "Size and duration limits (Images, GIFs, and subtitles; Video table); Posting (POST /2/tweets re-check)", "claims": "documented"},
+    {"url": "https://docs.x.com/x-api/media/quickstart/best-practices", "accessed": "2026-12-09", "section": "Media categories; Size and duration limits; Video specifications and recommendations (Recommended, Advanced)", "claims": "documented"},
+    {"url": "https://docs.x.com/x-api/media/initialize-media-upload", "accessed": "2026-12-09", "section": "OpenAPI request schema media_category and media_type enums", "claims": "documented"},
+    {"url": "https://docs.x.com/x-api/media/create-media-subtitles", "accessed": "2026-12-09", "section": "OpenAPI CreateMediaSubtitlesRequest / CreateMediaSubtitlesSubtitles (language_code pattern ^[A-Z]{2}$), security", "claims": "documented"},
+    {"url": "https://docs.x.com/x-api/posts/create-post", "accessed": "2026-12-09", "section": "Media attachments; OpenAPI CreatePostsRequest properties; security scopes", "claims": "documented"},
+    {"url": "https://docs.x.com/fundamentals/counting-characters", "accessed": "2026-12-09", "section": "Character weights; URL handling; Text encoding", "claims": "documented"},
+    {"url": "https://github.com/xdevplatform/xurl", "accessed": "2026-12-09", "section": "Installation; Authentication; Printing an Access Token; Media Upload; Direct Media Upload", "claims": "documented"}
+  ],
+  "accepted_containers": ["mp4", "mov", "webm", "mpegts"],
+  "video_codecs": ["h264"],
+  "audio_codecs": ["aac"],
+  "max_bytes": null,
+  "max_duration_seconds": null,
+  "metadata": {"title_max_chars": 280, "description_max_chars": null, "tags_max_chars": null},
+  "profiles": {
+    "landscape": {"width": 1920, "height": 1080},
+    "portrait": {"width": 1080, "height": 1920},
+    "square": {"width": 1080, "height": 1080}
+  },
+  "default_frame": "portrait",
+  "api": {"documented": true, "docs_url": "https://docs.x.com/x-api/media/quickstart/media-upload-chunked"},
+  "notes": [
+    "Current upload protocol (v2, docs.x.com 2026-12-09): POST /2/media/upload/initialize (JSON: media_type, total_bytes, media_category=tweet_video) -> POST /2/media/upload/{id}/append (multipart segment_index + media, <=8 MB; <=4 MB if base64 JSON; <=10,000 segments) -> POST /2/media/upload/{id}/finalize -> GET /2/media/upload?command=STATUS&media_id=... until processing_info.state succeeded (pending/in_progress/succeeded/failed, honour check_after_secs) -> POST /2/tweets with media.media_ids. Do not send command=INIT/APPEND/FINALIZE; v1.1 upload is not used.",
+    "Limits follow the authenticated user's X Premium/verified status, not the developer API plan. tweet_video/amplify_video: default 0.5 s-20 min and 512 MB; Premium 0.5 s-6 h and 16 GB. initialize accepts total_bytes up to 16 GB. Because the bound is account-dependent, max_bytes and max_duration_seconds are null; callers must apply the posting user's entitlement.",
+    "POST /2/tweets re-checks duration and size; a finalized media_id can still fail with 403 'This user is not allowed to post a video longer than N minutes.' Upload success is not post success.",
+    "Advanced video requirements: <=60 fps, aspect 1:3-3:1, 1:1 pixel aspect, YUV 4:2:0 only, AAC-LC (not HE-AAC), mono or stereo, no open GOP, progressive. Recommended: H.264 High, 30/60 fps, min 5,000 kbps video and 128 kbps audio. video_codecs lists only the documented H.264 recommendation; other codecs are unknown, not proven rejected.",
+    "Conflict: Advanced says dimensions must be between 32x32 and 1280x1024, while the same page says subscribed users can upload 1080p and recommends 720x1280 portrait. The 1080x1920 portrait and 1920x1080 landscape profiles therefore remain untested for X; 1280x720/720x1280 is the documented recommendation.",
+    "Text: title_max_chars stores the Post text limit, 280 weighted characters (NFC; emoji/CJK weigh 2; any URL weighs 23). CreatePostsRequest says 'at most 280 characters unless the account has X Premium'; the exact Premium API maximum is not stated in the API docs read. This is the posting account's subscription, not the developer API tier.",
+    "Post fields: text, media.media_ids (1 video per Post), made_with_ai, paid_partnership, reply_settings (following|mentionedUsers|subscribers|verified), nullcast, community_id, for_super_followers_only, geo, poll. No title, description, tags, category, chapter, cover/thumbnail, privacy or scheduling field exists in CreatePostsRequest; those deliverable parts are unavailable via API.",
+    "Subtitles: upload the file with media_category=subtitles (<=1 MB, 1 MB segments), then POST /2/media/subtitles {id, media_category TweetVideo|AmplifyVideo, subtitles{id, language_code two uppercase letters, display_name}}. Conflict: introduction says SRT only while initialize media_type enum also lists text/vtt; prefer SRT.",
+    "Auth: OAuth 2.0 user token or OAuth 1.0a user context; Post create requires tweet.read tweet.write users.read; media endpoints list a 'media' OAuth2 scope in their OpenAPI security. Official CLI is xurl (not installed on this host as of 2026-12-09; install via fnm npm `npm install -g @xdevplatform/xurl` or `go install`, never the curl|bash script).",
+    "Portrait default is an editorial working choice for mobile feeds, not an X requirement; X documents 16:9 landscape or portrait and 1:1 square."
+  ]
+}
