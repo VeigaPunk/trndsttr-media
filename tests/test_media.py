@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 import json
 import subprocess
 from pathlib import Path
@@ -9,7 +10,7 @@ from pathlib import Path
 import pytest
 
 from trndsttr_media import media
-from trndsttr_media.platforms import PlatformError, list_platforms, load_platform
+from trndsttr_media.platforms import PlatformError, list_platforms, load_platform, validate_platform
 
 BASE_PLATFORM = {
     "schema_version": 1,
@@ -284,3 +285,275 @@ def test_chapters_invalid(chapters, match):
 def test_chapter_beyond_duration_rejected():
     with pytest.raises(media.MediaError, match="beyond input duration"):
         media.validate_chapters([{"time": "00:00", "title": "a"}, {"time": "00:03", "title": "b"}], duration=2.0)
+
+
+# ---------------------------------------------------------------- generation
+
+ROOT = Path(__file__).resolve().parents[1]
+INFO = {"format": {"duration": 2.0}, "streams": []}
+
+_GENERATION_TEMPLATE = {
+    "disclosure": {
+        "surface": "api",
+        "field": "status.containsSyntheticMedia",
+        "value": True,
+        "evidence": "documented",
+        "notes": "API flag documented by the platform.",
+        "source": "https://example.com/docs/synthetic-media",
+    },
+    "targets": {
+        "cover": {
+            "width": 1280,
+            "height": 720,
+            "formats": ["png", "jpg"],
+            "max_bytes": 2_000_000,
+            "api_field": "thumbnail",
+            "evidence": "documented",
+            "source": "https://example.com/docs/covers",
+        },
+        "clip": {"width": 1920, "height": 1080, "aspect": "16:9", "max_seconds": None, "evidence": "documented"},
+    },
+}
+
+
+def generation_block(**overrides) -> dict:
+    """A valid `generation` block; each call is independent and top-level sections can be replaced."""
+    block = copy.deepcopy(_GENERATION_TEMPLATE)
+    block.update(overrides)
+    return block
+
+
+def generated_manifest(*, synthetic: bool = True, role: str = "cover", platform: str | None = "fixture",
+                       name: str = "cover.png", sha256: str = "ab" * 32, size: int = 12345,
+                       width: int = 1280, height: int = 720, model: str = "seedream-5.0",
+                       schema_version: int = 1) -> dict:
+    """A generation manifest matching the `<asset>.generation.json` contract."""
+    return {
+        "schema_version": schema_version,
+        "kind": "image" if role == "cover" else "video",
+        "role": role,
+        "platform": platform,
+        "provider": "amr",
+        "model": model,
+        "request": {"prompt": "a cover"},
+        "provider_task_id": None,
+        "output": {
+            "name": name,
+            "sha256": sha256,
+            "bytes": size,
+            "width": width,
+            "height": height,
+            "duration_seconds": None,
+            "postprocess": [],
+        },
+        "synthetic": synthetic,
+        "started_at": "2026-12-11T00:00:00Z",
+        "finished_at": "2026-12-11T00:00:05Z",
+        "evidence": "empirically_tested",
+    }
+
+
+def platform_with(generation: dict | None = None, platform_id: str = "fixture") -> dict:
+    data = copy.deepcopy(BASE_PLATFORM)
+    data["id"] = platform_id
+    if generation is not None:
+        data["generation"] = generation
+    return data
+
+
+def platform_for_surface(surface: str) -> dict:
+    gen = generation_block()
+    if surface == "none":
+        gen["disclosure"].update(surface="none", field=None, value=None, evidence="unavailable")
+    elif surface == "web":
+        gen["disclosure"].update(surface="web", field="altered_content", value="Yes")
+    return validate_platform(platform_with(gen), "fixture")
+
+
+def metadata_with(platform: dict, generated: list[dict] | None = None) -> dict:
+    return media.build_metadata(INFO, platform, input_name="clip.mp4", title="T", generated=generated)
+
+
+def _set_disclosure(**fields):
+    def mutate(gen):
+        gen["disclosure"].update(fields)
+    return mutate
+
+
+def _set_cover(**fields):
+    def mutate(gen):
+        gen["targets"]["cover"].update(fields)
+    return mutate
+
+
+def _set_clip(**fields):
+    def mutate(gen):
+        gen["targets"]["clip"].update(fields)
+    return mutate
+
+
+@pytest.mark.parametrize("surface", ["api", "web", "none"])
+def test_validate_platform_accepts_generation(surface):
+    gen = generation_block()
+    if surface == "web":
+        gen["disclosure"].update(surface="web", field="altered_content", value="Yes")
+    elif surface == "none":
+        gen["disclosure"].update(surface="none", field=None, value=None, evidence="unavailable")
+        gen["targets"]["cover"] = None
+    data = validate_platform(platform_with(gen), "fixture")
+    assert data["generation"] == gen
+
+
+@pytest.mark.parametrize(
+    "mutate",
+    [
+        pytest.param(_set_disclosure(surface="mobile"), id="unknown-surface"),
+        pytest.param(_set_disclosure(surface="none", field="flag"), id="none-with-field"),
+        pytest.param(_set_disclosure(field=None), id="api-with-null-field"),
+        pytest.param(_set_disclosure(value=None), id="api-with-null-value"),
+        pytest.param(_set_disclosure(evidence="rumored"), id="bad-evidence-label"),
+        pytest.param(_set_disclosure(source="http://example.com/docs"), id="non-https-source"),
+        pytest.param(_set_cover(width=0), id="cover-width-zero"),
+        pytest.param(_set_cover(width=True), id="cover-width-bool"),
+        pytest.param(_set_cover(width="1280"), id="cover-width-str"),
+        pytest.param(_set_cover(formats=[""]), id="cover-formats-blank-name"),
+        pytest.param(_set_cover(formats="jpg"), id="cover-formats-not-list"),
+        pytest.param(_set_cover(max_bytes=-1), id="cover-max-bytes-negative"),
+        pytest.param(lambda gen: gen["targets"].pop("cover"), id="cover-key-missing"),
+        pytest.param(_set_clip(width=1921), id="clip-odd-width"),
+        pytest.param(_set_clip(width=1080, height=1920), id="clip-aspect-mismatch"),
+        pytest.param(_set_clip(max_seconds=0), id="clip-max-seconds-zero"),
+        pytest.param(lambda gen: gen.update(disclosure="api"), id="disclosure-not-object"),
+    ],
+)
+def test_validate_platform_rejects_bad_generation(mutate):
+    gen = generation_block()
+    mutate(gen)
+    with pytest.raises(PlatformError):
+        validate_platform(platform_with(gen), "fixture")
+
+
+def test_build_metadata_declares_synthetic_api_asset():
+    platform = platform_for_surface("api")
+    result = metadata_with(platform, [generated_manifest()])
+    assert result["synthetic_media"] == {
+        "declared": True,
+        "field": "status.containsSyntheticMedia",
+        "value": True,
+        "surface": "api",
+        "assets": [{"role": "cover", "model": "seedream-5.0", "sha256": "ab" * 32}],
+        "operator_required": None,
+    }
+    check = next(c for c in result["checks"] if c["name"] == "synthetic_media")
+    assert check["ok"] is True
+
+
+def test_surface_none_requires_manual_operator_disclosure():
+    result = metadata_with(platform_for_surface("none"), [generated_manifest()])
+    section = result["synthetic_media"]
+    assert section["declared"] is True
+    assert section["field"] is None
+    assert isinstance(section["operator_required"], str) and section["operator_required"].strip()
+    assert all(c["ok"] for c in result["checks"])
+
+
+def test_surface_web_operator_instruction_names_the_field():
+    result = metadata_with(platform_for_surface("web"), [generated_manifest()])
+    assert "altered_content" in result["synthetic_media"]["operator_required"]
+
+
+def test_no_synthetic_assets_yields_no_declaration():
+    platform = platform_for_surface("api")
+    assert metadata_with(platform, [generated_manifest(synthetic=False)])["synthetic_media"] is None
+    assert metadata_with(platform, None)["synthetic_media"] is None
+
+
+def test_synthetic_asset_without_generation_block_is_rejected():
+    platform = validate_platform(platform_with(), "fixture")
+    with pytest.raises(media.MediaError, match="generation.disclosure"):
+        metadata_with(platform, [generated_manifest()])
+
+
+@pytest.mark.parametrize(
+    "mutate",
+    [
+        pytest.param(lambda manifest: manifest.update(schema_version=2), id="schema-version-2"),
+        pytest.param(lambda manifest: manifest.pop("synthetic"), id="synthetic-missing"),
+    ],
+)
+def test_malformed_generation_manifest_is_rejected(mutate):
+    manifest = generated_manifest()
+    mutate(manifest)
+    with pytest.raises(media.MediaError):
+        metadata_with(platform_for_surface("api"), [manifest])
+
+
+@pytest.mark.parametrize(
+    "manifest_kwargs,mutate_target,check_name,expected_ok",
+    [
+        pytest.param({}, None, None, True, id="png-within-target"),
+        pytest.param({"width": 1920, "height": 1080}, None, "cover_dimensions", False, id="wrong-dimensions"),
+        pytest.param({"name": "cover.webp"}, None, "cover_format", False, id="wrong-format"),
+        pytest.param({"size": 2_000_001}, None, "cover_bytes", False, id="over-max-bytes"),
+        pytest.param({"size": 9_999_999}, lambda cover: cover.update(max_bytes=None), "cover_bytes", True,
+                     id="max-bytes-null"),
+        pytest.param({"name": "cover.jpeg"}, lambda cover: cover.update(formats=["jpg"]), "cover_format", True,
+                     id="jpeg-alias-accepted"),
+        pytest.param({"name": "cover.webp"}, lambda cover: cover.update(formats=[]), "cover_format", True,
+                     id="formats-unknown-not-enforced"),
+    ],
+)
+def test_generated_cover_check_matrix(manifest_kwargs, mutate_target, check_name, expected_ok):
+    gen = generation_block()
+    if mutate_target is not None:
+        mutate_target(gen["targets"]["cover"])
+    platform = validate_platform(platform_with(gen), "fixture")
+    result = media.generated_cover(platform, [generated_manifest(**manifest_kwargs)])
+    assert result["ok"] is expected_ok
+    assert result["api_field"] == "thumbnail"
+    if check_name is None:
+        assert [c["name"] for c in result["checks"]] == ["cover_dimensions", "cover_format", "cover_bytes"]
+        assert all(c["ok"] for c in result["checks"])
+    else:
+        check = next(c for c in result["checks"] if c["name"] == check_name)
+        assert check["ok"] is expected_ok
+
+
+@pytest.mark.parametrize(
+    "manifests",
+    [
+        pytest.param([], id="no-manifests"),
+        pytest.param([generated_manifest(role="clip")], id="no-cover-role"),
+        pytest.param([generated_manifest(platform="youtube")], id="bound-to-another-platform"),
+    ],
+)
+def test_generated_cover_none_cases(manifests):
+    assert media.generated_cover(platform_for_surface("api"), manifests) is None
+
+
+def test_generated_cover_ambiguous_is_rejected():
+    manifests = [generated_manifest(), generated_manifest(name="cover-2.png")]
+    with pytest.raises(media.MediaError, match="2 generated covers"):
+        media.generated_cover(platform_for_surface("api"), manifests)
+
+
+def test_generated_cover_without_upload_slot_fails():
+    gen = generation_block()
+    gen["targets"]["cover"] = None
+    platform = validate_platform(platform_with(gen), "fixture")
+    result = media.generated_cover(platform, [generated_manifest()])
+    assert result["ok"] is False
+    slot = next(c for c in result["checks"] if c["name"] == "cover_slot")
+    assert slot["ok"] is False
+    assert "no custom cover upload" in slot["detail"]
+
+
+def test_shipped_platforms_declare_generation_block():
+    """Every shipped profile carries the block and metadata declares its native disclosure field."""
+    ids = list_platforms(ROOT / "platforms")
+    assert ids
+    for pid in ids:
+        data = load_platform(pid, ROOT / "platforms")
+        assert "generation" in data, f"{pid}.json lacks a generation block"
+        result = metadata_with(data, [generated_manifest(platform=pid)])
+        assert result["synthetic_media"]["field"] == data["generation"]["disclosure"]["field"]

@@ -82,6 +82,19 @@ The catalog does not pick one value. It stores the conservative value, and the o
 - Thumbnail image format and byte limit are undocumented; only the 640x360px size is given.
 - Category editability after submit is undocumented. Only tags are explicitly immutable.
 
+## Generated assets
+
+Assets from `media generate` carry `<asset>.generation.json`; pass them to `media metadata --generated MANIFEST` so the output gains a `synthetic_media` section (profile key `generation`).
+
+| Item | Value | Surface | Evidence |
+|---|---|---|---|
+| Synthetic-media disclosure | `AI-generated content self-declaration (upload form)` = `"fully or partially AI-generated"` | web | documented |
+| Cover image | 640x360 (format unknown), size unknown | web/app only | documented |
+| Generated clip | 1920x1080 (16:9, `default_frame`), no single documented cap; then probe/plan/render/verify | — | documented |
+
+- Disclosure: Aylo's DSA risk assessment (April 2026, 7.1.2.20): 'When uploading AI-generated content, users are required to self-declare that the content is fully or partially AI-generated'; a disclosure then shows below the video, and accounts that only upload AI content must carry an 'AI' badge. The exact upload-form label and option values are not published (the help center's only AI article is the title-suggestion tool), so field/value paraphrase the official wording; read the live label in the logged-in uploader. No public API. Source: https://ei.phncdn.com/static/misc/legal/Risk_Assessment_for_Pornhub_April_2026_1784563392.pdf
+- Cover: 'The image size must be 640x360px.' Formats and byte limit are undocumented (empty list / null: not enforced). How To Upload Videos (https://help.pornhub.com/hc/en-us/articles/4419870696083-How-To-Upload-Videos) requires the custom thumbnail to be 'a frame from the video or a photo taken from the set during production', so a cover generated independently of the clip is at review risk; take it from a frame of the generated clip. Thumbnails are reviewed separately (24-48 h). Source: https://help.pornhub.com/hc/en-us/articles/4419860087955-How-to-Add-a-Custom-Thumbnail
+
 ## Sources
 
 - https://help.pornhub.lifestyle/hc/en-us/articles/34927506861843-Verification-Upload-and-Content-Moderation-Process: Steps 1–3, step-by-step approval (April 2026)

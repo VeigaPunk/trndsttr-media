@@ -43,5 +43,37 @@
     "Shorts are classified automatically (square or vertical, up to 3 minutes); there is no API flag. Shorts over 1 minute with an active copyright claim are blocked globally.",
     "Encoding values (H.264 High, closed GOP, 4:2:0, 48 kHz AAC-LC/Opus, BT.709 SDR, native frame rate, moov at front) are recommendations from a Content Manager help page, not upload rejects. Codec list derives from the formats troubleshooter names (HEVC, ProRes, DNxHR, CineForm, MPEG-1/2) plus recommended H.264; WebM is listed as a format without naming its codecs.",
     "Profiles are rendering options. Landscape default is an editorial choice; YouTube accepts portrait/square and adapts the player."
-  ]
+  ],
+  "generation": {
+    "disclosure": {
+      "field": "status.containsSyntheticMedia",
+      "value": true,
+      "surface": "api",
+      "evidence": "documented",
+      "notes": "Boolean in the writable status part of videos.insert/videos.update; discloses realistic Altered or Synthetic (A/S) content. Echoed in write responses but not returned by videos.list, so it cannot be read back. Studio counterpart: 'AI use' under Attributes (https://support.google.com/youtube/answer/14328491); that page exempts AI-made thumbnails/titles as production assistance, so the flag matters when the clip or audio is realistic synthetic content. This pipeline sets it whenever any generated asset is used (conservative).",
+      "source": "https://developers.google.com/youtube/v3/docs/videos"
+    },
+    "targets": {
+      "cover": {
+        "width": 3840,
+        "height": 2160,
+        "formats": [
+          "jpg",
+          "png"
+        ],
+        "max_bytes": 52428800,
+        "api_field": "thumbnails.set",
+        "evidence": "documented",
+        "source": "https://support.google.com/youtube/answer/72431?hl=en",
+        "notes": "Help (2026-12-11): 'resolution of 3840 x 2160 pixels for videos and 2160 x 3840 for Shorts', minimum width 640, JPG or PNG, 16:9. thumbnails.set: image/jpeg|image/png, max 50 MiB (2 MiB for Movies category)."
+      },
+      "clip": {
+        "width": 1920,
+        "height": 1080,
+        "aspect": "16:9",
+        "max_seconds": 43200,
+        "evidence": "documented"
+      }
+    }
+  }
 }

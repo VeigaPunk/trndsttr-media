@@ -45,5 +45,34 @@
     "Lifecycle: upload -> 'uploaded successfully' notification -> title/tag banned-word scan, automated CSAM/non-consensual scans, human moderation, performer documentation check -> typically published within 24 hours; conversion 24-48 hours (SD before HD). Content cannot go live before moderation completes.",
     "Success tiers: Transferred = 'uploaded successfully' notification; Processed = entry in Video Manager (https://www.pornhub.com/video/manage) with conversion finished; Public = Visibility Public and the public view_video.php?viewkey=<key> page live after moderation. Unlisted URLs also return 200, so a 200 alone is not public success.",
     "Landscape default follows the 16:9 recommendation; portrait 9:16 only for Shorties."
-  ]
+  ],
+  "generation": {
+    "disclosure": {
+      "field": "AI-generated content self-declaration (upload form)",
+      "value": "fully or partially AI-generated",
+      "surface": "web",
+      "evidence": "documented",
+      "notes": "Aylo's DSA risk assessment (April 2026, 7.1.2.20): 'When uploading AI-generated content, users are required to self-declare that the content is fully or partially AI-generated'; a disclosure then shows below the video, and accounts that only upload AI content must carry an 'AI' badge. The exact upload-form label and option values are not published (the help center's only AI article is the title-suggestion tool), so field/value paraphrase the official wording; read the live label in the logged-in uploader. No public API.",
+      "source": "https://ei.phncdn.com/static/misc/legal/Risk_Assessment_for_Pornhub_April_2026_1784563392.pdf"
+    },
+    "targets": {
+      "cover": {
+        "width": 640,
+        "height": 360,
+        "formats": [],
+        "max_bytes": null,
+        "api_field": null,
+        "evidence": "documented",
+        "source": "https://help.pornhub.com/hc/en-us/articles/4419860087955-How-to-Add-a-Custom-Thumbnail",
+        "notes": "'The image size must be 640x360px.' Formats and byte limit are undocumented (empty list / null: not enforced). How To Upload Videos (https://help.pornhub.com/hc/en-us/articles/4419870696083-How-To-Upload-Videos) requires the custom thumbnail to be 'a frame from the video or a photo taken from the set during production', so a cover generated independently of the clip is at review risk; take it from a frame of the generated clip. Thumbnails are reviewed separately (24-48 h)."
+      },
+      "clip": {
+        "width": 1920,
+        "height": 1080,
+        "aspect": "16:9",
+        "max_seconds": null,
+        "evidence": "documented"
+      }
+    }
+  }
 }

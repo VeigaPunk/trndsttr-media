@@ -40,5 +40,36 @@
     "Video restrictions: MP4 (recommended)/WebM/MOV; H.264 (recommended)/H.265/VP8/VP9; 23-60 fps; 360-4096 px per side; up to 4GB (stored as 4000000000 bytes, conservative decimal); API maximum 10 minutes, actual creator maximum from max_video_post_duration_sec (commonly 3, some 5 or 10 minutes). Audio codec is not documented, so audio_codecs is empty (unknown, not 'none').",
     "Public posts pass moderation before post_id is returned (usually about a minute, sometimes hours); webhooks post.publish.publicly_available / no_longer_publicaly_available signal visibility.",
     "Portrait default is an editorial working choice for TikTok's vertical feed, not a documented requirement; any 360-4096 px frame is accepted."
-  ]
+  ],
+  "generation": {
+    "disclosure": {
+      "field": "post_info.is_aigc",
+      "value": true,
+      "surface": "api",
+      "evidence": "documented",
+      "notes": "Direct Post init body, bool, not required: 'Set to true if the video is AI generated content. If set, the video will be labelled with Creator labeled as AI-generated tag'. Upload-to-inbox init has no post_info, so on that path (and in the app) the creator must turn on More options > AI-generated content (https://www.tiktok.com/support/faq_detail?id=7636670084747893268, app-only; no web Studio toggle documented).",
+      "source": "https://developers.tiktok.com/doc/content-posting-api-reference-direct-post"
+    },
+    "targets": {
+      "cover": {
+        "width": 1080,
+        "height": 1920,
+        "formats": [
+          "jpg"
+        ],
+        "max_bytes": null,
+        "api_field": null,
+        "evidence": "documented",
+        "source": "https://www.tiktok.com/creator-academy/article/video-covers-thumbnails",
+        "notes": "Creator Academy: 'Use a 9x16 aspect ratio and a 1080x1920 pixel resolution'. Custom cover upload is web/app only (TikTok Studio 'Upload your own cover', https://www.tiktok.com/creator-academy/article/tool-web-creation-intro); the Content Posting API only takes video_cover_timestamp_ms, hence api_field null. Cover file formats and size are undocumented: jpg is [INFERENCE] from the photo-post image rule (WebP/JPEG); max_bytes unknown (null)."
+      },
+      "clip": {
+        "width": 1080,
+        "height": 1920,
+        "aspect": "9:16",
+        "max_seconds": 600,
+        "evidence": "documented"
+      }
+    }
+  }
 }

@@ -14,6 +14,7 @@ EXPECTED_IDS = {"youtube", "vimeo", "pornhub", "tiktok", "x"}
 TOP_KEYS = {
     "schema_version", "id", "sources", "accepted_containers", "video_codecs", "audio_codecs",
     "max_bytes", "max_duration_seconds", "metadata", "profiles", "default_frame", "api", "notes",
+    "generation",
 }
 OPTIONAL_KEYS = {"surfaces"}
 SURFACE_KEYS = {
@@ -157,6 +158,71 @@ class PlatformCatalogTest(unittest.TestCase):
                     self.assertEqual(api["max_duration_seconds"], data["max_duration_seconds"])
                     self.assertEqual(sorted(api["accepted_containers"]), sorted(data["accepted_containers"]))
                     self.assertEqual(sorted(api["video_codecs"]), sorted(data["video_codecs"]))
+
+
+class GenerationBlockTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.platforms = load_all()
+
+    def test_every_shipped_profile_validates_with_the_block(self):
+        from trndsttr_media.platforms import load_platform
+
+        for pid in self.platforms:
+            with self.subTest(platform=pid):
+                data = load_platform(pid, PLATFORM_DIR)
+                self.assertEqual(data["generation"], self.platforms[pid]["generation"], "returned verbatim")
+
+    def test_exact_keys_and_honest_labels(self):
+        for pid, data in self.platforms.items():
+            gen = data["generation"]
+            with self.subTest(platform=pid):
+                self.assertEqual(set(gen), {"disclosure", "targets"})
+                disclosure = gen["disclosure"]
+                self.assertEqual(set(disclosure), {"field", "value", "surface", "evidence", "notes", "source"})
+                self.assertTrue(is_https(disclosure["source"]))
+                if disclosure["surface"] == "none":
+                    self.assertIsNone(disclosure["field"])
+                    self.assertEqual(disclosure["evidence"], "unavailable")
+                else:
+                    self.assertEqual(disclosure["evidence"], "documented")
+                self.assertEqual(set(gen["targets"]), {"cover", "clip"})
+                cover = gen["targets"]["cover"]
+                if cover is not None:
+                    self.assertEqual(
+                        set(cover),
+                        {"width", "height", "formats", "max_bytes", "api_field", "evidence", "source", "notes"},
+                    )
+                    self.assertTrue(is_https(cover["source"]))
+                    self.assertIn(cover["evidence"], CLAIMS)
+                    for fmt in cover["formats"]:
+                        self.assertRegex(fmt, TOKEN_NAME)
+
+    def test_clip_target_follows_default_frame(self):
+        for pid, data in self.platforms.items():
+            with self.subTest(platform=pid):
+                clip = data["generation"]["targets"]["clip"]
+                frame = data["profiles"][data["default_frame"]]
+                self.assertEqual((clip["width"], clip["height"]), (frame["width"], frame["height"]))
+                self.assertEqual(clip["aspect"], "16:9" if frame["width"] > frame["height"] else "9:16")
+
+    def test_documented_api_disclosure_fields(self):
+        expected = {"youtube": "status.containsSyntheticMedia", "tiktok": "post_info.is_aigc", "x": "made_with_ai"}
+        for pid, field in expected.items():
+            with self.subTest(platform=pid):
+                disclosure = self.platforms[pid]["generation"]["disclosure"]
+                self.assertEqual((disclosure["field"], disclosure["value"], disclosure["surface"]), (field, True, "api"))
+
+    def test_docs_have_generated_assets_section_citing_sources(self):
+        for pid, data in self.platforms.items():
+            with self.subTest(platform=pid):
+                text = (DOCS_DIR / f"{pid}.md").read_text(encoding="utf-8")
+                self.assertIn("## Generated assets", text)
+                section = text.split("## Generated assets", 1)[1].split("\n## ", 1)[0]
+                self.assertIn(data["generation"]["disclosure"]["source"], section)
+                cover = data["generation"]["targets"]["cover"]
+                if cover is not None:
+                    self.assertIn(cover["source"], section)
 
 
 class PlatformDocsTest(unittest.TestCase):

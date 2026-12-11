@@ -755,6 +755,107 @@ def validate_tags(tags: Any) -> list[str]:
     return tags
 
 
+def _manifest_output(manifest: Any) -> dict[str, Any]:
+    """Minimal shape check of a `<asset>.generation.json` manifest; returns its `output` object."""
+    if not isinstance(manifest, dict) or manifest.get("schema_version") != 1:
+        raise MediaError("generation manifest must be an object with schema_version 1")
+    if not isinstance(manifest.get("synthetic"), bool):
+        raise MediaError("generation manifest synthetic must be true or false")
+    output = manifest.get("output")
+    if not isinstance(output, dict) or not isinstance(output.get("name"), str) or not output["name"]:
+        raise MediaError("generation manifest output.name is required")
+    return output
+
+
+def _synthetic_media(platform: dict[str, Any], generated: list[dict[str, Any]]) -> tuple[dict[str, Any] | None, dict]:
+    """The `synthetic_media` declaration and its check for any manifest with synthetic: true."""
+    synthetic = [m for m in generated if _manifest_output(m) and m["synthetic"]]
+    if not synthetic:
+        return None, {"name": "synthetic_media", "ok": True, "detail": "no synthetic generated assets"}
+    disclosure = (platform.get("generation") or {}).get("disclosure")
+    if disclosure is None:
+        raise MediaError(f"{platform['id']} profile has no generation.disclosure; cannot declare synthetic media")
+    surface = disclosure["surface"]
+    if surface == "none":
+        operator = (
+            f"{platform['id']} has no documented synthetic-media disclosure control ({disclosure['evidence']}); "
+            f"the operator must disclose AI-generated content manually (e.g. in the description) per "
+            f"{disclosure['source']}"
+        )
+    elif surface == "web":
+        operator = (
+            f"{platform['id']} exposes '{disclosure['field']}' only in its web/app UI; the operator must set it "
+            f"to {json.dumps(disclosure['value'])} when publishing"
+        )
+    else:
+        operator = None
+    section = {
+        "declared": True,
+        "field": disclosure["field"],
+        "value": disclosure["value"],
+        "surface": surface,
+        "assets": [
+            {"role": m.get("role"), "model": m.get("model"), "sha256": m["output"].get("sha256")} for m in synthetic
+        ],
+        "operator_required": operator,
+    }
+    detail = f"{len(synthetic)} synthetic asset(s); {surface} disclosure"
+    detail += f" {disclosure['field']}={json.dumps(disclosure['value'])}" if surface != "none" else "; operator_required"
+    return section, {"name": "synthetic_media", "ok": True, "detail": detail}
+
+
+def generated_cover(platform: dict[str, Any], manifests: list[dict[str, Any]]) -> dict[str, Any] | None:
+    """Select the generated cover for `platform` and check it against `generation.targets.cover`.
+
+    Returns None when no manifest has role cover. Manifests bound to another platform are ignored;
+    more than one candidate is ambiguous and rejected.
+    """
+    candidates = [
+        m for m in manifests
+        if _manifest_output(m) and m.get("role") == "cover" and m.get("platform") in (None, platform["id"])
+    ]
+    if not candidates:
+        return None
+    if len(candidates) > 1:
+        names = ", ".join(m["output"]["name"] for m in candidates)
+        raise MediaError(f"{len(candidates)} generated covers match {platform['id']} ({names}); pass exactly one")
+    manifest = candidates[0]
+    output = manifest["output"]
+    target = (platform.get("generation") or {}).get("targets", {}).get("cover")
+    checks = []
+    if target is None:
+        checks.append({"name": "cover_slot", "ok": False,
+                       "detail": f"{platform['id']} has no custom cover upload (generation.targets.cover is null)"})
+    else:
+        want = (target["width"], target["height"])
+        got = (output.get("width"), output.get("height"))
+        checks.append({"name": "cover_dimensions", "ok": got == want,
+                       "detail": f"{got[0]}x{got[1]} vs target {want[0]}x{want[1]}"})
+        ext = Path(output["name"]).suffix.lower().lstrip(".")
+        formats = {f.lower() for f in target["formats"]}
+        if not formats:
+            checks.append({"name": "cover_format", "ok": True, "detail": f".{ext}; formats unknown (empty), not enforced"})
+        else:
+            if {"jpg", "jpeg"} & formats:
+                formats |= {"jpg", "jpeg"}
+            checks.append({"name": "cover_format", "ok": ext in formats,
+                           "detail": f".{ext} vs {', '.join(target['formats'])}"})
+        size, maximum = output.get("bytes"), target.get("max_bytes")
+        if maximum is None:
+            checks.append({"name": "cover_bytes", "ok": True, "detail": f"{size} bytes; max_bytes unknown (null), not enforced"})
+        else:
+            ok = isinstance(size, int) and not isinstance(size, bool) and 0 < size <= maximum
+            checks.append({"name": "cover_bytes", "ok": ok, "detail": f"{size} vs max {maximum} bytes"})
+    return {
+        "name": output["name"],
+        "sha256": output.get("sha256"),
+        "api_field": target.get("api_field") if target else None,
+        "manifest": manifest,
+        "checks": checks,
+        "ok": all(c["ok"] for c in checks),
+    }
+
+
 def build_metadata(
     info: dict[str, Any],
     platform: dict[str, Any],
@@ -764,6 +865,7 @@ def build_metadata(
     description: str | None = None,
     chapters: Any = None,
     tags: Any = None,
+    generated: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     limits = platform["metadata"]
     checks = []
@@ -786,6 +888,10 @@ def build_metadata(
     if tag_list is not None:
         limit("tags", "tags_max_chars", len(",".join(tag_list)))
     chapter_list = validate_chapters(chapters, media_duration(info)) if chapters is not None else None
+    synthetic_media = None
+    if generated:
+        synthetic_media, check = _synthetic_media(platform, generated)
+        checks.append(check)
     return {
         "kind": "media-metadata",
         "schema_version": 1,
@@ -797,5 +903,6 @@ def build_metadata(
         "chapters": chapter_list,
         "limits": {k: limits.get(k) for k in ("title_max_chars", "description_max_chars", "tags_max_chars")},
         "tags_length_rule": "comma-joined character count",
+        "synthetic_media": synthetic_media,
         "checks": checks,
     }
