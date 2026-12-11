@@ -39,15 +39,17 @@ From [`catalog/generation.json`](../catalog/generation.json) and [synthesis.md](
 | `gpt-image-2.6-flare` | image | budget cover / source still | `empirically_tested` 1:1 1K; 16:9 and 9:16 profiles start at 2K |
 | `gpt-image-2.6-sunburst`, `gpt-image-2` | image | cover, high-fidelity edit | |
 | `nano-banana-2-lite` | image | budget cover, 1K multi-aspect | `empirically_tested` through `media generate image` (YouTube 3840x2160 after FFmpeg scale+crop); publishes `seed` |
-| `nano-banana-2`, `nano-banana-3` | image | cover, guided edit, large format (up to 8K) | `nano-banana-2` publishes `seed` |
-| `seedream-5.0-flash`, `seedream-5.5` | image | seeded variation, guided edit | publish `seed` |
-| `seedream-5.0`, `seedream-5.0-pro` | image | cover / high-fidelity source | |
+| `nano-banana-2`, `nano-banana-3` | image | cover, guided edit, large format (up to 8K) | `nano-banana-2` publishes `seed`; `nano-banana-3` `empirically_tested` at 1K 1:1 |
+| `seedream-5.0-flash`, `seedream-5.5` | image | seeded variation, guided edit | publish `seed`; both `empirically_tested` (`seedream-5.5` 1K 1:1; `seedream-5.0-flash` 2K by default, 1K 9:16 under `--platform tiktok`) |
+| `seedream-5.0`, `seedream-5.0-pro` | image | cover / high-fidelity source | native `seedream-5.0` publishes only 2K/3K and was not run at 1K |
 | `doubao-seedance-2-5-flash-261115` | video | budget clip: 4–30 s, 480p/720p | submit rejected, see limits |
 | `doubao-seedance-2-5-260628` | video | clip up to 1080p, 4–30 s | |
 | `wan-2.7` | video | clip 2–15 s, 720p/1080p | |
-| `magi-2` | video | 4–5 s at 1080p, native audio mandatory | submit rejected, see limits |
-| `happywan` | video | multimodal multi-reference clip, 2–30 s | |
+| `magi-2` | video | 4–5 s at 1080p, native audio mandatory | `empirically_tested` 1080p/5 s (1920x1080, 25 fps, 5.2 s, H.264+AAC); an earlier 4 s submit was rejected, see limits |
+| `happywan` | video | multimodal multi-reference clip, 2–30 s | `empirically_tested` 480p/5 s (854x480, 24 fps, 5.04 s, H.264+AAC) |
 | `nano-banana-3-lite`, `happywan-lite` | — | none | listed by `/v1/models`, absent from the native catalogue |
+
+Go-Pro allowances (`documented`, https://go.open-design.ai/, accessed 2026-12-11; 10 unlimited, 14 d unlimited yearly / 7 d unlimited monthly) cover Nano Banana 3 at 1K, Seedream 5.5 at 1K, Seedream 5.0 at 1K, Magi-2 at 1080p/5 s and HappyWan at 480p/5 s. Native audio and 3D entries (`elevenlabs-v3`, `elevenlabs-music-v2`, `elevenlabs-sound-v3`, `tripo-3.0`) have no unlimited badge and were not run. Mapping and caveats: [live-unlimited-2026-12-11.md](../research/opendesign/live-unlimited-2026-12-11.md).
 
 Text-output models in `/v1/models` (Gemini, Kimi, MiMo, Qwen, GLM, Muse families) are optional for research, metadata drafts and caption/visual QA. They never replace ffprobe, timing checks, rights review or platform-side status.
 
@@ -140,7 +142,7 @@ The YouTube profile applies the flag whenever any generated asset is used, which
 
 | Candidate | Verdict | Reason | Evidence |
 | --- | --- | --- | --- |
-| Native AMR HTTP from Python stdlib | **adopt** | Official schemas, async tasks, uploads; no extra runtime | image + reference upload `empirically_tested`; video `operator_required` |
+| Native AMR HTTP from Python stdlib | **adopt** | Official schemas, async tasks, uploads; no extra runtime | image, reference upload and video `empirically_tested` (video at the Go-Pro unlimited caps); other video `operator_required` |
 | OpenDesign daemon (0.27.4) | **optional** | Useful only if already installed; adds Node 24, a foreground daemon, SQLite project state and local authorization | `documented` + `environment_observed` ([daemon.md](../research/opendesign/daemon.md)) |
 | Vela CLI | **optional**, never bundled | Same jobs behind a login; package is `UNLICENSED` | `environment_observed` |
 | opengame `@openmotion/multimodal-models`, Hyperframes, inline-video | **reject** as runtime | Static registry with no client; Hyperframes is a second HTML/GSAP/Chrome render contract. Kept: read-only model research, full-decode/seek verification idea | `documented` ([opengame-models.md](../research/opendesign/opengame-models.md), [opengame-motion.md](../research/opendesign/opengame-motion.md)) |
@@ -157,7 +159,8 @@ Licensing: OpenDesign and opengame code are Apache-2.0; image templates CC-BY-4.
 
 ## Known limits
 
-- **Video completion: `operator_required`.** Both authorized video submits (`doubao-seedance-2-5-flash-261115` 4 s 480p, `magi-2` 4 s 1080p) returned HTTP 429 `tier_limit_exceeded` before a task was created. No generated video exists; the video path is tested only against fakes. The client maps this to `quota_exceeded` and stops.
+- **Video tier limits.** `magi-2` at 1080p/5 s and `happywan` at 480p/5 s completed at the Go-Pro unlimited caps and went through the YouTube `compose cover → plan → render → verify → metadata` path (`empirically_tested`). `doubao-seedance-2-5-flash-261115` (4 s 480p) and an earlier `magi-2` 4 s 1080p submit returned HTTP 429 `tier_limit_exceeded` before a task was created (`operator_required`); the client maps this to `quota_exceeded` and stops. Video submit, poll and download are otherwise tested only against fakes.
+- **Seedream 5.0 1K mapping.** The Go-Pro page badges "Seedream 5.0 1K", but native `seedream-5.0` publishes only 2K/3K. `seedream-5.0-flash` is the 1K-capable native variant: it returned 2K (2048x2048) when no size was requested and 1K 9:16 under `--platform tiktok`. Native `seedream-5.0` was not run at 1K.
 - **Missing native entries.** `nano-banana-3-lite` and `happywan-lite` appear in `/v1/models` (so `generate models` lists them) but not in the native catalogue; submitting either fails with `model_not_found`. Do not infer their bodies from related models.
 - **Schema conflicts.** GPT-2.6 quality enum/default, MAGI-2 duration default (5 vs 4), HappyWan duration default (−1 vs 5) and a malformed `wan-2.7` capability default resolution `"p"` disagree between prose, `input_schema` and `capabilities`. The client sends explicit duration and resolution values and never forwards defaults.
 - **Seed is not universal.** Only some image models publish `seed`; none of the inspected video schemas do. `--seed` is forwarded unchanged and the CLI does not check the schema for it, so an unsupported seed is left to the provider to reject ([INFERENCE]: an HTTP 400 `invalid_request`, per the documented image errors; not tested). A seed never certifies determinism.
@@ -165,4 +168,4 @@ Licensing: OpenDesign and opengame code are Apache-2.0; image templates CC-BY-4.
 - **Cover slots differ.** TikTok's API takes only `video_cover_timestamp_ms`; X's `preview_image` is an untested schema stub; Pornhub requires a frame from the video or set, so an independent generated cover risks review rejection.
 - **No upload of a generated asset has been made.** The disclosure gate is tested offline only.
 
-Live record: [`evidence/generation-2026-12-11.json`](../evidence/generation-2026-12-11.json). Verification counts: [VERIFICATION.md](VERIFICATION.md#generation-stage).
+Live records: [`evidence/generation-2026-12-11.json`](../evidence/generation-2026-12-11.json), [`evidence/generation-unlimited-2026-12-11.json`](../evidence/generation-unlimited-2026-12-11.json), [live-unlimited-2026-12-11.md](../research/opendesign/live-unlimited-2026-12-11.md). Verification counts: [VERIFICATION.md](VERIFICATION.md#generation-stage).

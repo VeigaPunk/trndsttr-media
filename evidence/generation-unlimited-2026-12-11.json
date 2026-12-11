@@ -1,0 +1,252 @@
+{
+  "kind": "live-generation-unlimited",
+  "schema_version": 1,
+  "date": "2026-12-11",
+  "provider": "amr",
+  "authorization": "redacted; key read from the AMR_API_KEY environment variable, never stored",
+  "plan_authority": {
+    "url": "https://go.open-design.ai/",
+    "plan": "Go-Pro",
+    "summary": "10 unlimited; 14d unlimited yearly / 7d unlimited monthly",
+    "accessed": "2026-12-11",
+    "evidence": "documented"
+  },
+  "sources": [
+    "https://go.open-design.ai/",
+    "research/opendesign/evidence/native-catalog-2026-12-11.json",
+    "media generate / media compose sidecars (scratch, not committed)"
+  ],
+  "runs": [
+    {
+      "utc": "2026-12-11T23:31:25Z",
+      "finished_at": "2026-12-11T23:31:45Z",
+      "operation": "image_generation",
+      "surface": "media generate image",
+      "model": "nano-banana-3",
+      "platform": null,
+      "request": {
+        "prompt": "A cinematic paper-cut landscape at golden hour, layered mountains, calm river, no text"
+      },
+      "outcome": "succeeded",
+      "task_id": "mit_pxidj1n9vvveihomhif1vazc",
+      "output": {
+        "name": "nano-banana-3.png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 1752387,
+        "duration_seconds": null,
+        "sha256": "d5042fde5d8c17b1ee2956fcfcf80580c0ee205ed11c20fa7c66f1f3fba21de7"
+      },
+      "synthetic": true,
+      "evidence": "empirically_tested"
+    },
+    {
+      "utc": "2026-12-11T23:31:25Z",
+      "finished_at": "2026-12-11T23:31:46Z",
+      "operation": "image_generation",
+      "surface": "media generate image",
+      "model": "seedream-5.5",
+      "platform": null,
+      "request": {
+        "prompt": "A cinematic paper-cut landscape at golden hour, layered mountains, calm river, no text"
+      },
+      "outcome": "succeeded",
+      "task_id": "mit_k8hciwdcwh7rswtl1b2t9d4k",
+      "output": {
+        "name": "seedream-5.5.png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 1629116,
+        "duration_seconds": null,
+        "sha256": "4e2244473dd998b3222de15b114a49a4bf7d30a73bac72d605dd54e7c375239e"
+      },
+      "synthetic": true,
+      "evidence": "empirically_tested"
+    },
+    {
+      "utc": "2026-12-11T23:31:25Z",
+      "finished_at": "2026-12-11T23:31:59Z",
+      "operation": "image_generation",
+      "surface": "media generate image",
+      "model": "seedream-5.0-flash",
+      "platform": null,
+      "request": {
+        "prompt": "A cinematic paper-cut landscape at golden hour, layered mountains, calm river, no text"
+      },
+      "outcome": "succeeded",
+      "task_id": "mit_lk8a2xyicnrx7i2hjdg06382",
+      "output": {
+        "name": "seedream-5.0-flash.jpg",
+        "width": 2048,
+        "height": 2048,
+        "bytes": 734515,
+        "duration_seconds": null,
+        "sha256": "f2a4dd789688a5e929755f7ee6b3337fef06e7bc8262ffb15d1c6529862ce8dc"
+      },
+      "note": "No platform and no size requested: the native default behaved as 2K.",
+      "synthetic": true,
+      "evidence": "empirically_tested"
+    },
+    {
+      "utc": "2026-12-11T23:31:25Z",
+      "finished_at": "2026-12-11T23:32:57Z",
+      "operation": "video_generation",
+      "surface": "media generate video",
+      "model": "magi-2",
+      "platform": "youtube",
+      "request": {
+        "prompt": "Slow aerial push over the same paper-cut river valley, drifting clouds, no text",
+        "duration": 5,
+        "resolution": "1080p"
+      },
+      "outcome": "succeeded",
+      "task_id": "880211909294085",
+      "output": {
+        "name": "magi-2-5s-1080p.mp4",
+        "width": 1920,
+        "height": 1080,
+        "fps": "25/1",
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "bytes": 3907932,
+        "duration_seconds": 5.2,
+        "sha256": "33fde6fabb5273f3b1415576a251a67230c62fbf7efc05dd49d392116940e037"
+      },
+      "synthetic": true,
+      "evidence": "empirically_tested"
+    },
+    {
+      "utc": "2026-12-11T23:31:25Z",
+      "finished_at": "2026-12-11T23:34:03Z",
+      "operation": "video_generation",
+      "surface": "media generate video",
+      "model": "happywan",
+      "platform": "youtube",
+      "request": {
+        "prompt": "Slow aerial push over the same paper-cut river valley, drifting clouds, no text",
+        "duration": 5,
+        "resolution": "480p"
+      },
+      "outcome": "succeeded",
+      "task_id": "d672e1c7-7a6b-40f3-87d0-b01cf5ee76e3",
+      "output": {
+        "name": "happywan-5s-480p.mp4",
+        "width": 854,
+        "height": 480,
+        "fps": "24/1",
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "bytes": 2283739,
+        "duration_seconds": 5.041667,
+        "sha256": "489fe5346469f29c472bd812593e067085336641dbc718a629f5b1e5d15fadeb"
+      },
+      "synthetic": true,
+      "evidence": "empirically_tested"
+    },
+    {
+      "utc": "2026-12-11T23:35:08Z",
+      "finished_at": "2026-12-11T23:35:27Z",
+      "operation": "image_generation",
+      "surface": "media generate image",
+      "model": "seedream-5.0-flash",
+      "platform": "tiktok",
+      "request": {
+        "prompt": "A portrait paper-cut river valley at golden hour, layered hills, calm water, no text",
+        "width": 1080,
+        "height": 1920
+      },
+      "outcome": "succeeded",
+      "task_id": "mit_yrsjy0jx2btx0qwip7jwbej7",
+      "output": {
+        "name": "tiktok-seedream-5.0-flash.jpg",
+        "width": 1080,
+        "height": 1920,
+        "bytes": 107582,
+        "duration_seconds": null,
+        "postprocess": ["ffmpeg scale+crop 1080x1920"],
+        "sha256": "b966e35067df9e37fa906ee861bdb7cef604ae507053ed453816e2ea627af41a"
+      },
+      "note": "The TikTok target constrained the request to the 1K 9:16 profile; FFmpeg normalized the result to 1080x1920. This is the 1K-capable Seedream 5.0 path.",
+      "synthetic": true,
+      "evidence": "empirically_tested"
+    }
+  ],
+  "pipeline_proof": {
+    "platform": "youtube",
+    "compose_cover": {
+      "utc": "2026-12-11T23:34:33Z",
+      "finished_at": "2026-12-11T23:34:35Z",
+      "surface": "media compose cover",
+      "template": "title-band",
+      "background": {
+        "name": "nano-banana-3.png",
+        "model": "nano-banana-3",
+        "sha256": "d5042fde5d8c17b1ee2956fcfcf80580c0ee205ed11c20fa7c66f1f3fba21de7"
+      },
+      "output": {
+        "name": "yt-cover-composed.jpg",
+        "width": 3840,
+        "height": 2160,
+        "bytes": 299896,
+        "sha256": "b2e8a1d93c4f4441a7d9d1c7ad18382d6897df487882dc17c04ce4bc405ef87e"
+      },
+      "renderer": "Chromium 155.0.8059.84",
+      "synthetic": true,
+      "outcome": "succeeded",
+      "evidence": "empirically_tested"
+    },
+    "plan_render_verify": {
+      "utc": "2026-12-11T23:34:35Z",
+      "surface": "media plan, media render, media verify",
+      "input": {
+        "name": "magi-2-5s-1080p.mp4",
+        "sha256": "33fde6fabb5273f3b1415576a251a67230c62fbf7efc05dd49d392116940e037"
+      },
+      "action": "passthrough",
+      "output": {
+        "name": "yt-magi-2.mp4",
+        "width": 1920,
+        "height": 1080,
+        "fps": "25/1",
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "bytes": 3907576,
+        "duration_seconds": 5.2,
+        "sha256": "105cba13d1d420cca6f4f5bd33143f63888be684541aebee1c19e68c48cc4d07"
+      },
+      "manifest_checks_ok": 11,
+      "manifest_checks_total": 11,
+      "verify": "passed",
+      "outcome": "succeeded",
+      "evidence": "empirically_tested"
+    },
+    "metadata": {
+      "utc": "2026-12-11T23:34:41Z",
+      "surface": "media metadata",
+      "input": "yt-magi-2.mp4",
+      "output": "yt-metadata.json",
+      "synthetic_media": {
+        "declared": true,
+        "field": "status.containsSyntheticMedia",
+        "value": true,
+        "surface": "api",
+        "assets": [
+          {"role": "cover", "model": "title-band", "sha256": "b2e8a1d93c4f4441a7d9d1c7ad18382d6897df487882dc17c04ce4bc405ef87e"},
+          {"role": "clip", "model": "magi-2", "sha256": "33fde6fabb5273f3b1415576a251a67230c62fbf7efc05dd49d392116940e037"}
+        ]
+      },
+      "checks_ok": 3,
+      "checks_total": 3,
+      "outcome": "succeeded",
+      "evidence": "empirically_tested"
+    }
+  },
+  "caveats": [
+    "Seedream 5.0 1K maps ambiguously: native seedream-5.0 publishes only 2K and 3K, while the Go-Pro badge is 1K. seedream-5.0-flash is the 1K-capable native variant and produced 1K when the platform target constrained it. Native seedream-5.0 was not run at 1K.",
+    "The earlier 4 s probes (doubao-seedance-2-5-flash-261115 480p, magi-2 1080p) returned HTTP 429 tier_limit_exceeded before task creation; magi-2 at the 1080p/5 s cap now returns completed tasks. The seedance rejection is unchanged."
+  ],
+  "not_claimed": [
+    "Audio and 3D native entries (elevenlabs-v3, elevenlabs-music-v2, elevenlabs-sound-v3, tripo-3.0) carry no unlimited badge on the Go-Pro page and were not run.",
+    "No upload of any generated asset."
+  ]
+}

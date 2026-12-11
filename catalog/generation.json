@@ -13,6 +13,25 @@
     "base_mapping": "For the default AMR_BASE_URL ending in /v1, replace that suffix with /api/v1/media; keep /v1/models as a sibling surface.",
     "warning": "The daemon media-adapters AIHubMix /v1/images/generations and /v1/videos wires are not the native AMR media API."
   },
+  "plan_allowances": {
+    "plan": "Go-Pro",
+    "accessed": "2026-12-11",
+    "source": "https://go.open-design.ai/",
+    "evidence": "documented",
+    "summary": "10 unlimited; 14d unlimited yearly / 7d unlimited monthly",
+    "unlimited_models": [
+      {"badge": "Nano Banana 3", "cap": "1K", "native_model_id": "nano-banana-3", "mapping": "exact"},
+      {"badge": "Seedream 5.5", "cap": "1K", "native_model_id": "seedream-5.5", "mapping": "exact"},
+      {"badge": "Seedream 5.0", "cap": "1K", "native_model_id": "seedream-5.0-flash", "mapping": "ambiguous", "note": "Native seedream-5.0 publishes only 2K/3K; seedream-5.0-flash is the 1K-capable variant. Native seedream-5.0 was not run at 1K."},
+      {"badge": "Magi-2", "cap": "1080p/5s", "native_model_id": "magi-2", "mapping": "exact"},
+      {"badge": "HappyWan", "cap": "480p/5s", "native_model_id": "happywan", "mapping": "exact"}
+    ],
+    "not_unlimited": {
+      "native_model_ids": ["elevenlabs-v3", "elevenlabs-music-v2", "elevenlabs-sound-v3", "tripo-3.0"],
+      "note": "Native entries with no unlimited badge on the Go-Pro page; not executed."
+    },
+    "live_record": "evidence/generation-unlimited-2026-12-11.json"
+  },
   "models": [
     {
       "id": "gpt-image-2",
@@ -120,7 +139,8 @@
       "max_input_images": 14,
       "max_reference_bytes": 31457280,
       "pipeline_roles": ["cover", "thumbnail", "large_format_source"],
-      "evidence": "environment_observed",
+      "evidence": "empirically_tested",
+      "live_result": {"utc": "2026-12-11T23:31:25Z", "task_id": "mit_pxidj1n9vvveihomhif1vazc", "request": "no platform; native default 1K 1:1", "outcome": "succeeded; 1024x1024 PNG, 1752387 bytes", "evidence": "evidence/generation-unlimited-2026-12-11.json"},
       "source": ["GET /api/v1/media/models?expand=schema (2026-12-11)"]
     },
     {
@@ -171,7 +191,8 @@
       "max_input_images": 10,
       "max_reference_bytes": 31457280,
       "pipeline_roles": ["cover", "thumbnail", "budget_generation", "seeded_variation"],
-      "evidence": "environment_observed",
+      "evidence": "empirically_tested",
+      "live_result": {"utc": "2026-12-11T23:31:25Z", "task_ids": ["mit_lk8a2xyicnrx7i2hjdg06382", "mit_yrsjy0jx2btx0qwip7jwbej7"], "request": "no platform and no size; then --platform tiktok (1K 9:16)", "outcome": "succeeded; 2048x2048 JPEG at the native default and 1080x1920 JPEG under the TikTok target", "evidence": "evidence/generation-unlimited-2026-12-11.json"},
       "source": ["https://open-design.ai/help/cloud-api/#generate-images", "GET /api/v1/media/models?expand=schema (2026-12-11)"]
     },
     {
@@ -207,7 +228,8 @@
       "max_input_images": 10,
       "max_reference_bytes": 31457280,
       "pipeline_roles": ["cover", "thumbnail", "reference_guided_edit", "seeded_variation"],
-      "evidence": "environment_observed",
+      "evidence": "empirically_tested",
+      "live_result": {"utc": "2026-12-11T23:31:25Z", "task_id": "mit_k8hciwdcwh7rswtl1b2t9d4k", "request": "no platform; native default 1K 1:1", "outcome": "succeeded; 1024x1024 PNG, 1629116 bytes", "evidence": "evidence/generation-unlimited-2026-12-11.json"},
       "source": ["https://open-design.ai/help/cloud-api/#generate-images", "GET /api/v1/media/models?expand=schema (2026-12-11)"]
     },
     {
@@ -254,7 +276,8 @@
       "max_total_inputs": 5,
       "max_reference_bytes": {"image": 31457280, "video": 209715200, "audio": 15728640},
       "pipeline_roles": ["clip", "b-roll", "source", "multimodal_reference_video"],
-      "evidence": "environment_observed",
+      "evidence": "empirically_tested",
+      "live_result": {"utc": "2026-12-11T23:31:25Z", "task_id": "d672e1c7-7a6b-40f3-87d0-b01cf5ee76e3", "request": "5 seconds, 480p, youtube target", "outcome": "succeeded; 854x480, 24 fps, 5.04 s, H.264+AAC, 2283739 bytes", "evidence": "evidence/generation-unlimited-2026-12-11.json"},
       "source": ["GET /api/v1/media/models?expand=schema (2026-12-11)"]
     },
     {
@@ -286,7 +309,8 @@
       "max_reference_bytes": 31457280,
       "pipeline_roles": ["clip", "b-roll", "native_1080p_with_audio", "multi_reference_video"],
       "evidence": "empirically_tested",
-      "live_result": {"utc": "2026-12-11T22:25:09.532642+00:00", "request": "4 seconds, 1080p, 16:9", "outcome": "HTTP 429 tier_limit_exceeded before task creation; no video generated", "availability": "operator_required", "evidence": "research/opendesign/evidence/native-video-magi-2-2026-12-11.json"},
+      "live_result": {"utc": "2026-12-11T23:31:25Z", "task_id": "880211909294085", "request": "5 seconds, 1080p, youtube target", "outcome": "succeeded; 1920x1080, 25 fps, 5.2 s, H.264+AAC, 3907932 bytes", "evidence": "evidence/generation-unlimited-2026-12-11.json"},
+      "prior_result": {"utc": "2026-12-11T22:25:09.532642+00:00", "request": "4 seconds, 1080p, 16:9", "outcome": "HTTP 429 tier_limit_exceeded before task creation; no video generated", "evidence": "research/opendesign/evidence/native-video-magi-2-2026-12-11.json"},
       "source": ["https://open-design.ai/help/cloud-api/#generate-videos-magi-2", "GET /api/v1/media/models?expand=schema (2026-12-11)"]
     },
     {
@@ -317,7 +341,7 @@
       "verdict": "adopt",
       "roles": ["image generation/edit", "video generation", "reference upload", "model/schema discovery"],
       "evidence": "empirically_tested",
-      "reason": "Direct stdlib-compatible HTTP, live image and reference-upload success, no daemon or TypeScript runtime; video task creation remains entitlement-blocked in this workspace.",
+      "reason": "Direct stdlib-compatible HTTP, live image, reference-upload and video success at the Go-Pro unlimited caps, no daemon or TypeScript runtime; video outside those caps remains entitlement-blocked.",
       "source": "research/opendesign/wire.md"
     },
     {
@@ -378,8 +402,8 @@
     }
   ],
   "scope_notes": [
-    "The native media catalog also exposed audio models not present in /v1/models; they are outside this image/video implementation slice and are not silently adopted.",
-    "No video completion is claimed: both authorized video submissions were rejected with tier_limit_exceeded before task_id creation.",
+    "The native media catalog also exposed audio and 3D models (elevenlabs-v3, elevenlabs-music-v2, elevenlabs-sound-v3, tripo-3.0) not present in /v1/models; they carry no Go-Pro unlimited badge, were not executed, and are outside this image/video implementation slice.",
+    "Video completion is claimed only at the Go-Pro unlimited caps: magi-2 (1080p/5s) and happywan (480p/5s). doubao-seedance-2-5-flash-261115 (4s/480p) was rejected with tier_limit_exceeded before task_id creation.",
     "Schema defaults that conflict with official prose are retained explicitly. Use current input_schema and explicit valid values rather than merging defaults."
   ]
 }
