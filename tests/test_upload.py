@@ -17,7 +17,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import pytest
 
-from trndsttr_media import upload
+from trndsttr_media import media, platforms, upload
 
 TOKEN = "tok-SECRET-123"
 
@@ -443,3 +443,155 @@ def test_android_share_dry_run(video):
     code, out = droid_run(runner, "share", "--file", str(video))
     assert code == 0 and out["code"] == "dry_run"
     assert not any("push" in c or "am start" in c[-1] for c in runner.calls)
+
+# ----------------------------------------------------------------------------- synthetic-media disclosure
+
+PLANNED = {"youtube": {"status": {"containsSyntheticMedia": True}},
+           "tiktok": {"post_info": {"is_aigc": True}},
+           "x": {"made_with_ai": True}}
+TRANSPORTS = ("api", "webbridge", "agent-browser", "android")
+RESULT_CODES = {"api": "transfer_verified", "webbridge": "attached", "agent-browser": "attached",
+                "android": "share_started"}
+PLAN_CASES = ([(t, "vimeo", s) for t in TRANSPORTS for s in ("web", "none")]
+              + [(t, "youtube", "api") for t in ("webbridge", "agent-browser", "android")])
+
+
+def declared_metadata(tmp_path, platform, surface=None):
+    """Real media metadata; TOKEN is arbitrary input noise that must not be echoed."""
+    profile = platforms.load_platform(platform)
+    if surface == "none":
+        profile["generation"]["disclosure"].update(surface="none", field=None, value=None, evidence="unavailable")
+    manifest = {"schema_version": 1, "kind": "video", "role": "clip", "platform": platform,
+                "provider": "amr", "model": TOKEN, "synthetic": True,
+                "output": {"name": "clip.mp4", "sha256": "ab" * 32, "bytes": 123}}
+    data = media.build_metadata({"streams": [], "format": {"duration": 1.0}}, profile,
+                                input_name="clip.mp4", title="Generated clip",
+                                description=TOKEN, generated=[manifest])
+    data["synthetic_media"]["operator_required"] = TOKEN
+    path = tmp_path / f"declared-{platform}-{surface or 'native'}.json"
+    path.write_text(json.dumps(data), encoding="utf-8")
+    return path
+
+
+@contextmanager
+def transport_case(name, video, platform):
+    if name == "api":
+        handler, state = fake_vimeo()
+        with serve(handler) as base:
+            yield (vimeo_deps(base),
+                   ("api", "--platform", "vimeo", "--file", str(video),
+                    "--title", "T", "--privacy", "nobody"), state["requests"])
+            if "create_body" in state:
+                body = state["create_body"]
+                assert body == {"upload": {"approach": "tus", "size": video.stat().st_size},
+                                "name": "T", "privacy": {"view": "nobody"}}
+                assert TOKEN not in json.dumps(body)
+    elif name == "webbridge":
+        handler, calls = fake_daemon(page_url=upload.ENTRY_URLS[platform], inputs=1)
+        with serve(handler) as base:
+            yield (upload.Deps(env={}),
+                   ("webbridge", "attach", "--platform", platform, "--file", str(video),
+                    "--daemon-url", base), calls)
+    elif name == "agent-browser":
+        runner = FakeRunner({" open ": ab_json({"url": upload.ENTRY_URLS[platform], "title": "Upload"}),
+                             " get count ": ab_json({"count": 1}), " upload ": ab_json({})})
+        yield (upload.Deps(runner=runner),
+               ("agent-browser", "attach", "--platform", platform, "--file", str(video),
+                "--agent-browser", sys.executable, "--executable-path", "/usr/bin/chromium"), runner.calls)
+    else:
+        runner = FakeRunner({
+            " devices": (0, DEVICES), "pm path": (0, "package:/x.apk\n"),
+            "query-activities": (0, TARGETS), "stat -c": (0, str(video.stat().st_size) + "\n"),
+            "content query": (0, "Row: 0 _id=77\n"),
+            "am start": (0, "Starting: Intent { act=android.intent.action.SEND }\nStatus: ok\n")})
+        extra = () if platform == "youtube" else ("--any-app",)
+        yield (upload.Deps(runner=runner, sleep=lambda s: None),
+               ("android", "share", "--file", str(video), *extra, "--adb", sys.executable), runner.calls)
+
+
+@pytest.mark.parametrize("transport, platform, surface", PLAN_CASES)
+def test_disclosure_plan_refusal_and_ack(video, tmp_path, transport, platform, surface):
+    meta = declared_metadata(tmp_path, platform, surface)
+    with transport_case(transport, video, platform) as (deps, argv, calls):
+        base = (*argv, "--metadata-file", str(meta))
+        # Refusal first: an Android dry run reads the device, so no action may precede the gate.
+        code, out = run(deps, *base, "--execute", "--yes")
+        assert code == 3 and out["code"] == "disclosure_unacknowledged" and calls == []
+        code, dry = run(deps, *base)
+        assert code == 0 and dry["code"] == "dry_run"
+        dry_plan = dry["synthetic_media"]
+        assert dry_plan["acknowledged"] is False and dry_plan["operator_step"].strip()
+        code, out = run(deps, *base, "--execute", "--ack-disclosure")
+        assert code == 2 and out["code"] == "invalid_arguments"  # --yes is still required
+        code, out = run(deps, *base, "--execute", "--yes", "--ack-disclosure")
+        assert code == 0 and out["code"] == RESULT_CODES[transport]
+        plan = out["synthetic_media"]
+        assert plan["acknowledged"] is True and plan["evidence"] == "operator_required"
+        assert plan["platform"] == platform and plan["surface"] == surface
+        assert plan["operator_step"] == dry_plan["operator_step"]
+        assert dry_plan.get("planned_api_payload") == PLANNED.get(platform)
+        if platform == "youtube":
+            assert dry_plan["control_evidence"] == "documented" and all(
+                p in dry_plan["operator_step"] for p in ("Altered or synthetic content", "AI use", "Yes"))
+        if surface == "none":
+            assert dry_plan["field"] is None and dry_plan["value"] is None
+            assert "description or caption" in dry_plan["operator_step"]
+        else:
+            assert dry_plan["field"] in dry_plan["operator_step"]
+        if transport == "webbridge":
+            actions = [c["action"] for c in calls]
+            assert "upload" in actions and not {"click", "mouse_click", "fill", "send_keys"} & set(actions)
+        if transport == "agent-browser":
+            assert not any("click" in c for c in calls)
+
+
+@pytest.mark.parametrize("platform, payload", PLANNED.items())
+def test_native_api_declaration_is_planned_not_sent(video, tmp_path, platform, payload):
+    meta = declared_metadata(tmp_path, platform)
+    argv = ("api", "--platform", platform, "--file", str(video), "--metadata-file", str(meta), "--execute", "--yes")
+    deps = upload.Deps(env={})
+    code, out = run(deps, *argv)
+    assert code == 3 and out["code"] == "disclosure_unacknowledged"
+    code, out = run(deps, *argv, "--ack-disclosure")
+    assert code == 3 and out["code"] == "unavailable" and out["evidence"] == "unavailable"
+    plan = out["synthetic_media"]
+    assert plan["acknowledged"] is True and plan["planned_api_payload"] == payload
+    assert "video_uri" not in out
+    if platform == "youtube":
+        assert plan["control_evidence"] == "documented"
+
+
+@pytest.mark.parametrize("transport", TRANSPORTS)
+@pytest.mark.parametrize("section", ["missing", "null", "false"])
+def test_no_declaration_needs_no_ack(video, tmp_path, transport, section):
+    platform = "vimeo" if transport == "api" else "youtube"
+    data = {"kind": "media-metadata", "platform": platform}
+    if section == "null":
+        data["synthetic_media"] = None
+    elif section == "false":
+        data["synthetic_media"] = {"declared": False}
+    meta = tmp_path / f"{section}.json"
+    meta.write_text(json.dumps(data), encoding="utf-8")
+    with transport_case(transport, video, platform) as (deps, argv, calls):
+        code, out = run(deps, *argv, "--metadata-file", str(meta), "--execute", "--yes")
+        assert code == 0 and out["code"] == RESULT_CODES[transport]
+        assert "synthetic_media" not in out and calls
+
+
+@pytest.mark.parametrize("invalid", ["{not json", "[]", {"kind": "other"}, {"platform": "youtube"},
+                                     {"declared": "true"}, {"field": TOKEN}, {"value": False}, {"value": 1}])
+def test_metadata_file_rejects_bad_declaration(video, tmp_path, invalid):
+    path = tmp_path / "bad.json"
+    if isinstance(invalid, dict):
+        section = {"declared": True, "surface": "web", "field": "Includes AI-generated content that appears real",
+                   "value": True}
+        doc = {"platform": "vimeo", "synthetic_media": section}
+        if "kind" in invalid or "platform" in invalid:
+            doc.update(invalid)
+        else:
+            section.update(invalid)
+        invalid = json.dumps(doc)
+    path.write_text(invalid, encoding="utf-8")
+    with transport_case("api", video, "vimeo") as (deps, argv, calls):
+        code, out = run(deps, *argv, "--metadata-file", str(path), "--execute", "--yes", "--ack-disclosure")
+        assert code == 2 and out["code"] == "invalid_arguments" and calls == []

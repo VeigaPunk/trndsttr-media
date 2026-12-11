@@ -9,12 +9,15 @@ mistaken for a completed upload.
 
 from __future__ import annotations
 
+import json
 import os
 import re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
+
+from ..platforms import load_platform
 
 # Exit codes shared by every upload subcommand.
 EXIT_OK = 0
@@ -23,6 +26,7 @@ EXIT_INVALID = 2
 EXIT_STOPPED = 3  # operator_required / selector_required / unavailable gates
 
 STOP_CODES = frozenset({
+    "disclosure_unacknowledged",
     "operator_required", "selector_required", "unavailable",
     "auth_failed", "insufficient_scope", "rate_limited", "quota_exceeded",
 })
@@ -155,3 +159,102 @@ def safe_host(url: str | None) -> str | None:
 def bounded_text(value: Any, limit: int = 400) -> str:
     text = str(value)
     return text if len(text) <= limit else text[:limit] + "…"
+
+
+def _nested_payload(field: str, value: Any) -> dict[str, Any]:
+    """Nest a dotted native field into an API body fragment."""
+    payload: Any = value
+    for part in reversed(field.split(".")):
+        payload = {part: payload}
+    return payload
+
+
+def _disclosure_step(platform: str, surface: str, field: str | None, value: Any) -> str:
+    """The operator's imperative step: the actual control or the manual disclosure route."""
+    if surface == "none":
+        return ("No synthetic-media field is declared; describe the AI-generated content in the description "
+                "or caption and confirm it in the upload form before publishing.")
+    rendered = json.dumps(value, ensure_ascii=False)
+    if platform == "youtube":
+        return ("In YouTube Studio, open Attributes and set 'AI use' to 'Yes' (Altered or synthetic content) "
+                f"before publishing. This tool does not send {field}={rendered}. See "
+                "https://support.google.com/youtube/answer/14328491")
+    if platform == "vimeo":
+        return (f"In Vimeo video settings open Content and tick '{field}', then choose Audio and/or Visuals; "
+                "the API cannot set it, so confirm before publishing.")
+    if platform == "tiktok":
+        return ("In the TikTok app, turn on More options > AI-generated content before publishing; the API field "
+                f"{field}={rendered} is reference only and is not sent.")
+    if platform == "x":
+        return ("No documented UI toggle; disclose AI use in the post text and verify it before publishing; "
+                f"the API field {field}={rendered} is reference only and is not sent.")
+    if platform == "pornhub":
+        return (f"In the Pornhub upload form find '{field}' and select the option for {rendered}; the exact "
+                "label is unpublished, so verify it before publishing.")
+    return f"Set '{field}' to {rendered} in the platform UI and verify it before publishing."
+
+
+def build_disclosure(
+    metadata: dict[str, Any],
+    platform: str | None,
+    acknowledged: bool,
+) -> dict[str, Any] | None:
+    """Validate a metadata file's ``synthetic_media`` section for an upload result.
+
+    None means no declaration. A declared section is checked against the platform profile;
+    its field/value are never trusted as-is. Callers gate ``--execute`` on ``acknowledged``.
+    """
+    if "kind" in metadata and metadata["kind"] != "media-metadata":
+        raise UploadError("invalid_arguments", "metadata kind must be 'media-metadata'")
+    section = metadata.get("synthetic_media")
+    if section is None:
+        return None
+    if not isinstance(section, dict):
+        raise UploadError("invalid_arguments", "metadata synthetic_media must be an object or null")
+    declared = section.get("declared")
+    if not isinstance(declared, bool):
+        raise UploadError("invalid_arguments", "metadata synthetic_media.declared must be true or false")
+    if not declared:
+        return None
+
+    platform_id = metadata.get("platform", platform)
+    if (not isinstance(platform_id, str) or platform_id not in PLATFORMS
+            or platform not in (None, platform_id)):
+        raise UploadError("invalid_arguments", "declared synthetic media needs a known, matching platform")
+
+    api_payload = None
+    if section.get("surface") == "none":
+        if section.get("field") is not None or section.get("value") is not None:
+            raise UploadError("invalid_arguments", "synthetic_media surface 'none' requires null field and value")
+        surface, field, value = "none", None, None
+    else:
+        try:
+            disclosure = load_platform(platform_id)["generation"]["disclosure"]
+        except (KeyError, ValueError, OSError):
+            raise UploadError(
+                "invalid_arguments", f"cannot load the {platform_id} disclosure profile"
+            ) from None
+        surface, field, value = disclosure["surface"], disclosure["field"], disclosure["value"]
+        if (section.get("surface") != surface or section.get("field") != field
+                or section.get("value") != value or type(section.get("value")) is not type(value)):
+            raise UploadError(
+                "invalid_arguments", f"metadata synthetic_media does not match the {platform_id} disclosure profile"
+            )
+        if surface == "api":
+            api_payload = _nested_payload(field, value)
+
+    evidence: dict[str, Any] = {
+        "declared": True,
+        "platform": platform_id,
+        "surface": surface,
+        "field": field,
+        "value": value,
+        "operator_step": _disclosure_step(platform_id, surface, field, value),
+        "acknowledged": acknowledged,
+        "evidence": "operator_required",
+    }
+    if api_payload is not None:
+        evidence["planned_api_payload"] = api_payload
+    if platform_id == "youtube" and surface != "none":
+        evidence["control_evidence"] = "documented"
+    return evidence
