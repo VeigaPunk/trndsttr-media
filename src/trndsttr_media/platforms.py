@@ -12,6 +12,9 @@ SCHEMA_VERSION = 1
 ENV_DIR = "TRNDSTTR_MEDIA_PLATFORMS"
 FRAMES = ("landscape", "portrait", "square")
 METADATA_KEYS = ("title_max_chars", "description_max_chars", "tags_max_chars")
+DISCLOSURE_SURFACES = ("api", "web", "none")
+EVIDENCE_LABELS = ("documented", "environment_observed", "empirically_tested", "unavailable")
+_ASPECT_RE = re.compile(r"^([1-9][0-9]*):([1-9][0-9]*)$")
 _ID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]*$")
 
 
@@ -49,6 +52,78 @@ def _string_list(value: Any, key: str) -> list[str]:
     return [v.lower() for v in value]
 
 
+def _positive_int(value: Any, key: str) -> None:
+    if isinstance(value, bool) or not isinstance(value, int) or value <= 0:
+        raise PlatformError(f"{key} must be a positive integer, got {value!r}")
+
+
+def _evidence(value: Any, key: str) -> None:
+    if value not in EVIDENCE_LABELS:
+        raise PlatformError(f"{key} must be one of {', '.join(EVIDENCE_LABELS)}, got {value!r}")
+
+
+def _object(value: Any, key: str) -> dict[str, Any]:
+    if not isinstance(value, dict):
+        raise PlatformError(f"{key} must be an object")
+    return value
+
+
+def _validate_generation(gen: Any) -> None:
+    """The `generation` block: synthetic-media disclosure plus cover/clip targets for generated assets."""
+    gen = _object(gen, "generation")
+    disclosure = _object(gen.get("disclosure"), "generation.disclosure")
+    surface = disclosure.get("surface")
+    if surface not in DISCLOSURE_SURFACES:
+        raise PlatformError(
+            f"generation.disclosure.surface must be one of {', '.join(DISCLOSURE_SURFACES)}, got {surface!r}"
+        )
+    field = disclosure.get("field")
+    if surface == "none":
+        if field is not None:
+            raise PlatformError("generation.disclosure.field must be null when surface is none")
+    elif not isinstance(field, str) or not field.strip():
+        raise PlatformError(f"generation.disclosure.field must be a non-empty string for surface {surface}")
+    if "value" not in disclosure:
+        raise PlatformError("generation.disclosure.value is required (null when no field exists)")
+    if surface != "none" and disclosure["value"] is None:
+        raise PlatformError(f"generation.disclosure.value must not be null for surface {surface}")
+    _evidence(disclosure.get("evidence"), "generation.disclosure.evidence")
+    for key in ("notes", "source"):
+        if not isinstance(disclosure.get(key), str) or not disclosure[key].strip():
+            raise PlatformError(f"generation.disclosure.{key} must be a non-empty string")
+    if not disclosure["source"].startswith("https://"):
+        raise PlatformError("generation.disclosure.source must be an https URL")
+
+    targets = _object(gen.get("targets"), "generation.targets")
+    if "cover" not in targets:
+        raise PlatformError("generation.targets.cover is required (null when there is no custom cover upload)")
+    cover = targets["cover"]
+    if cover is not None:
+        cover = _object(cover, "generation.targets.cover")
+        for axis in ("width", "height"):
+            _positive_int(cover.get(axis), f"generation.targets.cover.{axis}")
+        _string_list(cover.get("formats"), "generation.targets.cover.formats")
+        _positive_or_null(cover.get("max_bytes"), "generation.targets.cover.max_bytes", integer=True)
+        api_field = cover.get("api_field")
+        if api_field is not None and (not isinstance(api_field, str) or not api_field.strip()):
+            raise PlatformError("generation.targets.cover.api_field must be null or a non-empty string")
+        _evidence(cover.get("evidence"), "generation.targets.cover.evidence")
+    clip = _object(targets.get("clip"), "generation.targets.clip")
+    for axis in ("width", "height"):
+        value = clip.get(axis)
+        if isinstance(value, bool) or not isinstance(value, int) or value <= 0 or value % 2:
+            raise PlatformError(f"generation.targets.clip.{axis} must be a positive even integer")
+    aspect = clip.get("aspect")
+    match = _ASPECT_RE.match(aspect) if isinstance(aspect, str) else None
+    if not match or int(match[1]) * clip["height"] != int(match[2]) * clip["width"]:
+        raise PlatformError(
+            f"generation.targets.clip.aspect {aspect!r} must be 'W:H' matching "
+            f"{clip['width']}x{clip['height']}"
+        )
+    _positive_or_null(clip.get("max_seconds"), "generation.targets.clip.max_seconds", integer=False)
+    _evidence(clip.get("evidence"), "generation.targets.clip.evidence")
+
+
 def validate_platform(data: Any, platform_id: str) -> dict[str, Any]:
     if not isinstance(data, dict):
         raise PlatformError(f"platform {platform_id}: profile must be a JSON object")
@@ -83,6 +158,8 @@ def validate_platform(data: Any, platform_id: str) -> dict[str, Any]:
                     raise PlatformError(f"profiles.{frame}.{axis} must be a positive even integer")
         if data.get("default_frame") not in profiles:
             raise PlatformError(f"default_frame {data.get('default_frame')!r} has no entry in profiles")
+        if "generation" in data:
+            _validate_generation(data["generation"])
     except PlatformError as exc:
         raise PlatformError(f"platform {platform_id}: {exc}") from None
     return data

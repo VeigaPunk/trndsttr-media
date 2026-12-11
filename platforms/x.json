@@ -35,5 +35,37 @@
     "Subtitles: upload the file with media_category=subtitles (<=1 MB, 1 MB segments), then POST /2/media/subtitles {id, media_category TweetVideo|AmplifyVideo, subtitles{id, language_code two uppercase letters, display_name}}. Conflict: introduction says SRT only while initialize media_type enum also lists text/vtt; prefer SRT.",
     "Auth: OAuth 2.0 user token or OAuth 1.0a user context; Post create requires tweet.read tweet.write users.read; media endpoints list a 'media' OAuth2 scope in their OpenAPI security. Official CLI is xurl (not installed on this host as of 2026-12-09; install via fnm npm `npm install -g @xdevplatform/xurl` or `go install`, never the curl|bash script).",
     "Portrait default is an editorial working choice for mobile feeds, not an X requirement; X documents 16:9 landscape or portrait and 1:1 square."
-  ]
+  ],
+  "generation": {
+    "disclosure": {
+      "field": "made_with_ai",
+      "value": true,
+      "surface": "api",
+      "evidence": "documented",
+      "notes": "POST /2/tweets request body: made_with_ai (boolean) 'Disclose that the tweet contains AI-generated media.' Per Post, not per media: POST /2/media/metadata has no AI field. No help.x.com article documents a web/app toggle; the synthetic-media policy now lives in the Authenticity policy and names no label control.",
+      "source": "https://docs.x.com/x-api/posts/create-post"
+    },
+    "targets": {
+      "cover": {
+        "width": 1080,
+        "height": 1920,
+        "formats": [
+          "jpg",
+          "png"
+        ],
+        "max_bytes": 5000000,
+        "api_field": "POST /2/media/metadata metadata.preview_image.media_key",
+        "evidence": "documented",
+        "source": "https://docs.x.com/x-api/media/introduction",
+        "notes": "Formats/bytes: tweet_image 5 MB, decimal assumed as the conservative bound (JPG, PNG, GIF, WEBP; jpg/png kept). preview_image exists only as a schema stub (required media_key, no documented payload) in https://docs.x.com/x-api/media/create-media-metadata; usability untested. Dimensions are not documented for posters: [INFERENCE] matched to the clip target because Media Studio asks for the same aspect ratio as the video."
+      },
+      "clip": {
+        "width": 1080,
+        "height": 1920,
+        "aspect": "9:16",
+        "max_seconds": null,
+        "evidence": "documented"
+      }
+    }
+  }
 }

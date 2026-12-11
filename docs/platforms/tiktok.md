@@ -108,6 +108,19 @@ curl -sS -X POST https://open.tiktokapis.com/v2/post/publish/status/fetch/ \
 - **Web scheduling window disagrees.** Creator Academy: up to 30 days ahead. TikTok for Business Video Scheduler: 15 minutes to 10 days, desktop scheduling for Business accounts. A scheduled post cannot be edited (video, caption or time); delete and re-upload instead.
 - **Web privacy carries over.** A new web post inherits the previous post's "Who can watch" setting (Help Center "Making a post", web browser section). Set it explicitly on every post; never assume a default.
 
+## Generated assets
+
+Assets from `media generate` carry `<asset>.generation.json`; pass them to `media metadata --generated MANIFEST` so the output gains a `synthetic_media` section (profile key `generation`).
+
+| Item | Value | Surface | Evidence |
+|---|---|---|---|
+| Synthetic-media disclosure | `post_info.is_aigc` = `true` | api | documented |
+| Cover image | 1080x1920 jpg, size unknown | web/app only | documented |
+| Generated clip | 1080x1920 (9:16, `default_frame`), ≤ 600 s; then probe/plan/render/verify | — | documented |
+
+- Disclosure: Direct Post init body, bool, not required: 'Set to true if the video is AI generated content. If set, the video will be labelled with Creator labeled as AI-generated tag'. Upload-to-inbox init has no post_info, so on that path (and in the app) the creator must turn on More options > AI-generated content (https://www.tiktok.com/support/faq_detail?id=7636670084747893268, app-only; no web Studio toggle documented). Source: https://developers.tiktok.com/doc/content-posting-api-reference-direct-post
+- Cover: Creator Academy: 'Use a 9x16 aspect ratio and a 1080x1920 pixel resolution'. Custom cover upload is web/app only (TikTok Studio 'Upload your own cover', https://www.tiktok.com/creator-academy/article/tool-web-creation-intro); the Content Posting API only takes video_cover_timestamp_ms, hence api_field null. Cover file formats and size are undocumented: jpg is [INFERENCE] from the photo-post image rule (WebP/JPEG); max_bytes unknown (null). Source: https://www.tiktok.com/creator-academy/article/video-covers-thumbnails
+
 ## Sources
 
 - https://developers.tiktok.com/doc/content-sharing-guidelines: Direct Post developer guidelines, intended use, required UX, technical considerations, watermark (updated 2026-11-30)

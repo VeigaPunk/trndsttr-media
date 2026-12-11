@@ -37,5 +37,37 @@
     "Scheduled publication: no publish-at field found in the Edit a video body; treat as unavailable via API.",
     "Quota table in the upload guide (Free 500 MB/week, 5 GB total, 10/day; paid tiers) may be stale versus current help storage plans [research-lane claim, not re-opened]; never encode as a media rule.",
     "Profiles are rendering options; Vimeo displays any aspect ratio correctly. Landscape default is editorial."
-  ]
+  ],
+  "generation": {
+    "disclosure": {
+      "field": "Includes AI-generated content that appears real",
+      "value": true,
+      "surface": "web",
+      "evidence": "documented",
+      "notes": "Web video settings > Content: tick 'Includes AI-generated content that appears real', then Audio and/or Visuals. The API exposes the result only read-only as metadata.ai_content.{audio,visual,audio_auto,visual_auto} (https://developer.vimeo.com/api/reference/response/video); the Edit a video (PATCH /videos/{id}) body has no AI field, so there is no documented API write. Content made with Vimeo's own AI tools is auto-labelled.",
+      "source": "https://help.vimeo.com/hc/en-us/articles/40699250643345-How-to-label-my-videos-to-indicate-they-contain-AI-generated-or-AI-enhanced-content"
+    },
+    "targets": {
+      "cover": {
+        "width": 1920,
+        "height": 1080,
+        "formats": [
+          "jpg",
+          "png"
+        ],
+        "max_bytes": null,
+        "api_field": "POST /videos/{video_id}/pictures -> PUT {link} -> PATCH active=true",
+        "evidence": "documented",
+        "source": "https://help.vimeo.com/hc/en-us/articles/12426471350289-How-do-I-change-the-thumbnail-image-for-my-video",
+        "notes": "Help: 'we recommend uploading an image with the exact dimensions of your video', so the cover matches the 1920x1080 landscape clip. API upload (https://developer.vimeo.com/api/upload/thumbnails) takes Content-Type image/jpeg or image/png. No maximum thumbnail size is documented (null)."
+      },
+      "clip": {
+        "width": 1920,
+        "height": 1080,
+        "aspect": "16:9",
+        "max_seconds": 86400,
+        "evidence": "documented"
+      }
+    }
+  }
 }

@@ -83,6 +83,19 @@ Source: https://developer.vimeo.com/api/reference/response/video (`upload.status
 - **Storage quotas:** the upload-guide table (Free 500 MB/week, 5 GB total, 10/day) may be outdated next to current help plans. This is a research-lane claim that I did not reopen. Quotas are not media rules.
 - Rate limits were not encoded.
 
+## Generated assets
+
+Assets from `media generate` carry `<asset>.generation.json`; pass them to `media metadata --generated MANIFEST` so the output gains a `synthetic_media` section (profile key `generation`).
+
+| Item | Value | Surface | Evidence |
+|---|---|---|---|
+| Synthetic-media disclosure | `Includes AI-generated content that appears real` = `true` | web | documented |
+| Cover image | 1920x1080 jpg/png, size unknown | `POST /videos/{video_id}/pictures -> PUT {link} -> PATCH active=true` | documented |
+| Generated clip | 1920x1080 (16:9, `default_frame`), ≤ 86400 s; then probe/plan/render/verify | — | documented |
+
+- Disclosure: Web video settings > Content: tick 'Includes AI-generated content that appears real', then Audio and/or Visuals. The API exposes the result only read-only as metadata.ai_content.{audio,visual,audio_auto,visual_auto} (https://developer.vimeo.com/api/reference/response/video); the Edit a video (PATCH /videos/{id}) body has no AI field, so there is no documented API write. Content made with Vimeo's own AI tools is auto-labelled. Source: https://help.vimeo.com/hc/en-us/articles/40699250643345-How-to-label-my-videos-to-indicate-they-contain-AI-generated-or-AI-enhanced-content
+- Cover: Help: 'we recommend uploading an image with the exact dimensions of your video', so the cover matches the 1920x1080 landscape clip. API upload (https://developer.vimeo.com/api/upload/thumbnails) takes Content-Type image/jpeg or image/png. No maximum thumbnail size is documented (null). Source: https://help.vimeo.com/hc/en-us/articles/12426471350289-How-do-I-change-the-thumbnail-image-for-my-video
+
 ## Sources
 
 - https://developer.vimeo.com/api/upload/videos: before you begin, resumable/pull approaches, metadata, replacing source, errors

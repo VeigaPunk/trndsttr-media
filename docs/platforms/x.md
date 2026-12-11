@@ -86,6 +86,19 @@ Sources: https://docs.x.com/x-api/media/get-media-upload-status (processing_info
 - **Premium text length:** the API states 280 "unless Premium" and gives no number.
 - Pricing and rate limits were not encoded.
 
+## Generated assets
+
+Assets from `media generate` carry `<asset>.generation.json`; pass them to `media metadata --generated MANIFEST` so the output gains a `synthetic_media` section (profile key `generation`).
+
+| Item | Value | Surface | Evidence |
+|---|---|---|---|
+| Synthetic-media disclosure | `made_with_ai` = `true` | api | documented |
+| Cover image | 1080x1920 jpg/png, ≤ 5000000 bytes | `POST /2/media/metadata metadata.preview_image.media_key` | documented |
+| Generated clip | 1080x1920 (9:16, `default_frame`), no single documented cap; then probe/plan/render/verify | — | documented |
+
+- Disclosure: POST /2/tweets request body: made_with_ai (boolean) 'Disclose that the tweet contains AI-generated media.' Per Post, not per media: POST /2/media/metadata has no AI field. No help.x.com article documents a web/app toggle; the synthetic-media policy now lives in the Authenticity policy and names no label control. Source: https://docs.x.com/x-api/posts/create-post
+- Cover: Formats/bytes: tweet_image 5 MB, decimal assumed as the conservative bound (JPG, PNG, GIF, WEBP; jpg/png kept). preview_image exists only as a schema stub (required media_key, no documented payload) in https://docs.x.com/x-api/media/create-media-metadata; usability untested. Dimensions are not documented for posters: [INFERENCE] matched to the clip target because Media Studio asks for the same aspect ratio as the video. Source: https://docs.x.com/x-api/media/introduction
+
 ## Sources
 
 - https://docs.x.com/x-api/media/quickstart/media-upload-chunked: steps 1–5, previous-protocol note

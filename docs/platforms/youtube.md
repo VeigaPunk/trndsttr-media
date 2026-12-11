@@ -101,6 +101,19 @@ Source: https://developers.google.com/youtube/v3/docs/videos/list (Authorization
 - Custom-thumbnail feature eligibility was not re-verified.
 - The caption MIME list (`text/xml`, `*/*`) is broader than the format help list. Formats beyond SRT/VTT are untested.
 
+## Generated assets
+
+Assets from `media generate` carry `<asset>.generation.json`; pass them to `media metadata --generated MANIFEST` so the output gains a `synthetic_media` section (profile key `generation`).
+
+| Item | Value | Surface | Evidence |
+|---|---|---|---|
+| Synthetic-media disclosure | `status.containsSyntheticMedia` = `true` | api | documented |
+| Cover image | 3840x2160 jpg/png, ≤ 52428800 bytes | `thumbnails.set` | documented |
+| Generated clip | 1920x1080 (16:9, `default_frame`), ≤ 43200 s; then probe/plan/render/verify | — | documented |
+
+- Disclosure: Boolean in the writable status part of videos.insert/videos.update; discloses realistic Altered or Synthetic (A/S) content. Echoed in write responses but not returned by videos.list, so it cannot be read back. Studio counterpart: 'AI use' under Attributes (https://support.google.com/youtube/answer/14328491); that page exempts AI-made thumbnails/titles as production assistance, so the flag matters when the clip or audio is realistic synthetic content. This pipeline sets it whenever any generated asset is used (conservative). Source: https://developers.google.com/youtube/v3/docs/videos
+- Cover: Help (2026-12-11): 'resolution of 3840 x 2160 pixels for videos and 2160 x 3840 for Shorts', minimum width 640, JPG or PNG, 16:9. thumbnails.set: image/jpeg|image/png, max 50 MiB (2 MiB for Movies category). Source: https://support.google.com/youtube/answer/72431?hl=en
+
 ## Sources
 
 - https://developers.google.com/youtube/v3/revision_history: Nov 16, Nov 3, Nov 2, Oct 15, Sep 14, Jun 1, 2026
