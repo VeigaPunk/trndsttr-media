@@ -96,7 +96,7 @@ Collected tests per file (280 total): `test_media.py` 75, `test_upload.py` 66, `
 
 ### Live AMR evidence (2026-12-11)
 
-Record: [`evidence/generation-2026-12-11.json`](../evidence/generation-2026-12-11.json); raw recon in [`research/opendesign/evidence/`](../research/opendesign/evidence/). The key came from the `AMR_API_KEY` environment variable and is not in any record.
+Records: [`evidence/generation-2026-12-11.json`](../evidence/generation-2026-12-11.json) (22:22–22:49 probes) and [`evidence/generation-unlimited-2026-12-11.json`](../evidence/generation-unlimited-2026-12-11.json) (23:31–23:35 Go-Pro unlimited runs); raw recon in [`research/opendesign/evidence/`](../research/opendesign/evidence/); appendix [live-unlimited-2026-12-11.md](../research/opendesign/live-unlimited-2026-12-11.md). The key came from the `AMR_API_KEY` environment variable and is not in any record.
 
 | UTC | Request | Result | Label |
 | --- | --- | --- | --- |
@@ -109,8 +109,15 @@ Record: [`evidence/generation-2026-12-11.json`](../evidence/generation-2026-12-1
 | 22:38:12 | `media generate image --model nano-banana-2-lite --platform youtube` | task `mit_nu35ujgjkwbrs6qm9ll9lg4z`; 3840x2160 JPEG after FFmpeg scale+crop, 159,171 bytes | `empirically_tested` |
 | 22:49:08 | `media compose cover --template title-band --platform youtube` over that image | 3840x2160 JPEG, 259,987 bytes, `synthetic: true` inherited | `empirically_tested` |
 | 22:49:10 | `media compose cover --template lower-third --platform tiktok` | 1080x1920 JPEG, 84,083 bytes | `empirically_tested` |
+| 23:31:25 | `media generate image`, `nano-banana-3`, no platform | task `mit_pxidj1n9vvveihomhif1vazc`; 1024x1024 PNG, 1,752,387 bytes | `empirically_tested` |
+| 23:31:25 | `media generate image`, `seedream-5.5`, no platform | task `mit_k8hciwdcwh7rswtl1b2t9d4k`; 1024x1024 PNG, 1,629,116 bytes | `empirically_tested` |
+| 23:31:25 | `media generate image`, `seedream-5.0-flash`, no platform and no size | task `mit_lk8a2xyicnrx7i2hjdg06382`; 2048x2048 JPEG, 734,515 bytes (native default 2K) | `empirically_tested` |
+| 23:31:25 | `media generate video`, `magi-2`, YouTube target, 5 s 1080p | task `880211909294085`; 1920x1080, 25 fps, 5.2 s, H.264+AAC, 3,907,932 bytes | `empirically_tested` |
+| 23:31:25 | `media generate video`, `happywan`, YouTube target, 5 s 480p | task `d672e1c7-7a6b-40f3-87d0-b01cf5ee76e3`; 854x480, 24 fps, 5.04 s, H.264+AAC, 2,283,739 bytes | `empirically_tested` |
+| 23:34:33 | YouTube path over those assets: `compose cover`, `plan`, `render`, `verify`, `metadata` | `yt-cover-composed.jpg` 3840x2160, 299,896 bytes, `synthetic: true` inherited; `plan` passthrough; `yt-magi-2.mp4` 3,907,576 bytes, 11/11 manifest checks ok, `verify` passed; `yt-metadata.json` `status.containsSyntheticMedia=true`, 2 assets, 3/3 checks ok | `empirically_tested` |
+| 23:35:08 | `media generate image`, `seedream-5.0-flash`, `--platform tiktok` (1K 9:16) | task `mit_yrsjy0jx2btx0qwip7jwbej7`; 1080x1920 JPEG after FFmpeg scale+crop, 107,582 bytes | `empirically_tested` |
 
-Two image generations completed, zero videos. No generated asset was uploaded.
+Six image generations and two video generations completed. Native `seedream-5.0` was not run at 1K; native audio and 3D models (`elevenlabs-v3`, `elevenlabs-music-v2`, `elevenlabs-sound-v3`, `tripo-3.0`) have no unlimited badge and were not run. No generated asset was uploaded.
 
 ### Sample deliverables (default editorial choices)
 
@@ -183,7 +190,7 @@ Versions were read from the tools; presence only, unless stated. Details are in 
 ## Not verified
 
 - Any upload, publication, processing status or playback on Vimeo, Pornhub, TikTok or X.
-- Any completed AMR video generation, and any upload of a generated asset.
+- Any upload of a generated asset, and any AMR video generation outside the Go-Pro unlimited caps.
 - Any platform's acceptance of a rendered file.
 - Rendering of the reference sample by the `media` CLI (pending the integrated run).
 - Caption burn-in. The SRT fixture is checked only for validity; the CLI v1 contract has no caption option.
