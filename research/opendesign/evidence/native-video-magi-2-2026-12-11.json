@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "evidence": "empirically_tested",
+  "availability": "operator_required",
+  "kind": "video",
+  "started_at": "2026-12-11T22:25:09.532642+00:00",
+  "finished_at": "2026-12-11T22:25:10.899024+00:00",
+  "command": "AMR_API_KEY=<loaded-from-contract> TMPDIR=/fast/scratch/ytchan-gen/tmp python3 /fast/scratch/ytchan-gen/live/probe_native.py video --video-model magi-2 --timeout 900",
+  "endpoint": "https://amr-link.open-design.ai/api/v1/media/videos/tasks",
+  "authorization": "redacted",
+  "idempotency_key": "unique-value-redacted",
+  "request": {
+    "model": "magi-2",
+    "prompt": "A static camera shot of simple blue and orange geometric shapes moving slowly on a cream background, no text.",
+    "duration": 4,
+    "ratio": "16:9",
+    "resolution": "1080p"
+  },
+  "submit_http_status": 429,
+  "submit_error": "tier_limit_exceeded",
+  "task_id": null,
+  "outcome": "rejected_before_task_creation",
+  "notes": "The shortest and only published resolution was requested. No video task or output was created. The official document separately specifies HTTP 429 video_concurrency_limit_exceeded for MAGI-2 concurrency; that distinct code was not observed here."
+}

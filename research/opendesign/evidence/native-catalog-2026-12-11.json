@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "evidence": "environment_observed",
+  "observed_at": "2026-12-11T22:23:49.491284+00:00",
+  "requests": [
+    {
+      "method": "GET",
+      "url": "https://amr-link.open-design.ai/v1/models",
+      "http_status": 200,
+      "observed_at": "2026-12-11T22:22:43.978933+00:00",
+      "model_count": 67,
+      "generation_model_count": 17,
+      "authorization": "redacted"
+    },
+    {
+      "method": "GET",
+      "url": "https://amr-link.open-design.ai/api/v1/media/models?expand=schema",
+      "http_status": 200,
+      "observed_at": "2026-12-11T22:23:49.491284+00:00",
+      "model_count": 22,
+      "image_model_count": 10,
+      "video_model_count": 5,
+      "native_generation_ids": [
+        "doubao-seedance-2-5-260628",
+        "doubao-seedance-2-5-flash-261115",
+        "gpt-image-2",
+        "gpt-image-2.6-flare",
+        "gpt-image-2.6-sunburst",
+        "happywan",
+        "magi-2",
+        "nano-banana-2",
+        "nano-banana-2-lite",
+        "nano-banana-3",
+        "seedream-5.0",
+        "seedream-5.0-flash",
+        "seedream-5.0-pro",
+        "seedream-5.5",
+        "wan-2.7"
+      ],
+      "authorization": "redacted",
+      "notes": "Each image/video entry exposed endpoints, input_schema, capabilities and limits. The normalized subset is in catalog/generation.json."
+    },
+    {
+      "method": "GET",
+      "url": "https://amr-link.open-design.ai/v1/media/models",
+      "http_status": 404,
+      "authorization": "redacted",
+      "notes": "Refutes placing the native media catalog below the OpenAI-compatible /v1 base."
+    }
+  ],
+  "official_documentation": "https://open-design.ai/help/cloud-api/",
+  "documentation_accessed": "2026-12-11"
+}

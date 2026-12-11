@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "evidence": "empirically_tested",
+  "availability": "operator_required",
+  "kind": "video",
+  "started_at": "2026-12-11T22:24:53.539818+00:00",
+  "finished_at": "2026-12-11T22:24:55.354015+00:00",
+  "command": "AMR_API_KEY=<loaded-from-contract> TMPDIR=/fast/scratch/ytchan-gen/tmp python3 /fast/scratch/ytchan-gen/live/probe_native.py video --timeout 900",
+  "endpoint": "https://amr-link.open-design.ai/api/v1/media/videos/tasks",
+  "authorization": "redacted",
+  "idempotency_key": "unique-value-redacted",
+  "request": {
+    "model": "doubao-seedance-2-5-flash-261115",
+    "prompt": "A static camera shot of simple blue and orange geometric shapes moving slowly on a cream background, no text.",
+    "duration": 4,
+    "resolution": "480p",
+    "ratio": "16:9",
+    "generate_audio": false
+  },
+  "submit_http_status": 429,
+  "submit_error": "tier_limit_exceeded",
+  "task_id": null,
+  "outcome": "rejected_before_task_creation",
+  "notes": "No video task or output was created. This is an entitlement result for the current workspace, not evidence that the model or route is globally unavailable. Retry-After was not captured."
+}

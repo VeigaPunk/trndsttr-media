@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "evidence": "empirically_tested",
+  "kind": "image",
+  "started_at": "2026-12-11T22:24:36.613033+00:00",
+  "finished_at": "2026-12-11T22:24:49.734956+00:00",
+  "command": "AMR_API_KEY=<loaded-from-contract> TMPDIR=/fast/scratch/ytchan-gen/tmp python3 /fast/scratch/ytchan-gen/live/probe_native.py image --timeout 600",
+  "endpoint": "https://amr-link.open-design.ai/api/v1/media/images/generations",
+  "authorization": "redacted",
+  "idempotency_key": "unique-value-redacted",
+  "request": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "Minimal flat geometric thumbnail test: one blue circle and one orange square on a cream background, no text.",
+    "output": {"aspect_ratio": "1:1", "resolution": "1K"},
+    "quality": "low",
+    "complexity": "low",
+    "output_format": "png",
+    "n": 1
+  },
+  "submit": {
+    "http_status": 202,
+    "task_id": "mit_j7bivgakxkmiouig6lp3ifua",
+    "status": "queued"
+  },
+  "polling": {
+    "endpoint": "https://amr-link.open-design.ai/api/v1/media/images/tasks/{task_id}",
+    "request_count": 5,
+    "observed_status_sequence": ["running", "running", "running", "running", "succeeded"],
+    "terminal_observed_at": "2026-12-11T22:24:48.143672+00:00",
+    "terminal_task": {
+      "task_id": "mit_j7bivgakxkmiouig6lp3ifua",
+      "status": "succeeded",
+      "assets": [{
+        "asset_id": "ma_ayfiksu2dgyqt6feqtgcbqrf",
+        "kind": "image",
+        "mime_type": "image/png",
+        "size_bytes": 782132,
+        "url_origin": "https://refly-prod-vela-media.s3.us-east-1.amazonaws.com",
+        "signed_url": "redacted"
+      }]
+    }
+  },
+  "download": {
+    "http_status": 200,
+    "content_type": "image/png",
+    "bytes": 782132,
+    "width": 1024,
+    "height": 1024,
+    "sha256": "15fcf54449b2c679fb2d6e8631108ad0012d0bc731d9888c0fa2a7008f343456",
+    "output_basename": "probe-gpt-image-flare.png",
+    "output_location": "/fast/scratch/ytchan-gen/live/probe-gpt-image-flare.png (not committed)"
+  },
+  "outcome": "asset_downloaded_and_decoded_header_asserted",
+  "notes": "Authorization was not forwarded to the cross-origin signed asset URL. No full response body or signed URL is committed."
+}
