@@ -2,7 +2,7 @@
 
 This page lists what has been checked on the reference host, how to repeat each check, and what has not been checked. Labels follow [POSTURE.md](POSTURE.md). Structured records: [`evidence/host.json`](../evidence/host.json) (host tools and the reference sample) and [`evidence/fixtures.json`](../evidence/fixtures.json) (synthetic fixture manifest).
 
-**No upload to any platform has been attempted or verified.** Nothing below establishes that a platform accepts a file.
+**The only live uploads are the two YouTube uploads under [Live uploads](#live-uploads).** Nothing else below establishes that a platform accepts a file.
 
 ## Scratch location
 
@@ -79,6 +79,39 @@ Run tests with the project installed (`uv run --with pytest pytest`, no `--no-pr
 | Real-sample tests `MEDIA_SAMPLE=… -k sample` | 2 passed | `empirically_tested` |
 | Fixture generation, two runs, sha256 identical | passed | `empirically_tested` |
 
+### Status on the reference host (generation stage merged, 2026-12-11)
+
+| Check | Result | Label |
+| --- | --- | --- |
+| Whole suite `PYTHONPATH=src uv run --with pytest --no-project pytest -q` | 278 passed, 2 skipped (real-sample tests need `MEDIA_SAMPLE`), 255 subtests passed, 9.7 s | `empirically_tested` |
+| Catalog `python3 -m unittest tests/test_catalog.py` | 16 tests OK (41 catalog entries) | `empirically_tested` |
+
+## Generation stage
+
+Collected tests per file (280 total): `test_media.py` 75, `test_upload.py` 66, `test_cli.py` 42, `test_generate.py` 30, `test_integration.py` 19, `test_platforms.py` 18, `test_catalog.py` 16, `test_compose.py` 14.
+
+- `tests/test_generate.py` sends every HTTP request to a loopback `ThreadingHTTPServer` that plays both the AMR router and the signed asset host (`AMR_BASE_URL` points at it). It covers model filtering, HTTP failure → code mapping, missing key, poll timeout, failed tasks, cover normalization, the key never reaching storage URLs, references and seed in the sidecar, video poll/download/redirect, unsupported durations refused before any request, no overwrite, and no partial output. No test calls the real AMR.
+- `tests/test_compose.py` runs the title wrapper and the template escaping without a browser; the render tests are marked `skipif` when no Chromium is on `PATH` (Chromium 155 was present here, so they ran).
+- The disclosure gate is covered in `tests/test_upload.py`, `tests/test_media.py` and `tests/test_cli.py` with offline fakes.
+
+### Live AMR evidence (2026-12-11)
+
+Record: [`evidence/generation-2026-12-11.json`](../evidence/generation-2026-12-11.json); raw recon in [`research/opendesign/evidence/`](../research/opendesign/evidence/). The key came from the `AMR_API_KEY` environment variable and is not in any record.
+
+| UTC | Request | Result | Label |
+| --- | --- | --- | --- |
+| 22:22:43 | `GET /v1/models` | 200; 67 models, 17 with image/video output | `environment_observed` |
+| 22:23:49 | `GET /api/v1/media/models?expand=schema` | 200; 22 entries, 10 image and 5 video generation | `environment_observed` |
+| 22:24:36 | `gpt-image-2.6-flare` image, 1:1 1K (native probe) | 202, task `mit_j7bivgakxkmiouig6lp3ifua` succeeded; 1024x1024 PNG, 782,132 bytes | `empirically_tested` |
+| 22:24:53 | `doubao-seedance-2-5-flash-261115` video, 4 s 480p | 429 `tier_limit_exceeded`; no task, no video | `empirically_tested` + `operator_required` |
+| 22:25:09 | `magi-2` video, 4 s 1080p | 429 `tier_limit_exceeded`; no task, no video | `empirically_tested` + `operator_required` |
+| 22:27:10 | Reference upload of the PNG above | create 201, signed PUT 200, commit 200 `ready` | `empirically_tested` |
+| 22:38:12 | `media generate image --model nano-banana-2-lite --platform youtube` | task `mit_nu35ujgjkwbrs6qm9ll9lg4z`; 3840x2160 JPEG after FFmpeg scale+crop, 159,171 bytes | `empirically_tested` |
+| 22:49:08 | `media compose cover --template title-band --platform youtube` over that image | 3840x2160 JPEG, 259,987 bytes, `synthetic: true` inherited | `empirically_tested` |
+| 22:49:10 | `media compose cover --template lower-third --platform tiktok` | 1080x1920 JPEG, 84,083 bytes | `empirically_tested` |
+
+Two image generations completed, zero videos. No generated asset was uploaded.
+
 ### Sample deliverables (default editorial choices)
 
 `media plan` against each profile, then `media render` and `media verify` where a deliverable file is produced. Record: [`evidence/sample-deliverables.json`](../evidence/sample-deliverables.json).
@@ -149,7 +182,8 @@ Versions were read from the tools; presence only, unless stated. Details are in 
 
 ## Not verified
 
-- Any upload, publication, processing status or playback on YouTube, Vimeo, Pornhub, TikTok or X.
+- Any upload, publication, processing status or playback on Vimeo, Pornhub, TikTok or X.
+- Any completed AMR video generation, and any upload of a generated asset.
 - Any platform's acceptance of a rendered file.
 - Rendering of the reference sample by the `media` CLI (pending the integrated run).
 - Caption burn-in. The SRT fixture is checked only for validity; the CLI v1 contract has no caption option.

@@ -1,11 +1,15 @@
 # Topology
 
-How a source file becomes a per-platform deliverable, which tool shapes each component, and which transport carries it. Facts come from [`platforms/*.json`](../platforms/), [`catalog/tools.json`](../catalog/tools.json) and the platform pages; this page connects them. Accessed 2026-12-09.
+How a source file becomes a per-platform deliverable, which tool shapes each component, and which transport carries it. Facts come from [`platforms/*.json`](../platforms/), [`catalog/tools.json`](../catalog/tools.json) and the platform pages; this page connects them. Accessed 2026-12-09; generation stage 2026-12-11 ([GENERATION.md](GENERATION.md)).
 
 ## Pipeline
 
 ```mermaid
 flowchart LR
+    GEN[media generate image/video<br/>AMR native API] -->|clip| SRC
+    GEN -->|background| COMPOSE[media compose cover<br/>Chromium + FFmpeg]
+    COMPOSE --> META
+    GEN -.->|generation.json| META
     SRC[source media] --> PROBE[media probe<br/>ffprobe]
     PROBE --> PLAN[media plan<br/>profile + editorial choices]
     PLAN -->|passthrough / remux| RENDER[media render<br/>FFmpeg]
@@ -13,7 +17,9 @@ flowchart LR
     RENDER --> VERIFY[media verify<br/>ffprobe vs profile]
     VERIFY --> META[media metadata<br/>titles, tags, chapters]
     COMP[component tools<br/>poster, captions, loudness] --> META
-    META --> API{official API usable?}
+    META --> GATE{synthetic media declared?}
+    GATE -->|no, or --ack-disclosure| API{official API usable?}
+    GATE -->|yes, no ack, --execute| STOP[disclosure_unacknowledged]
     API -->|yes| UPAPI[media upload api]
     API -->|no| WB[media upload webbridge]
     WB -->|blocked| AB[media upload agent-browser]
@@ -24,7 +30,7 @@ flowchart LR
     AND --> EV
 ```
 
-Every arrow after `verify` stops at the first human gate: login, 2FA, CAPTCHA, rights or audience declaration, publish confirmation. Fallbacks are a decision order, not automatic retries.
+Every arrow after `verify` stops at the first human gate: login, 2FA, CAPTCHA, rights or audience declaration, synthetic-media disclosure, publish confirmation. Fallbacks are a decision order, not automatic retries. A generated clip is a source like any other: it goes through `probe → plan → render → verify`.
 
 ## Deliverable components by platform
 
@@ -38,6 +44,9 @@ Every arrow after `verify` stops at the first human gate: login, 2FA, CAPTCHA, r
 | Captions | `captions.insert` (needs `youtube.force-ssl`) | WebVTT text track | no API field | SRT via `/2/media/subtitles` | no creator upload |
 | Chapters | description timestamps starting `00:00` | chapters resource, ≤80 (not live-tested) | none | none | action tags (automatic) |
 | Audience / rights | `selfDeclaredMadeForKids`, `containsSyntheticMedia`, paid placement (no default) | content rating, license | commercial disclosure, AIGC flag, music confirmation | — | verified creator, performer ID + release |
+| Synthetic-media disclosure | `status.containsSyntheticMedia=true` (API); Studio "AI use" | web only: "Includes AI-generated content that appears real" | `post_info.is_aigc=true` (Direct Post); app toggle for inbox | `made_with_ai=true` per post | upload-form self-declaration (web) |
+| Generated cover target | 3840x2160 jpg/png ≤50 MiB | 1920x1080 jpg/png | 1080x1920 jpg (web/app only) | 1080x1920 jpg/png ≤5 MB (`preview_image` untested) | 640x360, must be a frame of the video or set |
+| Generated clip target | 1920x1080 16:9 | 1920x1080 16:9 | 1080x1920 9:16, ≤600 s | 1080x1920 9:16 | 1920x1080 16:9 |
 | Privacy at upload | `privacyStatus` (omitted ⇒ public) | `privacy.view` | `privacy_level` from `creator_info` (unaudited: `SELF_ONLY`) | post audience settings | Public / Unlisted / Private |
 | Official upload API | yes (resumable) | yes (tus) | yes, audit-gated; inbox draft is the honest route | yes (chunked v2) | **none** |
 
@@ -62,8 +71,12 @@ FFmpeg/ffprobe n9.0.2 is the baseline; companions are listed only where the cata
 | Timeline / project interchange | filter graphs | MLT `melt` (serialisable projects); OpenTimelineIO (EDL/FCP/AAF with plugins) | optional |
 | MP4 box surgery / audit | — | Bento4, MP4Box | optional |
 | Adaptive streaming, DRM | single-key CENC only | Shaka Packager, gpac | optional (no upload target needs it) |
+| Generated cover background | — (no generator) | AMR native image task, `media generate image`; FFmpeg scale+crop to the cover target | adopt (`empirically_tested`) |
+| Generated clip | — (no generator) | AMR native video task, `media generate video`; then `media render` | adopt protocol; completion `operator_required` (HTTP 429 `tier_limit_exceeded`) |
+| Cover typography | `drawtext`: no wrapping, no CJK fallback, no fit-to-box | headless Chromium, `media compose cover` (HTML template, DPR 1, offline) | adopt (`empirically_tested`) |
+| Synthetic-media disclosure | — | `media metadata --generated` declares it; `media upload … --metadata-file --ack-disclosure` gates `--execute` | adopt; the platform control stays an operator step |
 
-Rejected for this contract, with reasons in [TOOLING.md](TOOLING.md): MoviePy, LosslessCut, WhisperKit, bs1770gain, SoX, aeneas (deferred), and MoneyPrinterTurbo as a runtime.
+Rejected for this contract, with reasons in [TOOLING.md](TOOLING.md): MoviePy, LosslessCut, WhisperKit, bs1770gain, SoX, aeneas (deferred), MoneyPrinterTurbo and opengame packages as a runtime, and OpenDesign `/export/image` ([GENERATION.md](GENERATION.md#substrate-verdicts)).
 
 ## Transport by platform
 

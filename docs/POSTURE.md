@@ -24,6 +24,7 @@ For live integrations, evidence also needs UTC time, command, sanitized request 
 
 ```mermaid
 flowchart LR
+    Gen[AMR native generation + local Chromium compose] -->|provenance sidecar| Media
     Media[Source + editorial decisions] --> Probe[ffprobe / local inspection]
     Probe --> Plan[Local versioned manifest]
     Plan --> FFmpeg[FFmpeg and niche CLIs]

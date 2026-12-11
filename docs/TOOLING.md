@@ -1,6 +1,6 @@
 # Tooling
 
-FFmpeg n9.0.2 and ffprobe are the baseline. A companion tool is listed only for a capability this FFmpeg build lacks, and it does not replace FFmpeg's general-purpose features. The machine-readable record is [`catalog/tools.json`](../catalog/tools.json). Evidence labels are defined in [`POSTURE.md`](POSTURE.md). All sources were accessed on 2026-12-09.
+FFmpeg n9.0.2 and ffprobe are the baseline. A companion tool is listed only for a capability this FFmpeg build lacks, and it does not replace FFmpeg's general-purpose features. The machine-readable record is [`catalog/tools.json`](../catalog/tools.json). Evidence labels are defined in [`POSTURE.md`](POSTURE.md). Sources were accessed on 2026-12-09; generation-stage entries on 2026-12-11.
 
 The `adopt` and `optional` verdicts describe fit with this repository. `optional` means "use when the niche applies"; it is not a dependency. `defer` means a real niche whose deciding input could not be obtained here, such as a missing binary or a licence question that only the operator can answer. `reject` means FFmpeg or another adopted tool already covers the need, or the tool does not fit structurally (GUI-only, wrong platform, wrapper only).
 
@@ -12,6 +12,8 @@ The `adopt` and `optional` verdicts describe fit with this repository. `optional
 | lavfi sources | adopt | Deterministic fixtures with no binary media in git | empirically tested |
 | libx264 (x264 0.165) | adopt | Default H.264 encoder, used through FFmpeg | empirically tested |
 | libvmaf filter | adopt | Full-reference comparison of a specific pair. It is a measurement, not a quality badge | empirically tested |
+| AMR native media API | adopt | Image/video generation (native async tasks, per-model schema); FFmpeg has no generator | empirically tested (image); video `operator_required` |
+| Chromium 155 headless | adopt | Cover typography: wrapping, CJK fallback, fit-to-box; drawtext has none of the three | empirically tested |
 | zscale | optional | zimg colorspace/transfer/HDR conversion | empirically tested |
 | libplacebo | optional | Vulkan scaling, debanding, tone mapping | empirically tested |
 | NVENC (h264/hevc/av1) | optional | Hardware throughput; quality parity with libx264 not measured | empirically tested |
@@ -35,6 +37,8 @@ The `adopt` and `optional` verdicts describe fit with this repository. `optional
 | ab-av1 | optional | VMAF-targeted CRF search loop | documented; not installed |
 | MediaInfo | optional | EBUCore/PBCore/MediaTrace output | documented; not installed |
 | Subtitle Edit `seconv` | optional | Subtitle OCR and format matrix | documented; not installed |
+| OpenDesign daemon 0.27.4 | optional | Project workspace and task history when OpenDesign is already installed; `/export/image` rejected (501 headless) | environment observed |
+| Vela CLI 0.1.8 | optional | Model list and gen/get behind a login; `UNLICENSED`, never bundled | environment observed |
 | GES `ges-launch-1.0` | defer | Timeline editing on GStreamer; binary absent, so it cannot be compared with MLT | unavailable |
 | Remotion | defer | CSS/React motion graphics; non-OSI licence eligibility is an operator input | documented |
 | aeneas | defer | Text-to-audio forced alignment; last release 2017, build unverified | documented |
@@ -43,6 +47,7 @@ The `adopt` and `optional` verdicts describe fit with this repository. `optional
 | MoviePy | reject | Library wrapper over FFmpeg; no CLI | documented |
 | LosslessCut | reject | GUI remote control; same cuts from `-ss/-t -c copy` | documented |
 | WhisperKit | reject | macOS/Apple Silicon only | documented |
+| opengame packages | reject (runtime) | Static model registry, no client; Hyperframes is a second render contract | documented |
 | MoneyPrinterTurbo | reject (runtime) | Prior art: reuse ideas, not code | documented |
 
 ## Notes on specific verdicts
@@ -54,6 +59,7 @@ The `adopt` and `optional` verdicts describe fit with this repository. `optional
 - **Shaka/Bento4/GPAC.** None of the five upload targets needs DRM or adaptive packaging. They are optional for self-hosted delivery, where FFmpeg's `cenc-aes-ctr`-only MP4 encryption and its lack of DRM signalling are the real gap.
 - **Hardware encoders.** NVENC and VAAPI are FFmpeg encoders, not separate dependencies. On this host, VAAPI must target `renderD129` (AMD), because `renderD128` is the NVIDIA node and has no VA driver.
 - **Whisper.** `whisper-cli` is installed, but no ggml model was found, so transcription is `unavailable` and has not been tested. Provision a model explicitly with `-m`; do not let a tool download one silently. Feed it 16 kHz mono PCM: `ffmpeg -i in.mp4 -vn -ar 16000 -ac 1 -c:a pcm_s16le in.wav`.
+- **Generation stage.** AMR, Chromium, the OpenDesign daemon, Vela and opengame are judged in [GENERATION.md](GENERATION.md). Keys are needed only for `media generate`; `media compose` runs offline (Chromium host rules map every hostname to NOTFOUND).
 
 ## MoneyPrinterTurbo prior art
 
