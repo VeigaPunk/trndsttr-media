@@ -27,6 +27,7 @@ from .clients.common import (
     FALLBACKS_DOC,
     PLATFORMS,
     UploadError,
+    build_disclosure,
     entry_url,
     exit_code_for,
     failure,
@@ -80,7 +81,7 @@ class Deps:
     vimeo_api_base: str = vimeo.API_BASE
     vimeo_allow_loopback_http: bool = False
     webbridge_opener: wb.Opener = wb.default_opener
-    runner: Callable = ab.default_runner
+    runner: ab.Runner = ab.default_runner
     sleep: Callable[[float], None] = droid.time.sleep
 
 
@@ -89,9 +90,13 @@ class Deps:
 def _live_flags(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--execute", action="store_true", help="perform the live step (default: dry run)")
     parser.add_argument("--yes", action="store_true", help="confirm the live step; required with --execute")
+    parser.add_argument("--metadata-file",
+                        help="media metadata JSON; only its synthetic_media declaration is read")
+    parser.add_argument("--ack-disclosure", action="store_true",
+                        help="acknowledge the synthetic-media operator step; does not set the platform field")
 
 
-def add_parser(subparsers: argparse._SubParsersAction) -> argparse.ArgumentParser:
+def add_parser(subparsers: argparse._SubParsersAction[argparse.ArgumentParser]) -> argparse.ArgumentParser:
     parser = subparsers.add_parser(
         "upload", help="native API upload or explicit browser/Android handoff",
         description="Upload via a native API (Vimeo tus) or attach/share a file through WebBridge, "
@@ -159,25 +164,53 @@ def run_upload(args: argparse.Namespace, deps: Deps | None = None) -> int:
     return exit_code_for(result)
 
 
+def _disclosure_platform(args: argparse.Namespace) -> str | None:
+    """The platform whose disclosure profile applies to this surface."""
+    if args.upload_surface == "android":
+        if not args.any_app and args.package == droid.YOUTUBE_PACKAGE:
+            return "youtube"
+        return None
+    return args.platform
+
+
+def _load_disclosure(args: argparse.Namespace) -> dict[str, Any] | None:
+    """Read --metadata-file and build the sanitized declaration, if one is declared."""
+    if args.metadata_file is None:
+        return None
+    metadata = _load_metadata(args.metadata_file, "--metadata-file")
+    return build_disclosure(metadata, _disclosure_platform(args), args.ack_disclosure)
+
+
 def execute_upload(args: argparse.Namespace, deps: Deps) -> dict[str, Any]:
     handlers = {"api": _api, "webbridge": _webbridge, "agent-browser": _agent_browser, "android": _android}
+    disclosure = None
     try:
-        return handlers[args.upload_surface](args, deps)
+        disclosure = _load_disclosure(args)
+        if disclosure is not None and args.execute and not args.ack_disclosure:
+            raise UploadError(
+                "disclosure_unacknowledged",
+                "the metadata file declares synthetic media; pass --ack-disclosure to confirm the "
+                "operator step (it does not set the platform field)",
+            )
+        result = handlers[args.upload_surface](args, deps)
     except UploadError as exc:
-        return exc.result()
+        result = exc.result()
+    if disclosure is not None:
+        result["synthetic_media"] = disclosure
+        if result.get("code") == "dry_run" and not disclosure.get("acknowledged"):
+            result["message"] += "; add --ack-disclosure to acknowledge the synthetic-media operator step"
+    return result
 
 
 # --------------------------------------------------------------------------- API
 
-def _load_metadata(path: str | None) -> dict[str, Any] | None:
-    if not path:
-        return None
+def _load_metadata(path: str, flag: str) -> dict[str, Any]:
     try:
         data = json.loads(Path(path).read_text(encoding="utf-8"))
     except (OSError, ValueError) as exc:
-        raise UploadError("invalid_arguments", f"--metadata-json unreadable: {type(exc).__name__}") from None
+        raise UploadError("invalid_arguments", f"{flag} unreadable: {type(exc).__name__}") from None
     if not isinstance(data, dict):
-        raise UploadError("invalid_arguments", "--metadata-json must hold a JSON object")
+        raise UploadError("invalid_arguments", f"{flag} must hold a JSON object")
     return data
 
 
@@ -191,7 +224,8 @@ def _api(args: argparse.Namespace, deps: Deps) -> dict[str, Any]:
     if media.size > vimeo.MAX_BYTES:
         raise UploadError("invalid_arguments", "file exceeds Vimeo's documented 300 GB maximum")
     live = require_confirmation(args.execute, args.yes)
-    metadata = vimeo.build_metadata(args.title, args.description, args.privacy, _load_metadata(args.metadata_json))
+    extra = _load_metadata(args.metadata_json, "--metadata-json") if args.metadata_json else None
+    metadata = vimeo.build_metadata(args.title, args.description, args.privacy, extra)
     token_present = bool(deps.env.get(args.token_env))
     if not live:
         return success("dry_run", "no request sent; rerun with --execute --yes to upload",
