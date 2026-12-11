@@ -8,6 +8,7 @@ import os
 import subprocess
 import sys
 from pathlib import Path
+from unittest import mock
 
 import pytest
 
@@ -89,7 +90,7 @@ def test_version(capsys):
     assert code == 0 and __version__ in out
 
 
-@pytest.mark.parametrize("command", ["probe", "plan", "render", "verify", "loudness", "metadata"])
+@pytest.mark.parametrize("command", ["probe", "plan", "render", "verify", "loudness", "metadata", "generate"])
 def test_help_for_every_subcommand(capsys, command):
     code, out, _ = run(capsys, command, "--help")
     assert code == 0 and f"media {command}" in out
@@ -238,6 +239,64 @@ def test_render_without_video_fails(capsys, tmp_path):
     assert code == 2 and "no video stream" in err
 
 
+# ---------------------------------------------------------------- generate
+
+
+MODELS = [
+    {"id": "img-only", "input_modalities": ["text"], "output_modalities": ["image"]},
+    {"id": "vid-only", "input_modalities": ["text"], "output_modalities": ["video"]},
+]
+
+
+def test_generate_models_json_and_plain(capsys):
+    with mock.patch("trndsttr_media.cli.AMRClient") as client:
+        client.return_value.list_models.return_value = MODELS
+        assert run_json(capsys, "generate", "models", "--json") == MODELS
+        client.return_value.list_models.assert_called_once_with(kind=None)
+        client.return_value.list_models.return_value = MODELS[1:]
+        code, out, err = run(capsys, "generate", "models", "--kind", "video")
+    assert code == 0 and not err and "vid-only" in out and "img-only" not in out
+    assert client.return_value.list_models.call_args.kwargs == {"kind": "video"}
+
+
+def test_generate_models_reports_missing_key(capsys, monkeypatch):
+    monkeypatch.delenv("AMR_API_KEY", raising=False)
+    code, out, err = run(capsys, "generate", "models", "--json")
+    assert code != 0 and not out and err.startswith("media: error:")
+
+
+def test_generate_image_args(capsys, tmp_path):
+    refs = [tmp_path / "one.png", tmp_path / "two.png"]
+    out = tmp_path / "cover.png"
+    with mock.patch("trndsttr_media.generate.generate_image", return_value={"kind": "image"}) as image:
+        data = run_json(capsys, "generate", "image", "--prompt", "p", "--model", "seedream-5.0",
+                        "--out", out, "--platform", "fixture", "--ref", refs[0], "--ref", refs[1],
+                        "--seed", "7", "--json")
+    assert data == {"kind": "image"}
+    platform, role, prompt, model, passed_out = image.call_args.args
+    assert (platform["id"], role, prompt, model) == ("fixture", "cover", "p", "seedream-5.0")
+    assert passed_out == out and image.call_args.kwargs == {"references": refs, "seed": 7}
+
+
+def test_generate_video_args(capsys, tmp_path):
+    ref, out = tmp_path / "start.png", tmp_path / "clip.mp4"
+    with mock.patch("trndsttr_media.generate.generate_video", return_value={"kind": "video"}) as video:
+        data = run_json(capsys, "generate", "video", "--prompt", "p", "--model", "happywan-lite",
+                        "--out", out, "--duration", "5", "--platform", "fixture", "--ref", ref,
+                        "--seed", "3", "--json")
+    assert data == {"kind": "video"}
+    platform, prompt, model, passed_out = video.call_args.args
+    assert (platform["id"], prompt, model) == ("fixture", "p", "happywan-lite")
+    assert passed_out == out and video.call_args.kwargs == {"duration_seconds": 5.0,
+                                                            "references": [ref], "seed": 3}
+
+
+def test_generate_video_requires_duration(capsys, tmp_path):
+    code, _, err = run(capsys, "generate", "video", "--prompt", "p", "--model", "m",
+                       "--out", tmp_path / "v.mp4")
+    assert code == 2 and "--duration" in err and "required" in err
+
+
 # ---------------------------------------------------------------- verify / loudness / metadata
 
 
@@ -286,4 +345,33 @@ def test_metadata_rejects(capsys, src, tmp_path, extra, match):
     extra = [str(bad) if a == "BAD" else a for a in extra]
     out = tmp_path / "m.json"
     code, _, err = run(capsys, "metadata", src, "--platform", "fixture", *extra, "--out", out)
+    assert code == 2 and match in err and not out.exists()
+
+
+def test_metadata_passes_generated_manifests(capsys, src, tmp_path):
+    manifests = [{"kind": "image"}, {"kind": "video"}]
+    paths = []
+    for index, manifest in enumerate(manifests):
+        paths.append(tmp_path / f"gen{index}.json")
+        paths[-1].write_text(json.dumps(manifest))
+    captured = {}
+
+    def fake_build(info, platform, **kwargs):
+        captured.update(kwargs)
+        return {"kind": "media-metadata"}
+
+    with mock.patch("trndsttr_media.cli.media.build_metadata", side_effect=fake_build):
+        doc = run_json(capsys, "metadata", src, "--platform", "fixture", "--title", "T",
+                       "--generated", paths[0], "--generated", paths[1], "--out", tmp_path / "m.json")
+    assert captured["generated"] == manifests and doc == {"kind": "media-metadata"}
+
+
+@pytest.mark.parametrize("payload,match", [(None, "not found"), ("[]", "JSON object")])
+def test_metadata_generated_rejects(capsys, src, tmp_path, payload, match):
+    path = tmp_path / "gen.json"
+    if payload is not None:
+        path.write_text(payload)
+    out = tmp_path / "m.json"
+    code, _, err = run(capsys, "metadata", src, "--platform", "fixture", "--title", "T",
+                       "--generated", path, "--out", out)
     assert code == 2 and match in err and not out.exists()

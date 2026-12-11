@@ -8,7 +8,8 @@ import sys
 from pathlib import Path
 from typing import Any, Sequence
 
-from . import __version__, media
+from . import __version__, generate, media
+from .clients.amr import AMRClient
 from .platforms import FRAMES, PlatformError, load_platform
 
 try:
@@ -47,6 +48,38 @@ def _add_tools(parser: argparse.ArgumentParser, ffmpeg: bool = True) -> None:
     if ffmpeg:
         parser.add_argument("--ffmpeg", default="ffmpeg", help="ffmpeg executable (default: ffmpeg on PATH)")
     parser.add_argument("--ffprobe", default="ffprobe", help="ffprobe executable (default: ffprobe on PATH)")
+
+
+def _add_generate_parser(sub: argparse._SubParsersAction) -> None:
+    parser = sub.add_parser(
+        "generate", help="generate images or videos with AMR models",
+        description="Generate media through the AMR router and write the asset plus a "
+                    "<asset>.generation.json provenance manifest.")
+    surfaces = parser.add_subparsers(dest="generate_kind", metavar="KIND", required=True)
+
+    p = surfaces.add_parser("models", help="list models with image or video output",
+                            description="List enabled AMR models that output images or videos.")
+    p.add_argument("--kind", choices=("image", "video"), help="only models with this output kind")
+    p.add_argument("--json", action="store_true", help="JSON output")
+
+    def add_generation_options(sp: argparse.ArgumentParser) -> None:
+        sp.add_argument("--prompt", required=True, help="generation prompt")
+        sp.add_argument("--model", required=True, help="AMR model id (see 'generate models')")
+        sp.add_argument("--out", required=True, type=Path, metavar="PATH", help="output asset path")
+        sp.add_argument("--platform", help="platform id for target dimensions/format")
+        sp.add_argument("--ref", dest="refs", type=Path, action="append", default=[], metavar="PATH",
+                        help="reference image path (repeatable)")
+        sp.add_argument("--seed", type=int, help="sampling seed")
+        sp.add_argument("--json", action="store_true", help="JSON output")
+
+    p = surfaces.add_parser("image", help="generate an image asset")
+    add_generation_options(p)
+    p.add_argument("--role", choices=("cover",), default="cover", help="asset role (default: cover)")
+
+    p = surfaces.add_parser("video", help="generate a video asset")
+    add_generation_options(p)
+    p.add_argument("--duration", required=True, type=_seconds, metavar="SECONDS",
+                   help="clip duration in seconds")
 
 
 def _add_plan_options(parser: argparse.ArgumentParser) -> None:
@@ -103,10 +136,13 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--description")
     p.add_argument("--chapters", metavar="FILE.json", help="JSON list of {time: 'MM:SS'|'HH:MM:SS', title}")
     p.add_argument("--tags", metavar="FILE.json", help="JSON list of tag strings")
+    p.add_argument("--generated", action="append", default=[], metavar="MANIFEST",
+                   help="generation manifest to declare (repeatable)")
     p.add_argument("--out", required=True, metavar="FILE")
     p.add_argument("--overwrite", action="store_true", help="replace an existing output file")
     _add_tools(p, ffmpeg=False)
 
+    _add_generate_parser(sub)
     if upload is not None:
         upload.add_parser(sub)
     return parser
@@ -209,11 +245,47 @@ def cmd_metadata(args: argparse.Namespace) -> int:
         raise media.MediaError(f"refusing to overwrite existing {out}; pass --overwrite")
     chapters = _read_json_file(args.chapters, "chapters") if args.chapters else None
     tags = _read_json_file(args.tags, "tags") if args.tags else None
+    generated = [_read_json_file(path, "generation manifest") for path in args.generated]
+    for path, manifest in zip(args.generated, generated):
+        if not isinstance(manifest, dict):
+            raise media.MediaError(f"generation manifest must be a JSON object: {path}")
     info = media.probe(Path(args.input), args.ffprobe)
-    doc = media.build_metadata(info, platform, input_name=Path(args.input).name, title=args.title,
-                               description=args.description, chapters=chapters, tags=tags)
+    options: dict[str, Any] = {"input_name": Path(args.input).name, "title": args.title,
+                               "description": args.description, "chapters": chapters, "tags": tags}
+    if generated:
+        options["generated"] = generated
+    doc = media.build_metadata(info, platform, **options)
     media.write_json_atomic(out, doc)
     _emit(doc)
+    return 0
+
+
+def cmd_generate(args: argparse.Namespace) -> int:
+    if args.generate_kind == "models":
+        models = AMRClient().list_models(kind=args.kind)
+        if args.json:
+            _emit(models)
+        else:
+            for model in models:
+                print(model["id"])
+        return 0
+    platform = load_platform(args.platform) if args.platform else None
+    if args.generate_kind == "image":
+        manifest = generate.generate_image(
+            platform, args.role, args.prompt, args.model, args.out,
+            references=args.refs, seed=args.seed,
+        )
+    else:
+        manifest = generate.generate_video(
+            platform, args.prompt, args.model, args.out,
+            duration_seconds=args.duration, references=args.refs, seed=args.seed,
+        )
+    if args.json:
+        _emit(manifest)
+        return 0
+    output = manifest["output"]
+    print(f"{manifest['kind']}: {args.out} {output['width']}x{output['height']}")
+    print(f"model: {manifest['model']}  sidecar: {args.out}.generation.json")
     return 0
 
 
@@ -224,6 +296,7 @@ COMMANDS = {
     "verify": cmd_verify,
     "loudness": cmd_loudness,
     "metadata": cmd_metadata,
+    "generate": cmd_generate,
 }
 
 
