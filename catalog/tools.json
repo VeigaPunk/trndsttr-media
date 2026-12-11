@@ -865,6 +865,144 @@
         }
       ],
       "cli": true
+    },
+    {
+      "id": "amr-native-media-api",
+      "version": "native /api/v1/media (accessed 2026-12-11)",
+      "license": "Proprietary cloud service; terms and generated-content rights operator_required",
+      "source_url": "https://amr-link.open-design.ai/api/v1/media/models?expand=schema",
+      "docs_url": "https://open-design.ai/help/cloud-api/",
+      "niche": "Image and video generation through native async tasks (images/generations, images/edits, uploads + commit, videos/tasks + content) with per-model input_schema from /api/v1/media/models?expand=schema. FFmpeg has no generative capability; media generate calls it from Python stdlib urllib with AMR_API_KEY.",
+      "verdict": "adopt",
+      "evidence": [
+        {
+          "tier": "environment_observed",
+          "detail": "/v1/models lists 67 models (17 with image/video output); the native catalogue lists 22 entries (10 image, 5 video generation).",
+          "command": "GET https://amr-link.open-design.ai/v1/models; GET https://amr-link.open-design.ai/api/v1/media/models?expand=schema",
+          "result": "HTTP 200 both (2026-12-11T22:22:43Z, 22:23:49Z)"
+        },
+        {
+          "tier": "empirically_tested",
+          "detail": "gpt-image-2.6-flare 1:1/1K PNG task submitted, polled to succeeded, signed asset downloaded.",
+          "command": "POST /api/v1/media/images/generations; GET /api/v1/media/images/tasks/{task_id}",
+          "result": "202 then succeeded; 1024x1024 PNG, 782132 bytes, sha256 15fcf54449b2c679fb2d6e8631108ad0012d0bc731d9888c0fa2a7008f343456"
+        },
+        {
+          "tier": "empirically_tested",
+          "detail": "media generate image with nano-banana-2-lite for the YouTube cover target, normalized by FFmpeg scale+crop.",
+          "command": "media generate image --model nano-banana-2-lite --platform youtube --prompt ... --out backend-youtube-cover.jpg",
+          "result": "3840x2160 JPEG, 159171 bytes, sha256 8d7dbb8dc01288f053afba3fc4c62f5e9f48620d8dd19b947025bd585a1b25ea"
+        },
+        {
+          "tier": "empirically_tested",
+          "detail": "Video submit for doubao-seedance-2-5-flash-261115 and magi-2 was rejected before task creation; video completion is operator_required (entitlement).",
+          "command": "POST /api/v1/media/videos/tasks (4 s, 480p and 1080p)",
+          "result": "HTTP 429 tier_limit_exceeded twice; no task id, no video"
+        }
+      ],
+      "cli": false
+    },
+    {
+      "id": "chromium-headless",
+      "version": "155.0.8059.84 (Arch Linux)",
+      "license": "BSD-3-Clause (Chromium) plus bundled third-party licences",
+      "source_url": "https://chromium.googlesource.com/chromium/src",
+      "docs_url": "https://developer.chrome.com/docs/chromium/headless",
+      "niche": "Cover typography for media compose cover: HTML/CSS line wrapping, CJK font fallback and fit-to-box at an exact viewport with --force-device-scale-factor=1. FFmpeg drawtext has no wrapping, no per-glyph fallback and no autoscale; FFmpeg still normalizes the screenshot.",
+      "verdict": "adopt",
+      "evidence": [
+        {
+          "tier": "environment_observed",
+          "detail": "Chromium on PATH.",
+          "command": "chromium --version",
+          "result": "Chromium 155.0.8059.84 Arch Linux"
+        },
+        {
+          "tier": "empirically_tested",
+          "detail": "FFmpeg n9.0.2 drawtext gate: a 79-character Latin title at 180 px stays one line on 3840x2160 and loses 48.96 % of its ink off-frame; DejaVu renders 6 CJK characters as one identical .notdef bitmap; drawtext -h has no wrap option.",
+          "command": "ffmpeg -h filter=drawtext | grep -ic wrap; drawtext=textfile=title-a.txt:fontsize=180 on 3840x2160 + bbox=min_val=128",
+          "result": "0 wrap options; x1:0 x2:3839 single 174 px band; CJK 1 distinct glyph bitmap vs 6 with Noto Sans CJK"
+        },
+        {
+          "tier": "empirically_tested",
+          "detail": "Same Latin title in Chromium headless, 3600 px box, text-wrap:balance.",
+          "command": "chromium --headless=new --force-device-scale-factor=1 --window-size=3840,2160 --screenshot=chromium-wrap.png chromium-wrap.html",
+          "result": "3 lines, block 2776x589 fully inside the frame"
+        },
+        {
+          "tier": "empirically_tested",
+          "detail": "media compose cover over the generated YouTube background (title-band template, mixed Latin/CJK title).",
+          "command": "media compose cover --background backend-youtube-cover.jpg --title ... --platform youtube --out youtube-title-band.jpg",
+          "result": "3840x2160 JPEG, 259987 bytes; lower-third on tiktok 1080x1920, 84083 bytes"
+        }
+      ],
+      "cli": true
+    },
+    {
+      "id": "opendesign-daemon",
+      "version": "0.27.4 (open-design-v0.27.4)",
+      "license": "Apache-2.0",
+      "source_url": "https://github.com/nexu-io/open-design",
+      "docs_url": "https://github.com/nexu-io/open-design/blob/main/QUICKSTART.md",
+      "niche": "Local OpenDesign project workspace with /api/projects/:id/media/generate, task history and managed Vela delegation. Optional interop only: it adds Node 24, a foreground daemon, SQLite project state and local authorization, and is not lighter than the native AMR API. Its /export/image needs the desktop Electron sidecar and returns 501 headless, so it is rejected for covers.",
+      "verdict": "optional",
+      "evidence": [
+        {
+          "tier": "environment_observed",
+          "detail": "Running daemon reports its version.",
+          "command": "curl -s http://127.0.0.1:7456/api/version",
+          "result": "0.27.4"
+        },
+        {
+          "tier": "documented",
+          "detail": "apps/daemon: media routes, Vela subprocess, OD_DATA_DIR, OD_API_TOKEN for non-loopback; /export/image requires the desktop sidecar (501 in headless/container)."
+        }
+      ],
+      "cli": true
+    },
+    {
+      "id": "vela-cli",
+      "version": "0.1.8 on PATH; npm latest 0.1.15",
+      "license": "UNLICENSED",
+      "source_url": "https://registry.npmjs.org/@powerformer%2Fvela-cli",
+      "docs_url": "https://www.npmjs.com/package/@powerformer/vela-cli",
+      "niche": "Media model list and image/video gen/get commands behind a login profile. Optional when already installed and logged in; never bundled: the package is UNLICENSED with no public repository, and the native AMR HTTP API covers the same jobs.",
+      "verdict": "optional",
+      "evidence": [
+        {
+          "tier": "environment_observed",
+          "detail": "Installed binary version.",
+          "command": "vela --version",
+          "result": "0.1.8"
+        },
+        {
+          "tier": "environment_observed",
+          "detail": "npm registry metadata: license UNLICENSED, repository null, 96 versions.",
+          "command": "GET https://registry.npmjs.org/@powerformer%2Fvela-cli",
+          "result": "dist-tags.latest 0.1.15, license UNLICENSED"
+        }
+      ],
+      "cli": true
+    },
+    {
+      "id": "opengame-packages",
+      "version": "@openmotion/multimodal-models 0.1.0; opengame HEAD 7b63a6b46",
+      "license": "Apache-2.0",
+      "source_url": "https://github.com/nexu-io/opengame",
+      "docs_url": "https://github.com/nexu-io/opengame/tree/main/packages/multimodal-models",
+      "niche": "Rejected as runtime. multimodal-models is a static 2026-11-23 model registry and option mapper with no generate, poll or download client; Hyperframes and inline-video add a second HTML/GSAP/Chrome render contract. Kept only as read-only model research and the full-decode/seek verification idea.",
+      "verdict": "reject",
+      "evidence": [
+        {
+          "tier": "documented",
+          "detail": "packages/multimodal-models/package.json: private, zero dependencies, exports ./src/*.ts; README: model database and TypeScript contract, not a client."
+        },
+        {
+          "tier": "documented",
+          "detail": "Registry snapshot generatedAt 2026-11-23T12:30:54.579Z: 738 endpoints, 241 canonical models, 213 detailed schemas, 10 persisted OpenDesign entries."
+        }
+      ],
+      "cli": false
     }
   ]
 }

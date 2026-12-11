@@ -26,7 +26,7 @@ root, so a WebBridge `ok:true` is not an upload result.
 | --- | --- |
 | 0 | `dry_run`, `ready`, `inspected`, `attached`, `share_started`, `transfer_verified` |
 | 2 | `invalid_arguments` |
-| 3 (stop gate, operator acts) | `operator_required`, `selector_required`, `unavailable`, `auth_failed`, `insufficient_scope`, `rate_limited`, `quota_exceeded` |
+| 3 (stop gate, operator acts) | `operator_required`, `selector_required`, `unavailable`, `auth_failed`, `insufficient_scope`, `rate_limited`, `quota_exceeded`, `disclosure_unacknowledged` |
 | 1 | `network_error`, `transfer_incomplete`, `transfer_mismatch`, `api_error`, `transport_error`, `content_uri_unresolved`, `file_changed` |
 
 Secrets: tokens are read from an environment variable named by `--token-env` and are never
@@ -46,6 +46,37 @@ Automation stops and reports; it never rotates to another surface or retries in 
   "Create"/"Upload"/"Publish" and never patches the DOM.
 - **Network**: the Vimeo PATCH gets exactly one resume (HEAD for the server offset, then PATCH the
   remainder). No other request is retried.
+- **Synthetic media**: a `--metadata-file` that declares synthetic media, with `--execute` but
+  without `--ack-disclosure` → `disclosure_unacknowledged` before any transport step.
+
+## Synthetic-media disclosure gate
+
+Every surface accepts `--metadata-file FILE` and `--ack-disclosure`. Only the file's
+`synthetic_media` section is read; `media metadata --generated` writes it
+([GENERATION.md](GENERATION.md#provenance-sidecar)). The section is re-checked against the
+platform profile's `generation.disclosure` (field, value, value type and surface must match), so a
+hand-edited declaration is refused with `invalid_arguments`. The metadata file's `platform` must
+equal `--platform`.
+
+| Case | Result |
+| --- | --- |
+| No `--metadata-file`, or `synthetic_media` null / `declared: false` | No gate |
+| Declared, dry run | Normal dry run; result carries `synthetic_media` and the message asks for `--ack-disclosure` |
+| Declared, `--execute --yes`, no `--ack-disclosure` | `disclosure_unacknowledged`, exit 3; nothing is sent |
+| Declared, `--execute --yes --ack-disclosure` | Transport step runs; result carries `synthetic_media` with `acknowledged: true`, `evidence: operator_required` and the operator step |
+
+`--ack-disclosure` records that the operator will set the control. **It sets no platform field on
+any surface.**
+
+| Surface | Platform profile used | What happens to the disclosure field |
+| --- | --- | --- |
+| `api --platform vimeo` | vimeo (web surface) | Not sent: the documented API has no write for it. Operator ticks "Includes AI-generated content that appears real" in video settings. |
+| `api --platform youtube\|tiktok\|x` | that platform (api surface) | The result shows `planned_api_payload` (`{"status":{"containsSyntheticMedia":true}}`, `{"post_info":{"is_aigc":true}}`, `{"made_with_ai":true}`); the command itself returns `unavailable`, so nothing is sent. |
+| `api --platform pornhub` | pornhub (web surface) | `unavailable`; operator self-declares in the upload form. |
+| `webbridge` / `agent-browser` | `--platform` | Only the file is attached. The operator sets the control in the page (YouTube Studio "AI use", Vimeo Content checkbox, Pornhub form; X has no documented toggle, so disclose in the post text). |
+| `android share` | youtube when `--package` is the YouTube default; otherwise the metadata file's own platform | Share intent only; the operator sets the control in the app (TikTok: More options → AI-generated content). |
+
+The per-platform field table is in [GENERATION.md](GENERATION.md#disclosure-by-platform).
 
 ## 1. Vimeo API (implemented)
 

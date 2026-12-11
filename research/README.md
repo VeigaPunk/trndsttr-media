@@ -11,8 +11,9 @@ Raw reports from the 2026-12-09 reconnaissance behind `platforms/*.json`, `catal
 | [`recon-wave/`](recon-wave/) | Lead synthesis (English) and the eight scout handoffs it coordinated: prior art and FFmpeg fit, encoding and packaging, editing and interchange, subtitles/TTS/QC, YouTube, Vimeo and Pornhub, TikTok and X, browser/ADB host readiness | 9 |
 | [`tools/`](tools/) | One report per candidate tool, judged against the FFmpeg n9.0.2 baseline and the [trndsttr gate](../docs/POSTURE.md) | 31 |
 | [`platforms/`](platforms/) | One report per platform sub-topic (ingest, API lifecycle, components, web UI, Android, clients, success evidence) and per fallback runtime | 32 |
+| [`opendesign/`](opendesign/) | 2026-12-11 OpenDesign/AMR generation recon: synthesis and wire summary (English); daemon, design surfaces, image and video wire, opengame models and motion, `nexu-io` repositories, platform matrix (Simplified Chinese); sanitized live AMR probes in `evidence/`. Behind [`docs/GENERATION.md`](../docs/GENERATION.md) and [`catalog/generation.json`](../catalog/generation.json) | 11 + 5 |
 
-Together the tool and platform reports are 63 independent lanes. All are read-only: no installs, no logins, no form submissions, no uploads.
+Together the tool and platform reports are 63 independent lanes. All are read-only: no installs, no logins, no form submissions, no uploads. The `opendesign/` lane additionally made authorized AMR requests: two catalogue reads, one image generation, one reference upload and two video submissions that were rejected (`tier_limit_exceeded`); no uploads.
 
 ## Corrections
 

@@ -1,0 +1,205 @@
+{
+  "kind": "live-generation",
+  "schema_version": 1,
+  "date": "2026-12-11",
+  "provider": "amr",
+  "authorization": "redacted; key read from the AMR_API_KEY environment variable, never stored",
+  "sources": [
+    "research/opendesign/evidence/native-catalog-2026-12-11.json",
+    "research/opendesign/evidence/native-image-gpt-image-flare-2026-12-11.json",
+    "research/opendesign/evidence/native-reference-upload-2026-12-11.json",
+    "research/opendesign/evidence/native-video-seedance-flash-2026-12-11.json",
+    "research/opendesign/evidence/native-video-magi-2-2026-12-11.json",
+    "media generate / media compose sidecars (scratch, not committed)"
+  ],
+  "catalog": [
+    {
+      "utc": "2026-12-11T22:22:43.978933+00:00",
+      "method": "GET",
+      "url": "https://amr-link.open-design.ai/v1/models",
+      "http_status": 200,
+      "model_count": 67,
+      "generation_model_count": 17
+    },
+    {
+      "utc": "2026-12-11T22:23:49.491284+00:00",
+      "method": "GET",
+      "url": "https://amr-link.open-design.ai/api/v1/media/models?expand=schema",
+      "http_status": 200,
+      "model_count": 22,
+      "image_model_count": 10,
+      "video_model_count": 5
+    }
+  ],
+  "runs": [
+    {
+      "utc": "2026-12-11T22:24:36.613033+00:00",
+      "operation": "image_generation",
+      "surface": "native-http probe",
+      "model": "gpt-image-2.6-flare",
+      "request": {
+        "prompt": "Minimal flat geometric thumbnail test: one blue circle and one orange square on a cream background, no text.",
+        "output": {
+          "aspect_ratio": "1:1",
+          "resolution": "1K"
+        },
+        "quality": "low",
+        "complexity": "low",
+        "output_format": "png",
+        "n": 1
+      },
+      "outcome": "succeeded",
+      "http_status": 202,
+      "task_id": "mit_j7bivgakxkmiouig6lp3ifua",
+      "output": {
+        "name": "probe-gpt-image-flare.png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 782132,
+        "sha256": "15fcf54449b2c679fb2d6e8631108ad0012d0bc731d9888c0fa2a7008f343456"
+      },
+      "evidence": "empirically_tested"
+    },
+    {
+      "utc": "2026-12-11T22:24:53.539818+00:00",
+      "operation": "video_generation",
+      "surface": "native-http probe",
+      "model": "doubao-seedance-2-5-flash-261115",
+      "request": {
+        "prompt": "A static camera shot of simple blue and orange geometric shapes moving slowly on a cream background, no text.",
+        "duration": 4,
+        "resolution": "480p",
+        "ratio": "16:9",
+        "generate_audio": false
+      },
+      "outcome": "submit_rejected",
+      "http_status": 429,
+      "error": "tier_limit_exceeded",
+      "task_id": null,
+      "output": null,
+      "evidence": "empirically_tested",
+      "availability": "operator_required"
+    },
+    {
+      "utc": "2026-12-11T22:25:09.532642+00:00",
+      "operation": "video_generation",
+      "surface": "native-http probe",
+      "model": "magi-2",
+      "request": {
+        "prompt": "A static camera shot of simple blue and orange geometric shapes moving slowly on a cream background, no text.",
+        "duration": 4,
+        "ratio": "16:9",
+        "resolution": "1080p"
+      },
+      "outcome": "submit_rejected",
+      "http_status": 429,
+      "error": "tier_limit_exceeded",
+      "task_id": null,
+      "output": null,
+      "evidence": "empirically_tested",
+      "availability": "operator_required"
+    },
+    {
+      "utc": "2026-12-11T22:27:10.216916+00:00",
+      "operation": "reference_upload",
+      "surface": "native-http probe",
+      "model": null,
+      "request": {
+        "filename": "probe-gpt-image-flare.png",
+        "mime_type": "image/png",
+        "size_bytes": 782132,
+        "sha256": "15fcf54449b2c679fb2d6e8631108ad0012d0bc731d9888c0fa2a7008f343456"
+      },
+      "outcome": "committed",
+      "http_status": 201,
+      "http_statuses": {
+        "create": 201,
+        "put": 200,
+        "commit": 200
+      },
+      "asset_id": "ma_ayzqn87e0llxyk4tjzfzehe0",
+      "task_id": null,
+      "output": null,
+      "evidence": "empirically_tested"
+    },
+    {
+      "utc": "2026-12-11T22:38:12Z",
+      "operation": "image_generation",
+      "surface": "media generate image",
+      "model": "nano-banana-2-lite",
+      "request": {
+        "prompt": "A minimalist paper-cut landscape of rolling hills beside a quiet lake, clean wide composition, no text or people.",
+        "negative_prompt": null,
+        "width": 3840,
+        "height": 2160,
+        "seed": null,
+        "references": []
+      },
+      "outcome": "succeeded",
+      "task_id": "mit_nu35ujgjkwbrs6qm9ll9lg4z",
+      "output": {
+        "name": "backend-youtube-cover.jpg",
+        "width": 3840,
+        "height": 2160,
+        "bytes": 159171,
+        "sha256": "8d7dbb8dc01288f053afba3fc4c62f5e9f48620d8dd19b947025bd585a1b25ea"
+      },
+      "synthetic": true,
+      "evidence": "empirically_tested"
+    },
+    {
+      "utc": "2026-12-11T22:49:08Z",
+      "operation": "cover_compose",
+      "surface": "media compose cover",
+      "model": "title-band",
+      "background_model": "nano-banana-2-lite",
+      "request": {
+        "title": "How we rebuilt the whole media pipeline in one weekend — 周末重构整个媒体管线，上传一次都没坏",
+        "subtitle": "trndsttr-media · Pipeline 2.0",
+        "platform": "youtube",
+        "width": 3840,
+        "height": 2160
+      },
+      "outcome": "succeeded",
+      "task_id": null,
+      "output": {
+        "name": "youtube-title-band.jpg",
+        "width": 3840,
+        "height": 2160,
+        "bytes": 259987,
+        "sha256": "28150cf0ba7476602d51bc6824ab60d250cabb2f7410445f42384b1b674b3d58"
+      },
+      "synthetic": true,
+      "evidence": "empirically_tested"
+    },
+    {
+      "utc": "2026-12-11T22:49:10Z",
+      "operation": "cover_compose",
+      "surface": "media compose cover",
+      "model": "lower-third",
+      "background_model": "nano-banana-2-lite",
+      "request": {
+        "title": "周末重构整个媒体管线，上传一次都没坏 — Pipeline 2.0",
+        "subtitle": "trndsttr-media",
+        "platform": "tiktok",
+        "width": 1080,
+        "height": 1920
+      },
+      "outcome": "succeeded",
+      "task_id": null,
+      "output": {
+        "name": "tiktok-lower-third.jpg",
+        "width": 1080,
+        "height": 1920,
+        "bytes": 84083,
+        "sha256": "636f90168eae1a305186f53b00dd6951e11e9e4064452d13bad7a8de87ba8ffd"
+      },
+      "synthetic": true,
+      "evidence": "empirically_tested"
+    }
+  ],
+  "not_claimed": [
+    "No video was generated: both submissions returned HTTP 429 tier_limit_exceeded before task creation.",
+    "No upload of any generated asset."
+  ]
+}
