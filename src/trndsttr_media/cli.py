@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 from typing import Any, Sequence
 
-from . import __version__, generate, media
+from . import __version__, compose, generate, media
 from .clients.amr import AMRClient
 from .platforms import FRAMES, PlatformError, load_platform
 
@@ -82,6 +82,26 @@ def _add_generate_parser(sub: argparse._SubParsersAction) -> None:
                    help="clip duration in seconds")
 
 
+def _add_compose_parser(sub: argparse._SubParsersAction) -> None:
+    parser = sub.add_parser(
+        "compose", help="compose a cover from a background and a local HTML template",
+        description="Compose a platform cover from a background image and a local HTML template "
+                    "rendered by headless Chromium, then write the asset plus a "
+                    "<asset>.generation.json provenance manifest.")
+    surfaces = parser.add_subparsers(dest="compose_kind", metavar="KIND", required=True)
+    p = surfaces.add_parser("cover", help="compose a cover image")
+    p.add_argument("--background", required=True, type=Path, metavar="PATH", help="background image path")
+    p.add_argument("--title", required=True, help="cover title")
+    p.add_argument("--subtitle", help="optional cover subtitle")
+    p.add_argument("--template", default=compose.DEFAULT_TEMPLATE, metavar="NAME|PATH",
+                   help=f"cover template name or .html path (default: {compose.DEFAULT_TEMPLATE})")
+    p.add_argument("--platform", required=True, help="platform id (platforms/<id>.json)")
+    p.add_argument("--out", required=True, type=Path, metavar="PATH", help="output cover path")
+    p.add_argument("--chromium", help="chromium executable (default: first of "
+                                      + ", ".join(compose.CHROMIUM_CANDIDATES) + ")")
+    p.add_argument("--json", action="store_true", help="JSON output")
+
+
 def _add_plan_options(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--platform", required=True, help="platform id (platforms/<id>.json)")
     parser.add_argument("--frame", choices=FRAMES, help="output frame (default: the platform's default_frame)")
@@ -142,6 +162,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--overwrite", action="store_true", help="replace an existing output file")
     _add_tools(p, ffmpeg=False)
 
+    _add_compose_parser(sub)
     _add_generate_parser(sub)
     if upload is not None:
         upload.add_parser(sub)
@@ -260,6 +281,22 @@ def cmd_metadata(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_compose(args: argparse.Namespace) -> int:
+    platform = load_platform(args.platform)
+    manifest = compose.compose_cover(
+        platform, args.background, args.title, args.out,
+        subtitle=args.subtitle, template=args.template, chromium=args.chromium,
+    )
+    if args.json:
+        _emit(manifest)
+        return 0
+    output = manifest["output"]
+    print(f"cover: {args.out} {output['width']}x{output['height']}")
+    print(f"template: {manifest['model']}  synthetic: {manifest['synthetic']}  "
+          f"sidecar: {args.out}.generation.json")
+    return 0
+
+
 def cmd_generate(args: argparse.Namespace) -> int:
     if args.generate_kind == "models":
         models = AMRClient().list_models(kind=args.kind)
@@ -297,6 +334,7 @@ COMMANDS = {
     "loudness": cmd_loudness,
     "metadata": cmd_metadata,
     "generate": cmd_generate,
+    "compose": cmd_compose,
 }
 
 
