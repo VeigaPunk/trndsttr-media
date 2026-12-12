@@ -1,6 +1,6 @@
 # Pornhub
 
-[Access verdict](#access-verdict) · [Lifecycle](#lifecycle) · [Deliverables](#deliverables) · [Documented conflicts](#documented-conflicts) · [Success evidence](#success-evidence) · [UI and fallbacks](#ui-and-fallbacks) · [Open items](#open-items) · [Sources](#sources)
+[Access verdict](#access-verdict) · [Lifecycle](#lifecycle) · [Deliverables](#deliverables) · [Documented conflicts](#documented-conflicts) · [Success evidence](#success-evidence) · [UI and fallbacks](#ui-and-fallbacks) · [Music releases](#music-releases) · [Open items](#open-items) · [Sources](#sources)
 
 This page documents upload mechanics only. Help-center articles were read on 2026-12-09 through the public Zendesk Help Center JSON API (`help.pornhub.com/api/v2/help_center/en-us/articles/{id}.json`). Their `updated_at` dates are given below.
 
@@ -75,6 +75,14 @@ The catalog does not pick one value. It stores the conservative value, and the o
 
 - **Web** `[UNVERIFIED UI]`: log in, then open `https://www.pornhub.com/upload`. A research lane observed that it redirects to `/login` when logged out (301). Then drag and drop or **Select videos to upload**, and set visibility and metadata while the progress bar runs. No selectors were observed. Kimi WebBridge or agent-browser may at most fill fields the operator has reviewed, in the operator's own session. Final submission and every attestation stay with the operator.
 - **Android:** no official upload app was found; Andypip is not applicable.
+
+## Music releases
+
+**Unsupported.** No audio-only or music-release ingest is documented on this platform: every route is the verified-creator **video** uploader (AVI, WMV, MP4, MPG, MOV; minimum 11MB). The profile's `music` block therefore declares `role: unsupported` and `ingestion: none`, with empty container and codec lists and no cover, loudness, bit-depth or wrap target.
+
+- A music release has no upload target here. `media plan` and `media release` stop with `pornhub does not accept music deliverables`; this repository builds no package for Pornhub.
+- Musical content could only arrive as an ordinary video upload (a still-cover video), which is a **video** deliverable under [Deliverables](#deliverables), not a music release.
+- Upload stays `operator_required`: it happens in the operator's own logged-in, verified-creator session. Verification (identity, age, consent, business), performer documentation and human moderation cannot be satisfied by any media file.
 
 ## Open items
 
