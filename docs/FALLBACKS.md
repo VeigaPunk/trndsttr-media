@@ -3,18 +3,25 @@
 `media upload` has four surfaces, tried in this order by the **operator** (never automatically):
 native API → Kimi WebBridge → agent-browser → Android (ADB). Every live step requires
 `--execute --yes`; without them each command prints a dry-run plan and sends nothing.
-Sources accessed 2026-12-09. Evidence labels follow [POSTURE.md](POSTURE.md).
+Sources accessed 2026-12-09; music-release sources accessed 2026-12-12. Evidence labels follow
+[POSTURE.md](POSTURE.md).
 
 | Surface | Command | What "success" means | Evidence |
 | --- | --- | --- | --- |
 | Vimeo API (tus) | `media upload api --platform vimeo` | Vimeo's `Upload-Offset` (PATCH reply and a follow-up HEAD) equals the file size | `documented`; protocol `empirically_tested` against a loopback fake only; no live Vimeo upload has been run |
-| YouTube / TikTok / X / Pornhub API | `media upload api --platform …` | Never; prints `unavailable` with upstream docs | `unavailable` (curl recipes below) |
+| YouTube Data API (resumable) | `media upload api --platform youtube` | YouTube returned a `video_id`; `upload_status` is receipt only, processing stays asynchronous | `documented` (v3 `videos.insert`); token-gated; no live YouTube upload has been run |
+| TikTok / X / Pornhub / Spotify API | `media upload api --platform …` | Never; prints `unavailable` with the documented reason | `unavailable` (curl recipes below; Spotify ingestion is distributor-only) |
 | WebBridge | `media upload webbridge status\|inspect\|attach` | The daemon set the file on one `input[type=file]` | `environment_observed` (status, inspect on vimeo.com); attach `empirically_tested` on a loopback page only |
 | agent-browser | `media upload agent-browser status\|inspect\|attach` | agent-browser `upload` returned success | `environment_observed` (status, inspect on vimeo.com) |
 | Android | `media upload android status\|share` | `am start` reported `Status: ok` for ACTION_SEND with a content URI | `environment_observed` (status; YouTube 20.10.41 on the emulator registers no SEND handler) |
 
 No surface reports a published video. Browser and Android results always carry
 `publication: "not_asserted"` and a `handoff_required` instruction.
+
+Music releases reuse that order only where the platform accepts a video: the audio is wrapped on a
+still cover first (§6), and the audio file itself is never attached to a video surface. Spotify is
+the exception with no fallback at all, because it has no audio upload surface: `media release` builds
+the distributor package and the operator delivers it through a distributor portal.
 
 ## Output and exit codes
 
@@ -48,6 +55,9 @@ Automation stops and reports; it never rotates to another surface or retries in 
   remainder). No other request is retried.
 - **Synthetic media**: a `--metadata-file` that declares synthetic media, with `--execute` but
   without `--ack-disclosure` → `disclosure_unacknowledged` before any transport step.
+- **Audio file**: a wrap platform refuses it with `invalid_arguments` and the render hint; a
+  distributor-only platform never reaches a file input (`operator_required`). An audio file is never
+  attached to a video surface and never silently transcoded (§6).
 
 ## Synthetic-media disclosure gate
 
@@ -71,7 +81,8 @@ any surface.**
 | Surface | Platform profile used | What happens to the disclosure field |
 | --- | --- | --- |
 | `api --platform vimeo` | vimeo (web surface) | Not sent: the documented API has no write for it. Operator ticks "Includes AI-generated content that appears real" in video settings. |
-| `api --platform youtube\|tiktok\|x` | that platform (api surface) | The result shows `planned_api_payload` (`{"status":{"containsSyntheticMedia":true}}`, `{"post_info":{"is_aigc":true}}`, `{"made_with_ai":true}`); the command itself returns `unavailable`, so nothing is sent. |
+| `api --platform youtube` | youtube (api surface) | `status.containsSyntheticMedia` is the documented writable field; the client's metadata defaults it to `false`, so the operator confirms YouTube Studio's "AI use" control before publishing. |
+| `api --platform tiktok\|x` | that platform (api surface) | The result shows `planned_api_payload` (`{"post_info":{"is_aigc":true}}`, `{"made_with_ai":true}`); the command itself returns `unavailable`, so nothing is sent. |
 | `api --platform pornhub` | pornhub (web surface) | `unavailable`; operator self-declares in the upload form. |
 | `webbridge` / `agent-browser` | `--platform` | Only the file is attached. The operator sets the control in the page (YouTube Studio "AI use", Vimeo Content checkbox, Pornhub form; X has no documented toggle, so disclose in the post text). |
 | `android share` | youtube when `--package` is the YouTube default; otherwise the metadata file's own platform | Share intent only; the operator sets the control in the app (TikTok: More options → AI-generated content). |
@@ -138,11 +149,15 @@ curl -sS -I "$UPLOAD_LINK" -H "Tus-Resumable: 1.0.0" -H "Accept: application/vnd
 
 Official tus clients exist (PyVimeo, `@vimeo/vimeo`); this package uses stdlib only.
 
-## 2. Native APIs not driven by this tool (curl lifecycles)
+## 2. Native API curl lifecycles
 
-`media upload api --platform youtube|tiktok|x|pornhub` returns `unavailable` with these links. The
+`media upload api --platform tiktok|x|pornhub|spotify` returns `unavailable` with these links. The
 recipes below are `documented`, not executed here; run them only with your own approved
 credentials. Tokens come from your own OAuth client; client secrets never belong in this repository.
+
+The YouTube recipe stays here as the protocol reference; `media upload api --platform youtube` now
+drives it through a token-gated stdlib client (8 MiB chunks, 308 resume, `video_id` and
+`upload_status` back). It has not been run against Google from this host.
 
 ### YouTube Data API v3 — resumable upload
 
@@ -151,7 +166,8 @@ Sources: <https://developers.google.com/youtube/v3/guides/using_resumable_upload
 Gates: OAuth scope `https://www.googleapis.com/auth/youtube.upload` (or `youtube`,
 `youtube.force-ssl`, `youtubepartner`); max 256 GiB; MIME `video/*` or `application/octet-stream`;
 upload quota bucket: 1 unit per call, default 100 uploads/day and 100/minute per project.
-**Always send `status.privacyStatus`** — when omitted it defaults to `public`.
+**Always send `status.privacyStatus`** — when omitted it defaults to `public`; the built-in client
+therefore always sends one (`private` when the caller passes none).
 
 ```bash
 SIZE=$(stat -c%s out.mp4)
@@ -325,3 +341,230 @@ Observed (`environment_observed`, emulator-5590, Android SDK 36): `status` → Y
 installed but `package_accepts_send: false`; video/mp4 SEND handlers are Maps, Bluetooth and
 Nearby Share only. `share --file … ` therefore stops with `unavailable` before pushing. Andypip
 was not on PATH (`andypip.available: false`); its `status` exists at the operator's own path.
+
+## 6. Music releases: packaged audio, wrapped video, no audio upload
+
+Sources: Spotify "Getting your music on Spotify"
+<https://support.spotify.com/us/artists/article/getting-music-on-spotify>; YouTube "Upload audio
+files" <https://support.google.com/youtube/troubleshooter/2888402>; YouTube Music catalog delivery
+<https://support.google.com/youtube/answer/4603579>; YouTube Data API v3
+<https://developers.google.com/youtube/v3/docs/videos/insert>. Accessed 2026-12-12.
+
+Two documented facts shape this section. Spotify's help states that music reaches Spotify through a
+distributor or label; there is no public audio upload API and no page where an artist file becomes
+a track. YouTube's help states that audio files cannot be uploaded as videos, and YouTube Music's
+catalog is delivered by partners/distributors (DDEX), not through an upload page. The tool therefore
+never attaches an audio file to a video surface. It either wraps the audio into a still-cover MP4
+(`role: wrap_video`) or writes a distributor package (`role: distributor`). The profile's `music`
+block decides; a profile without it keeps the video-only behaviour of §1–§5.
+
+Labels: every platform claim below is `documented`; the package layout is what `media release`
+writes. **No `media release` build and no music upload was run for this page**, so §6 adds no
+`empirically_tested` or `environment_observed` result of its own.
+
+| `music.role` | Platforms here | Deliverable | Ingestion |
+| --- | --- | --- | --- |
+| `distributor` | spotify | `audio/` + 3000x3000 cover + metadata CSV | distributor/label portal only |
+| `wrap_video` | youtube, vimeo, tiktok, x | `video/` MP4: still cover + AAC | the video surfaces of §1–§5 |
+| `unsupported` | pornhub | none | none |
+
+### 6.1 `media release` — build the package once
+
+```bash
+media release --source ~/Music/ost --platform spotify --out work/ost/spotify --artist "…" \
+  --cover-dir work/ost/covers --json
+media release --source ~/Music/ost --platform youtube --out work/ost/youtube --artist "…" \
+  --background auto --json
+```
+
+- **Source.** Direct-child audio files (`.mp3`, `.wav`, `.flac`, `.ogg`, `.m4a`) sorted by name;
+  subdirectories are skipped unless `--recursive`. The OST folder is 21 MP3s plus the same
+  recordings under `original-ogg/`, so `--recursive` yields two tracks per title and duplicate
+  deliverable names: run one source folder per release. `--overwrite` permits replacing files
+  already in `--out`.
+- **Title.** The embedded title tag when present, else the filename with its suffix dropped, `_`
+  turned into a space, space runs collapsed, and `Ol'_Fan` repaired to `Ol' Fan`. No re-casing. These
+  MP3s carry no title tags, so the filename is the title.
+- **Cover.** `<cover-dir>/<slug>.jpg`, falling back to `<slug>.png`, when supplied; otherwise a cover
+  is composed at the platform's `generation.targets.cover` size — 3000x3000 for the Spotify profile.
+  `--background PATH` is the image behind the composition; `--background auto` synthesizes a
+  deterministic 1920x1920 PNG with the local ffmpeg `lavfi gradients` source, no network and no
+  model.
+- **Normalize.** `--normalize` adds `loudnorm=I=<loudness_lufs>:TP=<true_peak_dbtp>:LRA=11` to audio
+  deliverables. A wrapped MP4 is written as rendered (AAC 48 kHz) and is not loudness-normalized.
+- **Codec.** A distributor renders to the profile's audio contract: `wav` → `pcm_s24le`, `flac` →
+  `flac`, at the profile's `music.sample_rate` (44100) and `music.bit_depth` (24); a wrap renders
+  MP4 (H.264/AAC) on the profile's `music.wrap.frame`.
+
+| Output | Contents |
+| --- | --- |
+| `audio/NN - Title.wav` | distributor deliverable, one per track |
+| `video/NN - Title.mp4` | wrap deliverable: still cover, `-shortest`, faststart |
+| `release.json` | `kind: "media-release"`, `schema_version: 1`, `platform`, `artist`, `source`, `out`, `normalize`, `tracks[{index, source, title, sha256, deliverable, ok, error?}]`, `checks`, `evidence` |
+| `release.csv` | `file,title,artist,duration_seconds,isrc,upc,explicit,language,genre`, for the distributor's form |
+| `SHA256SUMS` | one line per deliverable |
+
+Exit: `0` all tracks ok, `1` at least one track failed (the run continues and `tracks[].error` holds
+the message; no partial deliverable is kept), `2` invalid arguments. `isrc` and `upc` are empty
+unless you fill them: the distributor assigns codes, or `music.isrc_valid`
+(`^[A-Z]{2}[A-Z0-9]{3}\d{7}$`) and `music.upc_valid` (12/13 digits incl. GS1 check digit) validate
+codes pasted into the CSV by hand. A distributor track is probed as audio — audio stream present,
+video checks skipped; a wrap track is probed as an H.264/AAC MP4.
+
+A single file can be wrapped without a release:
+`media render SONG --platform youtube --cover ART.jpg --out OUT.mp4`; `media plan SONG --platform
+youtube --cover ART.jpg` previews the same plan.
+
+### 6.2 YouTube — wrapped MP4 through four surfaces
+
+```bash
+export YOUTUBE_ACCESS_TOKEN=…            # never on the command line
+media upload api --platform youtube --file "work/ost/youtube/video/01 - Title.mp4" --title "Title"
+media upload api --platform youtube --file "work/ost/youtube/video/01 - Title.mp4" --title "Title" \
+  --execute --yes
+```
+
+- **API (token-gated).** The token comes from `--token-env` (default `YOUTUBE_ACCESS_TOKEN`) and is
+  never printed or logged; a dry run reports only `token_env_present`. Missing token →
+  `operator_required`, exit 3. The client opens a resumable session at
+  `POST https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status`,
+  then `PUT`s the file in 8 MiB chunks; a `308 Resume Incomplete` resumes from the server's reported
+  offset; a 2xx JSON reply yields `video_id`, and the result reports `upload_status`.
+- **Metadata validation.** Title ≤100 characters with no `<` or `>`; privacy `public`, `unlisted` or
+  `private` (always sent — YouTube defaults an omitted privacy to public); `publish_at` only with
+  `private`; `category_id` default `10` (Music); made-for-kids and synthetic-media flags default
+  false. Any other value stops with `invalid_arguments`, exit 2.
+- **Failures.** 401 → `auth_failed`; 403 → `quota_exceeded` (quota exhaustion, API not enabled, or a
+  forbidden reply); `OSError`/`HTTPException` → `unavailable`. No request is retried.
+- **Processing.** `upload_status` is upload receipt. A later `poll_status` `GET` (`part=status,
+  processingDetails`) reports `uploadStatus` and processing details; `in_progress` is a normal
+  answer. No surface here asserts publication.
+- **YouTube Music.** This is a video on youtube.com, not a YouTube Music track; the audio catalog
+  stays distributor/DDEX-only.
+
+| Step | Command | Stops at | Codes |
+| --- | --- | --- | --- |
+| API | `media upload api --platform youtube --file …mp4 --title …` | `video_id` + `upload_status` (receipt) | 0 `dry_run`; 3 `operator_required`, `auth_failed`, `quota_exceeded`, `unavailable`; 2 `invalid_arguments` |
+| WebBridge | `media upload webbridge inspect\|attach --platform youtube --file …mp4` | `attached` (daemon set one `input[type=file]`) | 0 `inspected`/`attached`; 3 `selector_required`, `operator_required`; 1 `transport_error` |
+| agent-browser | `media upload agent-browser inspect\|attach --platform youtube --file …mp4` | `attached`; the session is signed out until the operator signs in | same as WebBridge |
+| Android | `media upload android share --file …mp4 [--any-app]` | `share_started` (YouTube app receives a `content://` URI) | 3 `unavailable`, `operator_required`; 1 `content_uri_unresolved` |
+
+YouTube Studio only creates the file input after "Create → Upload videos"; the tool does not click,
+so the operator opens that dialog and reruns `inspect`. After `attached` the operator sets title,
+description, audience, AI-use and visibility, then publishes — the tool never clicks publish. The
+Android note of §5 carries over (a wrapped MP4 is still `video/mp4`): YouTube 20.10.41 on the
+emulator registers no `ACTION_SEND` handler, so `share` stops with `unavailable` before pushing
+unless another app is chosen with `--any-app`. Passing an audio file to `api`, `attach` or `share`
+on YouTube stops with `invalid_arguments` and the hint
+`media render SONG --platform youtube --cover ART --out OUT.mp4`.
+
+### 6.3 Spotify — package + distributor portal, no upload fallback
+
+```bash
+media upload api --platform spotify --file "work/ost/spotify/audio/01 - Title.wav"     # unavailable
+media upload webbridge inspect --platform spotify                        # providers page; selector_required
+media upload webbridge attach --platform spotify \
+  --file "work/ost/spotify/audio/01 - Title.wav" --execute --yes                       # operator_required
+media upload android share --file "work/ost/spotify/audio/01 - Title.wav"              # operator_required
+```
+
+- **API.** `unavailable`, exit 3: ingestion is distributor/label-only and there is no audio upload
+  endpoint. The reason and <https://support.spotify.com/us/artists/article/getting-music-on-spotify>
+  are printed.
+- **WebBridge.** The entry URL is `https://artists.spotify.com/providers`, which lists the artist's
+  providers — the distributor's entry point. `inspect` opens it and reports the page; a distributor
+  portal has no audio `input[type=file]` this tool could use (`[INFERENCE]` from Spotify's
+  distribution model), so the probe has nothing to select and ends at `selector_required`. `attach`
+  with an audio file stops earlier with `operator_required` and sends nothing; there is no file to
+  set.
+- **agent-browser.** Same entry URL and same stop: `operator_required` for an audio file, nothing
+  attached.
+- **Android.** No installed app ingests an audio file for distribution → `operator_required`,
+  nothing pushed.
+- **Operator step.** Build the package (§6.1), sign in to the distributor's portal (the providers
+  page links it, or use the distributor's own dashboard), create the release, upload the WAVs and the
+  3000x3000 cover, paste the `release.csv` fields, enter ISRC/UPC from the distributor, and submit
+  for review. Availability on Spotify then follows the distributor's delivery, which this tool
+  cannot observe or assert.
+
+### 6.4 Vimeo — wrapped MP4, existing tus API
+
+```bash
+media release --source ~/Music/ost --platform vimeo --out work/ost/vimeo --artist "…" --background auto
+media upload api --platform vimeo --file "work/ost/vimeo/video/01 - Title.mp4" --title "Title" \
+  --privacy nobody --check-status
+```
+
+The `wrap_video` profile turns each track into an MP4 on the profile's `music.wrap.frame`, with the
+cover as its only picture. `media upload api --platform vimeo` then follows §1 unchanged: scope
+check, placeholder, tus `PATCH`, follow-up `HEAD`; `transfer_verified` means `Upload-Offset` equals
+the file size, transcoding stays asynchronous, and `--check-status` reports `in_progress` as normal.
+Publication is never asserted; on failure after the placeholder exists, `placeholder_uri` is
+reported for the operator to resume or delete. After `transfer_verified` the clip exists in the
+account and the operator owns the remaining Vimeo settings and visibility — the receipt is not a
+publication. WebBridge and agent-browser stop at `attached`, and Android at `share_started`. An
+audio file stops with `invalid_arguments` and the render hint.
+
+### 6.5 TikTok — inbox draft, not a direct post
+
+`media upload api --platform tiktok --file …mp4` returns `unavailable`: direct post needs an app
+approved for `video.publish`, content from unaudited clients is restricted to `SELF_ONLY`, and a
+personal uploader is not an eligible audit use; the API's inbox-draft endpoint (`video.upload`)
+requires the same app approval and is documented in §2, not driven here.
+
+The honest route is the wrapped MP4 through the browser uploader:
+
+```bash
+media upload webbridge attach --platform tiktok --file "work/ost/tiktok/video/01 - Title.mp4" \
+  --execute --yes
+```
+
+The result stops at `attached`. The operator finishes the post in TikTok Studio and can leave it as a
+draft there ([UNVERIFIED UI]); neither surface creates or confirms a draft, and the tool never
+publishes. Login, 2FA and any rights/music confirmation stay `operator_required`. An audio file
+stops with `invalid_arguments` and the render hint.
+
+### 6.6 X — documented API (not driven), browser attach
+
+`media upload api --platform x` returns `unavailable`: the v2 chunked upload plus `POST /2/tweets`
+needs a user-context token with media write and `tweet.write`, and the `xurl` CLI is not installed;
+the curl lifecycles are in §2. The wrapped MP4 attaches on `https://x.com/compose/post` through
+WebBridge or agent-browser and stops at `attached`; the operator writes the post and clicks Post. On
+Android, `share --file …mp4` hands the file to whichever app registers `video/mp4` and reports
+`share_started`; the emulator of §5 had only Maps, Bluetooth and Nearby Share, so check `status`
+first. X has no documented AI toggle, so disclose in the post text (see the disclosure table above).
+An audio file stops with `invalid_arguments` and the render hint.
+
+### 6.7 Pornhub — unsupported for music
+
+`music.role` is `unsupported` with `ingestion: "none"`: `media plan` fails with "pornhub does not
+accept music deliverables", and `media release --platform pornhub` stops upfront with exit 2 before
+touching the output directory — no `release.json`, no package files. `media upload api --platform
+pornhub` returns `unavailable` (exit 3). An audio file on the browser surfaces (`attach`) or on
+`android share` stops with `invalid_arguments`, exit 2: there is no audio ingest input to set and
+the share target is a video app, so nothing is attached, pushed or sent. `inspect` on the browser
+surfaces still needs an operator-supplied `--entry-url` — the profile has no official upload route —
+and otherwise stops with `operator_required`; login, verification and performer consent stay
+`operator_required`. An album is not a Pornhub deliverable and there is no operator upload step to
+hand off: the honest answer is no deliverable, not a browser or Android handoff. The video fallbacks
+of §1–§5 are unchanged for video files.
+
+### 6.8 Music codes at a glance
+
+| Code | Exit | Where | Stop means |
+| --- | --- | --- | --- |
+| `invalid_arguments` | 2 | audio on youtube/vimeo/tiktok/x (all surfaces) and on pornhub browser/Android; a video file on spotify (`media plan`/`render`); title/privacy/publish_at violations; bad `--kind` | render or release a wrapped MP4 first (`media render SONG --platform <id> --cover ART --out OUT.mp4`) |
+| `operator_required` | 3 | spotify browser/Android; missing `YOUTUBE_ACCESS_TOKEN`; pornhub browser with no `--entry-url`; login/2FA/CAPTCHA/consent | operator completes the account, portal or page step |
+| `unavailable` | 3 | api on tiktok/x/pornhub/spotify; YouTube transport exception | no implemented or working API path; use the documented route |
+| `auth_failed` | 3 | YouTube API 401 | token invalid or expired; re-consent |
+| `quota_exceeded` | 3 | YouTube API 403 | upload quota exhausted, API not enabled, or forbidden |
+| `selector_required` | 3 | WebBridge/agent-browser `inspect` | zero or several file inputs; operator opens the dialog or passes `--selector` |
+| `transfer_verified` | 0 | Vimeo tus | upload offset equals file size; transcode asynchronous |
+| `attached` / `share_started` | 0 | browser / Android | file placed or share intent started; publication never asserted |
+
+`--kind` defaults to `auto`, which probes the file and infers audio when there is no video stream;
+pass `--kind audio` to get the refusal explicitly. Audio on a wrap platform never triggers a silent
+transcode — it stops with the render hint. Audio on Spotify never reaches a browser file input; the
+package is the deliverable. Nothing in §6 publishes: `media release` writes files, the video surfaces
+stop at attach, share or upload receipt, and Spotify publication happens inside a distributor's
+system.
