@@ -86,6 +86,24 @@ Sources: https://docs.x.com/x-api/media/get-media-upload-status (processing_info
 - **Premium text length:** the API states 280 "unless Premium" and gives no number.
 - Pricing and rate limits were not encoded.
 
+## Music releases
+
+X has no audio-only media object. The [media introduction](https://docs.x.com/x-api/media/introduction) names a photo, video or animated GIF; `InitializeMediaUploadRequest` has no audio `media_category` (`amplify_video`, `tweet_video`, `tweet_gif`, `tweet_image`, the `dm_*` variants, `subtitles`) and no audio `media_type` (video, image, `text/srt`, `text/vtt`, `model/*`). A track is therefore released as a **wrapped video**: one still cover plus the song's audio, uploaded like any other video. `platforms/x.json` records this in its `music` block (`role: wrap_video`, `ingestion: upload`, `accepted_containers: mp4|mov`, `audio_codecs: aac`, cover 1280x720).
+
+```bash
+media render OST/track.flac --platform x --cover cover.jpg --out out/x/01-track.mp4
+media verify out/x/01-track.mp4 --platform x --json
+```
+
+- The wrap encodes H.264 + AAC-LC at 1280x720 (X's documented recommendation for an unsubscribed account), YUV 4:2:0, progressive, ≤60 fps, inside the 1:3–3:1 aspect bound. `sample_rate` is 48000 because the wrap path renders 48 kHz audio; X documents no sample rate, bit depth, loudness or true-peak target, so `bit_depth`, `loudness_lufs` and `true_peak_dbtp` are `null`.
+- **Duration and size are account-dependent.** They follow the *posting user's* X Premium/verified status, not the developer API plan: default accounts 0.5 s–20 min and 512 MB; Premium/verified 0.5 s–6 h and 16 GB. `POST /2/tweets` re-checks, so a finalized upload can still fail with `403 This user is not allowed to post a video longer than N minutes.` A successful finalize is not a successful Post.
+- `cover` in the `music` block is the still frame the MP4 is built from (1280x720 jpg/png), not a separate deliverable: `CreatePostsRequest` has no cover or thumbnail field, and `cover.max_bytes` is `null` because no bound is documented for an embedded frame (the 5 MB cap applies to `tweet_image`).
+- Upload needs a user-context token: initialize lists `OAuth2UserToken` scope `media` or `UserToken`; an app-only bearer token can neither upload nor post. The Post text is the only text carrier (280 weighted characters); there is no per-media title, description, genre or ISRC field.
+
+`media release --source DIR --platform x --out DIR` writes one wrapped MP4 per track under `video/`, plus `release.json`, `release.csv` and `SHA256SUMS`. None of these commands was executed by this writer; the constraints above are documented, not environment-observed.
+
+Sources: [media introduction](https://docs.x.com/x-api/media/introduction) (media types, size and duration limits), [best practices](https://docs.x.com/x-api/media/quickstart/best-practices) (1280x720, H.264, AAC-LC), [chunked upload](https://docs.x.com/x-api/media/quickstart/media-upload-chunked) (8 MB segments, Premium-dependent limits, Post re-check), [initialize media upload](https://docs.x.com/x-api/media/initialize-media-upload) (`media_category` / `media_type` enums, `OAuth2UserToken`). Accessed 2026-12-12.
+
 ## Generated assets
 
 Assets from `media generate` carry `<asset>.generation.json`; pass them to `media metadata --generated MANIFEST` so the output gains a `synthetic_media` section (profile key `generation`).
