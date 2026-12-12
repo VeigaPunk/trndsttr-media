@@ -413,14 +413,14 @@ def test_generate_video_polls_downloads_raw_bytes_and_records_task(amr, tmp_path
     assert MARKER not in text and str(tmp_path) not in text
 
 
-def test_video_reference_uses_first_frame_instead_of_fixed_ratio(amr, tmp_path, fast_client):
+def test_video_reference_keeps_platform_ratio(amr, tmp_path, fast_client):
     ref = tmp_path / "start.png"
     ref.write_bytes(amr.image)
     generate.generate_video(platform(), "pan", "happywan-lite", tmp_path / "clip.mp4",
                             references=[ref], duration_seconds=1, client=fast_client)
     body = body_of(posts(amr, "/api/v1/media/videos/tasks")[-1])
     assert body["images"] == [{"asset_id": "asset-1", "role": "first_frame"}]
-    assert "ratio" not in body
+    assert body["ratio"] == "16:9"
 
 
 def test_unsupported_duration_is_not_silently_changed_or_billed(amr, tmp_path, fast_client):

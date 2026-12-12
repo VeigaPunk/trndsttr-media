@@ -313,7 +313,9 @@ class AMRClient:
         if references:
             role = "first_frame" if len(references) == 1 else "reference"
             body["images"] = [{"asset_id": self._upload(path), "role": role} for path in references]
-        elif aspect:
+        # Send the target ratio with references too: a first frame does not set the output
+        # aspect (magi-2 falls back to its 16:9 default even for a 9:16 first frame).
+        if aspect:
             body["ratio"] = aspect
         result = self._json(self._native + "/videos/tasks", "video submit", body)
         task_id = self._id(result, "task_id")
