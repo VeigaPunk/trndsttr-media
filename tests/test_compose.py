@@ -40,10 +40,65 @@ def background(tmp_path_factory) -> Path:
     return image(tmp_path_factory.mktemp("compose-fixtures") / "bg.png")
 
 
+@pytest.fixture(scope="session")
+def background3000(tmp_path_factory) -> Path:
+    path = tmp_path_factory.mktemp("compose-fixtures-3000") / "bg3000.png"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i",
+                    "gradients=s=3000x3000:c0=0x1b1035:c1=0xd94f2b", "-frames:v", "1", str(path)],
+                   check=True)
+    return path
+
+
 def probe(path: Path) -> dict:
     result = subprocess.run(["ffprobe", "-v", "error", "-show_streams", "-of", "json", str(path)],
                             capture_output=True, text=True, check=True)
     return next(s for s in json.loads(result.stdout)["streams"] if s["codec_type"] == "video")
+
+
+def spotify_platform(max_bytes: int | None = None) -> dict:
+    """Inline distributor cover target: the 3000x3000 square Spotify's distributors ask for."""
+    return {"schema_version": 1, "id": "spotify", "generation": {"targets": {"cover": {
+        "width": 3000, "height": 3000, "formats": ["jpg", "png"], "max_bytes": max_bytes}}}}
+
+
+JPEG_PIX_FMTS = frozenset({"yuvj420p", "yuvj422p", "yuvj444p", "yuv420p", "yuv422p", "yuv444p"})
+
+
+def jpeg_components(path: Path) -> int:
+    """Component count from the JPEG SOF marker: 3 for an RGB/YCbCr cover, 1 for greyscale."""
+    data = path.read_bytes()
+    assert data[:2] == b"\xff\xd8", "not a JPEG"
+    offset = 2
+    while offset + 4 <= len(data):
+        if data[offset] != 0xFF:
+            offset += 1
+            continue
+        marker = data[offset + 1]
+        if marker in (0xD8, 0x01) or 0xD0 <= marker <= 0xD7:
+            offset += 2
+            continue
+        length = int.from_bytes(data[offset + 2:offset + 4], "big")
+        if 0xC0 <= marker <= 0xCF and marker not in (0xC4, 0xC8, 0xCC):
+            return data[offset + 9]
+        offset += 2 + length
+    raise AssertionError("JPEG has no SOF marker")
+
+
+def bright_bbox(path: Path, width: int, height: int, *, threshold: int = 235,
+                stride: int = 4) -> tuple[int, int, int, int, int]:
+    """Bounding box and count of near-white text pixels in a lossless render."""
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-vf", "format=gray",
+                          "-f", "rawvideo", "-"], capture_output=True, check=True).stdout
+    assert len(raw) == width * height, f"{path.name} is not {width}x{height}"
+    xmin, ymin, xmax, ymax, count = width, height, -1, -1, 0
+    for y in range(0, height, stride):
+        base = y * width
+        for x in range(0, width, stride):
+            if raw[base + x] >= threshold:
+                count += 1
+                xmin, xmax = min(xmin, x), max(xmax, x)
+                ymin, ymax = min(ymin, y), max(ymax, y)
+    return xmin, ymin, xmax, ymax, count
 
 
 def write_background_manifest(bg: Path, *, sha: str | None = None, synthetic: bool = True) -> Path:
@@ -240,6 +295,46 @@ def test_cli_compose_cover_json_render(background, tmp_path, monkeypatch, capsys
     assert manifest["role"] == "cover" and manifest["provider"] == "local-compose"
     assert out.is_file()
     assert out.with_name(out.name + ".generation.json").is_file()
+
+
+@needs_chromium
+@pytest.mark.parametrize("suffix,template,codec_name", [
+    (".jpg", "title-band", "mjpeg"), (".png", "title-band", "png"), (".png", "lower-third", "png")])
+def test_compose_cover_renders_the_spotify_3000_target(background3000, tmp_path, suffix, template,
+                                                      codec_name):
+    data = spotify_platform()
+    out = tmp_path / f"cover{suffix}"
+    manifest = compose.compose_cover(data, background3000, "Night Ferry (Original Soundtrack)",
+                                     out, subtitle="Main Theme · Volume I", template=template)
+    stream = probe(out)
+    assert (stream["width"], stream["height"]) == (3000, 3000)
+    assert stream["codec_name"] == codec_name
+    assert manifest["platform"] == "spotify"
+    assert (manifest["output"]["width"], manifest["output"]["height"]) == (3000, 3000)
+    assert "3000x3000" in manifest["output"]["postprocess"][0]
+    assert json.loads(out.with_name(out.name + ".generation.json").read_text()) == manifest
+    check = media.generated_cover(data, [manifest])
+    assert check["ok"] is True and check["name"] == out.name
+    assert_no_temp_dirs(out)
+    if suffix == ".jpg":
+        assert stream["pix_fmt"] in JPEG_PIX_FMTS
+        assert jpeg_components(out) == 3
+    else:
+        x0, y0, x1, y1, bright = bright_bbox(out, 3000, 3000)
+        assert bright > 10_000
+        assert x0 > 100 and y0 > 100, f"text ink starts at {x0},{y0}"
+        assert x1 < 2900 and y1 < 2900, f"text ink runs to {x1},{y1}"
+
+
+@needs_chromium
+def test_compose_3000_oversized_cover_leaves_no_partial_files(background3000, tmp_path):
+    data = spotify_platform(max_bytes=1024)
+    out = tmp_path / "cover.png"
+    with pytest.raises(media.MediaError, match="over 1024"):
+        compose.compose_cover(data, background3000, "Too big", out)
+    assert not out.exists()
+    assert not out.with_name(out.name + ".generation.json").exists()
+    assert_no_temp_dirs(out)
 
 
 def test_cli_compose_cover_reports_missing_chromium(background, tmp_path, monkeypatch, capsys):
