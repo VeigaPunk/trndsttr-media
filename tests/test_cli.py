@@ -90,7 +90,8 @@ def test_version(capsys):
     assert code == 0 and __version__ in out
 
 
-@pytest.mark.parametrize("command", ["probe", "plan", "render", "verify", "loudness", "metadata", "generate"])
+@pytest.mark.parametrize("command", ["probe", "plan", "render", "verify", "loudness", "metadata", "generate",
+                                     "release"])
 def test_help_for_every_subcommand(capsys, command):
     code, out, _ = run(capsys, command, "--help")
     assert code == 0 and f"media {command}" in out
@@ -131,10 +132,17 @@ def test_plan_echoes_decisions(capsys, src):
     plan = run_json(capsys, "plan", src, "--platform", "fixture", "--frame", "square", "--fit", "cover",
                     "--clip", "0.25:1.5", "--poster-at", "0.5", "--json")
     assert plan["action"] == "transcode"
-    assert plan["decisions"] == {
-        "frame": "square", "fit": "cover", "clip": {"start": 0.25, "duration": 1.5}, "poster_at": 0.5,
-        "target": {"width": 240, "height": 240}, "scale": True,
-    }
+    decisions = plan["decisions"]
+    assert decisions["frame"] == "square"
+    assert decisions["fit"] == "cover"
+    assert decisions["clip"] == {"start": 0.25, "duration": 1.5}
+    assert decisions["poster_at"] == 0.5
+    assert decisions["target"] == {"width": 240, "height": 240}
+    assert decisions["scale"] is True
+    # Music support adds kind/wrap/cover; video plans keep their meaning.
+    assert decisions.get("kind", "video") == "video"
+    assert decisions.get("wrap", False) is False
+    assert decisions.get("cover") is None
 
 
 @pytest.mark.parametrize("clip", ["abc", "-1:1", "0:0", "0:-1", "3:1"])
@@ -389,3 +397,132 @@ def test_metadata_generated_rejects(capsys, src, tmp_path, payload, match):
     code, _, err = run(capsys, "metadata", src, "--platform", "fixture", "--title", "T",
                        "--generated", path, "--out", out)
     assert code == 2 and match in err and not out.exists()
+
+
+# ---------------------------------------------------------------- music: release / cover
+
+
+def write_platform(platforms_env, platform_id):
+    (platforms_env / f"{platform_id}.json").write_text(json.dumps({**PLATFORM, "id": platform_id}))
+
+
+def test_release_help_lists_contract_flags(capsys):
+    code, out, _ = run(capsys, "release", "--help")
+    assert code == 0
+    for flag in ("--source", "--platform", "--out", "--artist", "--background", "--cover-dir",
+                 "--normalize", "--recursive", "--overwrite", "--json", "--ffmpeg", "--ffprobe"):
+        assert flag in out
+
+
+def test_release_passes_arguments(capsys, tmp_path, platforms_env):
+    write_platform(platforms_env, "sound")
+    source, out, covers = tmp_path / "src", tmp_path / "out", tmp_path / "covers"
+    report = {"kind": "media-release", "tracks": [], "checks": []}
+    with mock.patch("trndsttr_media.cli.release.build_release", return_value=(0, report)) as build:
+        data = run_json(capsys, "release", "--source", source, "--platform", "sound", "--out", out,
+                        "--artist", "Artist", "--background", "auto", "--cover-dir", covers,
+                        "--normalize", "--recursive", "--overwrite",
+                        "--ffmpeg", "ffmpeg-x", "--ffprobe", "ffprobe-x", "--json")
+    assert data == report
+    assert build.call_args.args[:3] == (source, mock.ANY, out)
+    assert build.call_args.args[1]["id"] == "sound"
+    kwargs = build.call_args.kwargs
+    assert kwargs["artist"] == "Artist" and kwargs["background"] == "auto"
+    assert kwargs["cover_dir"] == covers
+    assert kwargs["normalize"] is True and kwargs["recursive"] is True and kwargs["overwrite"] is True
+    assert kwargs["ffmpeg"] == "ffmpeg-x" and kwargs["ffprobe"] == "ffprobe-x"
+
+
+def test_release_background_path_is_a_path(capsys, tmp_path, platforms_env):
+    write_platform(platforms_env, "sound")
+    background = tmp_path / "bg.png"
+    with mock.patch("trndsttr_media.cli.release.build_release",
+                    return_value=(0, {"tracks": [], "checks": []})) as build:
+        run(capsys, "release", "--source", tmp_path / "src", "--platform", "sound",
+            "--out", tmp_path / "out", "--background", background)
+    assert build.call_args.kwargs["background"] == background
+
+
+def test_release_json_keeps_failure_exit_code(capsys, tmp_path, platforms_env):
+    write_platform(platforms_env, "sound")
+    report = {"tracks": [{"deliverable": "audio/01 - A.flac", "ok": False, "error": "boom"}], "checks": []}
+    with mock.patch("trndsttr_media.cli.release.build_release", return_value=(1, report)):
+        code, stdout, _ = run(capsys, "release", "--source", tmp_path / "src", "--platform", "sound",
+                              "--out", tmp_path / "out", "--json")
+    assert code == 1 and json.loads(stdout) == report
+
+
+def test_release_human_output_shows_every_track(capsys, tmp_path, platforms_env):
+    write_platform(platforms_env, "sound")
+    report = {"tracks": [
+        {"deliverable": "audio/01 - A.flac", "ok": True},
+        {"deliverable": "audio/02 - B.flac", "ok": False, "error": "boom"},
+    ], "checks": []}
+    with mock.patch("trndsttr_media.cli.release.build_release", return_value=(1, report)):
+        code, stdout, _ = run(capsys, "release", "--source", tmp_path / "src", "--platform", "sound",
+                              "--out", tmp_path / "out")
+    assert code == 1
+    assert "OK audio/01 - A.flac" in stdout
+    assert "FAIL audio/02 - B.flac: boom" in stdout
+    assert "tracks: 1/2 ok" in stdout
+
+
+def test_release_unknown_platform_exit_2(capsys, tmp_path):
+    code, _, err = run(capsys, "release", "--source", tmp_path / "src", "--platform", "nope",
+                       "--out", tmp_path / "out")
+    assert code == 2 and "available:" in err
+
+
+def test_plan_cover_probes_dimensions(capsys, tmp_path):
+    cover = tmp_path / "cover.jpg"
+    input_info = {"format": {}, "streams": [{"codec_type": "video", "codec_name": "h264",
+                                             "width": 320, "height": 240}]}
+    cover_info = {"format": {}, "streams": [{"codec_type": "video", "codec_name": "mjpeg",
+                                             "width": 3000, "height": 3000}]}
+
+    def probe(path, ffprobe):
+        return cover_info if Path(path) == cover else input_info
+
+    plan = {"kind": "media-plan", "decisions": {}, "reasons": []}
+    with mock.patch("trndsttr_media.cli.media.probe", side_effect=probe), \
+         mock.patch("trndsttr_media.cli.media.plan_media", return_value=plan) as build_plan:
+        data = run_json(capsys, "plan", "in.mp4", "--platform", "fixture", "--cover", cover, "--json")
+    assert data == plan
+    assert build_plan.call_args.kwargs["cover_dims"] == (3000, 3000)
+
+
+def test_plan_without_cover_keeps_old_call(capsys):
+    with mock.patch("trndsttr_media.cli.media.probe", return_value={"format": {}, "streams": []}), \
+         mock.patch("trndsttr_media.cli.media.plan_media",
+                    return_value={"kind": "media-plan"}) as build_plan:
+        run_json(capsys, "plan", "in.mp4", "--platform", "fixture", "--json")
+    assert "cover_dims" not in build_plan.call_args.kwargs
+
+
+def test_plan_cover_rejects_non_image(capsys, tmp_path):
+    cover = tmp_path / "cover.mp3"
+    audio_info = {"format": {}, "streams": [{"codec_type": "audio", "codec_name": "mp3"}]}
+    with mock.patch("trndsttr_media.cli.media.probe", return_value=audio_info):
+        code, _, err = run(capsys, "plan", "in.mp4", "--platform", "fixture", "--cover", cover)
+    assert code == 2 and "not a still image" in err
+
+
+def test_render_cover_and_normalize_pass_through(capsys, tmp_path):
+    cover, out = tmp_path / "cover.png", tmp_path / "out.mp4"
+    report = {"kind": "media-render", "ok": True}
+    with mock.patch("trndsttr_media.cli.media.render", return_value=(0, report)) as render:
+        code, stdout, _ = run(capsys, "render", "in.mp4", "--platform", "fixture", "--out", out,
+                              "--cover", cover, "--normalize")
+    assert code == 0 and json.loads(stdout) == report
+    assert render.call_args.args == (Path("in.mp4"), out, mock.ANY)
+    kwargs = render.call_args.kwargs
+    assert kwargs["cover"] == cover and kwargs["normalize"] is True
+
+
+def test_render_without_music_flags_keeps_kwargs(capsys, tmp_path):
+    out = tmp_path / "out.mp4"
+    with mock.patch("trndsttr_media.cli.media.render",
+                    return_value=(0, {"kind": "media-render"})) as render:
+        run(capsys, "render", "in.mp4", "--platform", "fixture", "--out", out)
+    kwargs = render.call_args.kwargs
+    assert "cover" not in kwargs and "normalize" not in kwargs
