@@ -22,6 +22,19 @@ CRF = "20"
 PRESET = "medium"
 AUDIO_BITRATE = "192k"
 AUDIO_RATE = "48000"
+DEFAULT_SAMPLE_RATE = 44100
+LOUDNESS_LRA = 11.0
+_DEFAULT_LOUDNESS = {"lufs": -14.0, "true_peak": -1.0, "lra": LOUDNESS_LRA}
+_AUDIO_CODECS = {"wav": "pcm_s24le", "flac": "flac"}
+_SAMPLE_FMT_DEPTH = {
+    "u8": 8, "u8p": 8,
+    "s16": 16, "s16p": 16,
+    "s32": 32, "s32p": 32,
+    "flt": 32, "fltp": 32,
+    "dbl": 64, "dblp": 64,
+    "s64": 64, "s64p": 64,
+}
+_PCM_CODEC_DEPTH = re.compile(r"^pcm_[a-z]*?(\d+)")
 
 _STREAM_FIELDS = (
     "index",
@@ -39,21 +52,25 @@ _STREAM_FIELDS = (
     "r_frame_rate",
     "avg_frame_rate",
     "sample_rate",
+    "sample_fmt",
+    "bits_per_sample",
+    "bits_per_raw_sample",
     "channels",
     "channel_layout",
     "duration",
     "bit_rate",
 )
 _FORMAT_FIELDS = ("format_name", "duration", "size", "bit_rate")
-_INT_FIELDS = {"sample_rate", "bit_rate", "size"}
+_INT_FIELDS = {"sample_rate", "bit_rate", "size", "bits_per_sample", "bits_per_raw_sample"}
 _FLOAT_FIELDS = {"duration"}
 _CONTAINER_ALIASES = {
     "matroska": "mkv", "quicktime": "mov", "m4v": "mp4", "mpegts": "ts",
     "mpg": "mpeg", "mpegps": "mpeg", "asf": "wmv",
 }
 _CODEC_ALIASES = {"avc": "h264", "h265": "hevc", "x264": "h264", "x265": "hevc"}
-_EXT_CONTAINERS = {".mp4": "mp4", ".m4v": "mp4", ".mov": "mov", ".mkv": "mkv", ".webm": "webm"}
-_MUXERS = {"mp4": "mp4", "mov": "mov"}
+_EXT_CONTAINERS = {".mp4": "mp4", ".m4v": "mp4", ".mov": "mov", ".mkv": "mkv", ".webm": "webm",
+                   ".wav": "wav", ".flac": "flac"}
+_MUXERS = {"mp4": "mp4", "mov": "mov", "wav": "wav", "flac": "flac"}
 
 
 class MediaError(Exception):
@@ -226,6 +243,26 @@ def audio_stream(info: dict[str, Any]) -> dict[str, Any] | None:
     return None
 
 
+def audio_bit_depth(stream: dict[str, Any] | None) -> int | None:
+    """Bits per sample of an audio stream, from ffprobe fields or the codec/sample_fmt name."""
+    if not stream:
+        return None
+    for key in ("bits_per_raw_sample", "bits_per_sample"):
+        value = stream.get(key)
+        if isinstance(value, bool) or value is None:
+            continue
+        try:
+            depth = int(value)
+        except (TypeError, ValueError):
+            continue
+        if depth > 0:
+            return depth
+    match = _PCM_CODEC_DEPTH.match((stream.get("codec_name") or "").lower())
+    if match:
+        return int(match.group(1))
+    return _SAMPLE_FMT_DEPTH.get(stream.get("sample_fmt") or "")
+
+
 def media_duration(info: dict[str, Any]) -> float | None:
     value = info["format"].get("duration")
     if isinstance(value, (int, float)) and math.isfinite(value):
@@ -269,6 +306,208 @@ def parse_clip(text: str) -> dict[str, float]:
     return {"start": start, "duration": duration}
 
 
+def music_block(platform: dict[str, Any]) -> dict[str, Any] | None:
+    """The optional `music` profile block, or None for a video-only profile."""
+    music = platform.get("music")
+    return music if isinstance(music, dict) else None
+
+
+def _audio_targets(music: dict[str, Any], platform_id: str,
+                   cover_dims: tuple[int, int] | None) -> tuple[int, int]:
+    cover = music.get("cover") or {}
+    source: Any = cover_dims if cover_dims is not None else (cover.get("width"), cover.get("height"))
+    try:
+        width, height = int(source[0]), int(source[1])
+    except (TypeError, ValueError, IndexError, KeyError):
+        raise MediaError(f"{platform_id} music.cover width/height are required") from None
+    if width <= 0 or height <= 0:
+        raise MediaError(f"{platform_id} music.cover width/height must be positive, got {width}x{height}")
+    return width, height
+
+
+def _loudness_targets(music: dict[str, Any], platform_id: str) -> dict[str, float]:
+    targets = {}
+    for key, default in (("loudness_lufs", _DEFAULT_LOUDNESS["lufs"]),
+                         ("true_peak_dbtp", _DEFAULT_LOUDNESS["true_peak"])):
+        value = music.get(key)
+        try:
+            targets["lufs" if key == "loudness_lufs" else "true_peak"] = float(
+                default if value is None else value
+            )
+        except (TypeError, ValueError):
+            raise MediaError(f"{platform_id} music.{key} must be a number, got {value!r}") from None
+    targets["lra"] = LOUDNESS_LRA
+    return targets
+
+
+def _plan_audio(
+    info: dict[str, Any],
+    platform: dict[str, Any],
+    music: dict[str, Any],
+    *,
+    fit: str,
+    clip: dict[str, float] | None,
+    poster_at: float | None,
+    input_name: str | None,
+    cover_dims: tuple[int, int] | None,
+) -> dict[str, Any]:
+    pid = platform["id"]
+    if clip is not None:
+        raise MediaError("--clip is not supported for audio deliverables")
+    if poster_at is not None:
+        raise MediaError("--poster-at is not supported for audio deliverables")
+    audio = audio_stream(info)
+    if audio is None:
+        raise MediaError("input has no audio stream")
+    width, height = _audio_targets(music, pid, cover_dims)
+    duration = media_duration(info)
+    warnings: list[str] = []
+    skipped: list[str] = []
+    reasons: list[str] = []
+    codec = normalize_codec(audio.get("codec_name"))
+    container = info["format"].get("container")
+    sample_rate = audio.get("sample_rate")
+    bit_depth = audio_bit_depth(audio)
+
+    codecs = known_set(music.get("audio_codecs") or [], normalize_codec)
+    if codecs is None:
+        skipped.append(f"{pid} music.audio_codecs undocumented; audio codec acceptance not checked")
+    elif codec not in codecs:
+        reasons.append(f"audio codec {codec} not in {pid} music.audio_codecs")
+    containers = known_set(music.get("accepted_containers") or [], normalize_container)
+    if containers is None:
+        skipped.append(f"{pid} music.accepted_containers undocumented; container acceptance not checked")
+    elif container not in containers:
+        reasons.append(f"container {container} not in {pid} music.accepted_containers")
+    target_rate = music.get("sample_rate")
+    if target_rate is None:
+        skipped.append(f"{pid} music.sample_rate undocumented; sample rate not checked")
+    elif sample_rate != target_rate:
+        reasons.append(f"sample rate {sample_rate} != {pid} music.sample_rate {target_rate}")
+    target_depth = music.get("bit_depth")
+    if target_depth is None:
+        skipped.append(f"{pid} music.bit_depth undocumented; bit depth not checked")
+    elif bit_depth != target_depth:
+        reasons.append(f"bit depth {bit_depth} != {pid} music.bit_depth {target_depth}")
+    passthrough = not reasons
+    if passthrough:
+        reasons.append("audio codec, container, sample rate and bit depth already accepted")
+
+    documented_cover = music.get("cover") or {}
+    if cover_dims is not None and (documented_cover.get("width"), documented_cover.get("height")) != cover_dims:
+        warnings.append(
+            f"cover {width}x{height} differs from {pid} music.cover "
+            f"{documented_cover.get('width')}x{documented_cover.get('height')}"
+        )
+    max_duration = platform.get("max_duration_seconds")
+    if max_duration is None:
+        skipped.append(f"{pid} max_duration_seconds unknown (null); duration not checked")
+    elif duration is not None and duration > max_duration:
+        raise MediaError(f"effective duration {duration:g}s exceeds {pid} max_duration_seconds {max_duration:g}")
+    if platform.get("max_bytes") is None:
+        skipped.append(f"{pid} max_bytes unknown (null); size not checked")
+
+    return {
+        "kind": "media-plan",
+        "schema_version": 1,
+        "platform": pid,
+        "input": {"name": input_name, "duration": duration, "width": None, "height": None,
+                  "video_codec": None, "audio_codec": codec, "container": container},
+        "action": "audio_passthrough" if passthrough else "audio_transcode",
+        "reasons": reasons,
+        "warnings": warnings,
+        "skipped": skipped,
+        "decisions": {
+            "kind": "audio",
+            "wrap": False,
+            "cover": {"width": width, "height": height},
+            "frame": None,
+            "fit": fit,
+            "clip": None,
+            "poster_at": None,
+            "target": {"width": width, "height": height},
+            "scale": False,
+            "sample_rate": target_rate if target_rate is not None else DEFAULT_SAMPLE_RATE,
+            "bit_depth": target_depth,
+            "loudness": _loudness_targets(music, pid),
+        },
+        "expected": {"width": None, "height": None, "video_codec": None, "audio_codec": None,
+                     "duration": duration},
+    }
+
+
+def _plan_wrap(
+    info: dict[str, Any],
+    platform: dict[str, Any],
+    music: dict[str, Any],
+    *,
+    fit: str,
+    clip: dict[str, float] | None,
+    poster_at: float | None,
+    input_name: str | None,
+    cover_dims: tuple[int, int] | None,
+) -> dict[str, Any]:
+    pid = platform["id"]
+    if clip is not None:
+        raise MediaError("--clip is not supported for audio deliverables")
+    if poster_at is not None:
+        raise MediaError("--poster-at is not supported for audio deliverables")
+    audio = audio_stream(info)
+    if audio is None:
+        raise MediaError("input has no audio stream")
+    wrap = music.get("wrap") or {}
+    frame = wrap.get("frame") or platform.get("default_frame")
+    if frame not in platform["profiles"]:
+        raise MediaError(
+            f"{pid} music.wrap.frame {frame!r} has no profile; available: {', '.join(platform['profiles'])}"
+        )
+    target = platform["profiles"][frame]
+    target_w, target_h = target["width"], target["height"]
+    cover_w, cover_h = _audio_targets(music, pid, cover_dims)
+    duration = media_duration(info)
+    skipped: list[str] = []
+    max_duration = platform.get("max_duration_seconds")
+    if max_duration is None:
+        skipped.append(f"{pid} max_duration_seconds unknown (null); duration not checked")
+    elif duration is not None and duration > max_duration:
+        raise MediaError(f"effective duration {duration:g}s exceeds {pid} max_duration_seconds {max_duration:g}")
+    if platform.get("max_bytes") is None:
+        skipped.append(f"{pid} max_bytes unknown (null); size not checked")
+
+    scale = (cover_w, cover_h) != (target_w, target_h)
+    reasons = ["audio-only input wrapped on a still cover image"]
+    if scale:
+        reasons.append(f"cover {cover_w}x{cover_h} -> {frame} {target_w}x{target_h} ({fit})")
+    return {
+        "kind": "media-plan",
+        "schema_version": 1,
+        "platform": pid,
+        "input": {"name": input_name, "duration": duration, "width": None, "height": None,
+                  "video_codec": None, "audio_codec": normalize_codec(audio.get("codec_name")),
+                  "container": info["format"].get("container")},
+        "action": "transcode",
+        "reasons": reasons,
+        "warnings": [],
+        "skipped": skipped,
+        "decisions": {
+            "kind": "wrap",
+            "wrap": True,
+            "cover": {"width": target_w, "height": target_h},
+            "frame": frame,
+            "fit": fit,
+            "clip": None,
+            "poster_at": None,
+            "target": {"width": target_w, "height": target_h},
+            "scale": scale,
+            "sample_rate": int(AUDIO_RATE),
+            "bit_depth": music.get("bit_depth"),
+            "loudness": _loudness_targets(music, pid),
+        },
+        "expected": {"width": target_w, "height": target_h, "video_codec": "h264",
+                     "audio_codec": "aac", "duration": duration},
+    }
+
+
 def plan_media(
     info: dict[str, Any],
     platform: dict[str, Any],
@@ -278,10 +517,29 @@ def plan_media(
     clip: dict[str, float] | None = None,
     poster_at: float | None = None,
     input_name: str | None = None,
+    cover_dims: tuple[int, int] | None = None,
 ) -> dict[str, Any]:
     if fit not in FITS:
         raise MediaError(f"invalid fit {fit!r}; expected one of {', '.join(FITS)}")
     video = video_stream(info)
+    music = music_block(platform)
+    if music is not None:
+        role = music.get("role")
+        if video is None:
+            if role == "unsupported":
+                raise MediaError(f"{platform['id']} does not accept music deliverables")
+            if role not in ("distributor", "wrap_video"):
+                raise MediaError(
+                    f"{platform['id']} has unknown music.role {role!r}; "
+                    "expected distributor, wrap_video or unsupported"
+                )
+            common = {"fit": fit, "clip": clip, "poster_at": poster_at,
+                      "input_name": input_name, "cover_dims": cover_dims}
+            if role == "distributor":
+                return _plan_audio(info, platform, music, **common)
+            return _plan_wrap(info, platform, music, **common)
+        if role == "distributor":
+            raise MediaError(f"{platform['id']} accepts audio deliverables, not video")
     if video is None:
         raise MediaError("input has no video stream")
     audio = audio_stream(info)
@@ -383,6 +641,9 @@ def plan_media(
         "warnings": warnings,
         "skipped": skipped,
         "decisions": {
+            "kind": "video",
+            "wrap": False,
+            "cover": None,
             "frame": frame,
             "fit": fit,
             "clip": dict(clip) if clip is not None else None,
@@ -416,11 +677,65 @@ def geometry_filter(width: int, height: int, fit: str) -> str:
     raise MediaError(f"invalid fit {fit!r}")
 
 
-def build_render_args(plan: dict[str, Any], input_path: str, output_path: str, muxer: str) -> list[str]:
+def _loudnorm_filter(decisions: dict[str, Any]) -> str:
+    loudness = dict(_DEFAULT_LOUDNESS)
+    loudness.update(decisions.get("loudness") or {})
+
+    def number(key: str) -> str:
+        return f"{float(loudness[key]):g}"
+
+    return f"loudnorm=I={number('lufs')}:TP={number('true_peak')}:LRA={number('lra')}"
+
+
+def build_render_args(plan: dict[str, Any], input_path: str, output_path: str, muxer: str,
+                      *, cover_path: str | None = None, normalize: bool = False) -> list[str]:
     """FFmpeg arguments (without the program name) for a planned render."""
     args = ["-hide_banner", "-nostdin", "-nostats", "-v", "error", "-y"]
     decisions = plan["decisions"]
     clip = decisions["clip"]
+    kind = decisions.get("kind", "video")
+    if kind == "audio":
+        codec = _AUDIO_CODECS.get(muxer)
+        if codec is None:
+            raise MediaError(f"audio deliverable container {muxer!r} is not supported; use wav or flac")
+        args += ["-i", input_path, "-map", "0:a:0", "-vn"]
+        if normalize:
+            args += ["-af", _loudnorm_filter(decisions)]
+        args += ["-c:a", codec,
+                 "-ar", str(decisions.get("sample_rate") or DEFAULT_SAMPLE_RATE)]
+        bit_depth = decisions.get("bit_depth")
+        if muxer == "flac" and isinstance(bit_depth, int) and bit_depth > 16:
+            # The FLAC encoder follows the input sample format; s32 stores 24-bit FLAC.
+            args += ["-sample_fmt", "s32"]
+        args += ["-f", muxer, output_path]
+        return args
+    if kind == "wrap":
+        if not cover_path:
+            raise MediaError("wrap render requires a cover image")
+        args += ["-loop", "1", "-framerate", "30", "-i", cover_path, "-i", input_path,
+                 "-map", "0:v:0", "-map", "1:a:0"]
+        # Convert full-range (yuvj*) sources to limited range; relabelling pix_fmt alone keeps
+        # the full-range tag, which probes as yuvj420p and fails the yuv420p check.
+        video_filter = "scale=out_range=tv"
+        if decisions["scale"]:
+            target = decisions["target"]
+            video_filter += "," + geometry_filter(target["width"], target["height"], decisions["fit"])
+        args += ["-vf", video_filter]
+        args += [
+            "-c:v", "libx264", "-pix_fmt", "yuv420p", "-color_range", "tv", "-crf", CRF, "-preset", PRESET,
+        ]
+        if normalize:
+            args += ["-af", _loudnorm_filter(decisions)]
+            # loudnorm buffers frames, so -shortest alone lets the looped still image run on.
+            duration = plan.get("expected", {}).get("duration")
+            if duration is not None:
+                args += ["-t", f"{duration:g}"]
+        args += ["-c:a", "aac", "-b:a", AUDIO_BITRATE, "-ar", AUDIO_RATE, "-shortest",
+                 "-map_metadata", "1"]
+        args += ["-movflags", "+faststart", "-f", muxer, output_path]
+        return args
+    if normalize:
+        raise MediaError("--normalize is only supported for music deliverables")
     if plan["action"] in ("passthrough", "remux"):
         args += ["-i", input_path, "-map", "0:v:0", "-map", "0:a:0?", "-c", "copy"]
     else:
@@ -453,10 +768,13 @@ def ffmpeg_version(ffmpeg: str = "ffmpeg", runner: Runner = run_argv) -> str | N
     return result.stdout.splitlines()[0].strip()
 
 
-def verify_probe(info: dict[str, Any], platform: dict[str, Any], size: int | None = None) -> list[dict[str, Any]]:
+def verify_probe(info: dict[str, Any], platform: dict[str, Any], size: int | None = None,
+                 *, audio_only: bool = False) -> list[dict[str, Any]]:
     """Checks of a probed deliverable against decisive documented platform constraints.
 
     Unknown constraints (empty lists, null limits) produce ``skipped`` checks that never fail.
+    ``audio_only`` verifies a music deliverable: it requires an audio stream instead of a video
+    stream and never checks video codecs or pixel format.
     """
     checks: list[dict[str, Any]] = []
 
@@ -468,14 +786,23 @@ def verify_probe(info: dict[str, Any], platform: dict[str, Any], size: int | Non
 
     pid = platform["id"]
     video = video_stream(info)
-    check("video_stream", video is not None, "video stream present" if video else "no video stream")
-    container = info["format"].get("container")
-    accepted = known_set(platform["accepted_containers"], normalize_container)
-    if accepted is None:
-        skip("container", f"{container}; {pid} accepted_containers undocumented")
+    audio = audio_stream(info)
+    if audio_only:
+        check("audio_stream", audio is not None, "audio stream present" if audio else "no audio stream")
     else:
-        check("container", container in accepted, f"{container} in {pid} accepted_containers {sorted(accepted)}")
-    if video is not None:
+        check("video_stream", video is not None, "video stream present" if video else "no video stream")
+    music = music_block(platform) if audio_only else None
+    label = "music." if music is not None else ""
+    accepted_values = music.get("accepted_containers") if music is not None else platform["accepted_containers"]
+    audio_codec_values = music.get("audio_codecs") if music is not None else platform["audio_codecs"]
+    container = info["format"].get("container")
+    accepted = known_set(accepted_values or [], normalize_container)
+    if accepted is None:
+        skip("container", f"{container}; {pid} {label}accepted_containers undocumented")
+    else:
+        check("container", container in accepted,
+              f"{container} in {pid} {label}accepted_containers {sorted(accepted)}")
+    if not audio_only and video is not None:
         codec = normalize_codec(video.get("codec_name"))
         codecs = known_set(platform["video_codecs"], normalize_codec)
         if codecs is None:
@@ -485,14 +812,13 @@ def verify_probe(info: dict[str, Any], platform: dict[str, Any], size: int | Non
         if codec == "h264":
             pix_fmt = video.get("pix_fmt")
             check("pix_fmt", pix_fmt == "yuv420p", f"h264 pix_fmt {pix_fmt} (require yuv420p)")
-    audio = audio_stream(info)
     if audio is not None:
         codec = normalize_codec(audio.get("codec_name"))
-        codecs = known_set(platform["audio_codecs"], normalize_codec)
+        codecs = known_set(audio_codec_values or [], normalize_codec)
         if codecs is None:
-            skip("audio_codec", f"{codec}; {pid} audio_codecs undocumented")
+            skip("audio_codec", f"{codec}; {pid} {label}audio_codecs undocumented")
         else:
-            check("audio_codec", codec in codecs, f"{codec} in {sorted(codecs)}")
+            check("audio_codec", codec in codecs, f"{codec} in {pid} {label}audio_codecs {sorted(codecs)}")
     max_bytes = platform.get("max_bytes")
     if size is None:
         size = info["format"].get("size")
@@ -513,24 +839,62 @@ def _plan_checks(info: dict[str, Any], plan: dict[str, Any]) -> list[dict[str, A
     checks = []
     expected = plan["expected"]
     video = video_stream(info)
-    if video is not None:
+    if video is not None and expected["width"] is not None and expected["height"] is not None:
         dims = display_dims(video)
         want = (expected["width"], expected["height"])
         checks.append({"name": "dimensions", "ok": dims == want,
                        "detail": f"{dims[0]}x{dims[1]} == planned {want[0]}x{want[1]}"})
+    if video is not None and expected["video_codec"] is not None:
         codec = normalize_codec(video.get("codec_name"))
         checks.append({"name": "planned_video_codec", "ok": codec == expected["video_codec"],
                        "detail": f"{codec} == {expected['video_codec']}"})
-    audio = audio_stream(info)
-    codec = normalize_codec(audio.get("codec_name")) if audio else None
-    checks.append({"name": "planned_audio_codec", "ok": codec == expected["audio_codec"],
-                   "detail": f"{codec} == {expected['audio_codec']}"})
+    if expected["audio_codec"] is not None:
+        audio = audio_stream(info)
+        codec = normalize_codec(audio.get("codec_name")) if audio else None
+        checks.append({"name": "planned_audio_codec", "ok": codec == expected["audio_codec"],
+                       "detail": f"{codec} == {expected['audio_codec']}"})
     duration = media_duration(info)
     if expected["duration"] is not None:
         ok = duration is not None and abs(duration - expected["duration"]) <= DURATION_TOLERANCE
         checks.append({"name": "duration", "ok": ok,
                        "detail": f"{duration}s within {DURATION_TOLERANCE}s of planned {expected['duration']:g}s"})
     return checks
+
+
+def _deliverable_checks(info: dict[str, Any], plan: dict[str, Any], muxer: str) -> list[dict[str, Any]]:
+    """Codec/sample-rate checks of the actual rendered music deliverable."""
+    kind = plan["decisions"].get("kind")
+    audio = audio_stream(info)
+    rate = audio.get("sample_rate") if audio else None
+    checks: list[dict[str, Any]] = []
+    if kind == "audio":
+        want = _AUDIO_CODECS.get(muxer)
+        codec = normalize_codec(audio.get("codec_name")) if audio else None
+        if want is not None:
+            checks.append({"name": "deliverable_audio_codec", "ok": codec == want, "detail": f"{codec} == {want}"})
+        expected_rate = int(plan["decisions"].get("sample_rate") or DEFAULT_SAMPLE_RATE)
+        checks.append({"name": "deliverable_sample_rate", "ok": rate == expected_rate,
+                       "detail": f"{rate} == {expected_rate} Hz"})
+    elif kind == "wrap":
+        checks.append({"name": "deliverable_sample_rate", "ok": rate == int(AUDIO_RATE),
+                       "detail": f"{rate} == {AUDIO_RATE} Hz"})
+    return checks
+
+
+def _renderable_containers(platform: dict[str, Any]) -> set[str]:
+    """Containers render() may write: the video upload list, narrowed or widened by the music block."""
+    accepted = known_set(platform["accepted_containers"], normalize_container)
+    music = music_block(platform)
+    role = music.get("role") if music is not None else None
+    if role == "distributor":
+        music_accepted = known_set(music.get("accepted_containers") or [], normalize_container)
+        allowed = set(_AUDIO_CODECS) if music_accepted is None else music_accepted
+        return allowed & set(_AUDIO_CODECS)
+    if role == "wrap_video":
+        wrap_container = normalize_container((music.get("wrap") or {}).get("container") or "")
+        if wrap_container and accepted is not None:
+            accepted = accepted | {wrap_container}
+    return set(_MUXERS) if accepted is None else accepted & set(_MUXERS)
 
 
 def _relativize(args: list[str], replacements: dict[str, str]) -> list[str]:
@@ -550,40 +914,67 @@ def render(
     overwrite: bool = False,
     ffmpeg: str = "ffmpeg",
     ffprobe: str = "ffprobe",
+    cover: Path | str | None = None,
+    normalize: bool = False,
     runner: Runner = run_argv,
 ) -> tuple[int, dict[str, Any]]:
-    """Render a deliverable. Returns (exit_code, report); the manifest is written only on success."""
+    """Render a deliverable. Returns (exit_code, report); the manifest is written only on success.
+
+    Music profiles render either an audio deliverable (``portable`` wav/flac, no video) or a
+    still-cover wrapped video; video-only profiles keep the original behavior.
+    """
     input_path, output_path = Path(input_path), Path(output_path)
+    cover_path = Path(cover) if cover is not None else None
     if poster_out is not None and poster_at is None:
         raise MediaError("--poster-out requires --poster-at")
     container = _EXT_CONTAINERS.get(output_path.suffix.lower())
-    accepted = known_set(platform["accepted_containers"], normalize_container)
-    renderable = set(_MUXERS) if accepted is None else accepted & set(_MUXERS)
+    renderable = _renderable_containers(platform)
     if container not in renderable:
         raise MediaError(
             f"--out extension {output_path.suffix or '(none)'} is not a renderable {platform['id']} container; "
-            f"use one of {sorted(renderable) or 'none (no mp4/mov accepted)'}"
+            f"use one of {sorted(renderable) or 'none (no renderable container accepted)'}"
         )
     if input_path.exists() and output_path.exists() and input_path.resolve() == output_path.resolve():
         raise MediaError("--out must differ from INPUT")
+    if cover_path is not None and cover_path.resolve() == output_path.resolve():
+        raise MediaError("--cover must differ from --out")
     for target in (output_path, poster_out):
         if target is not None and target.exists() and not overwrite:
             raise MediaError(f"refusing to overwrite existing {target}; pass --overwrite")
 
     info = probe(input_path, ffprobe, runner)
+    cover_dims = None
+    if cover_path is not None:
+        if not cover_path.is_file():
+            raise MediaError(f"cover image not found: {cover_path}")
+        cover_stream = video_stream(probe(cover_path, ffprobe, runner))
+        if cover_stream is None:
+            raise MediaError(f"cover is not a readable image: {cover_path}")
+        cover_dims = display_dims(cover_stream)
     plan = plan_media(info, platform, frame=frame, fit=fit, clip=clip, poster_at=poster_at,
-                      input_name=input_path.name)
+                      input_name=input_path.name, cover_dims=cover_dims)
+    kind = plan["decisions"].get("kind", "video")
+    if kind == "video":
+        if cover_path is not None:
+            raise MediaError("--cover is only used for audio-only deliverables")
+        if normalize:
+            raise MediaError("--normalize is only supported for music deliverables")
+    elif kind == "wrap" and cover_path is None:
+        raise MediaError(f"{platform['id']} wraps audio on a still cover image; pass --cover IMAGE")
     fd, tmp = sibling_temp(output_path, output_path.suffix)
     os.close(fd)
     poster_tmp: Path | None = None
     try:
-        args = build_render_args(plan, str(input_path), str(tmp), _MUXERS[container])
+        args = build_render_args(plan, str(input_path), str(tmp), _MUXERS[container],
+                                 cover_path=str(cover_path) if cover_path is not None else None,
+                                 normalize=normalize)
         result = runner([ffmpeg, *args], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL)
         if result.returncode != 0:
             raise MediaError(f"ffmpeg exited {result.returncode}", exit_code=1)
         out_info = probe(tmp, ffprobe, runner)
         size = tmp.stat().st_size
-        checks = _plan_checks(out_info, plan) + verify_probe(out_info, platform, size)
+        checks = (_plan_checks(out_info, plan) + _deliverable_checks(out_info, plan, _MUXERS[container])
+                  + verify_probe(out_info, platform, size, audio_only=kind == "audio"))
         if not all(c["ok"] for c in checks):
             return 1, {"kind": "media-render", "ok": False, "platform": platform["id"],
                        "decisions": plan["decisions"], "checks": checks}
@@ -614,12 +1005,15 @@ def render(
         if poster_tmp is not None:
             os.replace(poster_tmp, poster_out)
             poster_tmp = None
+        replacements = {str(input_path): input_path.name, str(tmp): output_path.name}
+        if cover_path is not None:
+            replacements[str(cover_path)] = cover_path.name
         manifest = {
             "kind": "media-render",
             "schema_version": 1,
             "command": {
                 "program": Path(ffmpeg).name,
-                "args": _relativize(args, {str(input_path): input_path.name, str(tmp): output_path.name}),
+                "args": _relativize(args, replacements),
             },
             "input": {"name": input_path.name, "sha256": sha256_file(input_path), "probe": info},
             "output": {"name": output_path.name, "sha256": sha256_file(output_path), "probe": out_info},
@@ -633,6 +1027,12 @@ def render(
         }
         if poster is not None:
             manifest["poster"] = poster
+        if cover_path is not None:
+            manifest["cover"] = {"name": cover_path.name, "width": cover_dims[0], "height": cover_dims[1],
+                                 "sha256": sha256_file(cover_path)}
+        if normalize:
+            loudness = plan["decisions"].get("loudness") or _DEFAULT_LOUDNESS
+            manifest["normalize"] = {"lufs": loudness["lufs"], "true_peak": loudness["true_peak"]}
         write_json_atomic(manifest_path(output_path), manifest)
         return 0, manifest
     finally:

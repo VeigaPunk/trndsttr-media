@@ -171,6 +171,260 @@ def test_no_video_stream_rejected(tmp_path):
         plan_for(audio)
 
 
+# ---------------------------------------------------------------- music
+
+MUSIC_PROFILES = {"square": {"width": 320, "height": 320}, "landscape": {"width": 320, "height": 180}}
+
+
+def music_platform(role: str, platform_id: str = "music-fixture", **overrides) -> dict:
+    """An inline music profile, deliberately independent of platforms/*.json."""
+    video_ok = role == "wrap_video"
+    data = {
+        **copy.deepcopy(BASE_PLATFORM),
+        "id": platform_id,
+        "accepted_containers": ["mp4"] if video_ok else [],
+        "video_codecs": ["h264"] if video_ok else [],
+        "audio_codecs": ["aac"] if video_ok else [],
+        "max_bytes": None,
+        "max_duration_seconds": None,
+        "profiles": copy.deepcopy(MUSIC_PROFILES),
+        "default_frame": "landscape",
+        "music": {
+            "role": role,
+            "ingestion": "distributor" if role == "distributor" else ("upload" if video_ok else "none"),
+            "accepted_containers": ["wav", "flac"] if role == "distributor" else ["mp4"],
+            "audio_codecs": ["pcm_s24le", "pcm_s16le", "flac"] if role == "distributor" else ["aac"],
+            "sample_rate": 44100 if role == "distributor" else 48000,
+            "bit_depth": 24,
+            "loudness_lufs": -14,
+            "true_peak_dbtp": -1,
+            "cover": {"width": 3000, "height": 3000, "formats": ["jpg", "png"], "max_bytes": None},
+            "wrap": {"frame": "square", "container": "mp4"} if video_ok else None,
+            "notes": [],
+            "sources": [],
+        },
+    }
+    data["music"].update(overrides)
+    return data
+
+
+@pytest.fixture(scope="session")
+def music_assets(tmp_path_factory):
+    root = tmp_path_factory.mktemp("music-assets")
+    mp3 = root / "Ol'_Fan.mp3"
+    subprocess.run(
+        ["ffmpeg", "-v", "error", "-y", "-f", "lavfi",
+         "-i", "sine=frequency=440:sample_rate=44100:duration=0.8",
+         "-c:a", "libmp3lame", "-b:a", "128k", "-metadata", "title=Ol' Fan", str(mp3)],
+        check=True,
+    )
+    wav = root / "Ol'_Fan.wav"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(mp3), "-c:a", "pcm_s24le", "-ar", "44100", str(wav)],
+                   check=True)
+    wav16 = root / "Ol'_Fan-16.wav"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(mp3), "-c:a", "pcm_s16le", "-ar", "44100", str(wav16)],
+                   check=True)
+    cover = root / "cover.png"
+    subprocess.run(
+        ["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "color=c=0x334455:s=320x320:d=1",
+         "-frames:v", "1", str(cover)],
+        check=True,
+    )
+    return {"mp3": mp3, "wav": wav, "wav16": wav16, "cover": cover}
+
+
+def plan_music(path: Path, platform: dict, **kwargs):
+    return media.plan_media(media.probe(path), platform, input_name=path.name, **kwargs)
+
+
+def probe_tags(path: Path) -> dict:
+    result = subprocess.run(["ffprobe", "-v", "error", "-show_format", "-of", "json", str(path)],
+                            capture_output=True, text=True, check=True)
+    return json.loads(result.stdout)["format"].get("tags") or {}
+
+
+def test_distributor_audio_plan_transcodes_lossy_input(music_assets):
+    plan = plan_music(music_assets["mp3"], music_platform("distributor"))
+    assert plan["action"] == "audio_transcode"
+    assert plan["decisions"]["kind"] == "audio"
+    assert plan["decisions"]["wrap"] is False
+    assert plan["decisions"]["cover"] == {"width": 3000, "height": 3000}
+    assert plan["expected"]["width"] is None and plan["expected"]["height"] is None
+    assert plan["expected"]["video_codec"] is None and plan["expected"]["audio_codec"] is None
+    assert plan["expected"]["duration"] == pytest.approx(0.8, abs=0.05)
+    assert any("music.audio_codecs" in reason for reason in plan["reasons"])
+
+
+def test_distributor_audio_plan_passthrough_wav(music_assets):
+    plan = plan_music(music_assets["wav"], music_platform("distributor"))
+    assert plan["action"] == "audio_passthrough"
+    assert plan["reasons"] == ["audio codec, container, sample rate and bit depth already accepted"]
+
+
+def test_distributor_cover_dims_override_target(music_assets):
+    plan = plan_music(music_assets["wav"], music_platform("distributor"), cover_dims=(1600, 1600))
+    assert plan["decisions"]["target"] == {"width": 1600, "height": 1600}
+    assert plan["decisions"]["cover"] == {"width": 1600, "height": 1600}
+    assert plan["warnings"] and "music.cover" in plan["warnings"][0]
+
+
+def test_distributor_render_wav_and_verify(music_assets, tmp_path):
+    platform = music_platform("distributor")
+    out = tmp_path / "audio" / "01 - Ol' Fan.wav"
+    code, manifest = media.render(music_assets["mp3"], out, platform, overwrite=True)
+    assert code == 0 and out.is_file()
+    stream = media.audio_stream(manifest["output"]["probe"])
+    assert stream["codec_name"] == "pcm_s24le"
+    assert stream["sample_rate"] == 44100
+    assert media.audio_bit_depth(stream) == 24
+    assert manifest["decisions"]["kind"] == "audio"
+    assert "cover" not in manifest and "normalize" not in manifest
+    assert all(check["ok"] for check in manifest["checks"])
+    assert media.manifest_path(out).is_file()
+    checks = media.verify_probe(manifest["output"]["probe"], platform, audio_only=True)
+    names = [check["name"] for check in checks]
+    assert names[0] == "audio_stream"
+    assert "video_stream" not in names
+    assert "video_codec" not in names and "pix_fmt" not in names
+    container = next(check for check in checks if check["name"] == "container")
+    audio_codec = next(check for check in checks if check["name"] == "audio_codec")
+    assert container["ok"] and not container.get("skipped") and "music.accepted_containers" in container["detail"]
+    assert audio_codec["ok"] and not audio_codec.get("skipped") and "music.audio_codecs" in audio_codec["detail"]
+
+
+def test_flac_render_forces_24_bit(music_assets, tmp_path):
+    out = tmp_path / "track.flac"
+    code, manifest = media.render(music_assets["wav16"], out, music_platform("distributor"), overwrite=True)
+    assert code == 0
+    stream = media.audio_stream(manifest["output"]["probe"])
+    assert stream["codec_name"] == "flac"
+    assert media.audio_bit_depth(stream) == 24
+
+
+def test_normalize_render_records_manifest(music_assets, tmp_path):
+    code, manifest = media.render(music_assets["mp3"], tmp_path / "normalized.wav",
+                                  music_platform("distributor"), normalize=True, overwrite=True)
+    assert code == 0
+    assert manifest["normalize"] == {"lufs": -14.0, "true_peak": -1.0}
+    args = manifest["command"]["args"]
+    assert args[args.index("-af") + 1] == "loudnorm=I=-14:TP=-1:LRA=11"
+
+
+def test_distributor_render_rejects_video_container(music_assets, tmp_path):
+    with pytest.raises(media.MediaError, match="not a renderable"):
+        media.render(music_assets["mp3"], tmp_path / "out.mp4", music_platform("distributor"))
+
+
+def test_wrap_plan_uses_cover_frame(music_assets):
+    platform = music_platform("wrap_video")
+    plan = plan_music(music_assets["mp3"], platform, cover_dims=(320, 320))
+    assert plan["action"] == "transcode"
+    assert plan["decisions"]["kind"] == "wrap" and plan["decisions"]["wrap"] is True
+    assert plan["reasons"][0] == "audio-only input wrapped on a still cover image"
+    assert plan["decisions"]["frame"] == "square"
+    assert plan["decisions"]["scale"] is False
+    assert plan["expected"]["width"] == 320 and plan["expected"]["height"] == 320
+    assert plan["expected"]["video_codec"] == "h264" and plan["expected"]["audio_codec"] == "aac"
+
+    without_cover_dims = plan_music(music_assets["mp3"], platform)
+    assert without_cover_dims["decisions"]["scale"] is True
+    assert any("cover 3000x3000" in reason for reason in without_cover_dims["reasons"])
+
+
+def test_wrap_render_still_cover_mp4(music_assets, tmp_path):
+    platform = music_platform("wrap_video")
+    out = tmp_path / "video" / "01 - Ol' Fan.mp4"
+    code, manifest = media.render(music_assets["mp3"], out, platform,
+                                  cover=music_assets["cover"], overwrite=True)
+    assert code == 0 and out.is_file()
+    probe = manifest["output"]["probe"]
+    video, audio = media.video_stream(probe), media.audio_stream(probe)
+    assert (video["codec_name"], video["pix_fmt"], video["width"], video["height"]) == \
+        ("h264", "yuv420p", 320, 320)
+    assert (audio["codec_name"], audio["sample_rate"]) == ("aac", 48000)
+    assert probe["format"]["container"] == "mp4"
+    assert media.media_duration(probe) == pytest.approx(0.8, abs=media.DURATION_TOLERANCE)
+    assert manifest["cover"] == {"name": "cover.png", "width": 320, "height": 320,
+                                 "sha256": media.sha256_file(music_assets["cover"])}
+    assert manifest["decisions"]["kind"] == "wrap"
+    assert all(check["ok"] for check in manifest["checks"])
+    args = manifest["command"]["args"]
+    for flag, value in (("-loop", "1"), ("-framerate", "30"), ("-c:v", "libx264"),
+                        ("-pix_fmt", "yuv420p"), ("-crf", "20"), ("-c:a", "aac"),
+                        ("-b:a", "192k"), ("-ar", "48000"), ("-map_metadata", "1"),
+                        ("-movflags", "+faststart")):
+        assert args[args.index(flag) + 1] == value
+    assert "cover.png" in args
+    assert probe_tags(out).get("title") == "Ol' Fan"
+
+
+def test_wrap_normalize_render_keeps_duration(music_assets, tmp_path):
+    out = tmp_path / "normalized.mp4"
+    code, manifest = media.render(music_assets["mp3"], out, music_platform("wrap_video"),
+                                  cover=music_assets["cover"], normalize=True, overwrite=True)
+    assert code == 0
+    assert manifest["normalize"] == {"lufs": -14.0, "true_peak": -1.0}
+    assert media.media_duration(manifest["output"]["probe"]) == pytest.approx(0.8, abs=media.DURATION_TOLERANCE)
+    args = manifest["command"]["args"]
+    assert args[args.index("-af") + 1] == "loudnorm=I=-14:TP=-1:LRA=11"
+    assert args[args.index("-t") + 1] == "0.8"
+
+
+def test_wrap_render_requires_cover(music_assets, tmp_path):
+    with pytest.raises(media.MediaError, match="--cover"):
+        media.render(music_assets["mp3"], tmp_path / "out.mp4", music_platform("wrap_video"))
+
+
+def test_unsupported_music_role_rejects_audio(music_assets):
+    with pytest.raises(media.MediaError, match="does not accept music deliverables"):
+        plan_music(music_assets["mp3"], music_platform("unsupported"))
+
+
+def test_video_on_distributor_rejected(fixtures):
+    with pytest.raises(media.MediaError, match="accepts audio deliverables, not video"):
+        media.plan_media(media.probe(fixtures["mp4"]), music_platform("distributor"), input_name="land.mp4")
+
+
+def test_music_render_args_normalize_and_codecs(music_assets, fixtures):
+    plan = plan_music(music_assets["wav"], music_platform("distributor"))
+    args = media.build_render_args(plan, "in.wav", "out.wav", "wav", normalize=True)
+    assert args[args.index("-af") + 1] == "loudnorm=I=-14:TP=-1:LRA=11"
+    assert args[args.index("-c:a") + 1] == "pcm_s24le"
+    assert args[args.index("-ar") + 1] == "44100"
+    assert "-vn" in args and "-movflags" not in args
+    flac_args = media.build_render_args(plan, "in.wav", "out.flac", "flac")
+    assert flac_args[flac_args.index("-c:a") + 1] == "flac"
+    assert flac_args[flac_args.index("-sample_fmt") + 1] == "s32"
+    assert "-af" not in flac_args
+
+    wrap_plan = plan_music(music_assets["mp3"], music_platform("wrap_video"), cover_dims=(320, 320))
+    wrap_args = media.build_render_args(wrap_plan, "in.mp3", "out.mp4", "mp4",
+                                        cover_path="cover.png", normalize=True)
+    assert wrap_args[wrap_args.index("-af") + 1] == "loudnorm=I=-14:TP=-1:LRA=11"
+    assert wrap_args[wrap_args.index("-t") + 1] == f"{wrap_plan['expected']['duration']:g}"
+    assert "-shortest" in wrap_args and "-map_metadata" in wrap_args
+
+    video_plan = media.plan_media(media.probe(fixtures["mp4"]), {**BASE_PLATFORM, "id": "video-fixture"},
+                                  input_name="land.mp4")
+    video_args = media.build_render_args(video_plan, "in.mp4", "out.mp4", "mp4")
+    assert video_args[video_args.index("-c") + 1] == "copy"
+
+
+def test_poster_rejected_for_audio(music_assets, tmp_path):
+    platform = music_platform("distributor")
+    with pytest.raises(media.MediaError, match="--poster-at"):
+        plan_music(music_assets["mp3"], platform, poster_at=0.1)
+    with pytest.raises(media.MediaError, match="--poster-at"):
+        media.render(music_assets["mp3"], tmp_path / "out.wav", platform,
+                     poster_at=0.1, poster_out=tmp_path / "poster.png")
+
+
+def test_clip_rejected_for_audio(music_assets):
+    with pytest.raises(media.MediaError, match="--clip"):
+        plan_music(music_assets["mp3"], music_platform("distributor"),
+                   clip={"start": 0.0, "duration": 0.5})
+
+
 # ---------------------------------------------------------------- argv safety
 
 
