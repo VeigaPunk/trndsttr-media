@@ -28,6 +28,34 @@
   },
   "default_frame": "landscape",
   "api": {"documented": true, "docs_url": "https://developers.google.com/youtube/v3/docs/videos/insert"},
+  "music": {
+    "role": "wrap_video",
+    "ingestion": "upload",
+    "accepted_containers": ["mp4", "mov"],
+    "audio_codecs": ["aac"],
+    "sample_rate": 48000,
+    "bit_depth": null,
+    "loudness_lufs": -14,
+    "true_peak_dbtp": -1,
+    "cover": {"width": 3840, "height": 2160, "formats": ["jpg", "png"], "max_bytes": 52428800},
+    "wrap": {"frame": "landscape", "container": "mp4"},
+    "notes": [
+      "Audio-only files cannot be uploaded as YouTube videos: videos.insert media is video/* and the supported-formats list contains only video containers (no MP3/WAV/FLAC/OGG). role wrap_video therefore wraps the audio on a still cover image into an MP4 before any upload.",
+      "Wrapped music deliverable: H.264 + AAC 48 kHz with the track's own duration; the still frame is a 3840x2160 cover (music.cover), which is also the candidate image for thumbnails.set.",
+      "YouTube Music's audio catalog is DDEX/distributor-only; there is no public API for a track or album release, so this profile covers the video surface only.",
+      "Each track ships as its own video: the YouTube video resource has no album, track-number or ISRC field, so artist, track, album and rights belong in snippet.title and snippet.description.",
+      "snippet.categoryId \"10\" (Music) is the honest default for a music release; confirm it against videoCategories.list for the target region before an upload run.",
+      "Send status.privacyStatus explicitly on every upload: an omitted value defaults to public since 2026-11-02, and some channel settings default uploads to private instead.",
+      "status.containsSyntheticMedia stays false for an operator's non-generated audio even when the still cover is composed locally with ffmpeg; set it true only when the audio or clip is realistic synthetic content (the generation.disclosure block covers generated assets).",
+      "loudness_lufs -14 and true_peak_dbtp -1 are editorial mastering targets for an optional normalized deliverable, not documented YouTube reject bounds: YouTube re-encodes and normalizes playback. The loudnorm filter is opt-in and recorded in the render/release manifest."
+    ],
+    "sources": [
+      {"url": "https://support.google.com/youtube/troubleshooter/2888402", "accessed": "2026-12-12", "section": "Supported YouTube file formats: video containers only; MP3/WAV/FLAC/OGG audio files are not uploadable video formats", "claims": "documented"},
+      {"url": "https://support.google.com/youtube/answer/4603579", "accessed": "2026-12-12", "section": "YouTube Music content delivery: audio catalog is supplied by DDEX partners/distributors, not by a public upload", "claims": "documented"},
+      {"url": "https://developers.google.com/youtube/v3/docs/videos/insert", "accessed": "2026-12-12", "section": "Media upload (video/* MIME, resumable session), writable snippet/status parts, snippet.categoryId, status.privacyStatus", "claims": "documented"},
+      {"url": "https://developers.google.com/youtube/v3/docs/videoCategories/list", "accessed": "2026-12-12", "section": "videoCategories.list: region-specific category ids; id 10 is Music", "claims": "documented"}
+    ]
+  },
   "notes": [
     "Lifecycle (documented): videos.insert media upload (resumable session recommended) -> status.uploadStatus uploaded/processed/failed/rejected and processingDetails.processingStatus processing/succeeded/failed/terminated -> optional thumbnails.set, captions.insert, playlistItems.insert. An HTTP 201 from insert is upload receipt, not a playable public video.",
     "Privacy (revision history 2026-11-02): uploads from unverified API projects are no longer forced private. If status.privacyStatus is omitted the video defaults to public; some creator account settings can default uploads to private. Always send privacyStatus explicitly.",
