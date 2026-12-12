@@ -9,22 +9,23 @@ An agent-operable media toolchain, not another video editor. Local CLIs shape an
 - A command that ran is not necessarily a successful upload. Every integration states what actually ran.
 - Generated media is an input, not a deliverable; a generated asset makes synthetic-media disclosure an operator step before any live upload.
 
-**Status (2026-12-11).** The local pipeline (probe, plan, render, verify, loudness, metadata) and the five platform profiles are tested. Generation: AMR image generation, AMR video generation at the Go-Pro unlimited caps (`magi-2` 1080p/5 s, `happywan` 480p/5 s) and offline cover composition are live-tested; two other video submissions were rejected by the account tier, and the remaining video models were not run. Two live uploads exist, both YouTube through Kimi WebBridge. **No generated asset has been uploaded.** The Vimeo tus client was exercised only against a local fake server. TikTok, X and Pornhub have no live upload.
+**Status (2026-12-12).** The local pipeline (probe, plan, render, verify, loudness, metadata) and the five video platform profiles are tested. Generation: AMR image generation, AMR video generation at the Go-Pro unlimited caps (`magi-2` 1080p/5 s, `happywan` 480p/5 s) and offline cover composition are live-tested; two other video submissions were rejected by the account tier, and the remaining video models were not run. Two live uploads exist, both YouTube through Kimi WebBridge. **No generated asset has been uploaded.** Music packaging (`media release`) is implemented locally: a distributor-ready WAV package for Spotify and one static-cover MP4 per track for YouTube. Spotify has no public audio upload API — ingestion is distributor- or label-only — and YouTube rejects audio-only files, so **no live music upload has been run**. The Vimeo tus client was exercised only against a local fake server. TikTok, X and Pornhub have no live upload.
 
 ## Prerequisites
 
 | Requirement | Needed by | Notes |
 | --- | --- | --- |
 | Python ≥ 3.11 | everything | No runtime dependencies (`dependencies = []` in `pyproject.toml`) |
-| `ffmpeg` and `ffprobe` on `PATH` | `probe`, `plan`, `render`, `verify`, `loudness`, `metadata`, `compose cover`, `generate` | Override with `--ffmpeg` / `--ffprobe` |
-| Local Chromium | `media compose cover` only | First of `chromium`, `google-chrome-stable`, `chromium-browser` on `PATH`, or `--chromium PATH` |
+| `ffmpeg` and `ffprobe` on `PATH` | `probe`, `plan`, `render`, `verify`, `loudness`, `metadata`, `compose cover`, `release`, `generate` | Override with `--ffmpeg` / `--ffprobe` |
+| Local Chromium | `media compose cover`, and the cover step of `media release` | First of `chromium`, `google-chrome-stable`, `chromium-browser` on `PATH`, or `--chromium PATH` |
 | `AMR_API_KEY` | `media generate` only | Read from the environment; never printed, never written to a manifest. `compose cover` needs no key, but reads it if set and refuses inputs containing the value |
 | Kimi WebBridge daemon | `media upload webbridge` | Loopback HTTP, default `http://127.0.0.1:10086` |
 | `agent-browser` CLI | `media upload agent-browser` | `--agent-browser PATH`, plus `--executable-path` for the browser binary |
 | `adb` | `media upload android` | `andypip` is queried for `status` only and is optional |
 | `VIMEO_ACCESS_TOKEN` (or `--token-env NAME`) | `media upload api --platform vimeo --execute` | Token is read from the environment, never from the command line |
+| `YOUTUBE_ACCESS_TOKEN` (or `--token-env NAME`) | `media upload api --platform youtube --execute` | Token is read from the environment, never printed, never logged |
 
-No model key and no network access are needed for `probe`, `plan`, `render`, `verify`, `loudness` or `metadata`.
+No model key and no network access are needed for `probe`, `plan`, `render`, `verify`, `loudness`, `metadata` or `release`.
 
 ## Quick start
 
@@ -50,27 +51,29 @@ Every invocation below was read from `PYTHONPATH=src python -m trndsttr_media <v
 | Command | Writes | Purpose |
 | --- | --- | --- |
 | `media probe INPUT [--json] [--ffprobe]` | — | Sanitized ffprobe `streams[]` / `format` (plus a derived `format.container`) |
-| `media plan INPUT --platform ID [--frame F] [--fit F] [--clip S:D] [--poster-at S] [--json] [--ffprobe]` | — | Decide `passthrough` / `remux` / `transcode` and print reasons, warnings and skipped checks |
-| `media render INPUT --platform ID [--frame F] [--fit F] [--clip S:D] [--poster-at S] --out FILE [--poster-out PNG] [--overwrite] [--ffmpeg] [--ffprobe]` | `--out`, `<out>.manifest.json`, optional `--poster-out` | Encode to the platform profile and verify the result before committing it |
+| `media plan INPUT --platform ID [--frame F] [--fit F] [--clip S:D] [--poster-at S] [--cover IMAGE] [--json] [--ffprobe]` | — | Decide `passthrough` / `remux` / `transcode` and print reasons, warnings and skipped checks; audio-only inputs are planned against the profile's `music` block, and `--cover` probes a candidate cover and uses its dimensions as the cover target |
+| `media render INPUT --platform ID [--frame F] [--fit F] [--clip S:D] [--poster-at S] [--cover IMAGE] [--normalize] --out FILE [--poster-out PNG] [--overwrite] [--ffmpeg] [--ffprobe]` | `--out`, `<out>.manifest.json`, optional `--poster-out` | Encode to the platform profile and verify the result before committing it; `--cover` supplies the still image for a `wrap` plan and `--normalize` applies the profile's `loudnorm` filter |
 | `media verify INPUT --platform ID [--json] [--ffprobe]` | — | Check a file against the profile; exit 0 pass, 1 fail |
 | `media loudness INPUT [--json] [--ffmpeg] [--ffprobe]` | — | EBU R128 measurement (`ebur128=peak=true`) |
 | `media metadata INPUT --platform ID --title T [--description D] [--chapters F.json] [--tags F.json] [--generated MANIFEST]… --out FILE [--overwrite] [--ffprobe]` | `--out` (JSON) | Validate title/description/tags/chapters against the profile; declare synthetic media from generation manifests |
 | `media compose cover --background PATH --title T [--subtitle S] [--template NAME\|PATH] --platform ID --out PATH [--chromium] [--json]` | `--out` + `<out>.generation.json` | Headless Chromium renders an HTML template over the background at the platform cover size |
+| `media release --source DIR --platform ID --out DIR [--artist NAME] [--background PATH\|auto] [--cover-dir DIR] [--normalize] [--recursive] [--overwrite] [--json] [--ffmpeg] [--ffprobe]` | `<out>/audio/NN - Title.wav` or `<out>/video/NN - Title.mp4`, plus `release.json`, `release.csv`, `SHA256SUMS` | Build a distributor WAV package or one static-cover MP4 per track from a folder of audio files |
 | `media generate models [--kind image\|video] [--json]` | — | List enabled AMR models with image or video output |
 | `media generate image --prompt P --model M --out PATH [--platform ID] [--ref PATH]… [--seed N] [--role cover] [--json]` | `--out` + `<out>.generation.json` | AMR image; fits the platform cover target when `--platform` is given |
 | `media generate video --prompt P --model M --out PATH --duration SECONDS [--platform ID] [--ref PATH]… [--seed N] [--json]` | `--out` + `<out>.generation.json` | AMR video; the raw provider clip is kept |
-| `media upload api --platform ID --file FILE …` | — (stdout JSON only) | Native API; only Vimeo tus is implemented |
+| `media upload api --platform ID --file FILE …` | — (stdout JSON only) | Native API: Vimeo tus and YouTube Data API v3 `videos.insert`; every other platform reports `unavailable` |
 | `media upload webbridge {status,inspect,attach} --platform ID …` | — (stdout JSON only) | Kimi WebBridge daemon in the user's browser |
 | `media upload agent-browser {status,inspect,attach} --platform ID …` | — (stdout JSON only) | `agent-browser` CLI in an isolated, signed-out session |
 | `media upload android {status,share} [--file FILE] …` | — (stdout JSON only) | ADB push + `ACTION_SEND` handoff |
 
 Shared conventions:
 
-- `--platform` ids are `youtube`, `vimeo`, `tiktok`, `x`, `pornhub` (the files in [`platforms/`](platforms/)). An unknown id exits 2 and lists the available ones.
+- `--platform` ids are `youtube`, `vimeo`, `tiktok`, `x`, `pornhub`, `spotify` (the files in [`platforms/`](platforms/)). An unknown id exits 2 and lists the available ones. `spotify` is a music-only profile: it accepts no video, and its `music.role` is `distributor`, so audio enters the catalogue through a distributor or label, not an upload surface.
 - `--frame` is `landscape`, `portrait` or `square`; the default is the profile's `default_frame`. `--fit` is `contain` (default), `cover` or `stretch`.
 - `--clip START:DURATION` is in seconds; a clip always forces a re-encode.
 - Output paths are exactly what you pass: `render` never derives a name from the input, and it refuses to overwrite an existing `--out` or `--poster-out` without `--overwrite`.
 - `media upload …` prints one JSON object rooted at `{"success", "code", "message", …}` and writes no files.
+- `--kind {auto,video,audio}` is accepted on `api`, `webbridge`, `agent-browser` and `android`; `auto` probes the file and infers `audio` when there is no video stream. No surface sends an audio file: a wrap platform returns `invalid_arguments` with the hint `media render SONG --platform <id> --cover ART --out OUT.mp4`, and `spotify` returns `operator_required` on the browser and Android surfaces, where no ingest input exists.
 - `TRNDSTTR_MEDIA_PLATFORMS` overrides the directory the profiles are loaded from.
 
 Exit codes:
@@ -106,7 +109,7 @@ What each artifact contains:
 - **`media-metadata` document**: `kind: media-metadata`, the title/description/tags/chapters (chapters carry a computed `seconds`), the profile `limits`, a `checks` list, and `synthetic_media` (null unless a declared manifest was passed).
 - `plan` reports `reasons` for the chosen action, `warnings` (for example an input already over `max_bytes`) and `skipped` for constraints the profile leaves undocumented — an empty codec list or a `null` limit is *unknown*, not "unlimited", and is reported as skipped rather than silently passing.
 
-Transcoding profile: `libx264`, `yuv420p`, CRF 20, preset `medium`, AAC 192 kb/s at 48 kHz, `-movflags +faststart`. Passthrough/remux uses `-c copy`. `--out` must end in `.mp4`, `.m4v` or `.mov`, and the container it maps to (`mp4` or `mov`) must be in the platform's `accepted_containers`.
+Transcoding profile: `libx264`, `yuv420p`, CRF 20, preset `medium`, AAC 192 kb/s at 48 kHz, `-movflags +faststart`. Passthrough/remux uses `-c copy`. Music audio uses `-map 0:a:0 -vn`, `pcm_s24le` for WAV or `flac` for FLAC at the profile's `music.sample_rate`, with `loudnorm` when `--normalize` is set. For `render`, `--out` must map to a container the profile accepts: `.mp4`, `.m4v` or `.mov` for video, `.wav` or `.flac` where a music profile lists them.
 
 ## Generation workflow
 
@@ -147,6 +150,25 @@ Model notes (from [`catalog/generation.json`](catalog/generation.json) and [`doc
 - `compose cover` needs no key and no network: the page runs under a CSP that allows no scripts, no web fonts and no network, Chromium maps every hostname to `NOTFOUND`, and the title uses whatever matching system fonts the host has. A screenshot of the wrong size (DPR drift) fails. Bundled templates are `title-band` (default) and `lower-third`; `--template` also accepts an `.html` path with a `<meta name="media-compose">` layout block.
 - Video tier limits are account-side: `doubao-seedance-2-5-flash-261115` and an earlier `magi-2` 4 s submit returned HTTP 429 `tier_limit_exceeded` before a task existed; the client maps that to `quota_exceeded` and stops. It never falls back to another model.
 
+## Music releases
+
+Audio is not a video upload. Spotify publishes no audio-upload API — tracks enter the catalogue through a distributor or label ([Spotify for Artists](https://support.spotify.com/us/artists/article/getting-music-on-spotify)) — and YouTube takes no audio-only file, so a track is wrapped in a still-cover video ([YouTube Help](https://support.google.com/youtube/troubleshooter/2888402)); the YouTube Music catalogue is distributor/DDEX-only as well ([YouTube Music](https://support.google.com/youtube/answer/4603579)). Sources accessed 2026-12-12. `media release` builds both packages locally, and no upload surface pretends to ingest audio.
+
+1. **Discover.** `media release --source DIR` reads the direct-child audio files (`.mp3`, `.wav`, `.flac`, `.ogg`, `.m4a`) sorted by name; `--recursive` also descends into subdirectories such as an `original-ogg/` copy. A title comes from the format tags when present and from the filename otherwise: `_` becomes a space, so `Ol'_Fan` is `Ol' Fan`, and the casing is left alone.
+2. **Cover.** Each track resolves `<cover-dir>/<slug>.jpg|png` first; otherwise `media compose cover` renders one at the profile's cover target (3000x3000 for Spotify) over `--background`. `--background auto` synthesises a deterministic 1920x1920 gradient PNG with FFmpeg `lavfi gradients` — no network, no model, no key.
+3. **Package.** The profile's `music.role` chooses the deliverable. `spotify` is `distributor`: audio only, `<out>/audio/NN - Title.wav` (`pcm_s24le` at the profile's sample rate and bit depth; 44.1 kHz / 24-bit for Spotify). `youtube` is `wrap_video`: `<out>/video/NN - Title.mp4`, the cover held for the track length at 30 fps, H.264 `yuv420p`, AAC 192 kb/s, `-shortest -movflags +faststart`. On the distributor route `--normalize` applies `loudnorm=I=-14:TP=-1:LRA=11` from the profile, and `release.json` records the setting.
+4. **Upload.** No surface sends audio. With `--kind audio` (or `auto` on an audio-only file), `spotify` stops with `operator_required` on the browser and Android surfaces (there is no ingest input), and a wrap platform (`youtube`, `vimeo`, `tiktok`, `x`) returns `invalid_arguments` with the hint `media render SONG --platform <id> --cover ART --out OUT.mp4`. Upload a wrapped MP4 as a video (the YouTube Data API reaches the channel, not the YouTube Music catalogue) and hand the distributor package to the operator's distributor; `media upload api --platform spotify` returns `unavailable` with the Spotify distributor page.
+
+```sh
+media plan track.mp3 --platform spotify --json          # audio_passthrough or audio_transcode
+media release --source /path/to/ost --platform spotify --out out/ost-spotify \
+       --artist "Artist" --background auto --normalize --json
+media release --source /path/to/ost --platform youtube --out out/ost-youtube \
+       --artist "Artist" --background auto --json
+```
+
+`release.json` is the run record: `kind: media-release`, `schema_version: 1`, `platform`, `artist`, `source`, `out`, `normalize`, `tracks[]` (`index`, `source`, `title`, `sha256`, `deliverable`, `ok`, and `error` when a track failed), `checks` and `evidence`. `release.csv` carries `file,title,artist,duration_seconds,isrc,upc,explicit,language,genre`; the tool issues neither ISRC nor UPC. `SHA256SUMS` records the deliverable hashes. A failed track is recorded with `ok: false` and its partial deliverable is deleted; the run continues and exits 1 if any track failed, 0 when all succeeded, 2 on invalid arguments. The runbook for the operator's OST folder is [`docs/OST-RELEASE.md`](docs/OST-RELEASE.md).
+
 ## Upload workflow and fallback order
 
 The four surfaces are a decision sequence the **operator** walks; the CLI never rotates surfaces or retries in a loop. Only mutating actions (`api`, `attach` and `share`) perform a live step, and each requires `--execute --yes`; `--execute` alone is refused, and without both flags those actions print a dry-run plan instead of sending anything. `status` and `inspect` are read-only probes that reject `--execute`/`--yes`; an Android `share` dry run still queries the device (device list and `ACTION_SEND` handlers) before printing its plan.
@@ -154,12 +176,14 @@ The four surfaces are a decision sequence the **operator** walks; the CLI never 
 | Order | Surface | Command | Success means | Live status |
 | --- | --- | --- | --- | --- |
 | 1 | Native API | `media upload api --platform vimeo` | Vimeo's `Upload-Offset` (PATCH reply and a follow-up HEAD) equals the file size | Protocol tested against a loopback fake only; no live Vimeo upload |
-| 1 | Native API | `media upload api --platform youtube\|tiktok\|x\|pornhub` | Never; prints `unavailable` with the upstream docs | `unavailable` |
+| 1 | Native API | `media upload api --platform youtube` | A `videos.insert` session returned a `video_id`; processing is a separate state | Implemented against Data API v3; **no live upload** |
+| 1 | Native API | `media upload api --platform tiktok\|x\|pornhub` | Never; prints `unavailable` with the upstream docs | `unavailable` |
+| 1 | Native API | `media upload api --platform spotify` | Never — ingestion is distributor/label-only | `unavailable`; build the package with `media release` |
 | 2 | Kimi WebBridge | `media upload webbridge status\|inspect\|attach` | The daemon set the file on one `input[type=file]` | `status`/`inspect` observed on vimeo.com; attach tested on a loopback page only; **two live YouTube uploads** were done through the Studio dialog |
 | 3 | `agent-browser` | `media upload agent-browser status\|inspect\|attach` | `agent-browser upload` returned success | `status`/`inspect` observed on vimeo.com; no attach on a platform |
 | 4 | Android | `media upload android status\|share` | `am start` reported `Status: ok` for `ACTION_SEND` with a MediaStore content URI | `status` observed; the emulator's YouTube app registers no SEND handler, so `share` stops with `unavailable` |
 
-No surface asserts a published video: browser and Android results always carry `publication: "not_asserted"` and a `handoff_required` instruction.
+No surface asserts a published video or track: browser and Android results always carry `publication: "not_asserted"` and a `handoff_required` instruction. On `spotify` no surface has an ingest input: `api` returns `unavailable`, the browser and Android surfaces stop with `operator_required`, and the deliverable stays the `media release` package for the operator's distributor.
 
 ```sh
 export VIMEO_ACCESS_TOKEN=…
@@ -186,7 +210,7 @@ Stop triggers, identical on every surface:
 - **Network** — the Vimeo PATCH gets exactly one resume (HEAD for the server offset, then PATCH the remainder). Nothing else is retried.
 - **Synthetic media** — see the disclosure gate above.
 
-Entry URLs are official and host-checked; `--entry-url` may override them only with an https URL on that platform's own hosts. Pornhub has no verified upload route, so a browser surface there requires an operator-supplied `--entry-url` or stops with `operator_required`.
+Entry URLs are official and host-checked; `--entry-url` may override them only with an https URL on that platform's own hosts. Pornhub has no verified upload route, so a browser surface there requires an operator-supplied `--entry-url` or stops with `operator_required`. `spotify`'s entry URL is the distributor provider page, `https://artists.spotify.com/providers`.
 
 ## Platform matrix
 
@@ -199,6 +223,7 @@ Profiles are machine-readable and versioned: [`platforms/<id>.json`](platforms/)
 | TikTok | Content Posting API (audit-gated; inbox is the honest route) | portrait | 4 GB / 10 min | 2200 / — / — | 1080x1920 jpg (web/app only) | No |
 | X | API v2 chunked upload + `POST /2/tweets` | portrait | account-tier dependent | 280 weighted / — / — | 1080x1920 jpg or png, ≤ 5 MB (`preview_image` untested) | No |
 | Pornhub | **None public** | landscape | 10 GB conservative / — | 65 conservative / — / — | 640x360, formats undocumented | No |
+| Spotify | **None public** — distributor/label ingestion | — | — | — | 3000x3000 jpg or png | No — package only |
 
 ## Evidence and status
 
@@ -216,6 +241,7 @@ Labels are defined in [`docs/POSTURE.md`](docs/POSTURE.md): `documented`, `envir
 | Vimeo tus protocol | Loopback fake only; no live Vimeo upload | [`docs/FALLBACKS.md`](docs/FALLBACKS.md) |
 | TikTok, X, Pornhub | No upload, publication, processing status or playback | [`docs/VERIFICATION.md`](docs/VERIFICATION.md) |
 | Upload of a generated asset | **None.** The disclosure gate is tested offline only | [`docs/GENERATION.md`](docs/GENERATION.md) |
+| Music release packaging | `media release` is implemented locally; **no live music upload** has been run on any surface | [`docs/OST-RELEASE.md`](docs/OST-RELEASE.md) |
 
 Go-Pro allowances (`documented`, accessed 2026-12-11): 10 unlimited items, 14 d unlimited yearly / 7 d unlimited monthly, covering Nano Banana 3 at 1K, Seedream 5.5 at 1K, Seedream 5.0 at 1K, Magi-2 at 1080p/5 s and HappyWan at 480p/5 s. The Seedream 5.0 badge maps to `seedream-5.0-flash`; native `seedream-5.0` publishes only 2K/3K and was not run at 1K. Audio and 3D entries have no unlimited badge and were not run.
 
@@ -224,17 +250,18 @@ Go-Pro allowances (`documented`, accessed 2026-12-11): 10 unlimited items, 14 d 
 | Path | Authority |
 | --- | --- |
 | [`docs/POSTURE.md`](docs/POSTURE.md) | The adoption gate and the evidence vocabulary |
-| [`docs/TOPOLOGY.md`](docs/TOPOLOGY.md) | Component → tool → transport map across all five platforms |
+| [`docs/TOPOLOGY.md`](docs/TOPOLOGY.md) | Component → tool → transport map across all platforms |
 | [`docs/TOOLING.md`](docs/TOOLING.md) | Selected capabilities, exact commands, rejected redundancy |
 | [`docs/GENERATION.md`](docs/GENERATION.md) | AMR generation, cover composition, provenance sidecars, per-platform disclosure, substrate verdicts, known limits |
 | [`docs/FALLBACKS.md`](docs/FALLBACKS.md) | The four upload surfaces, stop conditions, exit codes and the disclosure gate |
 | [`docs/VERIFICATION.md`](docs/VERIFICATION.md) | Test commands, results on the reference host, sample deliverables, live-upload records |
-| [`docs/platforms/`](docs/platforms/) | Five platform deliverable/component/upload playbooks, each with Transferred / Processed / Public success checks |
+| [`docs/OST-RELEASE.md`](docs/OST-RELEASE.md) | The OST music-release runbook: discovery, covers, the Spotify package, YouTube wraps and the operator handoff |
+| [`docs/platforms/`](docs/platforms/) | Platform deliverable/component/upload playbooks, each with Transferred / Processed / Public success checks |
 | [`platforms/`](platforms/) | Versioned, source-backed machine-readable delivery profiles |
 | [`catalog/`](catalog/) | [`tools.json`](catalog/tools.json) for 41 candidate tools with verdicts; [`generation.json`](catalog/generation.json) for AMR models, roles, limits and plan allowances |
 | [`evidence/`](evidence/) | Sanitized host observations, fixture and render manifests, live upload and generation records |
 | [`research/`](research/) | Raw research-lane reports behind the profiles and catalog; provenance, not authority |
-| [`src/trndsttr_media/`](src/trndsttr_media/) | The package: `cli.py`, `media.py`, `platforms.py`, `generate.py`, `compose.py`, `upload.py`, `clients/`, `templates/covers/` |
+| [`src/trndsttr_media/`](src/trndsttr_media/) | The package: `cli.py`, `media.py`, `platforms.py`, `music.py`, `release.py`, `generate.py`, `compose.py`, `upload.py`, `clients/`, `templates/covers/` |
 | [`tests/`](tests/) | Unit, CLI and subprocess integration tests plus the lavfi fixture generator |
 
 ## Development and testing
@@ -268,12 +295,14 @@ python tests/fixtures/generate.py --out "$TMPDIR/fixtures" [--rgb24] [--overwrit
 
 - Caption burn-in and any platform's acceptance of a rendered file are not verified. [`docs/VERIFICATION.md`](docs/VERIFICATION.md) also still lists the reference-sample render by the CLI as pending; the parent-session render records for that sample are in [`evidence/sample-deliverables.json`](evidence/sample-deliverables.json).
 - No upload of a generated asset exists, and the disclosure gate is exercised offline only.
+- Music packaging is local: Spotify ingestion is distributor/label-only, and YouTube accepts no audio-only upload, so `media release` builds the package or the still-cover MP4 and every delivery, distributor review and processing step stays with the operator. **No music upload has been run.**
+- `release.csv` carries `isrc` and `upc` columns; the tool issues neither code, so the operator supplies them for a real delivery.
 - `X`'s `max_bytes` and `max_duration_seconds` are `null` because they follow the posting account's tier; the caller must apply that entitlement. Its `preview_image` cover field is an untested schema stub.
 - TikTok's cover has no API field (frame timestamp only), and Pornhub requires a custom thumbnail to be a frame from the video or the set, so an independently generated cover is at review risk there.
 - `--seed` is forwarded unchanged and not schema-checked; only some image models publish it, and a seed never certifies determinism.
 - `nano-banana-3-lite` and `happywan-lite` appear in `/v1/models` (so `generate models` lists them) but not in the native catalogue; submitting either fails with `model_not_found`.
 - Upload is not idempotent: re-running a Vimeo upload creates another placeholder, and a failure after creation reports `placeholder_uri` for the operator to resume or delete.
-- Loudness output is a measurement; no platform loudness target is asserted.
+- Loudness output is a measurement; no platform loudness target is asserted for video, and a music profile's target is applied only with `--normalize`.
 
 ## Scope and license
 
