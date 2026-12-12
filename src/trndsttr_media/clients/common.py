@@ -31,7 +31,7 @@ STOP_CODES = frozenset({
     "auth_failed", "insufficient_scope", "rate_limited", "quota_exceeded",
 })
 
-PLATFORMS = ("youtube", "vimeo", "tiktok", "x", "pornhub")
+PLATFORMS = ("youtube", "vimeo", "tiktok", "x", "pornhub", "spotify")
 
 # Official browser entry points. ``None`` means no exact upload route was
 # verified; the operator must pass --entry-url explicitly.
@@ -41,6 +41,8 @@ ENTRY_URLS: dict[str, str | None] = {
     "tiktok": "https://www.tiktok.com/tiktokstudio/upload",
     "x": "https://x.com/compose/post",
     "pornhub": None,
+    # No upload input: this is Spotify's distributor/label onboarding console.
+    "spotify": "https://artists.spotify.com/providers",
 }
 
 # Hosts an entry URL (and the page it lands on) may live on, per platform.
@@ -50,6 +52,7 @@ ALLOWED_HOSTS: dict[str, frozenset[str]] = {
     "tiktok": frozenset({"www.tiktok.com", "tiktok.com"}),
     "x": frozenset({"x.com", "twitter.com"}),
     "pornhub": frozenset({"www.pornhub.com", "pornhub.com"}),
+    "spotify": frozenset({"artists.spotify.com"}),
 }
 
 FALLBACKS_DOC = "docs/FALLBACKS.md"

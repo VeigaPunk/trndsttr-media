@@ -18,6 +18,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import pytest
 
 from trndsttr_media import media, platforms, upload
+from trndsttr_media.clients import common
 
 TOKEN = "tok-SECRET-123"
 
@@ -595,3 +596,258 @@ def test_metadata_file_rejects_bad_declaration(video, tmp_path, invalid):
     with transport_case("api", video, "vimeo") as (deps, argv, calls):
         code, out = run(deps, *argv, "--metadata-file", str(path), "--execute", "--yes", "--ack-disclosure")
         assert code == 2 and out["code"] == "invalid_arguments" and calls == []
+
+
+# ----------------------------------------------------------------------------- music deliverables
+
+
+def ffmpeg(*args):
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", *args], check=True)
+
+
+@pytest.fixture(scope="module")
+def audio_file(tmp_path_factory):
+    path = tmp_path_factory.mktemp("audio") / "song one.wav"
+    ffmpeg("-f", "lavfi", "-i", "sine=frequency=440:duration=0.2", "-c:a", "pcm_s16le", str(path))
+    return path
+
+
+@pytest.fixture(scope="module")
+def clip_file(tmp_path_factory):
+    path = tmp_path_factory.mktemp("clip") / "still clip.mp4"
+    ffmpeg("-f", "lavfi", "-i", "testsrc=duration=0.2:size=32x32:rate=10",
+           "-pix_fmt", "yuv420p", str(path))
+    return path
+
+
+WRAP_PLATFORMS = ("youtube", "vimeo", "tiktok", "x")
+
+
+@pytest.mark.parametrize("argv", [
+    ("api", "--platform", "vimeo", "--file", "clip.mp4"),
+    ("webbridge", "status", "--platform", "spotify"),
+    ("agent-browser", "inspect", "--platform", "youtube"),
+    ("android", "status"),
+])
+def test_kind_and_json_flags_on_every_surface(argv):
+    args = parse(*argv, "--kind", "audio", "--json")
+    assert args.kind == "audio" and args.json is True
+
+
+def test_spotify_platform_tables():
+    assert "spotify" in upload.PLATFORMS
+    assert upload.ENTRY_URLS["spotify"] == "https://artists.spotify.com/providers"
+    assert common.ALLOWED_HOSTS["spotify"] == frozenset({"artists.spotify.com"})
+    assert "media release" in upload.API_UNAVAILABLE["spotify"]["reason"]
+
+
+def test_api_spotify_is_unavailable_distributor_only():
+    code, out = run(upload.Deps(env={}), "api", "--platform", "spotify", "--file", "/nonexistent")
+    assert code == 3 and out["code"] == "unavailable" and out["evidence"] == "unavailable"
+    assert "distributor" in out["message"] and out["upstream_docs"] == upload.SPOTIFY_AUDIO_DOCS
+
+
+def test_webbridge_status_spotify_reports_distributor_route():
+    handler, calls = fake_daemon()
+    with serve(handler) as base:
+        code, out = wb_run(base, "status", "--platform", "spotify", "--json")
+    assert code == 0 and out["code"] == "ready"
+    assert out["entry_url"] == "https://artists.spotify.com/providers"
+    assert out["music"] == {"role": "distributor", "audio_ingestion": "distributor",
+                            "release_hint": upload.RELEASE_HINT.format(platform="spotify")}
+    assert [c["action"] for c in calls] == ["list_tabs"]
+
+
+def test_webbridge_status_spotify_without_daemon_is_typed():
+    code, out = wb_run("http://127.0.0.1:9", "status", "--platform", "spotify", "--json")
+    assert code == 3 and out["code"] == "unavailable" and out["success"] is False
+
+
+@pytest.mark.parametrize("platform", WRAP_PLATFORMS)
+def test_audio_on_wrap_platform_points_at_render(audio_file, platform):
+    handler, calls = fake_daemon(page_url=upload.ENTRY_URLS[platform], inputs=1)
+    with serve(handler) as base:
+        code, out = wb_run(base, "attach", "--platform", platform, "--file", str(audio_file),
+                           "--kind", "audio", "--execute", "--yes")
+    assert code == 2 and out["code"] == "invalid_arguments"
+    assert out["kind"] == "audio" and out["kind_source"] == "flag"
+    assert out["hint"] == f"media render SONG --platform {platform} --cover ART --out OUT.mp4"
+    assert calls == []
+
+
+def test_audio_on_spotify_is_operator_required_before_a_page(audio_file):
+    handler, calls = fake_daemon()
+    with serve(handler) as base:
+        code, out = wb_run(base, "attach", "--platform", "spotify", "--file", str(audio_file),
+                           "--kind", "audio", "--execute", "--yes")
+    assert code == 3 and out["code"] == "operator_required"
+    assert out["release_hint"] == upload.RELEASE_HINT.format(platform="spotify")
+    assert out["docs"] == upload.SPOTIFY_AUDIO_DOCS
+    assert calls == []
+
+
+def test_agent_browser_audio_on_spotify_never_launches(audio_file):
+    runner = FakeRunner({})
+    code, out = run(upload.Deps(runner=runner), "agent-browser", "attach", "--platform", "spotify",
+                    "--file", str(audio_file), "--agent-browser", sys.executable, "--execute", "--yes")
+    assert code == 3 and out["code"] == "operator_required"
+    assert runner.calls == []
+
+
+def test_video_on_spotify_is_invalid(video):
+    code, out = run(upload.Deps(env={}), "webbridge", "attach", "--platform", "spotify",
+                    "--file", str(video), "--daemon-url", "http://127.0.0.1:9")
+    assert code == 2 and out["code"] == "invalid_arguments"
+    assert "audio deliverables" in out["message"]
+
+
+def test_profile_music_block_overrides_documented_role(audio_file, tmp_path, monkeypatch):
+    profile = json.loads((platforms.platforms_dir() / "vimeo.json").read_text(encoding="utf-8"))
+    profile["music"] = {
+        "role": "distributor", "ingestion": "distributor",
+        "accepted_containers": ["wav", "flac"], "audio_codecs": ["pcm_s24le", "flac"],
+        "sample_rate": 44100, "bit_depth": 24, "loudness_lufs": -14, "true_peak_dbtp": -1,
+        "cover": {"width": 3000, "height": 3000, "formats": ["jpg", "png"], "max_bytes": None},
+        "wrap": None, "notes": ["test fixture"], "sources": [
+            {"url": "https://example.invalid/music", "accessed": "2026-12-12",
+             "section": "test", "claims": "documented"}],
+    }
+    directory = tmp_path / "platforms"
+    directory.mkdir()
+    (directory / "vimeo.json").write_text(json.dumps(profile), encoding="utf-8")
+    monkeypatch.setenv("TRNDSTTR_MEDIA_PLATFORMS", str(directory))
+    code, out = run(upload.Deps(env={}), "webbridge", "attach", "--platform", "vimeo",
+                    "--file", str(audio_file), "--kind", "audio",
+                    "--daemon-url", "http://127.0.0.1:9")
+    assert code == 3 and out["code"] == "operator_required"
+    assert out["release_hint"] == upload.RELEASE_HINT.format(platform="vimeo")
+    assert "docs" not in out
+
+
+def test_auto_kind_infers_audio_from_the_file(audio_file):
+    code, out = run(upload.Deps(env={}), "api", "--platform", "vimeo", "--file", str(audio_file),
+                    "--title", "Song")
+    assert code == 2 and out["code"] == "invalid_arguments"
+    assert out["kind"] == "audio" and out["kind_source"] == "probe"
+    assert out["probe"] == {"has_video": False, "has_audio": True}
+    assert out["hint"] == "media render SONG --platform vimeo --cover ART --out OUT.mp4"
+
+
+def test_auto_kind_keeps_video_deliverables(clip_file):
+    code, out = run(upload.Deps(env={}), "api", "--platform", "vimeo", "--file", str(clip_file),
+                    "--title", "T", "--privacy", "nobody")
+    assert code == 0 and out["code"] == "dry_run"
+    assert out["kind"] == "video" and out["kind_source"] == "probe"
+    assert out["probe"] == {"has_video": True, "has_audio": False}
+
+
+@pytest.mark.parametrize("any_app, hint_platform", [(False, "youtube"), (True, "<id>")])
+def test_android_audio_share_rejected_before_adb(audio_file, any_app, hint_platform):
+    runner = FakeRunner({})
+    extra = ("--any-app",) if any_app else ()
+    code, out = droid_run(runner, "share", "--file", str(audio_file), *extra)
+    assert code == 2 and out["code"] == "invalid_arguments"
+    assert out["kind"] == "audio" and out["kind_source"] == "probe"
+    assert out["hint"] == f"media render SONG --platform {hint_platform} --cover ART --out OUT.mp4"
+    assert runner.calls == []
+
+
+class FakeYouTube:
+    """Stand-in for clients.youtube: records calls and never opens a connection."""
+
+    def __init__(self):
+        self.calls = []
+
+    def build_metadata(self, title, description=None, *, category_id="10", privacy="private", **_extra):
+        if (not isinstance(title, str) or not title.strip() or len(title) > 100
+                or "<" in title or ">" in title):
+            raise upload.UploadError("invalid_arguments", "title must be 1-100 characters without '<' or '>'")
+        return {"snippet": {"title": title, "description": description or "", "categoryId": category_id},
+                "status": {"privacyStatus": privacy}}
+
+    def upload(self, file, metadata, token, *, connect=None, timeout=60.0):
+        self.calls.append({"file": str(file), "metadata": metadata, "token": token})
+        return {"video_id": "vid-123", "upload_status": "uploaded"}
+
+    def poll_status(self, video_id, token, *, connect=None, timeout=60.0):
+        self.calls.append({"poll": video_id})
+        return {"status": {"uploadStatus": "uploaded"}}
+
+
+@pytest.fixture
+def fake_youtube(monkeypatch):
+    stub = FakeYouTube()
+    monkeypatch.setattr(upload, "youtube", stub)
+    return stub
+
+
+def test_youtube_dry_run_defaults_to_music_category(fake_youtube, video):
+    code, out = run(upload.Deps(env={"YOUTUBE_ACCESS_TOKEN": TOKEN}), "api", "--platform", "youtube",
+                    "--file", str(video), "--title", "Song")
+    assert code == 0 and out["code"] == "dry_run" and out["token_env_present"] is True
+    assert out["token_env"] == "YOUTUBE_ACCESS_TOKEN"
+    assert out["metadata"]["snippet"]["categoryId"] == "10"
+    assert out["metadata"]["status"]["privacyStatus"] == "private"
+    assert out["request"]["query"]["uploadType"] == "resumable"
+    assert out["request"]["chunk_bytes"] == 8 * 1024 * 1024
+    assert fake_youtube.calls == []
+
+
+def test_youtube_token_env_override_stays_dry(fake_youtube, video):
+    code, out = run(upload.Deps(env={"ALT": TOKEN}), "api", "--platform", "youtube", "--file", str(video),
+                    "--title", "Song", "--token-env", "ALT")
+    assert code == 0 and out["token_env"] == "ALT" and out["token_env_present"] is True
+    assert fake_youtube.calls == []
+
+
+def test_youtube_missing_token_is_unavailable(fake_youtube, video):
+    code, out = run(upload.Deps(env={}), "api", "--platform", "youtube", "--file", str(video),
+                    "--title", "Song")
+    assert code == 3 and out["code"] == "unavailable" and out["evidence"] == "unavailable"
+    assert out["token_env"] == "YOUTUBE_ACCESS_TOKEN" and out["token_env_present"] is False
+    assert out["upstream_docs"] == upload.YOUTUBE_DOCS
+    assert fake_youtube.calls == []
+
+
+def test_youtube_client_absent_is_unavailable(monkeypatch, video):
+    monkeypatch.setattr(upload, "youtube", None)
+    code, out = run(upload.Deps(env={"YOUTUBE_ACCESS_TOKEN": TOKEN}), "api", "--platform", "youtube",
+                    "--file", str(video), "--title", "Song")
+    assert code == 3 and out["code"] == "unavailable"
+    assert "clients.youtube" in out["message"] and out["evidence"] == "unavailable"
+
+
+def test_youtube_execute_requires_yes(fake_youtube, video):
+    code, out = run(upload.Deps(env={"YOUTUBE_ACCESS_TOKEN": TOKEN}), "api", "--platform", "youtube",
+                    "--file", str(video), "--title", "Song", "--execute")
+    assert code == 2 and out["code"] == "invalid_arguments" and "--yes" in out["message"]
+    assert fake_youtube.calls == []
+
+
+def test_youtube_execute_uploads_without_claiming_publication(fake_youtube, video):
+    code, out = run(upload.Deps(env={"YOUTUBE_ACCESS_TOKEN": TOKEN}), "api", "--platform", "youtube",
+                    "--file", str(video), "--title", "Song", "--privacy", "private",
+                    "--check-status", "--execute", "--yes")
+    assert code == 0 and out["code"] == "upload_accepted"
+    assert out["video_id"] == "vid-123" and out["publication"] == "not_asserted"
+    assert out["native_status"]["status"]["uploadStatus"] == "uploaded"
+    assert len(fake_youtube.calls) == 2
+    sent = fake_youtube.calls[0]
+    assert sent["token"] == TOKEN and sent["file"] == str(video.resolve())
+    assert sent["metadata"]["status"]["privacyStatus"] == "private"
+    assert fake_youtube.calls[1] == {"poll": "vid-123"}
+
+
+def test_youtube_title_rules(fake_youtube, video):
+    code, out = run(upload.Deps(env={"YOUTUBE_ACCESS_TOKEN": TOKEN}), "api", "--platform", "youtube",
+                    "--file", str(video), "--title", "bad <title>")
+    assert code == 2 and out["code"] == "invalid_arguments"
+    assert fake_youtube.calls == []
+
+
+def test_youtube_audio_needs_a_wrapped_video(fake_youtube, audio_file):
+    code, out = run(upload.Deps(env={"YOUTUBE_ACCESS_TOKEN": TOKEN}), "api", "--platform", "youtube",
+                    "--file", str(audio_file), "--title", "Song")
+    assert code == 2 and out["code"] == "invalid_arguments"
+    assert out["hint"] == "media render SONG --platform youtube --cover ART --out OUT.mp4"
+    assert fake_youtube.calls == []
