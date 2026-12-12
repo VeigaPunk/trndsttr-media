@@ -425,18 +425,18 @@ The 21-track folder `/home/vgpnk/Music/ost` was packaged twice with the merged t
 
 - `media release --source /home/vgpnk/Music/ost --platform spotify --out /home/vgpnk/Music/ost-release/spotify --artist "Bluff Harbour" --background auto` → exit 0, 21/21 tracks ok. Deliverables: 21 FLAC (24-bit, 44100 Hz, mono, durations 6.6–43.6 s), 21 JPEG covers at 3000x3000, `release.json`, `release.csv`, `SHA256SUMS`; `sha256sum -c` OK; `media verify` on track 01 returns `ok: true` with the audio-only check set.
 - `media release … --platform youtube --out …/youtube --normalize` → exit 0, 21/21 tracks ok. Deliverables: 21 MP4 (H.264 `yuv420p` 1920x1080, AAC 48 kHz mono), durations preserved, `release.json`, `release.csv`, `SHA256SUMS`; `sha256sum -c` OK. Track 01 measured -15.7 LUFS / -0.9 dBTP after `--normalize` requested -14 / -1; the filter is single-pass, so the target is approximate.
-- Live surfaces (read-only probes): WebBridge daemon ready; YouTube Studio has no file input until the operator opens Create → Upload videos (`selector_required`); Spotify's provider directory has no ingest input (`selector_required`), and Spotify audio attach stops at `operator_required` before touching the page. `upload api --platform spotify` returns `unavailable`; `upload api --platform youtube` returns `unavailable` without `YOUTUBE_ACCESS_TOKEN`.
-- Not run: any distributor submission, any YouTube publish, any Android share. Nothing was uploaded or published.
+- Follow-up live WebBridge run: Vimeo 21/21 and X 21/21 public with exact manifest metadata under anonymous parent verification; TikTok 21/21 public, with 20/21 exact captions (track 16 retains a duplicated filename prefix). YouTube 0/21: both lanes observed `Daily upload limit reached` and a disabled Publish button. Spotify Creators 0/21 remains public: automated review removed all episodes because primarily-music content is not podcast content. No distributor/music-catalog delivery, appeal, verification bypass or deletion occurred. Full evidence: `evidence/ost-upload-2026-12-12.json`.
 
 ## Not verified
 
-- Any upload, publication, processing status or playback on Vimeo, Pornhub, TikTok or X.
+- Playback and long-term availability of the public Vimeo, TikTok and X OST posts; Pornhub has no live upload.
 - Any upload of a generated asset, and any AMR video generation outside the Go-Pro unlimited caps.
-- Any platform's acceptance of a rendered file.
+- Any platform's long-term acceptance of a rendered file; only the live OST outcomes listed above were observed.
 - Rendering of the reference sample by the `media` CLI (pending the integrated run).
 - Caption burn-in. The SRT fixture is checked only for validity; the CLI v1 contract has no caption option.
-- Any music release on Spotify: no distributor transfer was run, so no processing or public release
-  exists.
-- Any upload of a wrapped audio track to YouTube, and any DDEX / YouTube Music delivery.
+- Any Spotify music release: the Creators podcast episodes were removed by policy and no distributor
+  transfer was run.
+- Any public wrapped-audio track on YouTube: the daily-upload gate prevented publication; no DDEX /
+  YouTube Music delivery was run.
 - Any distributor's acceptance of the generated CSV, FLACs or cover; the 3000x3000 cover was built
   and probed locally, which is not platform acceptance.

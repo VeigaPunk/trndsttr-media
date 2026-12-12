@@ -659,13 +659,22 @@ Measured for this page on 2026-12-12 on the reference host:
   `SHA256SUMS` files verify and `jq -e 'all(.tracks[].ok)'` is true. `media verify` passes on a FLAC
   deliverable. `--normalize` is single-pass: track 01 measured -15.7 LUFS / -0.9 dBTP after
   requesting -14 / -1, so measure and, if needed, master externally.
-- Live surfaces probed read-only: WebBridge Studio is reachable but has no file input until the
-  operator opens Create → Upload videos (`selector_required`); the Spotify providers page has no
-  ingest input (`selector_required`), and Spotify audio attach stops at `operator_required`.
-  `upload api --platform spotify` returns `unavailable`; `upload api --platform youtube` returns
-  `unavailable` because `YOUTUBE_ACCESS_TOKEN` is unset.
-- Not run: any distributor portal submission, any YouTube publish, any Android share. The 21
-  wrapped MP4s are ready to attach; the FLAC package is ready to hand to a distributor.
+- The follow-up WebBridge run used eight lanes and the already logged-in Chrome sessions. Results:
+
+  | Surface | Public items | Verified result |
+  | --- | ---: | --- |
+  | Vimeo | 21/21 | title and description exact; anonymous oEmbed/API 200 |
+  | X | 21/21 | native video; anonymous status 200 and exact caption |
+  | TikTok | 21/21 | 20 captions exact; track 16 is public but retains a duplicated filename prefix |
+  | YouTube | 0/21 | `Daily upload limit reached`; Publish disabled pending one-time verification or 24 hours |
+  | Spotify Creators | 0/21 | automated review removed every episode as exclusively/primarily music |
+
+  No Spotify music-catalog or distributor delivery occurred, and the removed Creators episode URLs
+  are not live releases. The empty `Bluff Harbour OST` show shell remains; no appeal, deletion or
+  account-setting change was made. YouTube left no drafts or public videos. The per-track URLs,
+  stop-condition text and parent verification are in
+  [`evidence/ost-upload-2026-12-12.json`](../evidence/ost-upload-2026-12-12.json).
+- Not run: distributor portal submission, YouTube account verification, Spotify appeal, Android share.
 
 Documented sources:
 

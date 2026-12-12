@@ -107,6 +107,14 @@ ffprobe -v error -show_entries stream=codec_name,sample_rate,channels,bits_per_r
 
 An HTTP 200 on an `open.spotify.com` page, a distributor "upload complete" toast, or a green progress bar is not public success: geographic availability, account state and release date all gate playback.
 
+## Live Creators attempt (2026-12-12)
+
+A WebBridge run created a separate `Bluff Harbour OST` show and published 21 audio episodes through
+Spotify for Creators. Spotify's automated review then removed every episode with the stated reason:
+"Content that appears to be exclusively or primarily music is automatically taken down." The show has
+no public episodes. This was podcast ingestion, not a distributor delivery or a music-catalog release;
+it is not a workaround for the required distributor path. No appeal or re-upload was attempted.
+
 ## Conflicts and open items
 
 - **3000x3000 is not Spotify's number.** Spotify documents a range (640–10000 px, 1:1, sRGB, 24 bpp, TIFF/PNG/JPG lossless). 3000x3000 comes from distributor conventions and is kept as the pipeline target because distributors commonly require it; the profile notes say so, and `generation.targets.cover.evidence` is labelled for the documented bounds only.

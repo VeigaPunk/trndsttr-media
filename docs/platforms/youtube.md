@@ -93,7 +93,9 @@ Every surface is a dry-run plan unless `--execute --yes` is passed, and none of 
 
 - `--kind` accepts `auto`, `video` or `audio`; `auto` probes the file and infers audio when no video stream exists. This profile refuses audio with `invalid_arguments`, and Spotify (distributor role) refuses browser/Android audio with `operator_required` because no ingest input exists; package building there is `media release`.
 - The API path needs a Google OAuth client with the `youtube.upload` scope; `clients.youtube` is imported optionally, so the rest of the CLI works without it.
-- Success evidence is unchanged from [Success evidence](#success-evidence): a wrapped track is transferred when `videos.insert` returns an id with `status.uploadStatus=uploaded`, processed when `processingDetails.processingStatus=succeeded`, and public only when `status.privacyStatus=public` (with any `publishAt` passed). No upload of a wrapped audio track was run by this writer.
+- Success evidence is unchanged from [Success evidence](#success-evidence): a wrapped track is transferred when `videos.insert` returns an id with `status.uploadStatus=uploaded`, processed when `processingDetails.processingStatus=succeeded`, and public only when `status.privacyStatus=public` (with any `publishAt` passed). The 2026-12-12 WebBridge run transferred the first wrapped track into Studio, but both lanes stopped at
+`Daily upload limit reached` with Publish disabled. No OST video was published and no draft remained;
+one-time account verification or the platform's 24-hour wait is required.
 
 ## API commands
 
