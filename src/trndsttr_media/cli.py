@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 from typing import Any, Sequence
 
-from . import __version__, compose, generate, media
+from . import __version__, compose, generate, media, release
 from .clients.amr import AMRClient
 from .platforms import FRAMES, PlatformError, load_platform
 
@@ -102,8 +102,32 @@ def _add_compose_parser(sub: argparse._SubParsersAction) -> None:
     p.add_argument("--json", action="store_true", help="JSON output")
 
 
+def _add_release_parser(sub: argparse._SubParsersAction) -> None:
+    parser = sub.add_parser(
+        "release", help="build a music release package for a platform",
+        description="Discover audio files, title them from tags or file names, compose 3000px-class "
+                    "covers and render either distributor audio or a static-cover MP4 per track. "
+                    "Writes release.json, release.csv and SHA256SUMS; never uploads or publishes.")
+    parser.add_argument("--source", required=True, type=Path, metavar="DIR",
+                        help="folder with audio files (direct children unless --recursive)")
+    parser.add_argument("--platform", required=True, help="platform id (platforms/<id>.json)")
+    parser.add_argument("--out", required=True, type=Path, metavar="DIR", help="output package directory")
+    parser.add_argument("--artist", help="artist name written to release.csv")
+    parser.add_argument("--background", metavar="PATH|auto",
+                        help="cover background image, or 'auto' for a deterministic ffmpeg gradient")
+    parser.add_argument("--cover-dir", type=Path, metavar="DIR",
+                        help="folder of <title-slug>.jpg|png covers used before composing")
+    parser.add_argument("--normalize", action="store_true", help="apply EBU R128 loudnorm per track")
+    parser.add_argument("--recursive", action="store_true", help="include audio files in subdirectories")
+    parser.add_argument("--overwrite", action="store_true", help="replace existing deliverables and covers")
+    parser.add_argument("--json", action="store_true", help="JSON output")
+    _add_tools(parser)
+
+
 def _add_plan_options(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--platform", required=True, help="platform id (platforms/<id>.json)")
+    parser.add_argument("--cover", type=Path, metavar="IMAGE",
+                        help="cover image; its dimensions override the platform music cover target")
     parser.add_argument("--frame", choices=FRAMES, help="output frame (default: the platform's default_frame)")
     parser.add_argument("--fit", choices=media.FITS, default="contain", help="geometry fit (default: contain)")
     parser.add_argument("--clip", metavar="START:DURATION", help="clip window in seconds, e.g. 2.5:30")
@@ -136,6 +160,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--out", required=True, metavar="FILE", help="output file (.mp4 or .mov)")
     p.add_argument("--poster-out", metavar="PNG", help="also extract one poster frame (requires --poster-at)")
     p.add_argument("--overwrite", action="store_true", help="replace existing output files")
+    p.add_argument("--normalize", action="store_true",
+                   help="apply EBU R128 loudnorm to an audio deliverable")
     _add_tools(p)
 
     p = sub.add_parser("verify", help="check a file against a platform profile")
@@ -164,17 +190,35 @@ def build_parser() -> argparse.ArgumentParser:
 
     _add_compose_parser(sub)
     _add_generate_parser(sub)
+    _add_release_parser(sub)
     if upload is not None:
         upload.add_parser(sub)
     return parser
+
+
+_IMAGE_CODECS = frozenset({"mjpeg", "png", "webp", "bmp", "gif", "tiff"})
+
+
+def _cover_dims(path: Path, ffprobe: str) -> tuple[int, int]:
+    info = media.probe(path, ffprobe)
+    stream = media.video_stream(info)
+    if stream is None or stream.get("codec_name") not in _IMAGE_CODECS:
+        raise media.MediaError(f"--cover is not a still image: {path.name}")
+    width, height = media.display_dims(stream)
+    if width <= 0 or height <= 0:
+        raise media.MediaError(f"--cover has no usable dimensions: {path.name}")
+    return width, height
 
 
 def _plan(args: argparse.Namespace) -> dict[str, Any]:
     platform = load_platform(args.platform)
     clip = media.parse_clip(args.clip) if args.clip is not None else None
     info = media.probe(Path(args.input), args.ffprobe)
-    return media.plan_media(info, platform, frame=args.frame, fit=args.fit, clip=clip,
-                            poster_at=args.poster_at, input_name=Path(args.input).name)
+    options: dict[str, Any] = {"frame": args.frame, "fit": args.fit, "clip": clip,
+                               "poster_at": args.poster_at, "input_name": Path(args.input).name}
+    if args.cover is not None:
+        options["cover_dims"] = _cover_dims(Path(args.cover), args.ffprobe)
+    return media.plan_media(info, platform, **options)
 
 
 def cmd_probe(args: argparse.Namespace) -> int:
@@ -218,12 +262,16 @@ def cmd_plan(args: argparse.Namespace) -> int:
 def cmd_render(args: argparse.Namespace) -> int:
     platform = load_platform(args.platform)
     clip = media.parse_clip(args.clip) if args.clip is not None else None
-    code, report = media.render(
-        Path(args.input), Path(args.out), platform,
-        frame=args.frame, fit=args.fit, clip=clip, poster_at=args.poster_at,
-        poster_out=Path(args.poster_out) if args.poster_out else None,
-        overwrite=args.overwrite, ffmpeg=args.ffmpeg, ffprobe=args.ffprobe,
-    )
+    options: dict[str, Any] = {
+        "frame": args.frame, "fit": args.fit, "clip": clip, "poster_at": args.poster_at,
+        "poster_out": Path(args.poster_out) if args.poster_out else None,
+        "overwrite": args.overwrite, "ffmpeg": args.ffmpeg, "ffprobe": args.ffprobe,
+    }
+    if args.cover is not None:
+        options["cover"] = Path(args.cover)
+    if args.normalize:
+        options["normalize"] = True
+    code, report = media.render(Path(args.input), Path(args.out), platform, **options)
     _emit(report)
     if code != 0:
         print("media: error: rendered output failed verification; no manifest written", file=sys.stderr)
@@ -297,6 +345,32 @@ def cmd_compose(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_release(args: argparse.Namespace) -> int:
+    platform = load_platform(args.platform)
+    background: Path | str | None = args.background
+    if background is not None and background != release.AUTO_BACKGROUND:
+        background = Path(background)
+    code, report = release.build_release(
+        args.source, platform, args.out,
+        artist=args.artist, background=background, cover_dir=args.cover_dir,
+        normalize=args.normalize, recursive=args.recursive, overwrite=args.overwrite,
+        ffmpeg=args.ffmpeg, ffprobe=args.ffprobe,
+    )
+    if args.json:
+        _emit(report)
+        return code
+    print(f"release: {args.platform} -> {args.out}")
+    for track in report["tracks"]:
+        status = "OK" if track["ok"] else "FAIL"
+        line = f"  {status} {track['deliverable']}"
+        if not track["ok"]:
+            line += f": {track['error']}"
+        print(line)
+    ok = sum(1 for track in report["tracks"] if track["ok"])
+    print(f"tracks: {ok}/{len(report['tracks'])} ok; report: {Path(args.out) / 'release.json'}")
+    return code
+
+
 def cmd_generate(args: argparse.Namespace) -> int:
     if args.generate_kind == "models":
         models = AMRClient().list_models(kind=args.kind)
@@ -335,6 +409,7 @@ COMMANDS = {
     "metadata": cmd_metadata,
     "generate": cmd_generate,
     "compose": cmd_compose,
+    "release": cmd_release,
 }
 
 
