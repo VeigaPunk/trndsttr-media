@@ -46,6 +46,26 @@
     "Success tiers: Transferred = 'uploaded successfully' notification; Processed = entry in Video Manager (https://www.pornhub.com/video/manage) with conversion finished; Public = Visibility Public and the public view_video.php?viewkey=<key> page live after moderation. Unlisted URLs also return 200, so a 200 alone is not public success.",
     "Landscape default follows the 16:9 recommendation; portrait 9:16 only for Shorties."
   ],
+  "music": {
+    "role": "unsupported",
+    "ingestion": "none",
+    "accepted_containers": [],
+    "audio_codecs": [],
+    "sample_rate": null,
+    "bit_depth": null,
+    "loudness_lufs": null,
+    "true_peak_dbtp": null,
+    "cover": null,
+    "wrap": null,
+    "notes": [
+      "Music releases are outside this platform's upload surface: every documented route is the verified-creator video uploader (AVI, WMV, MP4, MPG, MOV; minimum 11MB), and no audio-only or music-release ingest is documented on any help page read (2026-12-09).",
+      "This CLI offers no route for music on pornhub; do not attempt one. The planner and the release builder reject an audio input with 'pornhub does not accept music deliverables'.",
+      "Musical content could only arrive as an ordinary video upload (a still-cover video), which is a video deliverable and not a music package; nothing here builds or claims one.",
+      "Upload is operator-driven only: the web uploader in the operator's own logged-in, verified-creator session. Identity, age, consent and business verification, performer documentation and human moderation are operator_required; no media file satisfies them.",
+      "cover and wrap are null because role=unsupported has no deliverable format, so there is no cover size, loudness, bit depth or container target to meet."
+    ],
+    "sources": []
+  },
   "generation": {
     "disclosure": {
       "field": "AI-generated content self-declaration (upload form)",
