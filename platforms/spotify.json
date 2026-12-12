@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "id": "spotify",
+  "sources": [
+    {"url": "https://support.spotify.com/us/artists/article/getting-music-on-spotify", "accessed": "2026-12-12", "section": "Body: 'Distributors handle music distribution and pay streaming royalties'; 'Work with a distributor to get your music on Spotify'; 'Choose a distributor' -> preferred and recommended list; a signed artist's record label likely already works with a distributor", "claims": "documented"},
+    {"url": "https://artists.spotify.com/providers", "accessed": "2026-12-12", "section": "Provider Directory: 'a list of our preferred and recommended providers, all of which meet our standards for delivering music to our platform'; sections 'Artist distributors' and 'Label distributors'", "claims": "documented"},
+    {"url": "https://support.spotify.com/us/artists/article/uploading-videos", "accessed": "2026-12-12", "section": "Uploading videos in Spotify for Artists: eligible countries/regions; How to upload a video (Video & Visuals -> Upload Video); video requirements (landscape 16:9, longer than 30 seconds, shorter than 20 minutes, under 50 GB, at least 1920x1080); note that delivery through labels and distributors remains the primary delivery path for audio and video music content", "claims": "documented"},
+    {"url": "https://support.spotify.com/us/artists/article/audio-file-formats", "accessed": "2026-12-12", "section": "Audio file formats for Spotify: FLAC strongly preferred, WAV accepted; Audio requirements (44.1 kHz or higher; 24-bit if native master, 16-bit only if no higher bit depth exists; stereo); WAV-specific requirements (format code 0x0001, not 0xFFFE, valid fmt/data subchunks, only audio data after the data subchunk, full tracks only); How Spotify processes audio (cap 44.1 kHz/24-bit FLAC); Delivering the right bit depth", "claims": "documented"},
+    {"url": "https://support.spotify.com/us/artists/article/loudness-normalization", "accessed": "2026-12-12", "section": "Loudness normalization on Spotify: 'We adjust tracks to -14 dB LUFS, according to the ITU 1770 standard'; album-level normalization and playback-applied gain; 1 dB headroom for lossy encodings; Premium levels Loud -11 / Normal -14 / Quiet -19 dB LUFS; Mastering tips (target -14 dB integrated LUFS; keep True Peak below -1 dBTP, below -2 dBTP when the master is louder than -14)", "claims": "documented"},
+    {"url": "https://support.spotify.com/us/artists/article/cover-art-requirements", "accessed": "2026-12-12", "section": "Cover art requirements: TIFF, PNG or JPG using lossless encoding; between 640px - 10000px wide and tall; 1:1 aspect ratio; sRGB colour space, 24 bits per pixel, colour profiles applied directly; don't upscale; embedded colour profiles and orientation metadata not supported", "claims": "documented"},
+    {"url": "https://support.spotify.com/us/artists/article/ai-credits", "accessed": "2026-12-12", "section": "AI credits on Spotify: added 'through your distributor when you upload your music'; beta, only available with certain distributors; per-role (lyrics, vocals, instrumental performances, production); visible to mobile listeners in Song credits and Now Playing; not shown on artist profiles or as track-level labels; AI Persona self-disclosure is a separate Spotify for Artists setting", "claims": "documented"},
+    {"url": "https://support.spotify.com/us/artists/article/metadata-formatting-guidelines", "accessed": "2026-12-12", "section": "Music metadata guidelines: 'Your metadata is set by your label or distributor before they deliver your music to us'; Artist names and roles; Live dates (distributors need a few days; live date recommended at least 7 days out for playlist pitching); Country availability; Explicit lyric tags (mark explicit; E icon is added by Spotify, not in the title); Cover art reference", "claims": "documented"},
+    {"url": "https://support.spotify.com/us/artists/article/checking-music-status-on-spotify", "accessed": "2026-12-12", "section": "Checking music status on Spotify: Spotify for Music Providers is for labels and distributors with a direct licence with Spotify and members of the Merlin Network; it shows the status of your music, start/end dates and territory rights, artist metadata, and artist/album/track Spotify URIs before release; access via a Content Operations account manager", "claims": "documented"},
+    {"url": "https://support.spotify.com/us/artists/article/music-not-live-on-release-day", "accessed": "2026-12-12", "section": "Music not live on release day?: 'We need 5 business days to get new music live'; distributor checklist (release in Spotify for Music Providers, Past deliveries encoding errors, Availability tab, 5 business days after correct delivery)", "claims": "documented"},
+    {"url": "https://developer.spotify.com/documentation/web-api/concepts/scopes", "accessed": "2026-12-12", "section": "Web API scopes: ugc-image-upload is the only upload scope ('Write access to user-provided images'; only endpoint 'Add Custom Playlist Cover Image'); the full scope list contains no audio, release or delivery scope", "claims": "documented"}
+  ],
+  "accepted_containers": ["wav", "flac"],
+  "video_codecs": [],
+  "audio_codecs": ["pcm_s24le", "pcm_s16le", "flac"],
+  "max_bytes": null,
+  "max_duration_seconds": null,
+  "metadata": {"title_max_chars": null, "description_max_chars": null, "tags_max_chars": null},
+  "profiles": {
+    "square": {"width": 3000, "height": 3000}
+  },
+  "default_frame": "square",
+  "api": {"documented": false, "docs_url": "https://support.spotify.com/us/artists/article/getting-music-on-spotify"},
+  "music": {
+    "role": "distributor",
+    "ingestion": "distributor",
+    "accepted_containers": ["wav", "flac"],
+    "audio_codecs": ["pcm_s24le", "pcm_s16le", "flac"],
+    "sample_rate": 44100,
+    "bit_depth": 24,
+    "loudness_lufs": -14,
+    "true_peak_dbtp": -1,
+    "cover": {"width": 3000, "height": 3000, "formats": ["jpg", "png"], "max_bytes": null},
+    "wrap": null,
+    "notes": [
+      "Ingestion (documented): audio reaches Spotify only through a distributor (or the artist's label). 'Distributors handle music distribution and pay streaming royalties'; 'Work with a distributor to get your music on Spotify'; a signed artist's label likely already delivers. The official preferred/recommended list is https://artists.spotify.com/providers. No Spotify endpoint exists for this CLI to submit to, so role=distributor and ingestion=distributor.",
+      "No public audio upload API (documented by absence): the Web API's only upload scope is ugc-image-upload, whose only endpoint is 'Add Custom Playlist Cover Image' - there is no audio, release or delivery scope or endpoint. Spotify for Music Providers is a status/rights console for labels and distributors with a direct Spotify licence or Merlin membership, not a public ingestion API. The deliverable built here is a distributor package, not an upload.",
+      "Spotify for Artists video upload is not audio ingestion (documented): Video & Visuals -> Upload Video accepts live performances, studio sessions, covers, official music videos and visualizers - landscape 16:9, longer than 30 seconds, shorter than 20 minutes, under 50 GB, at least 1920x1080, only in listed countries/regions for eligible artists. It cannot deliver an audio track to the music catalog.",
+      "Containers (documented): FLAC is 'strongly preferred'; WAV 'is also accepted if it meets the same technical requirements'. WAV must use format code 0x0001 (WAVE_FORMAT_PCM), not 0xFFFE (WAVE_FORMAT_EXTENSIBLE), contain valid fmt and data subchunks, carry only audio data after the start of the data subchunk, and represent full tracks only (sample clips are not accepted). Spotify losslessly converts WAV to FLAC before playback.",
+      "Sample rate and bit depth (documented, with a pipeline tension): Spotify accepts 44.1 kHz or higher, 24-bit when that is the native master, 16-bit only when no higher-depth master exists, stereo (2-channel), and asks for no downsampling or bit-depth reduction before delivery; files delivered above 44.1 kHz/24-bit are capped internally at 44.1 kHz/24-bit FLAC for lossless. This profile fixes sample_rate=44100 and bit_depth=24 as the package target, so a native 48/96 kHz or a native 16-bit master is re-encoded to that target - see docs/platforms/spotify.md Conflicts. audio_passthrough is chosen only for a 44.1 kHz/24-bit wav/flac source.",
+      "Loudness (documented): playback is normalized to -14 dB LUFS (ITU 1770) with gain applied at playback, whole albums together; mastering tips target -14 integrated LUFS with true peak below -1 dBTP (below -2 dBTP if the master is louder than -14). loudness_lufs=-14 and true_peak_dbtp=-1 encode that target and loudness_filter emits loudnorm=I=-14:TP=-1:LRA=11. Normalization is optional because Spotify does not require a pre-normalized master; Spotify never rewrites the delivered file.",
+      "Cover (documented bounds, convention value): Spotify requires 1:1, 640-10000 px wide and tall, sRGB, 24 bits per pixel, TIFF/PNG/JPG with lossless encoding, no upscaling, and no embedded colour profile or orientation metadata. The 3000x3000 figure is a distributor convention (inside Spotify's documented range), not a Spotify-documented exact size; this pipeline emits jpg/png at that target. Spotify also accepts TIFF, which compose does not emit, so cover.formats lists jpg/png.",
+      "Metadata and timing (documented): Spotify displays exactly what the label or distributor delivers and only the distributor can correct it afterwards. Explicit tracks must be flagged explicit (Spotify adds the E icon; it does not belong in the title). Live date and country availability are distributor fields. Spotify needs 5 business days to get new music live, and a live date at least 7 days out is recommended for playlist pitching. release.csv (file,title,artist,duration_seconds,isrc,upc,explicit,language,genre) is the distributor-facing handoff, not a Spotify API payload.",
+      "Identifiers and proof: release.csv carries isrc/upc columns and this CLI assigns no identifiers. [INFERENCE] ISRC/UPC are normally assigned by the distributor or label - none of the Spotify pages read here states who assigns them, so the operator takes that rule from the chosen distributor. release.json and SHA256SUMS prove what was built locally; Spotify-side acceptance can only be read back from the distributor or, for direct-licence labels, from Spotify for Music Providers.",
+      "AI disclosure (documented): Spotify has no artist-facing AI field for audio. AI credits are added 'through your distributor when you upload your music' (beta; only certain distributors), apply to individual roles such as lyrics, vocals or production, and appear to mobile listeners in song credits / Now Playing, not as a track-level label. generation.disclosure.surface=none records that no Spotify-side field exists; the distributor may collect the disclosure and this CLI only writes it into the local package.",
+      "Deliverable shape and bounds: one audio file per track, audio-only (no video stream; wrap=null, video_codecs=[]), wav or flac at 44100 Hz/24-bit. Spotify documents no byte-size or duration limit for masters, so max_bytes and max_duration_seconds are null - unknown, not unlimited. plan_media reports kind=audio with action audio_passthrough or audio_transcode and expected video fields null."
+    ],
+    "sources": [
+      {"url": "https://support.spotify.com/us/artists/article/getting-music-on-spotify", "accessed": "2026-12-12", "section": "Work with a distributor to get your music on Spotify; distributors handle distribution and royalties", "claims": "documented"},
+      {"url": "https://artists.spotify.com/providers", "accessed": "2026-12-12", "section": "Provider Directory: preferred and recommended providers; Artist distributors / Label distributors", "claims": "documented"},
+      {"url": "https://support.spotify.com/us/artists/article/uploading-videos", "accessed": "2026-12-12", "section": "Video & Visuals -> Upload Video; landscape 16:9, >30 s, <20 min, <50 GB, >=1920x1080; labels and distributors remain the primary delivery path", "claims": "documented"},
+      {"url": "https://support.spotify.com/us/artists/article/audio-file-formats", "accessed": "2026-12-12", "section": "FLAC preferred, WAV accepted; 44.1 kHz+; 24-bit native / 16-bit only if no higher master; stereo; WAV format code 0x0001 rules; internal cap 44.1 kHz/24-bit FLAC", "claims": "documented"},
+      {"url": "https://support.spotify.com/us/artists/article/loudness-normalization", "accessed": "2026-12-12", "section": "We adjust tracks to -14 dB LUFS (ITU 1770); Mastering tips: -14 dB integrated LUFS, True Peak below -1 dBTP (-2 dBTP when louder)", "claims": "documented"},
+      {"url": "https://support.spotify.com/us/artists/article/cover-art-requirements", "accessed": "2026-12-12", "section": "TIFF/PNG/JPG lossless; 640px-10000px wide and tall; 1:1; sRGB, 24 bits per pixel; no upscaling; no embedded colour profile or orientation metadata", "claims": "documented"},
+      {"url": "https://support.spotify.com/us/artists/article/ai-credits", "accessed": "2026-12-12", "section": "AI credits are added through your distributor when you upload your music; beta; per-role; mobile song credits / Now Playing", "claims": "documented"},
+      {"url": "https://developer.spotify.com/documentation/web-api/concepts/scopes", "accessed": "2026-12-12", "section": "Web API scopes: ugc-image-upload only endpoint 'Add Custom Playlist Cover Image'; no audio/release/delivery scope", "claims": "documented"}
+    ]
+  },
+  "notes": [
+    "Lifecycle (documented): a release is a package (audio masters + 1:1 cover + metadata) delivered to a distributor, which licences it, delivers it to Spotify and pays streaming royalties; Spotify encodes it and publishes it on the release date. Spotify needs 5 business days to get new music live, and Spotify for Artists recommends a live date at least 7 days out so the release can be pitched to editors. A distributor receipt is not a Spotify publication.",
+    "No public audio upload API (documented by absence): Spotify's help says 'Work with a distributor to get your music on Spotify', and the Web API's only upload scope is ugc-image-upload, whose only endpoint is 'Add Custom Playlist Cover Image'. There is no audio, release or delivery endpoint or scope. api.documented=false and docs_url points at the distributor article, not at an API.",
+    "Spotify for Music Providers is a status console, not ingestion: labels and distributors with a direct Spotify licence or Merlin Network membership see delivery status, start/end dates and territory rights, artist metadata, and artist/album/track Spotify URIs before release. Access comes from a Content Operations account manager; ordinary artists cannot use it.",
+    "Spotify for Artists video upload is a different surface: Video & Visuals -> Upload Video takes live performances, studio sessions, covers, official music videos and visualizers (landscape 16:9, longer than 30 s, shorter than 20 min, under 50 GB, at least 1920x1080) for eligible artists in listed countries/regions. It cannot deliver an audio track to the music catalog; labels and distributors remain the primary delivery path for audio and video music content.",
+    "Audio delivery (documented): FLAC is strongly preferred and WAV is accepted under the same requirements; 44.1 kHz or higher; 24-bit when that is the native master and 16-bit only when no higher-depth master exists; stereo (2-channel); one native master per track without downsampling or bit-depth reduction. WAV must use format code 0x0001 (not 0xFFFE), carry valid fmt/data subchunks, hold only audio data after the data subchunk, and contain full tracks only. Spotify converts WAV to FLAC internally and caps lossless delivery at 44.1 kHz/24-bit.",
+    "Loudness (documented): Spotify normalizes playback to -14 dB LUFS (ITU 1770), applies gain at playback rather than altering the master, and normalizes whole albums together. Mastering tips target -14 integrated LUFS and true peak below -1 dBTP (below -2 dBTP when the master is louder than -14). music.loudness_lufs/-1 dBTP encode that target; --normalize applies loudnorm before delivery, so the delivered file is what the operator chose, not a Spotify-side transform.",
+    "Cover (documented bounds vs convention value): Spotify requires 1:1, 640-10000 px wide and tall, sRGB, 24 bits per pixel, TIFF/PNG/JPG with lossless encoding, no upscaling, and no embedded colour profile or orientation metadata. The 3000x3000 target is a distributor convention (inside Spotify's documented range), not a Spotify-documented exact size; compose emits jpg/png at that target.",
+    "Metadata (documented): 'Your metadata is set by your label or distributor before they deliver your music to us', and only a distributor update can fix it later. Explicit tracks must be flagged explicit (Spotify adds the E icon; do not put it in the title). Live date and country availability are distributor fields, new music needs 5 business days to go live, and a live date at least 7 days out is recommended for playlist pitching. release.csv is the distributor-facing handoff, not a Spotify API payload.",
+    "Identifiers: release.csv carries isrc/upc columns and this CLI assigns neither. [INFERENCE] ISRC (per recording) and UPC/EAN (per release) are normally assigned by the distributor or label; no Spotify page read here states who assigns them, so the operator follows the chosen distributor. release.json and SHA256SUMS prove package integrity locally; there is no Spotify-side receipt this CLI can read.",
+    "Absent parts on the audio path: no captions, chapters, playlist placement, privacy, scheduling, tags, description, category or cover-upload field exists here - those are distributor metadata fields, and the documented artist-facing guidance covers artist names/roles, live date, country availability and explicit flags. Track duration for release.csv is measured locally with ffprobe.",
+    "Profiles and shape: profiles.square=3000x3000 is the cover canvas and default_frame=square because a distributor package has no video deliverable; wrap=null and video_codecs=[] state that explicitly. accepted_containers wav/flac and audio_codecs pcm_s24le/pcm_s16le/flac describe the accepted delivery audio only."
+  ],
+  "generation": {
+    "disclosure": {
+      "field": null,
+      "value": null,
+      "surface": "none",
+      "evidence": "unavailable",
+      "notes": "No Spotify-side field exists for an artist to declare AI use in an audio release. The documented route is AI credits, added 'through your distributor when you upload your music' (beta, only certain distributors, per-role, mobile-only in song credits / Now Playing, not a track-level label). surface=none therefore means no Spotify field; the operator's distributor may collect the disclosure, and release.json/release.csv can carry it locally, but nothing here is sent to Spotify by this CLI.",
+      "source": "https://support.spotify.com/us/artists/article/ai-credits"
+    },
+    "targets": {
+      "cover": {
+        "width": 3000,
+        "height": 3000,
+        "formats": [
+          "jpg",
+          "png"
+        ],
+        "max_bytes": null,
+        "api_field": null,
+        "evidence": "documented",
+        "source": "https://support.spotify.com/us/artists/article/cover-art-requirements",
+        "notes": "Spotify's own rule is 1:1, 640-10000 px wide and tall, sRGB, 24 bits per pixel, TIFF/PNG/JPG with lossless encoding, no upscaling, no embedded colour profile or orientation metadata. 3000x3000 is the distributor convention this pipeline targets (inside Spotify's documented range), not a Spotify-documented exact size; compose emits jpg/png. Spotify also accepts TIFF, which compose does not emit. There is no Spotify-side cover upload field for audio (no api_field), so the file travels inside the distributor package."
+      },
+      "clip": {
+        "width": 3000,
+        "height": 3000,
+        "aspect": "1:1",
+        "max_seconds": null,
+        "evidence": "unavailable"
+      }
+    }
+  }
+}
