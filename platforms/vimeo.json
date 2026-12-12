@@ -24,6 +24,33 @@
   },
   "default_frame": "landscape",
   "api": {"documented": true, "docs_url": "https://developer.vimeo.com/api/upload/videos"},
+  "music": {
+    "role": "wrap_video",
+    "ingestion": "upload",
+    "accepted_containers": ["mp4", "mov"],
+    "audio_codecs": ["aac"],
+    "sample_rate": 48000,
+    "bit_depth": null,
+    "loudness_lufs": null,
+    "true_peak_dbtp": null,
+    "cover": {"width": 1920, "height": 1080, "formats": ["jpg", "png"], "max_bytes": null},
+    "wrap": {"frame": "landscape", "container": "mp4"},
+    "notes": [
+      "Role is wrap_video, not a music distributor: Vimeo's API and help upload guides document video files only, and help says an unsupported format fails with Invalid File. A music release therefore ships as an MP4 whose only audio stream is the song and whose video stream is a still cover; no audio-only ingest is documented.",
+      "Wrap target: 1920x1080 landscape still (jpg/png) from music.cover, 30 fps, H.264 yuv420p limited range, AAC 192 kb/s at 48 kHz, -shortest, +faststart. The frame matches profiles.landscape and generation.targets.cover.",
+      "The upload path is the existing tus lifecycle unchanged: POST /me/videos {upload.approach:tus, upload.size} -> PATCH the bytes to upload.upload_link -> HEAD until Upload-Offset == Upload-Length -> GET /videos/{id}. Vimeo has no music-release object; it sees an ordinary video.",
+      "The thumbnail is a separate picture resource: PUT JPEG/PNG to the link returned by POST {pictures_uri}, then PATCH {active:true}; or POST /videos/{id}/pictures {time,active}. Baking the cover into frame 0 does not make it the active thumbnail.",
+      "Vimeo publishes no loudness normalization target or true-peak ceiling for uploads, so loudness_lufs and true_peak_dbtp stay null; normalize is an operator choice, not a platform rule.",
+      "Vimeo transcodes every upload and converts a different sample rate to 48 kHz, so music.sample_rate is 48000 and music.bit_depth is null (the source bit depth is not preserved). The accepted containers are the preferred MP4/MOV list, not an exhaustive reject list.",
+      "Unverified: no wrapped audio release has been uploaded from this repo. This block does not claim publication or live acceptance."
+    ],
+    "sources": [
+      {"url": "https://developer.vimeo.com/api/upload/videos", "accessed": "2026-12-12", "section": "Before you begin (300 GB maximum file size, 24 hour maximum duration); About resumable uploads; Using the resumable approach steps 1-3 (create, PATCH, HEAD)", "claims": "documented"},
+      {"url": "https://help.vimeo.com/hc/en-us/articles/12426058107409-About-preparing-video-file-for-upload", "accessed": "2026-12-12", "section": "What are the acceptable file formats? (MP4 and MOV preferred; Invalid File error; square pixels)", "claims": "documented"},
+      {"url": "https://developer.vimeo.com/api/upload/thumbnails", "accessed": "2026-12-12", "section": "Before you begin (JPEG or PNG); Uploading a thumbnail to a video steps 1-4; Creating a thumbnail (time parameter)", "claims": "documented"},
+      {"url": "https://help.vimeo.com/hc/en-us/articles/12426043233169-Video-and-audio-compression-guidelines", "accessed": "2026-12-12", "section": "Compression quickstart guide; Audio guidelines (AAC-LC, 320 kb/s, 48 kHz; a different sample rate is converted to 48 kHz)", "claims": "documented"}
+    ]
+  },
   "notes": [
     "Lifecycle (documented): POST https://api.vimeo.com/me/videos creates a persistent placeholder (create only when the file is ready) -> tus PATCH to upload.upload_link -> HEAD compares Upload-Length vs Upload-Offset -> GET /videos/{id}; status may report uploading_error or transcoding_error. Receiving all bytes is not the same as playable transcoded video.",
     "Access: API app needs upload access; token needs upload and edit scopes; Vimeo Free subscribers must request API upload access through support.",
