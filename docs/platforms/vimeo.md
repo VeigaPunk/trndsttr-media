@@ -1,6 +1,6 @@
 # Vimeo
 
-[Lifecycle](#lifecycle) · [Deliverables](#deliverables) · [API commands](#api-commands) · [UI and fallbacks](#ui-and-fallbacks) · [Success evidence](#success-evidence) · [Conflicts and open items](#conflicts-and-open-items) · [Sources](#sources)
+[Lifecycle](#lifecycle) · [Deliverables](#deliverables) · [Music releases](#music-releases) · [API commands](#api-commands) · [UI and fallbacks](#ui-and-fallbacks) · [Success evidence](#success-evidence) · [Conflicts and open items](#conflicts-and-open-items) · [Sources](#sources)
 
 ## Lifecycle
 
@@ -35,6 +35,32 @@
 | Language | Code | `locale`; text-track `language` | `/languages?filter=texttracks` | documented |
 | Review | Boolean | `review_page.active`, `hide_from_vimeo` | — | documented |
 | Schedule | — | no publish-at field in "Edit a video" | — | unavailable |
+
+## Music releases
+
+Vimeo's documented upload surface takes video files: the help article lists MP4 and MOV as preferred and shows an **Invalid File** error for unsupported formats, and the API guide's resumable steps upload a video file. No audio-only ingest is documented, so a music release is built as a still-cover MP4 and then sent through the ordinary tus lifecycle. [documented]
+
+The `music` block in `platforms/vimeo.json` encodes this: `role=wrap_video`, `ingestion=upload`, wrap frame `landscape` into an `mp4`, cover 1920x1080 jpg/png, AAC at 48 kHz, and null loudness and true-peak targets because Vimeo publishes none for this route. `accepted_containers` stays the preferred MP4/MOV list rather than a claim about what is rejected.
+
+1. **Wrap.** Put the song on a 1920x1080 landscape still. `media render` builds it from the profile's wrap block: H.264 `yuv420p` limited range, CRF 20, AAC 192 kb/s at 48 kHz, `-shortest`, `+faststart`.
+   ```bash
+   media render /path/to/SONG.flac --platform vimeo --cover /path/to/cover-1920x1080.jpg --out OUT.mp4
+   ```
+   A readable JPEG or PNG cover is required; `--poster-at` is refused for audio-only input. `--normalize` adds `loudnorm` when the operator wants a loudness target, but that is a choice, not a Vimeo rule. `media release --source DIR --platform vimeo --out OUT` produces the same wrap as `video/NN - Title.mp4`, with `release.json`, `release.csv` and `SHA256SUMS`.
+2. **Create the video.** The same `POST /me/videos` as any upload:
+   ```bash
+   H=(-H "Authorization: bearer $VIMEO_ACCESS_TOKEN" -H "Accept: application/vnd.vimeo.*+json;version=3.4")
+   SIZE=$(stat -c%s OUT.mp4)
+   curl -sS -X POST https://api.vimeo.com/me/videos "${H[@]}" -H "Content-Type: application/json" \
+     -d "{\"upload\":{\"approach\":\"tus\",\"size\":\"$SIZE\"},\"name\":\"T\",\"privacy\":{\"view\":\"nobody\"}}"
+   ```
+3. **Transfer.** `PATCH` the MP4 to `upload.upload_link` with `Tus-Resumable: 1.0.0`, `Upload-Offset: 0` and `Content-Type: application/offset+octet-stream`; then `HEAD` until `Upload-Offset` equals `Upload-Length`. A `409` means the offset was wrong.
+4. **Thumbnail.** The cover image is a separate picture resource: `GET /videos/{id}?fields=metadata.connections.pictures.uri`, `POST {pictures_uri}`, `PUT {link}` with `Content-Type: image/jpeg` or `image/png`, then `PATCH {pictures_uri}` with `{"active": true}`. Frame 0 of the wrap is not the active thumbnail.
+5. **Verify.** `GET /videos/{id}` must show `upload.status=complete`, `transcode.status=complete` and `status=available`. Bytes received is not a playable release.
+
+**What the API confirms.** The wrapped MP4 goes through the same upload endpoints as any video; the audio becomes an AAC stream at 48 kHz; the picture resource accepts JPEG and PNG for the thumbnail. The video representation (`status`, `upload.status`, `transcode.status`, `privacy.view`) is the evidence that a transfer became something playable and reachable.
+
+**What the API does not confirm.** There is no music-release object, no audio-only ingest, no published loudness or true-peak target, and no publication claim in this repository. None of the commands above was executed by this writer, and no wrapped audio release has been uploaded from this repo.
 
 ## API commands
 
