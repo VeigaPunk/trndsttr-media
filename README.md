@@ -9,7 +9,7 @@ An agent-operable media toolchain, not another video editor. Local CLIs shape an
 - A command that ran is not necessarily a successful upload. Every integration states what actually ran.
 - Generated media is an input, not a deliverable; a generated asset makes synthetic-media disclosure an operator step before any live upload.
 
-**Status at `ab9a417`.** The local pipeline (probe, plan, render, verify, loudness, metadata) and the five platform profiles are tested. Generation: AMR image generation, AMR video generation at the Go-Pro unlimited caps (`magi-2` 1080p/5 s, `happywan` 480p/5 s) and offline cover composition are live-tested; two other video submissions were rejected by the account tier, and the remaining video models were not run. Two live uploads exist, both YouTube through Kimi WebBridge. **No generated asset has been uploaded.** The Vimeo tus client was exercised only against a local fake server. TikTok, X and Pornhub have no live upload.
+**Status (2026-12-11).** The local pipeline (probe, plan, render, verify, loudness, metadata) and the five platform profiles are tested. Generation: AMR image generation, AMR video generation at the Go-Pro unlimited caps (`magi-2` 1080p/5 s, `happywan` 480p/5 s) and offline cover composition are live-tested; two other video submissions were rejected by the account tier, and the remaining video models were not run. Two live uploads exist, both YouTube through Kimi WebBridge. **No generated asset has been uploaded.** The Vimeo tus client was exercised only against a local fake server. TikTok, X and Pornhub have no live upload.
 
 ## Prerequisites
 
@@ -149,7 +149,7 @@ Model notes (from [`catalog/generation.json`](catalog/generation.json) and [`doc
 
 ## Upload workflow and fallback order
 
-The four surfaces are a decision sequence the **operator** walks; the CLI never rotates surfaces or retries in a loop. Every live step needs `--execute --yes`; `--execute` alone is refused, and without both flags `api`, `attach` and `share` print a dry-run plan instead of sending anything. `status` and `inspect` are read-only probes that reject `--execute`/`--yes`; an Android `share` dry run still queries the device (device list and `ACTION_SEND` handlers) before printing its plan.
+The four surfaces are a decision sequence the **operator** walks; the CLI never rotates surfaces or retries in a loop. Only mutating actions (`api`, `attach` and `share`) perform a live step, and each requires `--execute --yes`; `--execute` alone is refused, and without both flags those actions print a dry-run plan instead of sending anything. `status` and `inspect` are read-only probes that reject `--execute`/`--yes`; an Android `share` dry run still queries the device (device list and `ACTION_SEND` handlers) before printing its plan.
 
 | Order | Surface | Command | Success means | Live status |
 | --- | --- | --- | --- | --- |
