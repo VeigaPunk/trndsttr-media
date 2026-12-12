@@ -1,0 +1,683 @@
+{
+  "schema_version": 1,
+  "kind": "showcase-upload",
+  "date": "2026-12-12",
+  "source": "15 real-capture DS4CC Rinnegan showcase videos (synthetic_media false)",
+  "verification": "each ok row checked from an unauthenticated client: YouTube channel RSS + oEmbed, TikTok permalink HTTP 200, X status HTTP 200, Vimeo oEmbed 200 (public) / 404 (private)",
+  "summary": {
+    "tiktok": {
+      "ok": 8,
+      "not_ok": 7
+    },
+    "vimeo": {
+      "ok": 5,
+      "not_ok": 3
+    },
+    "x": {
+      "ok": 12,
+      "not_ok": 3
+    },
+    "youtube": {
+      "ok": 10,
+      "not_ok": 5
+    }
+  },
+  "holds": {
+    "minerva-app": "capture shows a LibGen result list; non-public everywhere",
+    "aaronplug": "description names Sci-Hub; non-public everywhere"
+  },
+  "stop_conditions": [
+    "youtube: daily upload limit; 5 items need a 24h wait or one-time account verification",
+    "tiktok: caption writes silently dropped on the last 5 posts of a 13-post burst; edit path fails the same way (tower-mode caption now empty); suspected account throttle",
+    "x: the-kimiraikoner recorded status returned 404; not re-posted",
+    "vimeo: account created via Google OAuth during the run; lane closed after 3 duplicate uploads (set private, not deleted)"
+  ],
+  "not_claimed": [
+    "no upload of generated media",
+    "no curated Drive MP4 uploaded",
+    "no re-upload of third-party YouTube videos"
+  ],
+  "items": [
+    {
+      "slug": "aaronplug",
+      "platform": "tiktok",
+      "ok": false,
+      "url": null,
+      "visibility": "not_posted",
+      "public": false,
+      "finished_at": "2026-12-12T03:05:37Z",
+      "limitations": [
+        "PARENT HOLD: not published on TikTok or X — description names Sci-Hub, a shadow library; public post is a takedown/strike risk"
+      ]
+    },
+    {
+      "slug": "allience-frontier-free-tts",
+      "platform": "tiktok",
+      "ok": true,
+      "url": "https://www.tiktok.com/@joaov6868/video/7718247747396177172",
+      "visibility": "public",
+      "public": true,
+      "finished_at": "2026-12-12T03:05:26Z",
+      "limitations": []
+    },
+    {
+      "slug": "allience-frontier-transcription",
+      "platform": "tiktok",
+      "ok": true,
+      "url": "https://www.tiktok.com/@joaov6868/video/7718252272224013589",
+      "visibility": "public",
+      "public": true,
+      "finished_at": "2026-12-12T03:21:17Z",
+      "limitations": []
+    },
+    {
+      "slug": "godspeed-directive",
+      "platform": "tiktok",
+      "ok": true,
+      "url": "https://www.tiktok.com/@joaov6868/video/7718252867676654849",
+      "visibility": "public",
+      "public": true,
+      "finished_at": "2026-12-12T03:23:36Z",
+      "limitations": []
+    },
+    {
+      "slug": "heuer-planning",
+      "platform": "tiktok",
+      "ok": true,
+      "url": "https://www.tiktok.com/@joaov6868/video/7718250929312615701",
+      "visibility": "public",
+      "public": true,
+      "finished_at": "2026-12-12T03:16:09Z",
+      "limitations": []
+    },
+    {
+      "slug": "minerva-app",
+      "platform": "tiktok",
+      "ok": false,
+      "url": null,
+      "visibility": "not_posted",
+      "public": false,
+      "finished_at": "2026-12-12T03:05:37Z",
+      "limitations": [
+        "PARENT HOLD: not published on TikTok or X — LibGen result list visible in capture; public post is a takedown/strike risk"
+      ]
+    },
+    {
+      "slug": "myagents",
+      "platform": "tiktok",
+      "ok": true,
+      "url": "https://www.tiktok.com/@joaov6868/video/7718251238818614529",
+      "visibility": "public",
+      "public": true,
+      "finished_at": "2026-12-12T03:17:24Z",
+      "limitations": []
+    },
+    {
+      "slug": "omp",
+      "platform": "tiktok",
+      "ok": true,
+      "url": "https://www.tiktok.com/@joaov6868/video/7718251794802986241",
+      "visibility": "public",
+      "public": true,
+      "finished_at": "2026-12-12T03:20:20Z",
+      "limitations": [
+        "first Post click did not submit; second click did",
+        "TikTok applied Only me server-side, flipped to Everyone and re-verified"
+      ]
+    },
+    {
+      "slug": "search-apk",
+      "platform": "tiktok",
+      "ok": true,
+      "url": "https://www.tiktok.com/@joaov6868/video/7718250385273605428",
+      "visibility": "public",
+      "public": true,
+      "finished_at": "2026-12-12T03:15:20Z",
+      "limitations": [
+        "post was initially created as Only me by a TikTok server-side remembered setting; flipped to Everyone on the Posts table and re-verified"
+      ]
+    },
+    {
+      "slug": "the-almanacker",
+      "platform": "tiktok",
+      "ok": false,
+      "url": "https://www.tiktok.com/@joaov6868/video/7718254888458718485",
+      "visibility": "public",
+      "public": true,
+      "finished_at": "2026-12-12T04:05:08Z",
+      "limitations": [
+        "CAPTION MISMATCH: public post carries only the slug, not the exact manifest title/description",
+        "HYPOTHESIS: caption write silently dropped by TikTok; consistent with account-level throttling after a burst of 13 posts; edit path fails the same way; not retried"
+      ]
+    },
+    {
+      "slug": "the-kimiraikoner",
+      "platform": "tiktok",
+      "ok": false,
+      "url": "https://www.tiktok.com/@joaov6868/video/7718255391968070932",
+      "visibility": "public",
+      "public": true,
+      "finished_at": "2026-12-12T04:05:08Z",
+      "limitations": [
+        "CAPTION MISMATCH: public post carries only the slug, not the exact manifest title/description",
+        "HYPOTHESIS: caption write silently dropped by TikTok; consistent with account-level throttling after a burst of 13 posts; edit path fails the same way; not retried"
+      ]
+    },
+    {
+      "slug": "the-musketeer",
+      "platform": "tiktok",
+      "ok": false,
+      "url": "https://www.tiktok.com/@joaov6868/video/7718255892344376597",
+      "visibility": "public",
+      "public": true,
+      "finished_at": "2026-12-12T04:05:08Z",
+      "limitations": [
+        "CAPTION MISMATCH: public post carries only the slug, not the exact manifest title/description",
+        "HYPOTHESIS: caption write silently dropped by TikTok; consistent with account-level throttling after a burst of 13 posts; edit path fails the same way; not retried"
+      ]
+    },
+    {
+      "slug": "the-netsshark",
+      "platform": "tiktok",
+      "ok": true,
+      "url": "https://www.tiktok.com/@joaov6868/video/7718253234342726913",
+      "visibility": "public",
+      "public": true,
+      "finished_at": "2026-12-12T03:25:10Z",
+      "limitations": []
+    },
+    {
+      "slug": "the-puppeteer",
+      "platform": "tiktok",
+      "ok": false,
+      "url": "https://www.tiktok.com/@joaov6868/video/7718256396445240597",
+      "visibility": "public",
+      "public": true,
+      "finished_at": "2026-12-12T04:05:08Z",
+      "limitations": [
+        "CAPTION MISMATCH: public post carries only the slug, not the exact manifest title/description",
+        "HYPOTHESIS: caption write silently dropped by TikTok; consistent with account-level throttling after a burst of 13 posts; edit path fails the same way; not retried"
+      ]
+    },
+    {
+      "slug": "tower-mode",
+      "platform": "tiktok",
+      "ok": false,
+      "url": "https://www.tiktok.com/@joaov6868/video/7718253691458931989",
+      "visibility": "public",
+      "public": true,
+      "finished_at": "2026-12-12T04:05:08Z",
+      "limitations": [
+        "CAPTION EDIT DID NOT PERSIST: remote desc length is 0 after two save attempts; the earlier slug caption was also lost, so the post now has no caption",
+        "post is public with wrong/empty caption text",
+        "HYPOTHESIS: caption write silently dropped by TikTok; consistent with account-level throttling after a burst of 13 posts; edit path fails the same way; not retried",
+        "caption is currently empty after the edit attempt"
+      ]
+    },
+    {
+      "slug": "allience-frontier-free-tts",
+      "platform": "vimeo",
+      "ok": true,
+      "url": "https://vimeo.com/1254727867",
+      "visibility": "public",
+      "public": true,
+      "finished_at": "2026-12-12T03:11:25Z",
+      "limitations": [
+        "Free plan only (tier_for_display 'Free'); no upgrade taken",
+        "Title/description saved through the page's own save handlers"
+      ]
+    },
+    {
+      "slug": "heuer-planning",
+      "platform": "vimeo",
+      "ok": true,
+      "url": "https://vimeo.com/1254728498",
+      "visibility": "public",
+      "public": true,
+      "finished_at": "2026-12-12T03:16:51Z",
+      "limitations": [
+        "Free plan only; no upgrade taken",
+        "AI-generated content control left unticked (real capture)"
+      ]
+    },
+    {
+      "slug": "minerva-app",
+      "platform": "vimeo",
+      "ok": true,
+      "url": "https://vimeo.com/1254725979",
+      "visibility": "private",
+      "public": false,
+      "finished_at": "2026-12-12T03:04:40Z",
+      "limitations": [
+        "Parent hold: minerva-app stays Private (LibGen result list visible in capture) — never made public, never re-uploaded",
+        "Account created via Google OAuth on 2026-12-11 (no terms checkbox, no identity/phone/payment); free plan only",
+        "Description saved through the page's own save handler (PATCH /api/v3/videos/<id>/versions/<v>?fields=description returned 200)"
+      ]
+    },
+    {
+      "slug": "myagents",
+      "platform": "vimeo",
+      "ok": false,
+      "url": "https://vimeo.com/1254728745",
+      "visibility": "private",
+      "public": false,
+      "finished_at": "2026-12-12T03:36:08Z",
+      "limitations": [
+        "orphan duplicate created by a failed driver run (video file re-attached by the automation, no title/description set)",
+        "NOT a deliverable: no manifest title/description; set to Private so it is not publicly reachable",
+        "Left in place (no deletion performed); operator may delete it in the Vimeo library"
+      ]
+    },
+    {
+      "slug": "myagents",
+      "platform": "vimeo",
+      "ok": true,
+      "url": "https://vimeo.com/1254728844",
+      "visibility": "public",
+      "public": true,
+      "finished_at": "2026-12-12T03:22:10Z",
+      "limitations": [
+        "Free plan only; no upgrade taken",
+        "AI-generated content control left unticked (real capture)"
+      ]
+    },
+    {
+      "slug": "omp",
+      "platform": "vimeo",
+      "ok": false,
+      "url": "https://vimeo.com/1254729340",
+      "visibility": "private",
+      "public": false,
+      "finished_at": "2026-12-12T03:36:08Z",
+      "limitations": [
+        "orphan duplicate created by a failed driver run (video file re-attached by the automation, no title/description set)",
+        "NOT a deliverable: no manifest title/description; set to Private so it is not publicly reachable",
+        "Left in place (no deletion performed); operator may delete it in the Vimeo library"
+      ]
+    },
+    {
+      "slug": "omp",
+      "platform": "vimeo",
+      "ok": false,
+      "url": "https://vimeo.com/1254729761",
+      "visibility": "private",
+      "public": false,
+      "finished_at": "2026-12-12T03:36:08Z",
+      "limitations": [
+        "orphan duplicate created by a failed driver run (video file re-attached by the automation, no title/description set)",
+        "NOT a deliverable: no manifest title/description; set to Private so it is not publicly reachable",
+        "Left in place (no deletion performed); operator may delete it in the Vimeo library"
+      ]
+    },
+    {
+      "slug": "search-apk",
+      "platform": "vimeo",
+      "ok": true,
+      "url": "https://vimeo.com/1254728233",
+      "visibility": "public",
+      "public": true,
+      "finished_at": "2026-12-12T03:14:58Z",
+      "limitations": [
+        "Free plan only; no upgrade taken",
+        "AI-generated content control left unticked (real capture)"
+      ]
+    },
+    {
+      "slug": "aaronplug",
+      "platform": "x",
+      "ok": false,
+      "url": null,
+      "visibility": "not_posted",
+      "public": false,
+      "finished_at": "2026-12-12T03:05:37Z",
+      "limitations": [
+        "PARENT HOLD: not published on TikTok or X — description names Sci-Hub, a shadow library; public post is a takedown/strike risk"
+      ]
+    },
+    {
+      "slug": "allience-frontier-free-tts",
+      "platform": "x",
+      "ok": true,
+      "url": "https://x.com/veigapunk/status/2131587124570837223",
+      "visibility": "public",
+      "public": true,
+      "finished_at": "2026-12-12T03:10:02Z",
+      "limitations": [
+        "timeline display truncates at 280 characters; full description is in the post"
+      ]
+    },
+    {
+      "slug": "allience-frontier-transcription",
+      "platform": "x",
+      "ok": true,
+      "url": "https://x.com/veigapunk/status/2131590241647530205",
+      "visibility": "public",
+      "public": true,
+      "finished_at": "2026-12-12T03:22:33Z",
+      "limitations": [
+        "timeline renders the first 280 characters with Show more"
+      ]
+    },
+    {
+      "slug": "godspeed-directive",
+      "platform": "x",
+      "ok": true,
+      "url": "https://x.com/veigapunk/status/2131590827482701865",
+      "visibility": "public",
+      "public": true,
+      "finished_at": "2026-12-12T03:24:13Z",
+      "limitations": [
+        "timeline renders the first 280 characters with Show more"
+      ]
+    },
+    {
+      "slug": "heuer-planning",
+      "platform": "x",
+      "ok": true,
+      "url": "https://x.com/veigapunk/status/2131588952159109588",
+      "visibility": "public",
+      "public": true,
+      "finished_at": "2026-12-12T03:16:46Z",
+      "limitations": [
+        "timeline renders the first 280 characters with Show more"
+      ]
+    },
+    {
+      "slug": "minerva-app",
+      "platform": "x",
+      "ok": false,
+      "url": null,
+      "visibility": "not_posted",
+      "public": false,
+      "finished_at": "2026-12-12T03:05:37Z",
+      "limitations": [
+        "PARENT HOLD: not published on TikTok or X — LibGen result list visible in capture; public post is a takedown/strike risk"
+      ]
+    },
+    {
+      "slug": "myagents",
+      "platform": "x",
+      "ok": true,
+      "url": "https://x.com/veigapunk/status/2131589267285541145",
+      "visibility": "public",
+      "public": true,
+      "finished_at": "2026-12-12T03:18:01Z",
+      "limitations": [
+        "timeline renders the first 280 characters with Show more"
+      ]
+    },
+    {
+      "slug": "omp",
+      "platform": "x",
+      "ok": true,
+      "url": "https://x.com/veigapunk/status/2131595071250141464",
+      "visibility": "public",
+      "public": true,
+      "finished_at": "2026-12-12T03:41:06Z",
+      "limitations": [
+        "timeline renders the first 280 characters with Show more"
+      ]
+    },
+    {
+      "slug": "search-apk",
+      "platform": "x",
+      "ok": true,
+      "url": "https://x.com/veigapunk/status/2131594863674040826",
+      "visibility": "public",
+      "public": true,
+      "finished_at": "2026-12-12T03:40:16Z",
+      "limitations": [
+        "timeline renders the first 280 characters with Show more"
+      ]
+    },
+    {
+      "slug": "the-almanacker",
+      "platform": "x",
+      "ok": true,
+      "url": "https://x.com/veigapunk/status/2131592872591773736",
+      "visibility": "public",
+      "public": true,
+      "finished_at": "2026-12-12T03:32:21Z",
+      "limitations": [
+        "timeline renders the first 280 characters with Show more"
+      ]
+    },
+    {
+      "slug": "the-kimiraikoner",
+      "platform": "x",
+      "ok": false,
+      "url": null,
+      "visibility": "not_posted",
+      "public": false,
+      "finished_at": "2026-12-12T03:48:04Z",
+      "limitations": [
+        "VERIFICATION FAILED: recorded status ID returns 404 and the post is not on the profile; not re-posted (no duplicate authorised)"
+      ]
+    },
+    {
+      "slug": "the-musketeer",
+      "platform": "x",
+      "ok": true,
+      "url": "https://x.com/veigapunk/status/2131593861898101012",
+      "visibility": "public",
+      "public": true,
+      "finished_at": "2026-12-12T03:36:17Z",
+      "limitations": [
+        "timeline renders the first 280 characters with Show more"
+      ]
+    },
+    {
+      "slug": "the-netsshark",
+      "platform": "x",
+      "ok": true,
+      "url": "https://x.com/veigapunk/status/2131591220124086649",
+      "visibility": "public",
+      "public": true,
+      "finished_at": "2026-12-12T03:25:47Z",
+      "limitations": [
+        "timeline renders the first 280 characters with Show more"
+      ]
+    },
+    {
+      "slug": "the-puppeteer",
+      "platform": "x",
+      "ok": true,
+      "url": "https://x.com/veigapunk/status/2131594357509599397",
+      "visibility": "public",
+      "public": true,
+      "finished_at": "2026-12-12T03:38:15Z",
+      "limitations": [
+        "timeline renders the first 280 characters with Show more"
+      ]
+    },
+    {
+      "slug": "tower-mode",
+      "platform": "x",
+      "ok": true,
+      "url": "https://x.com/veigapunk/status/2131592203663245556",
+      "visibility": "public",
+      "public": true,
+      "finished_at": "2026-12-12T03:30:01Z",
+      "limitations": [
+        "timeline renders the first 280 characters with Show more"
+      ]
+    },
+    {
+      "slug": "aaronplug",
+      "platform": "youtube",
+      "ok": true,
+      "url": "https://youtu.be/2uDfWELFFR8",
+      "visibility": "Unlisted",
+      "public": false,
+      "finished_at": "2026-12-12T02:42:21Z",
+      "limitations": [
+        "parent hold: left Unlisted (description names Sci-Hub)"
+      ]
+    },
+    {
+      "slug": "allience-frontier-free-tts",
+      "platform": "youtube",
+      "ok": true,
+      "url": "https://youtu.be/vLyAv2h83qk",
+      "visibility": "Public",
+      "public": true,
+      "finished_at": "2026-12-12T02:26:46Z",
+      "limitations": [
+        "uploaded Unlisted, then flipped to Public via Studio visibility edit"
+      ]
+    },
+    {
+      "slug": "allience-frontier-transcription",
+      "platform": "youtube",
+      "ok": true,
+      "url": "https://youtu.be/12eS5A3Tz8w",
+      "visibility": "Public",
+      "public": true,
+      "finished_at": "2026-12-12T03:47:06Z",
+      "limitations": []
+    },
+    {
+      "slug": "godspeed-directive",
+      "platform": "youtube",
+      "ok": true,
+      "url": "https://youtu.be/MmQ6LOnlKIk",
+      "visibility": "Public",
+      "public": true,
+      "finished_at": "2026-12-12T02:10:00Z",
+      "limitations": [
+        "remote description is the parent's original pilot text; manifest description line 19 differs (remote: \"sh install.sh skill $WORK/skills\"; manifest: an absolute host path) and the remote description is 1463 chars vs 1522 in the manifest",
+        "parent pilot; flipped Unlisted -> Public via Studio visibility edit"
+      ]
+    },
+    {
+      "slug": "heuer-planning",
+      "platform": "youtube",
+      "ok": true,
+      "url": "https://youtu.be/19y3zi8qBK8",
+      "visibility": "Public",
+      "public": true,
+      "finished_at": "2026-12-12T02:44:55Z",
+      "limitations": [
+        "uploaded Unlisted, then flipped to Public via Studio visibility edit"
+      ]
+    },
+    {
+      "slug": "minerva-app",
+      "platform": "youtube",
+      "ok": true,
+      "url": "https://youtu.be/BGZsWdIzgSA",
+      "visibility": "Unlisted",
+      "public": false,
+      "finished_at": "2026-12-12T02:34:18Z",
+      "limitations": [
+        "parent hold: left Unlisted (capture and description show a live LibGen result list)"
+      ]
+    },
+    {
+      "slug": "myagents",
+      "platform": "youtube",
+      "ok": true,
+      "url": "https://youtu.be/wbcpjlsnvg0",
+      "visibility": "Public",
+      "public": true,
+      "finished_at": "2026-12-12T03:05:00Z",
+      "limitations": [
+        "description line substituted per parent decision: \"2>&1\" replaced by \"(stderr merged into stdout)\" because YouTube rejects angle brackets; no other byte changed"
+      ]
+    },
+    {
+      "slug": "omp",
+      "platform": "youtube",
+      "ok": false,
+      "url": "",
+      "visibility": "not_uploaded",
+      "public": false,
+      "finished_at": "2026-12-12T04:05:02Z",
+      "limitations": [
+        "YouTube daily upload limit reached; requires 24h wait or one-time account verification"
+      ]
+    },
+    {
+      "slug": "search-apk",
+      "platform": "youtube",
+      "ok": true,
+      "url": "https://youtu.be/BYsXwHRjiGM",
+      "visibility": "Public",
+      "public": true,
+      "finished_at": "2026-12-12T02:39:38Z",
+      "limitations": [
+        "uploaded Unlisted, then flipped to Public via Studio visibility edit"
+      ]
+    },
+    {
+      "slug": "the-almanacker",
+      "platform": "youtube",
+      "ok": false,
+      "url": "",
+      "visibility": "not_uploaded",
+      "public": false,
+      "finished_at": "2026-12-12T04:05:02Z",
+      "limitations": [
+        "YouTube daily upload limit reached; requires 24h wait or one-time account verification"
+      ]
+    },
+    {
+      "slug": "the-kimiraikoner",
+      "platform": "youtube",
+      "ok": false,
+      "url": "",
+      "visibility": "not_uploaded",
+      "public": false,
+      "finished_at": "2026-12-12T04:05:02Z",
+      "limitations": [
+        "YouTube daily upload limit reached; requires 24h wait or one-time account verification"
+      ]
+    },
+    {
+      "slug": "the-musketeer",
+      "platform": "youtube",
+      "ok": false,
+      "url": "",
+      "visibility": "not_uploaded",
+      "public": false,
+      "finished_at": "2026-12-12T04:05:02Z",
+      "limitations": [
+        "YouTube daily upload limit reached; requires 24h wait or one-time account verification"
+      ]
+    },
+    {
+      "slug": "the-netsshark",
+      "platform": "youtube",
+      "ok": true,
+      "url": "https://youtu.be/FQihGiv-bkI",
+      "visibility": "Public",
+      "public": true,
+      "finished_at": "2026-12-12T03:49:55Z",
+      "limitations": []
+    },
+    {
+      "slug": "the-puppeteer",
+      "platform": "youtube",
+      "ok": false,
+      "url": "",
+      "visibility": "not_uploaded",
+      "public": false,
+      "finished_at": "2026-12-12T04:05:02Z",
+      "limitations": [
+        "YouTube daily upload limit reached; requires 24h wait or one-time account verification"
+      ]
+    },
+    {
+      "slug": "tower-mode",
+      "platform": "youtube",
+      "ok": true,
+      "url": "https://youtu.be/zLe4Q0KR_xQ",
+      "visibility": "Public",
+      "public": true,
+      "finished_at": "2026-12-12T02:10:00Z",
+      "limitations": [
+        "parent pilot; flipped Unlisted -> Public via Studio visibility edit"
+      ]
+    }
+  ]
+}
