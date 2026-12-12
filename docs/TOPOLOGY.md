@@ -53,7 +53,7 @@ flowchart LR
     COMPOSE --> COVER
     TITLE --> BUILD{"music.role"}
     COVER --> BUILD
-    BUILD -->|distributor| AUDIO["audio/NN - Title.wav or .flac<br/>loudnorm only with --normalize"]
+    BUILD -->|distributor| AUDIO["audio/NN - Title.flac<br/>loudnorm only with --normalize"]
     BUILD -->|wrap_video| WRAP["video/NN - Title.mp4<br/>still cover, H.264 + AAC"]
     AUDIO --> PKG["release.json<br/>release.csv<br/>SHA256SUMS"]
     WRAP --> PKG
@@ -75,7 +75,7 @@ flowchart LR
 | 1. OST folder | `media release --source DIR --platform ID --out DIR` | Direct-child audio files (`.mp3 .wav .flac .ogg .m4a`) are discovered and sorted by name. Subdirectories are skipped unless `--recursive`, which adds `original-ogg/`. `--overwrite` replaces existing deliverables; `--json` emits the envelope. | `contract v1`; 21 + 21 files, 32 kHz mono, no title tags (`environment_observed`, 2026-12-12) |
 | 2. Probe and tags | ffprobe `format.tags`; `music.read_tags`, `title_from_filename`, `slugify` | Tags are lowercased. Title = tag else filename with the suffix stripped, `_` turned into a space, spaces collapsed, and `Ol'_Fan` repaired to `Ol' Fan`; there is no re-casing. `slugify` keys the cover lookup, and `isrc_valid`/`upc_valid` validate CSV identifiers (ISRC pattern; UPC 12/13 digits with GS1 check digit). | `contract v1`; the reference folder has no title tags (`environment_observed`) |
 | 3. Cover | `--cover-dir DIR`, or `media compose cover`; `--background PATH or auto` | Uses `<cover-dir>/<slug>.jpg` or `.png` when present. Otherwise it composes the title over the background at the platform's release cover target (3000x3000 for the Spotify distributor target). `--background auto` synthesizes a deterministic 1920x1920 PNG with FFmpeg `lavfi gradients`; no network, no model. A wrapped release scales and crops that still to `music.wrap.frame`. | `contract v1`; cover composition is `empirically_tested` at video sizes ([GENERATION.md](GENERATION.md)); the 3000x3000 music case is the verification stage |
-| 4. Deliverable | `media plan` → `media render`, per track | Distributor role: `audio/NN - Title.wav` (or the profile's FLAC container), `pcm_s24le` or `flac`, `-ar` from `music.sample_rate` (44.1 kHz in contract v1), `-map 0:a:0 -vn`, no video stream; `--normalize` adds `loudnorm=I=-14:TP=-1:LRA=11`. Wrap role: `video/NN - Title.mp4`, still cover looped at 30 fps, H.264 yuv420p CRF 20, AAC 192k/48 kHz, `-shortest`, `-movflags +faststart`, `-map_metadata 1`. | `contract v1`; the FFmpeg muxers are `environment_observed` on this host |
+| 4. Deliverable | `media plan` → `media render`, per track | Distributor role: `audio/NN - Title.flac` by default, `flac`, `-ar` from `music.sample_rate` (44.1 kHz in contract v1), `-map 0:a:0 -vn`, no video stream; a profile that explicitly accepts WAV may still emit WAV, but only `pcm_s16le` (`0x0001`) meets Spotify's WAV rule (see the container caveat below). `--normalize` adds `loudnorm=I=-14:TP=-1:LRA=11`. Wrap role: `video/NN - Title.mp4`, still cover looped at 30 fps, H.264 yuv420p CRF 20, AAC 192k/48 kHz, `-shortest`, `-movflags +faststart`, `-map_metadata 1`. | `contract v1`; the FFmpeg muxers are `environment_observed` on this host |
 | 5. release.json + release.csv + SHA256SUMS | `release.json`, `release.csv`, `SHA256SUMS` | `release.json` is `kind: media-release`, `schema_version: 1`, with `platform`, `artist`, `source`, `out`, `normalize`, `tracks[]` (`index`, `source`, `title`, `sha256`, `deliverable`, `ok`, `error?`), `checks` and `evidence`. `release.csv` columns are `file,title,artist,duration_seconds,isrc,upc,explicit,language,genre`. Per-track failures are recorded and the run continues; exit 0 if every track is ok, 1 if any failed, 2 for invalid arguments; a failed track leaves no partial deliverable. | `contract v1` |
 | 6. Upload surface | `media upload api`, `webbridge`, `agent-browser`, `android` with `--kind auto`, `video` or `audio` | `auto` probes the file and infers audio when there is no video stream. A wrapped MP4 goes to the YouTube API (resumable `videos.insert`) or to the browser/Android handoffs. A distributor package has no ingest input: browser and Android stop with `operator_required`, and `api --platform spotify` returns `unavailable`. | `contract v1`; the YouTube API protocol is `documented`, with no live API call here |
 | 7. Operator publication | — | The operator signs the distributor agreement, submits the package, sets YouTube privacy and processing, and decides release. YouTube Music's audio catalog is not reachable through this path: label and distributor partners deliver it through Studio Content Manager and the DDEX feed. | `operator_required`; `documented` |
@@ -95,21 +95,21 @@ The block is optional and additive, beside `generation` in `platforms/<id>.json`
 | `wrap` | Still-cover video target | `frame` (a `profiles` key) and `container` (an `accepted_containers` entry). |
 | `notes`, `sources[]` | Provenance | Each source has `url`, `accessed`, `section` and `claims`, one of `documented`, `environment_observed`, `empirically_tested`, `unavailable`. |
 
-Shape of the distributor block (Spotify's values in contract v1):
+Shape of the distributor block (FLAC-first after the 2026-12-12 decision):
 
 ```json
 "music": {
   "role": "distributor",
   "ingestion": "distributor",
-  "accepted_containers": ["wav", "flac"],
-  "audio_codecs": ["pcm_s24le", "pcm_s16le", "flac"],
+  "accepted_containers": ["flac", "wav"],
+  "audio_codecs": ["flac", "pcm_s24le", "pcm_s16le"],
   "sample_rate": 44100,
   "bit_depth": 24,
   "loudness_lufs": -14,
   "true_peak_dbtp": -1,
   "cover": {"width": 3000, "height": 3000, "formats": ["jpg", "png"], "max_bytes": null},
   "wrap": null,
-  "notes": ["Distributor-delivered; no direct upload surface."],
+  "notes": ["FLAC is the default distributor deliverable; WAV only as 0x0001 PCM.", "Distributor-delivered; no direct upload surface."],
   "sources": [{"url": "https://support.spotify.com/us/artists/article/getting-music-on-spotify", "accessed": "2026-12-12", "section": "Getting music on Spotify", "claims": "documented"}]
 }
 ```
@@ -121,7 +121,7 @@ Shape of the distributor block (Spotify's values in contract v1):
 | video | absent, `wrap_video` or `unsupported` | Unchanged: `kind: video`, `wrap: false`, `cover: null`. | Video deliverable. |
 | video | `distributor` | `MediaError("<id> accepts audio deliverables, not video")`. | — |
 | audio-only | absent | `MediaError("input has no video stream")`. | — |
-| audio-only | `distributor` | `kind: audio`; `audio_passthrough` when container, codec, sample rate and bit depth are all accepted, else `audio_transcode`. `expected.width`, `height` and `video_codec` are null; target dimensions are `music.cover` (`--cover` on `plan` overrides them after probing the image). | WAV or FLAC with `-vn`, no video stream, verified with `verify_probe(audio_only=True)`. |
+| audio-only | `distributor` | `kind: audio`; `audio_passthrough` when container, codec, sample rate and bit depth are all accepted, else `audio_transcode`. `expected.width`, `height` and `video_codec` are null; target dimensions are `music.cover` (`--cover` on `plan` overrides them after probing the image). | FLAC by default (WAV only when the profile explicitly selects it) with `-vn`, no video stream, verified with `verify_probe(audio_only=True)`. |
 | audio-only | `wrap_video` | `kind: wrap`, `action: transcode`, reason `"audio-only input wrapped on a still cover image"`; frame = `music.wrap.frame`; `expected.video_codec: h264`, `audio_codec: aac`. | Still-cover MP4. `cover_path` is required and must be a readable image; `--poster-at` is rejected for audio. |
 | audio-only | `unsupported` | `MediaError("<id> does not accept music deliverables")`. | — |
 
@@ -133,12 +133,12 @@ Shape of the distributor block (Spotify's values in contract v1):
 | --- | --- | --- |
 | Profile | `role: distributor`, `ingestion: distributor`, `wrap: null` | `role: wrap_video`, `ingestion: upload`, `wrap: {frame, container: "mp4"}` |
 | Why this path | Spotify does not accept audio uploads directly; distributors handle distribution and royalties. | Audio files cannot be uploaded to create a YouTube video; a video stream is required. |
-| `media release` artifact | Audio-only package: `audio/NN - Title.wav` or `.flac`, a 3000x3000 cover, `release.json`, `release.csv`, `SHA256SUMS`. | `video/NN - Title.mp4`: the still cover looped at `music.wrap.frame`, H.264 and AAC, faststart. |
+| `media release` artifact | Audio-only package: `audio/NN - Title.flac` by default, a 3000x3000 cover, `release.json`, `release.csv`, `SHA256SUMS`. | `video/NN - Title.mp4`: the still cover looped at `music.wrap.frame`, H.264 and AAC, faststart. |
 | Upload | No public audio API and no web ingest input. Browser and Android stop with `operator_required`; `api` returns `unavailable`; the operator hands the package to a distributor. | `media upload api --platform youtube` (resumable `videos.insert`, token from `YOUTUBE_ACCESS_TOKEN` or `--token-env`) or the webbridge, agent-browser and Android handoffs. |
 | What success means | Distributor acceptance and the distributor's platform-side release; both are outside this repository. | `video_id` plus `upload_status` (upload receipt). Processing and publication are separate and operator-controlled. |
 | YouTube Music | — | A wrapped MP4 is a YouTube video, not a YouTube Music release. The audio catalog is delivered by label and distributor partners through Studio Content Manager and the DDEX feed (ERN 3.6+). |
 
-**Container caveat (Spotify).** Spotify's audio page prefers FLAC and accepts WAV only as `WAVE_FORMAT_PCM` (format code `0x0001`), explicitly not `WAVE_FORMAT_EXTENSIBLE` (`0xFFFE`). On this host, FFmpeg n9.0.2 writes `0xFFFE` for `pcm_s24le` and `0x0001` for `pcm_s16le` (`environment_observed`, header check). A 24-bit WAV package therefore needs the distributor's own WAV requirement checked before delivery; FLAC avoids the flag and is Spotify's stated preference. `--normalize` stays opt-in because Spotify asks for the native master rather than a re-processed one; the distributor's spec remains authoritative over the profile defaults.
+**Container caveat and the FLAC default (Spotify).** Spotify's audio page prefers FLAC and accepts WAV only as `WAVE_FORMAT_PCM` (format code `0x0001`), explicitly not `WAVE_FORMAT_EXTENSIBLE` (`0xFFFE`). On this host, FFmpeg n9.0.2 writes `0xFFFE` for `pcm_s24le` and `0x0001` for `pcm_s16le` (`environment_observed`, header check). Because the distributor-role default is 24-bit, the package therefore uses FLAC (`audio/NN - Title.flac`), which is Spotify's stated preference and avoids the container flag entirely. A profile that explicitly accepts WAV may still emit WAV, but only `pcm_s16le` (`0x0001`) meets Spotify's WAV rule; a 24-bit WAV needs the distributor's own requirement checked first. `--normalize` stays opt-in because Spotify asks for the native master rather than a re-processed one; the distributor's spec remains authoritative over the profile defaults.
 
 ### Upload surfaces
 
@@ -184,6 +184,7 @@ media upload api --platform youtube --file "out/ost-youtube/video/01 - Title.mp4
 | FFmpeg 24-bit WAV header `0xFFFE`; 16-bit `0x0001` | `environment_observed` (FFmpeg n9.0.2) |
 | Spotify distributor-only delivery, audio and cover requirements | `documented` |
 | YouTube audio-only upload prohibition; YouTube Music partner/DDEX delivery | `documented` |
+| Distributor-role deliverable defaults to FLAC (`audio/NN - Title.flac`) | contract v1 decision, 2026-12-12; reason: Spotify's FLAC preference (`documented`) and the FFmpeg header check (`environment_observed`) |
 | Local release path, profile validation, plan/render decisions, YouTube client, `--kind` gate | contract v1; not run for this page |
 | Distributor acceptance, YouTube publication, YouTube Music release | `operator_required`; none attempted |
 
@@ -241,7 +242,7 @@ FFmpeg/ffprobe n9.0.2 is the baseline; companions are listed only where the cata
 | Cover typography | `drawtext`: no wrapping, no CJK fallback, no fit-to-box | headless Chromium, `media compose cover` (HTML template, DPR 1, offline) | adopt (`empirically_tested`) |
 | Synthetic-media disclosure | — | `media metadata --generated` declares it; `media upload … --metadata-file --ack-disclosure` gates `--execute` | adopt; the platform control stays an operator step |
 | Audio identity and release metadata | ffprobe `format.tags`; `music.read_tags`, `title_from_filename`, `slugify`, `isrc_valid`, `upc_valid` | — | adopt (contract v1) |
-| Audio deliverable and still-cover wrap | `wav`/`flac` muxers, `pcm_s24le`/`flac`, `loudnorm`, `-loop 1` + libx264 + AAC | — | adopt (contract v1; the real OST build is the verification stage) |
+| Audio deliverable and still-cover wrap | `flac`/`wav` muxers, `flac`/`pcm_s24le`, `loudnorm`, `-loop 1` + libx264 + AAC | — | adopt (contract v1; the real OST build is the verification stage) |
 
 Rejected for this contract, with reasons in [TOOLING.md](TOOLING.md): MoviePy, LosslessCut, WhisperKit, bs1770gain, SoX, aeneas (deferred), MoneyPrinterTurbo and opengame packages as a runtime, and OpenDesign `/export/image` ([GENERATION.md](GENERATION.md#substrate-verdicts)).
 
