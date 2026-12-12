@@ -187,6 +187,242 @@ Versions were read from the tools; presence only, unless stated. Details are in 
 - **Android:** a Share (`ACTION_SEND`) intent naming a nonexistent file was dispatched as a demonstration. Getting through the activity resolver does not show delivery. No file was transferred, and no receiving app was shown to read the URI. Android documents that content URIs need a read-permission grant; that grant was not verified. No Pornhub app was installed on the emulator.
 - All automation used direct CLIs and HTTP endpoints (WebBridge HTTP, `agent-browser` shell, `adb`). No MCP server was involved.
 
+## Music releases
+
+A music release is a different deliverable class: audio files, a square cover and one metadata row per
+track. None of the targets below accepts an audio file as a music deliverable on its own.
+
+| Target | Delivery path | Source | Label |
+| --- | --- | --- | --- |
+| Spotify | Distributor package: WAV/FLAC audio, 3000x3000 cover, metadata CSV | Spotify's help: distributors handle distribution, and `artists.spotify.com/providers` lists them | `documented` ([source](https://support.spotify.com/us/artists/article/getting-music-on-spotify), accessed 2026-12-12) |
+| YouTube | Audio wrapped in a still-cover MP4 and uploaded as a video | "Audio files, like MP3, WAV, or PCM files, can't be uploaded to create a YouTube video." | `documented` ([source](https://support.google.com/youtube/troubleshooter/2888402), accessed 2026-12-12) |
+| YouTube Music | None from this CLI | Audio-file delivery uses the label/distributor DDEX ERN feed in Studio Content Manager, ERN 3.6+ | `documented` ([source](https://support.google.com/youtube/answer/4603579), accessed 2026-12-12); `unavailable` here |
+
+The `music` block in `platforms/<id>.json` carries that decision: `role: distributor` (spotify) emits
+audio only, `role: wrap_video` (youtube) emits an MP4 whose video stream is the cover, `role:
+unsupported` refuses music deliverables. A profile without the block keeps the video-only behavior
+described above. `media release` builds packages; it creates no artist profile, distributor account
+or publication. Machine-readable copy: [`platforms/spotify.json`](../platforms/spotify.json) and
+[`platforms/youtube.json`](../platforms/youtube.json).
+
+**No music release has been uploaded, transferred to a distributor, processed or published. The only
+live uploads in this document remain the two 2026-12-09 YouTube video uploads under [Live
+uploads](#live-uploads).** No `YOUTUBE_ACCESS_TOKEN` was present in the verification environment
+(`environment_observed`), so the API transfer path is untested even as a dry run.
+
+### Source material
+
+Read-only inventory of `/home/vgpnk/Music/ost` on the reference host, 2026-12-12. The inventory is
+`environment_observed`; no pipeline result is implied.
+
+| Fact | Value |
+| --- | --- |
+| Direct-child audio files | 21 MP3 |
+| `original-ogg/` | 21 Ogg Vorbis originals |
+| MP3 stream | MPEG audio, 32 kHz, mono, 6.6 s–43.6 s |
+| Ogg stream | Vorbis, 32 kHz, mono, the same 21 durations |
+| Total programme | 500.9 s (8m21s) across 21 tracks |
+| Tags | `format.tags` holds only `encoder: Lavf63.1.102` for MP3 and is empty for Ogg: no title, artist, album, track number or date |
+| Size | 11 MB |
+
+Every title therefore comes from `music.title_from_filename`: suffix stripped, `_` → space, space
+runs collapsed, apostrophe kept on its word (`Chill_Ol'_Fan.mp3` → `Chill Ol' Fan`; `Mad hatter's
+March.mp3` unchanged). No re-casing. `music.read_tags` still wins when a tag exists.
+
+A 32 kHz mono MP3 or Ogg is neither an accepted container/codec nor 44.1 kHz/24-bit, so every track
+plans as `audio_transcode`, never `audio_passthrough` (`documented` by the profile; the decision is
+`pending` a run of the command below).
+
+### Evidence tiers for music
+
+The tiers are cumulative, and only packaging is reachable from this repository. "Green" at one tier
+says nothing about the next.
+
+| Tier | What must be observed | Music proof | Reachable here |
+| --- | --- | --- | --- |
+| packaged | Local deliverables and a manifest exist and pass ffprobe checks | `release.json` with every track `ok: true`, `release.csv`, `SHA256SUMS`, `media verify` per file, cover exactly 3000x3000 | yes, pending the run |
+| transferred | A distributor or platform accepted the bytes | Spotify: a distributor batch/release ID in the operator's portal; nothing here performs it. YouTube: `clients.youtube.upload` returned `video_id` with `upload_status: uploaded` | no, `operator_required` |
+| processed | The platform finished ingest/transcode | YouTube: `poll_status` reports `status.uploadStatus: processed` and `processingDetails.processingStatus: succeeded`. Spotify: the distributor reports delivery and the release appears in Spotify for Artists | no |
+| public | An anonymous viewer can play it | Spotify release page resolves logged out; YouTube watch page plays and the video ID appears in the channel RSS feed | no |
+
+A distributor "submitted" screen, a 200 from `videos.insert`, an open upload dialog or an attached
+file proves **transferred** at most. None of them proves processed or public; those need a platform
+read-back and stay `operator_required` here.
+
+### Unit coverage (pending)
+
+The music lanes add stdlib-only unit coverage for the `music` helpers, the audio and wrap plan
+decisions, render argv, package layout and per-track failure continuation, plus the YouTube client
+over an injected `connect` fake (no network, no token). Profile validation for the block extends
+`tests/test_platforms.py`. Counts are pending the integrated run; this page records no count it has
+not observed.
+
+### Commands the parent will run
+
+Markers used here: `documented` is a platform fact with an official source; `pending` means the
+command is specified by the frozen music contract but has not been executed; `not run` means nothing
+will execute it in this pass. `media` is the CLI prefix used across this page (`PYTHONPATH=src python
+-m trndsttr_media` in a checkout). Outputs go under `/fast/scratch`, never `/tmp`. `release`, `plan`,
+`verify` and `render` are local: FFmpeg, ffprobe and Chromium only. The network paths in this section
+are `upload` and the YouTube client.
+
+`--background auto` synthesizes one deterministic 1920x1920 PNG from FFmpeg's `gradients` source,
+with no network and no model; the host FFmpeg provides it (`environment_observed`:
+`ffmpeg -f lavfi -i gradients=s=1920x1920 -frames:v 1 -f null -` exits 0).
+
+A per-track failure leaves no partial deliverable, is recorded as `ok: false` with an error, and makes
+`media release` exit 1 after the remaining tracks; invalid arguments exit 2. Packaging never contacts
+a platform.
+
+#### Spotify package
+
+```sh
+OUT=/fast/scratch/music-adapt/release
+media release --source /home/vgpnk/Music/ost --platform spotify \
+  --background auto --out "$OUT/spotify" --json
+```
+
+`pending`. Expected: exit 0; `audio/01 - Azurra.wav` through `audio/21 - <Title>.wav`, PCM
+`pcm_s24le` at 44.1 kHz; one composed cover per track at the profile's `generation.targets.cover`
+(3000x3000 for spotify); `release.json` (`kind: media-release`, `schema_version: 1`, 21 tracks,
+every `ok: true`), `release.csv` with 21 data rows, and `SHA256SUMS`.
+
+`--artist` is omitted because the OST carries no artist credit, so the CSV's `artist` column stays
+empty; supplying one is the operator's metadata decision, not a value the tool may invent. ISRC and
+UPC are distributor- or operator-assigned and no flag supplies them, so those cells stay empty in
+this run.
+
+```sh
+jq '{kind, schema_version, tracks: (.tracks|length), failed: [.tracks[]|select(.ok|not)]}' \
+  "$OUT/spotify/release.json"
+head -2 "$OUT/spotify/release.csv"
+(cd "$OUT/spotify" && sha256sum -c SHA256SUMS)
+```
+
+`pending`. Expected: 21 tracks and no failures; header
+`file,title,artist,duration_seconds,isrc,upc,explicit,language,genre` plus a `01 - Azurra.wav` row;
+every checksum `OK`.
+
+#### YouTube wrap
+
+```sh
+media release --source /home/vgpnk/Music/ost --platform youtube \
+  --background auto --out "$OUT/youtube" --json
+```
+
+`pending`. Expected: exit 0; `video/NN - <Title>.mp4` ×21 with H.264 `yuv420p` in the square frame
+named by the profile's `wrap.frame`, AAC at 48 kHz, `-shortest`, `+faststart`, the cover as the video
+stream and metadata taken from the audio input. No audio-only file is produced.
+
+`--recursive` adds `original-ogg/` and doubles the count to 42, the same programme twice with
+index-prefixed names. It exercises the flag; it is not a shippable release. `pending`.
+
+```sh
+media release --source /home/vgpnk/Music/ost --platform spotify --recursive \
+  --background auto --out "$OUT/spotify-recursive" --json
+```
+
+#### Plan, compose and verify
+
+```sh
+media plan /home/vgpnk/Music/ost/Azurra.mp3 --platform spotify --json
+media plan /home/vgpnk/Music/ost/Azurra.mp3 --platform youtube --json
+```
+
+`pending`. Expected: spotify `kind: "audio"`, `action: "audio_transcode"`, target dimensions from
+`music.cover`, no video requirement; youtube `kind: "wrap"`, `action: "transcode"`, reason
+`audio-only input wrapped on a still cover image`, expected H.264 + AAC.
+
+```sh
+ffmpeg -v error -f lavfi -i "gradients=s=1920x1920" -frames:v 1 -y "$OUT/auto-background.png"
+media compose cover --background "$OUT/auto-background.png" --title Azurra \
+  --platform spotify --out "$OUT/cover-azurra.jpg" --json
+```
+
+`pending`. Expected: a 3000x3000 JPEG. Chromium is present at `/usr/bin/chromium`
+(`environment_observed`); this page has no 3000x3000 compose result yet.
+
+```sh
+for f in "$OUT"/spotify/audio/*.wav; do media verify "$f" --platform spotify --json; done
+for f in "$OUT"/youtube/video/*.mp4; do media verify "$f" --platform youtube --json; done
+find "$OUT/spotify" -type f \( -name '*.jpg' -o -name '*.png' \) \
+  -exec ffprobe -v error -show_entries stream=width,height -of csv=p=0 {} +
+```
+
+`pending`. Expected: every deliverable `ok: true`; an audio deliverable reports an `audio_stream`
+check and no `video_stream` check; wrapped MP4s report H.264, `yuv420p`, AAC and the square
+dimensions; the cover probe prints only `3000,3000` lines.
+
+#### Single-track render
+
+```sh
+COVER=$(find "$OUT/spotify" -name '*.jpg' | head -1)
+media render /home/vgpnk/Music/ost/Azurra.mp3 --platform youtube \
+  --cover "$COVER" --out "$OUT/azurra.mp4" --json
+media render /home/vgpnk/Music/ost/Azurra.mp3 --platform spotify \
+  --normalize --out "$OUT/azurra.wav" --json
+```
+
+`pending`. Expected: a square H.264/AAC MP4 whose manifest carries `decisions.kind: "wrap"` and
+`cover {name, width, height, sha256}`; and a 44.1 kHz/24-bit WAV with
+`-af loudnorm=I=-14:TP=-1:LRA=11` and `normalize {lufs: -14, true_peak: -1}` in its manifest.
+`--cover` is the same flag the audio guard prints as a hint; `--normalize` is optional and applies
+the profile's loudness target, not a platform mandate.
+
+#### Upload dry runs
+
+```sh
+media upload api --platform youtube --kind video \
+  --file "$OUT/youtube/video/01 - Azurra.mp4" --title Azurra --json
+media upload api --platform spotify --kind audio \
+  --file "$OUT/spotify/audio/01 - Azurra.wav" --json
+```
+
+`pending`. Expected: the YouTube row is a dry run that reports `token_env_present` for
+`YOUTUBE_ACCESS_TOKEN` and sends nothing; `--execute --yes` with a token would call `videos.insert`
+(`part=snippet,status`, `categoryId` 10) and still assert no publication. The Spotify row exits 3
+`unavailable` with the distributor help link, because audio ingestion is distributor/label-only.
+
+```sh
+media upload webbridge inspect --platform spotify --kind audio --json
+media upload android share --platform spotify --kind audio \
+  --file /home/vgpnk/Music/ost/Azurra.mp3 --json
+```
+
+`pending`. Expected: exit 3 `operator_required`; the only Spotify entry URL is
+`https://artists.spotify.com/providers` (a distributor directory with no ingest input), and the
+message points to `media release` for packaging.
+
+```sh
+media upload webbridge attach --platform youtube --kind audio \
+  --file /home/vgpnk/Music/ost/Azurra.mp3 --json
+```
+
+`pending`. Expected: exit 2 `invalid_arguments` with the hint
+`media render SONG --platform youtube --cover ART --out OUT.mp4`; nothing is attached, because the
+surface accepts only video. `--kind auto` probes the file and infers `audio` when no non-cover video
+stream exists, so the same guard fires without the explicit flag.
+
+#### What the integrated run must record
+
+| Check | Expected | Status |
+| --- | --- | --- |
+| Source inventory above | 21 MP3 + 21 Ogg, no title tags | observed 2026-12-12 (`environment_observed`) |
+| `media release --platform spotify` | exit 0, 21 WAV + 21 covers + `release.json`/`release.csv`/`SHA256SUMS` | pending |
+| `media release --platform youtube` | exit 0, 21 square MP4 | pending |
+| `media release --recursive` | 42 tracks | pending |
+| `media plan` audio/wrap | `audio_transcode`; `transcode` with the wrap reason | pending |
+| `media verify` loops | every file `ok: true`, audio checks for WAV | pending |
+| Cover probe | every cover `3000,3000` | pending |
+| `sha256sum -c` | every line OK | pending |
+| Upload dry runs | the codes above, no bytes sent | pending |
+| Distributor transfer, processing, public release | none | not run |
+| YouTube `videos.insert` with a real token | none | not run |
+
+When the parent records the run, replace `pending` with the observed result under a "Status on the
+reference host (music release, &lt;date&gt;)" heading in the style above. Until then this page must
+not be read as green for music.
+
 ## Not verified
 
 - Any upload, publication, processing status or playback on Vimeo, Pornhub, TikTok or X.
@@ -194,3 +430,8 @@ Versions were read from the tools; presence only, unless stated. Details are in 
 - Any platform's acceptance of a rendered file.
 - Rendering of the reference sample by the `media` CLI (pending the integrated run).
 - Caption burn-in. The SRT fixture is checked only for validity; the CLI v1 contract has no caption option.
+- Any music release on Spotify: no distributor transfer was run, so no processing or public release
+  exists.
+- Any upload of a wrapped audio track to YouTube, and any DDEX / YouTube Music delivery.
+- The 3000x3000 cover and the WAV deliverables on this host (pending the integrated `media release`
+  run), and any distributor's acceptance of the generated CSV or cover.
