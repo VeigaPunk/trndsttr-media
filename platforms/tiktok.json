@@ -41,6 +41,30 @@
     "Public posts pass moderation before post_id is returned (usually about a minute, sometimes hours); webhooks post.publish.publicly_available / no_longer_publicaly_available signal visibility.",
     "Portrait default is an editorial working choice for TikTok's vertical feed, not a documented requirement; any 360-4096 px frame is accepted."
   ],
+  "music": {
+    "role": "wrap_video",
+    "ingestion": "upload",
+    "accepted_containers": ["mp4"],
+    "audio_codecs": ["aac"],
+    "sample_rate": 48000,
+    "bit_depth": null,
+    "loudness_lufs": null,
+    "true_peak_dbtp": null,
+    "cover": {"width": 1080, "height": 1920, "formats": ["jpg", "png"], "max_bytes": null},
+    "wrap": {"frame": "portrait", "container": "mp4"},
+    "notes": [
+      "Audio-only files are not an accepted input. The Content Posting API takes a video (FILE_UPLOAD, or PULL_FROM_URL from a verified domain) or photos as image URLs, and has no audio media type; an OST track ships as a portrait MP4 whose single still cover is the first frame.",
+      "The still cover is baked into the MP4 because Direct Post only selects a cover frame via post_info.video_cover_timestamp_ms, and photo posts pull image URLs; there is no cover-image upload on this API. The local cover target is the 1080x1920 portrait frame in jpg or png.",
+      "Direct Post from an unaudited client is restricted to private viewing (SELF_ONLY), and a public posting account fails at init with 403 unaudited_client_can_only_post_to_private_accounts. This uploader is not an eligible audit use, so public music delivery from this CLI stays unavailable exactly as it does for video.",
+      "Upload to inbox (scope video.upload) is the honest automated route: the wrapped MP4 lands as a draft with no post_info, and the creator adds caption, cover frame and privacy, picks the sound and accepts TikTok's Music Usage Confirmation in the app. Publication is operator_required.",
+      "Audio stream requirements are undocumented, so the top-level audio_codecs stays empty (unknown, not none). music.audio_codecs aac and sample_rate 48000 describe the AAC 192 kbit/s 48 kHz track this catalog renders into the MP4; bit_depth, loudness_lufs and true_peak_dbtp stay null because TikTok states no such target.",
+      "Music Usage Confirmation consent and any rights declarations happen in the TikTok UI before publishing (content-sharing-guidelines required UX); the CLI never accepts that consent on the operator's behalf. Branded-content toggles are required on Direct Post and branded content cannot be SELF_ONLY."
+    ],
+    "sources": [
+      {"url": "https://developers.tiktok.com/doc/content-posting-api-get-started", "accessed": "2026-12-12", "section": "Prerequisites (a valid video file, or a photo URL from a verified domain; no audio-only input); Post directly to TikTok > Post photos; unaudited-content privacy note (page last updated November 26, 2026)", "claims": "documented"},
+      {"url": "https://developers.tiktok.com/doc/content-posting-api-reference-direct-post", "accessed": "2026-12-12", "section": "Overview; Initialize the posting request: post_info (privacy_level, title, video_cover_timestamp_ms, brand_content_toggle, brand_organic_toggle, is_aigc), source_info FILE_UPLOAD/PULL_FROM_URL, unaudited privacy note, upload_url valid for one hour (page last updated November 25, 2026)", "claims": "documented"}
+    ]
+  },
   "generation": {
     "disclosure": {
       "field": "post_info.is_aigc",
