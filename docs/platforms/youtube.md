@@ -1,6 +1,6 @@
 # YouTube
 
-[Lifecycle](#lifecycle) · [Deliverables](#deliverables) · [API commands](#api-commands) · [UI and fallbacks](#ui-and-fallbacks) · [Success evidence](#success-evidence) · [Conflicts and open items](#conflicts-and-open-items) · [Sources](#sources)
+[Lifecycle](#lifecycle) · [Deliverables](#deliverables) · [Music releases](#music-releases) · [API commands](#api-commands) · [UI and fallbacks](#ui-and-fallbacks) · [Success evidence](#success-evidence) · [Conflicts and open items](#conflicts-and-open-items) · [Sources](#sources)
 
 ## Lifecycle
 
@@ -37,6 +37,63 @@
 | Rights / licence | Enum | `status.license` `youtube|creativeCommon`, `status.embeddable`, `status.publicStatsViewable` | Content ID claims arrive after upload | documented |
 | Notify | Query parameter | `notifySubscribers=true|false` | Default true | documented |
 | Recording | ISO date | `recordingDetails.recordingDate` | Location fields are deprecated and cleared | documented |
+
+## Music releases
+
+YouTube does not accept an audio file as a video upload: `videos.insert` media is `video/*`, and the supported-formats list contains only video containers — no MP3, WAV, FLAC or OGG row. [documented: https://support.google.com/youtube/troubleshooter/2888402] YouTube Music's audio catalog is delivered by DDEX/distributor partners, not by a public upload, so the only public YouTube surface for an OST is a **wrapped video**: the track's audio on a static cover image, encoded as H.264 + AAC in MP4. [documented: https://support.google.com/youtube/answer/4603579]
+
+`platforms/youtube.json` carries this in its additive `music` block: `role: wrap_video`, `accepted_containers: [mp4, mov]`, `audio_codecs: [aac]`, `sample_rate: 48000`, `cover: 3840x2160 jpg/png <= 52428800 bytes`, `wrap: {frame: landscape, container: mp4}`. A profile *without* a `music` block keeps the video-only behavior, and a distributor-role profile would instead deliver audio files only.
+
+### Commands
+
+```bash
+# One track: audio on the still cover, optional editorial loudness normalization.
+media render "$MUSIC_DIR/01 - Track.mp3" --platform youtube --cover cover.jpg --normalize --out "01 - Track.mp4"
+
+# Whole folder: one wrapped video per track plus release.json, release.csv and SHA256SUMS.
+media release --source "$MUSIC_DIR" --platform youtube --out build/ost-youtube \
+  --background auto --normalize --recursive
+
+# Inspect the decision first: kind wrap, action transcode,
+# reason "audio-only input wrapped on a still cover image", H.264 + AAC 48 kHz.
+media plan "$MUSIC_DIR/01 - Track.mp3" --platform youtube
+```
+
+- `media release` writes `video/NN - Title.mp4` for this profile, with `release.json` (kind `media-release`, schema_version 1), `release.csv` (`file,title,artist,duration_seconds,isrc,upc,explicit,language,genre`) and `SHA256SUMS`. Per-track failures do not abort the batch; the command exits `1` if any track failed and `0` when all succeeded.
+- `--normalize` adds `loudnorm=I=-14:TP=-1:LRA=11`. That is an **editorial** mastering target, not a documented YouTube reject bound: YouTube re-encodes and normalizes playback. Normalization is opt-in and recorded in the manifest as `normalize.{lufs,true_peak}`.
+- A raw audio file on `media upload ... --kind audio` (or `--kind auto` when ffprobe finds no video stream) is refused on this platform as `invalid_arguments`, with the hint `media render SONG --platform <id> --cover ART --out OUT.mp4`.
+- None of these commands was executed by this writer: the values are the documented bounds plus the designed code path. `evidence` for the profile stays `documented`, never `empirically_tested`.
+
+### Metadata
+
+| Field | Value for a music release | Evidence |
+| --- | --- | --- |
+| `snippet.categoryId` | `"10"` (Music); confirm with `videoCategories.list` for the target region | documented (https://developers.google.com/youtube/v3/docs/videoCategories/list) |
+| `status.privacyStatus` | explicit `public`, `unlisted` or `private`; never omitted (omitted means public since 2026-11-02) | documented |
+| `status.publishAt` | only with `privacyStatus=private` on a never-published video | documented |
+| `snippet.title` | <=100 chars, no `<` `>`; the track title, e.g. `01 - Title` | documented |
+| `snippet.description` | <=5000 chars, no `<` `>`; artist, album, track number, credits and rights | documented |
+| `snippet.tags[]` | <=500 chars total, counted with separators | documented |
+| `status.selfDeclaredMadeForKids` | explicit boolean | documented |
+| `status.containsSyntheticMedia` | `false` for an operator's non-generated audio, even when the still cover is composed locally with ffmpeg; `true` only when the audio or clip is realistic synthetic content | documented (https://developers.google.com/youtube/v3/docs/videos) |
+| `paidProductPlacementDetails.hasPaidProductPlacement` | send `false` explicitly; no default since 2026-11-16 | documented |
+
+A release is one video per track: the video resource has no album, track-number or ISRC field. Album context and rights go in the title and description, and `release.csv`'s `isrc`/`upc` columns are distributor-side bookkeeping, not a YouTube field.
+
+### Upload surfaces
+
+Every surface is a dry-run plan unless `--execute --yes` is passed, and none of them publishes.
+
+| Surface | Command | Stops at | Publication |
+| --- | --- | --- | --- |
+| API | `media upload api --platform youtube --file "01 - Track.mp4" --kind video` | resumable `videos.insert`; token read from `--token-env YOUTUBE_ACCESS_TOKEN`, never printed | upload receipt only; a video ID is not a public video |
+| WebBridge | `media upload webbridge attach --platform youtube --file "01 - Track.mp4" --kind video --execute --yes` | setting the file on the upload input of an operator-attached Studio tab (`https://studio.youtube.com/`, hosts `studio.youtube.com`, `www.youtube.com`, `youtube.com`) | operator sets details and publishes |
+| agent-browser | `media upload agent-browser attach --platform youtube --file "01 - Track.mp4" --kind video --execute --yes` | the upload dialog in an isolated browser profile | operator logs in and publishes |
+| Android | `media upload android share --file "01 - Track.mp4" --kind video --execute --yes` | `ACTION_SEND` share to the YouTube app (default package pin), file pushed to `/sdcard/Download/trndsttr-media` | user completes details and publishes in the app |
+
+- `--kind` accepts `auto`, `video` or `audio`; `auto` probes the file and infers audio when no video stream exists. This profile refuses audio with `invalid_arguments`, and Spotify (distributor role) refuses browser/Android audio with `operator_required` because no ingest input exists; package building there is `media release`.
+- The API path needs a Google OAuth client with the `youtube.upload` scope; `clients.youtube` is imported optionally, so the rest of the CLI works without it.
+- Success evidence is unchanged from [Success evidence](#success-evidence): a wrapped track is transferred when `videos.insert` returns an id with `status.uploadStatus=uploaded`, processed when `processingDetails.processingStatus=succeeded`, and public only when `status.privacyStatus=public` (with any `publishAt` passed). No upload of a wrapped audio track was run by this writer.
 
 ## API commands
 
@@ -128,3 +185,5 @@ Assets from `media generate` carry `<asset>.generation.json`; pass them to `medi
 - https://support.google.com/youtube/troubleshooter/2888402?hl=en: supported formats
 - https://support.google.com/youtube/answer/2734698?hl=en: caption formats
 - https://support.google.com/youtube/answer/15424877?hl=en: three-minute Shorts
+- https://support.google.com/youtube/answer/4603579: YouTube Music audio catalog delivery (DDEX/partner-only, no public track upload)
+- https://developers.google.com/youtube/v3/docs/videoCategories/list: category ids (10 = Music)
