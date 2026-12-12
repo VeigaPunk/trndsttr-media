@@ -1,10 +1,14 @@
 """Schema and honesty checks for the platform catalog (platforms/*.json, docs/platforms/*.md)."""
 
+import copy
 import json
 import re
+import tempfile
 import unittest
 from pathlib import Path
 from urllib.parse import urlparse
+
+from trndsttr_media.platforms import PlatformError, list_platforms, load_platform, validate_platform
 
 ROOT = Path(__file__).resolve().parents[1]
 PLATFORM_DIR = ROOT / "platforms"
@@ -14,9 +18,12 @@ EXPECTED_IDS = {"youtube", "vimeo", "pornhub", "tiktok", "x"}
 TOP_KEYS = {
     "schema_version", "id", "sources", "accepted_containers", "video_codecs", "audio_codecs",
     "max_bytes", "max_duration_seconds", "metadata", "profiles", "default_frame", "api", "notes",
-    "generation",
+    "generation", "music",
 }
-OPTIONAL_KEYS = {"surfaces"}
+# `music` is optional per the frozen contract: a profile without it stays video-only, and a profile
+# that carries it is validated by MusicBlockTest.
+OPTIONAL_KEYS = {"surfaces", "music"}
+REQUIRED_KEYS = TOP_KEYS - OPTIONAL_KEYS
 SURFACE_KEYS = {
     "accepted_containers", "video_codecs", "max_bytes", "max_duration_seconds", "min_frame",
     "max_side_px", "fps_range", "source", "section", "claims", "note",
@@ -25,10 +32,123 @@ METADATA_KEYS = {"title_max_chars", "description_max_chars", "tags_max_chars"}
 FRAMES = {"landscape", "portrait", "square"}
 CLAIMS = {"documented", "environment_observed", "empirically_tested", "unavailable"}
 TOKEN_NAME = re.compile(r"^[a-z0-9][a-z0-9_.-]*$")
+MUSIC_ROLES = {"distributor", "wrap_video", "unsupported"}
+MUSIC_INGESTION = {"distributor", "upload", "none"}
 
 
 def load_all():
     return {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted(PLATFORM_DIR.glob("*.json"))}
+
+
+def _profile(platform_id="spotify", **overrides):
+    data = {
+        "schema_version": 1,
+        "id": platform_id,
+        "sources": [
+            {
+                "url": "https://example.test/music-delivery",
+                "accessed": "2026-12-12",
+                "section": "Music delivery",
+                "claims": "documented",
+            }
+        ],
+        "accepted_containers": ["mp4"],
+        "video_codecs": ["h264"],
+        "audio_codecs": ["aac"],
+        "max_bytes": None,
+        "max_duration_seconds": None,
+        "metadata": {"title_max_chars": None, "description_max_chars": None, "tags_max_chars": None},
+        "profiles": {
+            "landscape": {"width": 1920, "height": 1080},
+            "portrait": {"width": 1080, "height": 1920},
+            "square": {"width": 1080, "height": 1080},
+        },
+        "default_frame": "square",
+        "api": {"documented": False, "docs_url": "https://example.test/music-delivery"},
+        "notes": ["schema fixture"],
+    }
+    data.update(overrides)
+    return data
+
+
+def _music_source():
+    return {
+        "url": "https://support.spotify.com/us/artists/article/getting-music-on-spotify",
+        "accessed": "2026-12-12",
+        "section": "Getting music on Spotify",
+        "claims": "documented",
+    }
+
+
+def _music_distributor():
+    return {
+        "role": "distributor",
+        "ingestion": "distributor",
+        "accepted_containers": ["wav", "flac"],
+        "audio_codecs": ["pcm_s24le", "pcm_s16le", "flac"],
+        "sample_rate": 44100,
+        "bit_depth": 24,
+        "loudness_lufs": -14,
+        "true_peak_dbtp": -1,
+        "cover": {"width": 3000, "height": 3000, "formats": ["jpg", "png"], "max_bytes": None},
+        "wrap": None,
+        "notes": ["Spotify ingests audio only through distributors and labels."],
+        "sources": [_music_source()],
+    }
+
+
+def _music_wrap():
+    return {
+        "role": "wrap_video",
+        "ingestion": "upload",
+        "accepted_containers": ["mp4"],
+        "audio_codecs": ["aac"],
+        "sample_rate": 48000,
+        "bit_depth": None,
+        "loudness_lufs": None,
+        "true_peak_dbtp": None,
+        "cover": {"width": 3000, "height": 3000, "formats": ["jpg", "png"], "max_bytes": 2097152},
+        "wrap": {"frame": "square", "container": "mp4"},
+        "notes": ["Audio files need a still cover to become a video."],
+        "sources": [
+            {
+                "url": "https://support.google.com/youtube/troubleshooter/2888402",
+                "accessed": "2026-12-12",
+                "section": "Supported file formats",
+                "claims": "documented",
+            }
+        ],
+    }
+
+
+def _music_unsupported():
+    return {
+        "role": "unsupported",
+        "ingestion": "none",
+        "accepted_containers": [],
+        "audio_codecs": [],
+        "sample_rate": None,
+        "bit_depth": None,
+        "loudness_lufs": None,
+        "true_peak_dbtp": None,
+        "cover": None,
+        "wrap": None,
+        "notes": [],
+        "sources": [],
+    }
+
+
+def _without(block, *keys):
+    trimmed = dict(block)
+    for key in keys:
+        trimmed.pop(key, None)
+    return trimmed
+
+
+def _nested(block, section, **changes):
+    changed = copy.deepcopy(block)
+    changed[section].update(changes)
+    return changed
 
 
 def is_https(url):
@@ -51,7 +171,7 @@ class PlatformCatalogTest(unittest.TestCase):
     def test_contract_shape(self):
         for pid, data in self.platforms.items():
             with self.subTest(platform=pid):
-                self.assertEqual(set(data) - OPTIONAL_KEYS, TOP_KEYS)
+                self.assertEqual(set(data) - OPTIONAL_KEYS, REQUIRED_KEYS)
                 self.assertEqual(data["schema_version"], 1)
                 self.assertEqual(data["id"], pid)
                 self.assertEqual(set(data["metadata"]), METADATA_KEYS)
@@ -166,8 +286,6 @@ class GenerationBlockTest(unittest.TestCase):
         cls.platforms = load_all()
 
     def test_every_shipped_profile_validates_with_the_block(self):
-        from trndsttr_media.platforms import load_platform
-
         for pid in self.platforms:
             with self.subTest(platform=pid):
                 data = load_platform(pid, PLATFORM_DIR)
@@ -223,6 +341,159 @@ class GenerationBlockTest(unittest.TestCase):
                 cover = data["generation"]["targets"]["cover"]
                 if cover is not None:
                     self.assertIn(cover["source"], section)
+
+
+class MusicBlockTest(unittest.TestCase):
+    """The optional `music` block: role-dependent audio, wrap and evidence rules."""
+
+    def assert_rejected(self, music):
+        with self.assertRaises(PlatformError) as caught:
+            validate_platform(_profile(music=music), "spotify")
+        message = str(caught.exception)
+        self.assertTrue(message.startswith("platform spotify:"), message)
+        self.assertIn("music", message)
+
+    def test_absent_block_keeps_video_only_behavior(self):
+        validated = validate_platform(_profile(), "spotify")
+        self.assertNotIn("music", validated)
+
+    def test_null_block_makes_no_music_claim(self):
+        validated = validate_platform(_profile(music=None), "spotify")
+        self.assertIsNone(validated["music"])
+
+    def test_distributor_block_round_trips(self):
+        block = _music_distributor()
+        validated = validate_platform(_profile(music=block), "spotify")
+        self.assertEqual(validated["music"], block)
+
+    def test_wrap_video_block_round_trips(self):
+        block = _music_wrap()
+        validated = validate_platform(_profile("youtube", music=block), "youtube")
+        self.assertEqual(validated["music"], block)
+
+    def test_wrap_container_may_come_from_platform_containers(self):
+        block = _music_wrap()
+        block["accepted_containers"] = ["wav", "flac"]
+        validated = validate_platform(_profile("youtube", music=block), "youtube")
+        self.assertEqual(validated["music"]["wrap"]["container"], "mp4")
+
+    def test_wrap_video_audio_allowlist_is_optional(self):
+        block = _music_wrap()
+        block.pop("accepted_containers")
+        block.pop("audio_codecs")
+        validate_platform(_profile("youtube", music=block), "youtube")
+
+    def test_unsupported_block_accepts_null_cover_and_empty_citations(self):
+        block = _music_unsupported()
+        validated = validate_platform(_profile("pornhub", music=block), "pornhub")
+        self.assertEqual(validated["music"], block)
+
+    def test_notes_and_sources_may_be_empty(self):
+        block = _music_distributor()
+        block["notes"] = []
+        block["sources"] = []
+        validate_platform(_profile(music=block), "spotify")
+
+    def test_every_shipped_profile_still_loads(self):
+        for pid in EXPECTED_IDS:
+            with self.subTest(platform=pid):
+                data = load_platform(pid, PLATFORM_DIR)
+                self.assertEqual(data["id"], pid)
+
+    def test_every_shipped_music_block_validates(self):
+        for pid, raw in load_all().items():
+            with self.subTest(platform=pid):
+                validated = load_platform(pid, PLATFORM_DIR)
+                if raw.get("music") is None:
+                    self.assertIsNone(validated.get("music"))
+                else:
+                    self.assertIn(validated["music"]["role"], MUSIC_ROLES)
+                    self.assertIn(validated["music"]["ingestion"], MUSIC_INGESTION)
+
+    def test_temp_directory_profile_with_music_loads(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            (directory / "spotify.json").write_text(
+                json.dumps(_profile(music=_music_distributor())), encoding="utf-8"
+            )
+            self.assertEqual(list_platforms(directory), ["spotify"])
+            data = load_platform("spotify", directory)
+            self.assertEqual(data["music"]["role"], "distributor")
+
+    def test_invalid_music_blocks_are_rejected(self):
+        cases = [
+            ("role is missing", _without(_music_distributor(), "role")),
+            ("role is unknown", {**_music_distributor(), "role": "upload"}),
+            ("ingestion is missing", _without(_music_distributor(), "ingestion")),
+            ("ingestion is unknown", {**_music_distributor(), "ingestion": "webbridge"}),
+            ("distributor carries a wrap", {**_music_distributor(), "wrap": {"frame": "square", "container": "mp4"}}),
+            ("distributor has no cover", {**_music_distributor(), "cover": None}),
+            ("distributor has no containers", _without(_music_distributor(), "accepted_containers")),
+            ("distributor has empty containers", {**_music_distributor(), "accepted_containers": []}),
+            ("distributor has empty codecs", {**_music_distributor(), "audio_codecs": []}),
+            ("distributor has no sample rate", _without(_music_distributor(), "sample_rate")),
+            ("distributor sample rate is zero", {**_music_distributor(), "sample_rate": 0}),
+            ("distributor sample rate is text", {**_music_distributor(), "sample_rate": "44100"}),
+            ("distributor bit depth is negative", {**_music_distributor(), "bit_depth": -24}),
+            ("distributor bit depth is a bool", {**_music_distributor(), "bit_depth": True}),
+            ("cover width is odd", _nested(_music_distributor(), "cover", width=3001)),
+            ("cover height is zero", _nested(_music_distributor(), "cover", height=0)),
+            ("cover width is a float", _nested(_music_distributor(), "cover", width=3000.0)),
+            ("cover formats are empty", _nested(_music_distributor(), "cover", formats=[])),
+            ("cover formats are not a list", _nested(_music_distributor(), "cover", formats="jpg")),
+            ("cover max_bytes is zero", _nested(_music_distributor(), "cover", max_bytes=0)),
+            ("cover max_bytes is text", _nested(_music_distributor(), "cover", max_bytes="2MB")),
+            ("loudness is text", {**_music_distributor(), "loudness_lufs": "loud"}),
+            ("true peak is a bool", {**_music_distributor(), "true_peak_dbtp": True}),
+            ("wrap_video has no wrap", {**_music_wrap(), "wrap": None}),
+            ("wrap_video has no cover", {**_music_wrap(), "cover": None}),
+            ("wrap frame is unknown", _nested(_music_wrap(), "wrap", frame="wide")),
+            ("wrap container is not accepted", _nested(_music_wrap(), "wrap", container="mov")),
+            ("wrap container is not a string", _nested(_music_wrap(), "wrap", container=5)),
+            ("unsupported ingests uploads", {**_music_unsupported(), "ingestion": "upload"}),
+            ("unsupported carries a wrap", {**_music_unsupported(), "wrap": {"frame": "square", "container": "mp4"}}),
+            ("notes contain an empty string", {**_music_distributor(), "notes": ["ok", ""]}),
+            ("notes are not a list", {**_music_distributor(), "notes": "note"}),
+            ("sources are not a list", {**_music_distributor(), "sources": {"url": "https://example.test"}}),
+            ("source is not an object", {**_music_distributor(), "sources": ["https://example.test"]}),
+            (
+                "source url is plain http",
+                {
+                    **_music_distributor(),
+                    "sources": [
+                        {"url": "http://example.test", "accessed": "2026-12-12", "section": "x", "claims": "documented"}
+                    ],
+                },
+            ),
+            (
+                "source claims are unknown",
+                {
+                    **_music_distributor(),
+                    "sources": [
+                        {"url": "https://example.test", "accessed": "2026-12-12", "section": "x", "claims": "verified"}
+                    ],
+                },
+            ),
+            (
+                "source section is empty",
+                {
+                    **_music_distributor(),
+                    "sources": [
+                        {
+                            "url": "https://example.test",
+                            "accessed": "2026-12-12",
+                            "section": "  ",
+                            "claims": "documented",
+                        }
+                    ],
+                },
+            ),
+            ("music is a list", ["distributor"]),
+            ("music is a string", "distributor"),
+        ]
+        for label, block in cases:
+            with self.subTest(case=label):
+                self.assert_rejected(block)
 
 
 class PlatformDocsTest(unittest.TestCase):

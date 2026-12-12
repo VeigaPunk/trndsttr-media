@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 import os
 import re
 from pathlib import Path
@@ -14,8 +15,11 @@ FRAMES = ("landscape", "portrait", "square")
 METADATA_KEYS = ("title_max_chars", "description_max_chars", "tags_max_chars")
 DISCLOSURE_SURFACES = ("api", "web", "none")
 EVIDENCE_LABELS = ("documented", "environment_observed", "empirically_tested", "unavailable")
+MUSIC_ROLES = ("distributor", "wrap_video", "unsupported")
+MUSIC_INGESTION = ("distributor", "upload", "none")
 _ASPECT_RE = re.compile(r"^([1-9][0-9]*):([1-9][0-9]*)$")
 _ID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]*$")
+_MUSIC_TOKEN_RE = re.compile(r"^[a-z0-9][a-z0-9._-]*$")
 
 
 class PlatformError(ValueError):
@@ -66,6 +70,140 @@ def _object(value: Any, key: str) -> dict[str, Any]:
     if not isinstance(value, dict):
         raise PlatformError(f"{key} must be an object")
     return value
+
+
+def _music_tokens(value: Any, key: str, *, required: bool) -> list[str]:
+    """A lowercased container/codec allowlist; distributor deliverables may not leave it unknown."""
+    if value is None:
+        if required:
+            raise PlatformError(f"{key} is required for a distributor role")
+        return []
+    if not isinstance(value, list) or not all(isinstance(v, str) and v.strip() for v in value):
+        raise PlatformError(f"{key} must be a list of container or codec names")
+    tokens = [v.strip().lower() for v in value]
+    if required and not tokens:
+        raise PlatformError(f"{key} must not be empty for a distributor role")
+    for token in tokens:
+        if not _MUSIC_TOKEN_RE.match(token):
+            raise PlatformError(f"{key} entry {token!r} is not a plain name")
+    return tokens
+
+
+def _music_strings(value: Any, key: str) -> list[str]:
+    if not isinstance(value, list) or not all(isinstance(v, str) and v.strip() for v in value):
+        raise PlatformError(f"{key} must be a list of non-empty strings")
+    return list(value)
+
+
+def _validate_music_cover(cover: Any) -> None:
+    cover = _object(cover, "music.cover")
+    for axis in ("width", "height"):
+        value = cover.get(axis)
+        if isinstance(value, bool) or not isinstance(value, int) or value <= 0 or value % 2:
+            raise PlatformError(f"music.cover.{axis} must be a positive even integer")
+    formats = cover.get("formats")
+    if not isinstance(formats, list) or not formats or not all(isinstance(f, str) and f.strip() for f in formats):
+        raise PlatformError("music.cover.formats must be a non-empty list of image formats")
+    cover["formats"] = [f.strip().lower() for f in formats]
+    _positive_or_null(cover.get("max_bytes"), "music.cover.max_bytes", integer=True)
+
+
+def _validate_music_wrap(wrap: Any, profiles: dict[str, Any], accepted: set[str]) -> None:
+    wrap = _object(wrap, "music.wrap")
+    frame = wrap.get("frame")
+    if frame not in profiles:
+        raise PlatformError(f"music.wrap.frame {frame!r} has no entry in profiles")
+    container = wrap.get("container")
+    if not isinstance(container, str) or not container.strip():
+        raise PlatformError("music.wrap.container must be a non-empty container name")
+    container = container.strip().lower()
+    if container not in accepted:
+        listing = ", ".join(sorted(accepted)) or "none"
+        raise PlatformError(f"music.wrap.container {container!r} is not in accepted_containers ({listing})")
+    wrap["container"] = container
+
+
+def _validate_music_source(source: Any, key: str) -> None:
+    source = _object(source, key)
+    url = source.get("url")
+    if not isinstance(url, str) or not url.startswith("https://") or len(url) <= len("https://"):
+        raise PlatformError(f"{key}.url must be an https URL")
+    for field in ("accessed", "section"):
+        value = source.get(field)
+        if not isinstance(value, str) or not value.strip():
+            raise PlatformError(f"{key}.{field} must be a non-empty string")
+    _evidence(source.get("claims"), f"{key}.claims")
+
+
+def _validate_music(music: Any, profiles: dict[str, Any], platform_containers: list[str]) -> None:
+    """The optional `music` block: how a release reaches the platform's music catalog.
+
+    A null block means the profile makes no music claim (video-only behavior, as before the block
+    existed).  `role=distributor` needs the audio allowlist and cover dimensions that `plan_media`
+    compares against; `role=wrap_video` needs the still-cover frame and the wrapped container;
+    `role=unsupported` claims no ingestion path at all and may carry a null cover.
+    """
+    if music is None:
+        return
+    music = _object(music, "music")
+    role = music.get("role")
+    if role not in MUSIC_ROLES:
+        raise PlatformError(f"music.role must be one of {', '.join(MUSIC_ROLES)}, got {role!r}")
+    ingestion = music.get("ingestion")
+    if ingestion not in MUSIC_INGESTION:
+        raise PlatformError(f"music.ingestion must be one of {', '.join(MUSIC_INGESTION)}, got {ingestion!r}")
+    distributor = role == "distributor"
+    containers: list[str] = []
+    for key in ("accepted_containers", "audio_codecs"):
+        value = music.get(key)
+        tokens = _music_tokens(value, f"music.{key}", required=distributor)
+        if key == "accepted_containers":
+            containers = tokens
+        if key in music and value is not None:
+            music[key] = tokens
+    for key in ("sample_rate", "bit_depth"):
+        value = music.get(key)
+        if value is None:
+            if distributor:
+                raise PlatformError(f"music.{key} is required for a distributor role")
+            continue
+        _positive_int(value, f"music.{key}")
+    for key in ("loudness_lufs", "true_peak_dbtp"):
+        value = music.get(key)
+        if value is None:
+            continue
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+            raise PlatformError(f"music.{key} must be null or a finite number, got {value!r}")
+    cover = music.get("cover")
+    wrap = music.get("wrap")
+    if role == "distributor":
+        if wrap is not None:
+            raise PlatformError("music.wrap must be null when role is distributor (audio-only deliverables)")
+        if cover is None:
+            raise PlatformError("music.cover is required when role is distributor")
+        _validate_music_cover(cover)
+    elif role == "wrap_video":
+        if cover is None:
+            raise PlatformError("music.cover is required when role is wrap_video")
+        _validate_music_cover(cover)
+        if wrap is None:
+            raise PlatformError("music.wrap is required when role is wrap_video")
+        _validate_music_wrap(wrap, profiles, set(platform_containers) | set(containers))
+    else:
+        if ingestion != "none":
+            raise PlatformError(f"music.ingestion must be none when role is unsupported, got {ingestion!r}")
+        if wrap is not None:
+            raise PlatformError("music.wrap must be null when role is unsupported")
+        if cover is not None:
+            _validate_music_cover(cover)
+    if "notes" in music:
+        _music_strings(music["notes"], "music.notes")
+    if "sources" in music:
+        sources = music["sources"]
+        if not isinstance(sources, list):
+            raise PlatformError("music.sources must be a list")
+        for index, source in enumerate(sources):
+            _validate_music_source(source, f"music.sources[{index}]")
 
 
 def _validate_generation(gen: Any) -> None:
@@ -160,6 +298,8 @@ def validate_platform(data: Any, platform_id: str) -> dict[str, Any]:
             raise PlatformError(f"default_frame {data.get('default_frame')!r} has no entry in profiles")
         if "generation" in data:
             _validate_generation(data["generation"])
+        if "music" in data:
+            _validate_music(data["music"], profiles, data["accepted_containers"])
     except PlatformError as exc:
         raise PlatformError(f"platform {platform_id}: {exc}") from None
     return data
