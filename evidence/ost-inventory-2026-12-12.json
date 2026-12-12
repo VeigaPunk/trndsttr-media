@@ -1,0 +1,603 @@
+{
+  "generated": "2026-12-12",
+  "kind": "ost-inventory",
+  "schema_version": 1,
+  "source": "/home/vgpnk/Music/ost",
+  "summary": {
+    "files": 42,
+    "mp3": 21,
+    "ogg": 21,
+    "total_bytes": 10925559,
+    "total_duration_seconds": 1001.8
+  },
+  "tracks": [
+    {
+      "bit_rate": 95103,
+      "bytes": 499904,
+      "channels": 1,
+      "codec_name": "mp3",
+      "duration_seconds": 42.0,
+      "ext": "mp3",
+      "path": "Azurra.mp3",
+      "sample_rate": 32000,
+      "sha256": "5167a741548f3a24c6f91c332b7924ded4584399d6e76f9383a6f0a0e41f646d",
+      "tags": {
+        "encoder": "Lavf63.1.102"
+      }
+    },
+    {
+      "bit_rate": 92937,
+      "bytes": 171512,
+      "channels": 1,
+      "codec_name": "mp3",
+      "duration_seconds": 14.7,
+      "ext": "mp3",
+      "path": "Carnival.mp3",
+      "sample_rate": 32000,
+      "sha256": "557cb599e665da361f143af7f410b9e06fce9e2121c4645af8f80e455e73d6dd",
+      "tags": {
+        "encoder": "Lavf63.1.102"
+      }
+    },
+    {
+      "bit_rate": 88613,
+      "bytes": 333008,
+      "channels": 1,
+      "codec_name": "mp3",
+      "duration_seconds": 30.0,
+      "ext": "mp3",
+      "path": "Chill_Ol'_Fan.mp3",
+      "sample_rate": 32000,
+      "sha256": "4a745adaded0068746f6ffb87c9461e5ef167a956ea6ea0dd9c0cb3707cae7e7",
+      "tags": {
+        "encoder": "Lavf63.1.102"
+      }
+    },
+    {
+      "bit_rate": 95774,
+      "bytes": 351296,
+      "channels": 1,
+      "codec_name": "mp3",
+      "duration_seconds": 29.3,
+      "ext": "mp3",
+      "path": "Double_Trouble.mp3",
+      "sample_rate": 32000,
+      "sha256": "4f3d11e9067f31186603436ba2272c9ea9ce7e8b773338947b7721ba621cb6d8",
+      "tags": {
+        "encoder": "Lavf63.1.102"
+      }
+    },
+    {
+      "bit_rate": 88469,
+      "bytes": 129032,
+      "channels": 1,
+      "codec_name": "mp3",
+      "duration_seconds": 11.6,
+      "ext": "mp3",
+      "path": "Gig_in_the_sky.mp3",
+      "sample_rate": 32000,
+      "sha256": "ad938b0ca8f56e153ec24ae23659eb4f85275ca845f0634d7ec79e6f9fd03558",
+      "tags": {
+        "encoder": "Lavf63.1.102"
+      }
+    },
+    {
+      "bit_rate": 99586,
+      "bytes": 367964,
+      "channels": 1,
+      "codec_name": "mp3",
+      "duration_seconds": 29.5,
+      "ext": "mp3",
+      "path": "Lapis_Lazuli.mp3",
+      "sample_rate": 32000,
+      "sha256": "7f08dd86b9ac912f8061538d33491b12a604ff77714e5f1da932105c32f34818",
+      "tags": {
+        "encoder": "Lavf63.1.102"
+      }
+    },
+    {
+      "bit_rate": 90773,
+      "bytes": 133208,
+      "channels": 1,
+      "codec_name": "mp3",
+      "duration_seconds": 11.7,
+      "ext": "mp3",
+      "path": "Mad hatter's March.mp3",
+      "sample_rate": 32000,
+      "sha256": "9182e6187999757e8177eb00b4d043815add56026f82069891e6d62446daa6a2",
+      "tags": {
+        "encoder": "Lavf63.1.102"
+      }
+    },
+    {
+      "bit_rate": 107292,
+      "bytes": 117368,
+      "channels": 1,
+      "codec_name": "mp3",
+      "duration_seconds": 8.7,
+      "ext": "mp3",
+      "path": "Pyrite.mp3",
+      "sample_rate": 32000,
+      "sha256": "2289f9bfd066198c60824a2b2dd23216d21e9f7915f932b755e28d802f94c4e7",
+      "tags": {
+        "encoder": "Lavf63.1.102"
+      }
+    },
+    {
+      "bit_rate": 96126,
+      "bytes": 301112,
+      "channels": 1,
+      "codec_name": "mp3",
+      "duration_seconds": 25.0,
+      "ext": "mp3",
+      "path": "Silence.mp3",
+      "sample_rate": 32000,
+      "sha256": "d669f4c74e32d03bd0fbfa3fc4d5a1d22301e1fb58e5375e48a9d76f077ec44a",
+      "tags": {
+        "encoder": "Lavf63.1.102"
+      }
+    },
+    {
+      "bit_rate": 94672,
+      "bytes": 325952,
+      "channels": 1,
+      "codec_name": "mp3",
+      "duration_seconds": 27.5,
+      "ext": "mp3",
+      "path": "Tiny_Violin.mp3",
+      "sample_rate": 32000,
+      "sha256": "a2f55cd7c8e729873d7b513c243fb89f51a5064739a01200219e8df3f0f3641d",
+      "tags": {
+        "encoder": "Lavf63.1.102"
+      }
+    },
+    {
+      "bit_rate": 94269,
+      "bytes": 299960,
+      "channels": 1,
+      "codec_name": "mp3",
+      "duration_seconds": 25.4,
+      "ext": "mp3",
+      "path": "combat-battle.mp3",
+      "sample_rate": 32000,
+      "sha256": "033843bd83c949d629a78e4fdd228aad8d5dc734cab30bbc4f26a0608eb37ea8",
+      "tags": {
+        "encoder": "Lavf63.1.102"
+      }
+    },
+    {
+      "bit_rate": 99049,
+      "bytes": 118160,
+      "channels": 1,
+      "codec_name": "mp3",
+      "duration_seconds": 9.5,
+      "ext": "mp3",
+      "path": "defeat-theme.mp3",
+      "sample_rate": 32000,
+      "sha256": "25d236bb23d6f5b82745fd5fd2b56c83ab221ffad9f72cf8984983fad10519a4",
+      "tags": {
+        "encoder": "Lavf63.1.102"
+      }
+    },
+    {
+      "bit_rate": 84527,
+      "bytes": 285704,
+      "channels": 1,
+      "codec_name": "mp3",
+      "duration_seconds": 27.0,
+      "ext": "mp3",
+      "path": "fiesta_del_sombrerero_loco.mp3",
+      "sample_rate": 32000,
+      "sha256": "986c7967682da178fbca94647dc6d6e137a50e694e4838556083fe00577c9ca2",
+      "tags": {
+        "encoder": "Lavf63.1.102"
+      }
+    },
+    {
+      "bit_rate": 87899,
+      "bytes": 313712,
+      "channels": 1,
+      "codec_name": "mp3",
+      "duration_seconds": 28.5,
+      "ext": "mp3",
+      "path": "funeral_de_gana.mp3",
+      "sample_rate": 32000,
+      "sha256": "265119f5aeb9621564b2585f00ba1ea9444c167433e10900d31d08a844123a62",
+      "tags": {
+        "encoder": "Lavf63.1.102"
+      }
+    },
+    {
+      "bit_rate": 91719,
+      "bytes": 76400,
+      "channels": 1,
+      "codec_name": "mp3",
+      "duration_seconds": 6.6,
+      "ext": "mp3",
+      "path": "good-ol-banger.mp3",
+      "sample_rate": 32000,
+      "sha256": "84209a9d6ca6f1842cc21d93ebf33290534fd85fbd5754cf643a4f620e02be4a",
+      "tags": {
+        "encoder": "Lavf63.1.102"
+      }
+    },
+    {
+      "bit_rate": 89332,
+      "bytes": 487664,
+      "channels": 1,
+      "codec_name": "mp3",
+      "duration_seconds": 43.6,
+      "ext": "mp3",
+      "path": "killing-me-softly.mp3",
+      "sample_rate": 32000,
+      "sha256": "1024714088ed8063f4d765303bfa33370e4bbd3411fde11a4f4753cd0175b849",
+      "tags": {
+        "encoder": "Lavf63.1.102"
+      }
+    },
+    {
+      "bit_rate": 98413,
+      "bytes": 368504,
+      "channels": 1,
+      "codec_name": "mp3",
+      "duration_seconds": 29.9,
+      "ext": "mp3",
+      "path": "menu-theme.mp3",
+      "sample_rate": 32000,
+      "sha256": "c1e294aba32ed8649bafbb4db99ae1ca3ccf2d5d9689c10f97260809ec335f7e",
+      "tags": {
+        "encoder": "Lavf63.1.102"
+      }
+    },
+    {
+      "bit_rate": 92000,
+      "bytes": 462470,
+      "channels": 1,
+      "codec_name": "vorbis",
+      "duration_seconds": 42.0,
+      "ext": "ogg",
+      "path": "original-ogg/Azurra.ogg",
+      "sample_rate": 32000,
+      "sha256": "41eb75bce4d695e2c4f4e7956eb6586996fe048c3bf88f46281f2ca9c0721f2f",
+      "tags": {
+        "encoder": "Lavc60.31.102 libvorbis"
+      }
+    },
+    {
+      "bit_rate": 92000,
+      "bytes": 177545,
+      "channels": 1,
+      "codec_name": "vorbis",
+      "duration_seconds": 14.7,
+      "ext": "ogg",
+      "path": "original-ogg/Carnival.ogg",
+      "sample_rate": 32000,
+      "sha256": "a67cd3a54fbf4180bde93ed59ff1a28553c2a665dde9f99c7efb3253c5cfff6a",
+      "tags": {
+        "encoder": "Lavc60.31.102 libvorbis"
+      }
+    },
+    {
+      "bit_rate": 92000,
+      "bytes": 343663,
+      "channels": 1,
+      "codec_name": "vorbis",
+      "duration_seconds": 30.0,
+      "ext": "ogg",
+      "path": "original-ogg/Chill_Ol'_Fan.ogg",
+      "sample_rate": 32000,
+      "sha256": "334993098308cc4dd49eee28e368186a33a8d188931fd7218398a882750168b1",
+      "tags": {
+        "encoder": "Lavc60.31.102 libvorbis"
+      }
+    },
+    {
+      "bit_rate": 92000,
+      "bytes": 321264,
+      "channels": 1,
+      "codec_name": "vorbis",
+      "duration_seconds": 29.3,
+      "ext": "ogg",
+      "path": "original-ogg/Double_Trouble.ogg",
+      "sample_rate": 32000,
+      "sha256": "0555d5dc49f284545c8a049305d471117ef6c83c67b4c385da00852e2bb7dd41",
+      "tags": {
+        "encoder": "Lavc60.31.102 libvorbis"
+      }
+    },
+    {
+      "bit_rate": 92000,
+      "bytes": 133929,
+      "channels": 1,
+      "codec_name": "vorbis",
+      "duration_seconds": 11.6,
+      "ext": "ogg",
+      "path": "original-ogg/Gig_in_the_sky.ogg",
+      "sample_rate": 32000,
+      "sha256": "86d7c80f7631de7dc616d4cc737d24906b1f6967fbf682b4690065211e693b2b",
+      "tags": {
+        "encoder": "Lavc60.31.102 libvorbis"
+      }
+    },
+    {
+      "bit_rate": 92000,
+      "bytes": 309279,
+      "channels": 1,
+      "codec_name": "vorbis",
+      "duration_seconds": 29.5,
+      "ext": "ogg",
+      "path": "original-ogg/Lapis_Lazuli.ogg",
+      "sample_rate": 32000,
+      "sha256": "567c0dd9473f28033c7cc354b785e90219f8f0cf99c4f2a9cbf370fb4192ed17",
+      "tags": {
+        "encoder": "Lavc60.31.102 libvorbis"
+      }
+    },
+    {
+      "bit_rate": 92000,
+      "bytes": 138018,
+      "channels": 1,
+      "codec_name": "vorbis",
+      "duration_seconds": 11.7,
+      "ext": "ogg",
+      "path": "original-ogg/Mad hatter's March.ogg",
+      "sample_rate": 32000,
+      "sha256": "0c1e7fe8fec12f6af21d0e4f78814622cfda19752dc12777096d202f53ee8c34",
+      "tags": {
+        "encoder": "Lavc60.31.102 libvorbis"
+      }
+    },
+    {
+      "bit_rate": 92000,
+      "bytes": 96019,
+      "channels": 1,
+      "codec_name": "vorbis",
+      "duration_seconds": 8.7,
+      "ext": "ogg",
+      "path": "original-ogg/Pyrite.ogg",
+      "sample_rate": 32000,
+      "sha256": "4da2eeca2b1c5f58745ac772f7c67c65c45b841ffbcf35f97ab6cfea1e5a8fd5",
+      "tags": {
+        "encoder": "Lavc60.31.102 libvorbis"
+      }
+    },
+    {
+      "bit_rate": 92000,
+      "bytes": 265833,
+      "channels": 1,
+      "codec_name": "vorbis",
+      "duration_seconds": 25.0,
+      "ext": "ogg",
+      "path": "original-ogg/Silence.ogg",
+      "sample_rate": 32000,
+      "sha256": "9d48adf42ff3fdec74aa77b758d0cc361e03b4dbc8cc22fc0624c6919ae6b496",
+      "tags": {
+        "encoder": "Lavc60.31.102 libvorbis"
+      }
+    },
+    {
+      "bit_rate": 92000,
+      "bytes": 325514,
+      "channels": 1,
+      "codec_name": "vorbis",
+      "duration_seconds": 27.5,
+      "ext": "ogg",
+      "path": "original-ogg/Tiny_Violin.ogg",
+      "sample_rate": 32000,
+      "sha256": "534010c202e1d6e528443e95cb99c7c6134ff278afc38f6c4e842530457ac329",
+      "tags": {
+        "encoder": "Lavc60.31.102 libvorbis"
+      }
+    },
+    {
+      "bit_rate": 86000,
+      "bytes": 229359,
+      "channels": 1,
+      "codec_name": "vorbis",
+      "duration_seconds": 25.4,
+      "ext": "ogg",
+      "path": "original-ogg/combat-battle.ogg",
+      "sample_rate": 32000,
+      "sha256": "a18c3240633e2849a5d9521f04e55c755e87ea7a1572fe76466d8eb2881bce89",
+      "tags": {
+        "encoder": "Lavc60.31.102 libvorbis"
+      }
+    },
+    {
+      "bit_rate": 92000,
+      "bytes": 91720,
+      "channels": 1,
+      "codec_name": "vorbis",
+      "duration_seconds": 9.5,
+      "ext": "ogg",
+      "path": "original-ogg/defeat-theme.ogg",
+      "sample_rate": 32000,
+      "sha256": "0fc2994d2a08b404cdd9418d77d082e65917f621ee5b4f00e6e639d0e896aebf",
+      "tags": {
+        "encoder": "Lavc60.31.102 libvorbis"
+      }
+    },
+    {
+      "bit_rate": 78000,
+      "bytes": 199284,
+      "channels": 1,
+      "codec_name": "vorbis",
+      "duration_seconds": 27.0,
+      "ext": "ogg",
+      "path": "original-ogg/fiesta_del_sombrerero_loco.ogg",
+      "sample_rate": 32000,
+      "sha256": "1b0bc7eb51d4d6488cf8d36e570d2532678e9a2df912d6f1dc0766cf9cd6a3ef",
+      "tags": {
+        "encoder": "libsndfile"
+      }
+    },
+    {
+      "bit_rate": 78000,
+      "bytes": 201838,
+      "channels": 1,
+      "codec_name": "vorbis",
+      "duration_seconds": 28.5,
+      "ext": "ogg",
+      "path": "original-ogg/funeral_de_gana.ogg",
+      "sample_rate": 32000,
+      "sha256": "8c718d3055b56d93c7286518b7ad419f4f8ab8055356a51a6686acc059423ce4",
+      "tags": {
+        "encoder": "libsndfile"
+      }
+    },
+    {
+      "bit_rate": 92000,
+      "bytes": 75019,
+      "channels": 1,
+      "codec_name": "vorbis",
+      "duration_seconds": 6.6,
+      "ext": "ogg",
+      "path": "original-ogg/good-ol-banger.ogg",
+      "sample_rate": 32000,
+      "sha256": "8ec089bc619fa71d7237a7db811e6e79573f65d55893c754ceea840522b9ed8c",
+      "tags": {
+        "encoder": "Lavc60.31.102 libvorbis"
+      }
+    },
+    {
+      "bit_rate": 92000,
+      "bytes": 479664,
+      "channels": 1,
+      "codec_name": "vorbis",
+      "duration_seconds": 43.6,
+      "ext": "ogg",
+      "path": "original-ogg/killing-me-softly.ogg",
+      "sample_rate": 32000,
+      "sha256": "69f3a2dc9bcafdeb2a3c56a12df52ebd45adf0ecb2cd3d1f6bb92f6cc6b8efbd",
+      "tags": {
+        "encoder": "Lavc60.31.102 libvorbis"
+      }
+    },
+    {
+      "bit_rate": 92000,
+      "bytes": 294227,
+      "channels": 1,
+      "codec_name": "vorbis",
+      "duration_seconds": 29.9,
+      "ext": "ogg",
+      "path": "original-ogg/menu-theme.ogg",
+      "sample_rate": 32000,
+      "sha256": "fbcac9483935a821acb85059cfc1f1166008d228dbdc92cf699251ffd1c5b108",
+      "tags": {
+        "encoder": "Lavc60.31.102 libvorbis"
+      }
+    },
+    {
+      "bit_rate": 92000,
+      "bytes": 227183,
+      "channels": 1,
+      "codec_name": "vorbis",
+      "duration_seconds": 22.5,
+      "ext": "ogg",
+      "path": "original-ogg/peaceful-meadow.ogg",
+      "sample_rate": 32000,
+      "sha256": "53c14dae00ef58cd8092026c37b071efa0ac6bbd093d5f7228f205fdc6f6af88",
+      "tags": {
+        "encoder": "Lavc60.31.102 libvorbis"
+      }
+    },
+    {
+      "bit_rate": 78000,
+      "bytes": 177656,
+      "channels": 1,
+      "codec_name": "vorbis",
+      "duration_seconds": 23.9,
+      "ext": "ogg",
+      "path": "original-ogg/royal-parade.ogg",
+      "sample_rate": 32000,
+      "sha256": "4ded4e4039164e455161038889d8addaf405fcb166d083870792bb5d2f538ec7",
+      "tags": {
+        "encoder": "libsndfile"
+      }
+    },
+    {
+      "bit_rate": 92000,
+      "bytes": 293944,
+      "channels": 1,
+      "codec_name": "vorbis",
+      "duration_seconds": 29.0,
+      "ext": "ogg",
+      "path": "original-ogg/stare_away_to_heaven.ogg",
+      "sample_rate": 32000,
+      "sha256": "3d1e23c619377751ad5153bccb0c72ef3ebfd84ee1ff7d575f5aae4717d68c92",
+      "tags": {
+        "encoder": "Lavc60.31.102 libvorbis"
+      }
+    },
+    {
+      "bit_rate": 92000,
+      "bytes": 267675,
+      "channels": 1,
+      "codec_name": "vorbis",
+      "duration_seconds": 25.0,
+      "ext": "ogg",
+      "path": "original-ogg/the-bards-tale.ogg",
+      "sample_rate": 32000,
+      "sha256": "5e5bfd49ec540cce2bf78b8588719ec85e65cf4e5e0fd9b1fca95d2647fd6f25",
+      "tags": {
+        "encoder": "Lavc60.31.102 libvorbis"
+      }
+    },
+    {
+      "bit_rate": 90518,
+      "bytes": 255032,
+      "channels": 1,
+      "codec_name": "mp3",
+      "duration_seconds": 22.5,
+      "ext": "mp3",
+      "path": "peaceful-meadow.mp3",
+      "sample_rate": 32000,
+      "sha256": "8e952b7f6a6d29866bc3a60a85d07cc433318d25f6c1cca9dc205f32ca5193db",
+      "tags": {
+        "encoder": "Lavf63.1.102"
+      }
+    },
+    {
+      "bit_rate": 85726,
+      "bytes": 256580,
+      "channels": 1,
+      "codec_name": "mp3",
+      "duration_seconds": 23.9,
+      "ext": "mp3",
+      "path": "royal-parade.mp3",
+      "sample_rate": 32000,
+      "sha256": "1aaf85a3ca67d67d65dd96de6465cb463fe19c1faf5179358e69f19f14ffe9ce",
+      "tags": {
+        "encoder": "Lavf63.1.102"
+      }
+    },
+    {
+      "bit_rate": 91430,
+      "bytes": 332072,
+      "channels": 1,
+      "codec_name": "mp3",
+      "duration_seconds": 29.0,
+      "ext": "mp3",
+      "path": "stare_away_to_heaven.mp3",
+      "sample_rate": 32000,
+      "sha256": "b940dd45aeac616a65e791cb0cbfc1f4e9d4e1d9f50e822adb104b7ac1ef49de",
+      "tags": {
+        "encoder": "Lavf63.1.102"
+      }
+    },
+    {
+      "bit_rate": 92678,
+      "bytes": 290312,
+      "channels": 1,
+      "codec_name": "mp3",
+      "duration_seconds": 25.0,
+      "ext": "mp3",
+      "path": "the-bards-tale.mp3",
+      "sample_rate": 32000,
+      "sha256": "272813a7210f0357ae448dcad7a683104c7ec2f739ecb20e9146aa9092e5392f",
+      "tags": {
+        "encoder": "Lavf63.1.102"
+      }
+    }
+  ]
+}
