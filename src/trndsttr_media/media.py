@@ -430,11 +430,15 @@ def build_render_args(plan: dict[str, Any], input_path: str, output_path: str, m
         if clip is not None:
             args += ["-t", f"{clip['duration']:g}"]
         args += ["-map", "0:v:0", "-map", "0:a:0?"]
+        # Convert full-range (yuvj*) sources to limited range; relabelling pix_fmt alone keeps
+        # the full-range tag, which probes as yuvj420p and fails the yuv420p check.
+        video_filter = "scale=out_range=tv"
         if decisions["scale"]:
             target = decisions["target"]
-            args += ["-vf", geometry_filter(target["width"], target["height"], decisions["fit"])]
+            video_filter += "," + geometry_filter(target["width"], target["height"], decisions["fit"])
+        args += ["-vf", video_filter]
         args += [
-            "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", CRF, "-preset", PRESET,
+            "-c:v", "libx264", "-pix_fmt", "yuv420p", "-color_range", "tv", "-crf", CRF, "-preset", PRESET,
             "-c:a", "aac", "-b:a", AUDIO_BITRATE, "-ar", AUDIO_RATE,
             "-map_metadata", "0",
         ]

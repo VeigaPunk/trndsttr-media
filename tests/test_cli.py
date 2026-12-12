@@ -193,6 +193,20 @@ def test_render_geometry_exact(capsys, src, tmp_path, fit):
     assert {"libx264", "aac", "192k", "48000", "+faststart"} <= set(args)
 
 
+def test_render_full_range_source_verifies(capsys, tmp_path):
+    source = tmp_path / "full.mp4"
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc2=size=320x180:rate=25:duration=1",
+                    "-f", "lavfi", "-i", "sine=duration=1", "-c:v", "libx264", "-pix_fmt", "yuvj420p",
+                    "-c:a", "aac", "-shortest", str(source)], check=True)
+    assert video(ffprobe(source))["pix_fmt"] == "yuvj420p"
+    out = tmp_path / "limited.mp4"
+    manifest = run_json(capsys, "render", source, "--platform", "fixture", "--out", out)
+    assert manifest["action"] == "transcode"
+    v = video(ffprobe(out))
+    assert v["pix_fmt"] == "yuv420p" and v.get("color_range") != "pc"
+    assert run(capsys, "verify", out, "--platform", "fixture")[0] == 0
+
+
 def test_render_clip_exact(capsys, src, tmp_path):
     out = tmp_path / "clip.mp4"
     manifest = run_json(capsys, "render", src, "--platform", "fixture", "--clip", "0.5:1", "--out", out)
