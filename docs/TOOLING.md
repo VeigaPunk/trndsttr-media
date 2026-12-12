@@ -1,6 +1,6 @@
 # Tooling
 
-FFmpeg n9.0.2 and ffprobe are the baseline. A companion tool is listed only for a capability this FFmpeg build lacks, and it does not replace FFmpeg's general-purpose features. The machine-readable record is [`catalog/tools.json`](../catalog/tools.json). Evidence labels are defined in [`POSTURE.md`](POSTURE.md). Sources were accessed on 2026-12-09; generation-stage entries on 2026-12-11.
+FFmpeg n9.0.2 and ffprobe are the baseline. A companion tool is listed only for a capability this FFmpeg build lacks, and it does not replace FFmpeg's general-purpose features. The machine-readable record is [`catalog/tools.json`](../catalog/tools.json). Evidence labels are defined in [`POSTURE.md`](POSTURE.md). Sources were accessed on 2026-12-09; generation-stage entries on 2026-12-11; music-stage entries on 2026-12-12.
 
 The `adopt` and `optional` verdicts describe fit with this repository. `optional` means "use when the niche applies"; it is not a dependency. `defer` means a real niche whose deciding input could not be obtained here, such as a missing binary or a licence question that only the operator can answer. `reject` means FFmpeg or another adopted tool already covers the need, or the tool does not fit structurally (GUI-only, wrong platform, wrapper only).
 
@@ -52,7 +52,7 @@ The `adopt` and `optional` verdicts describe fit with this repository. `optional
 
 ## Notes on specific verdicts
 
-- **Loudness.** `ebur128=peak=true` reports measured integrated loudness and true peak. No platform target is implied. `loudnorm` applies a target only when the operator chooses one.
+- **Loudness.** `ebur128=peak=true` reports measured integrated loudness and true peak. No platform target is implied. `loudnorm` applies a target only when the operator chooses one. A platform profile's `music` block may publish that target as `music.loudness_lufs` / `music.true_peak_dbtp`; `--normalize` applies it, and it remains a packaging target, not a platform certification. The render path runs `loudnorm` once, so measure the written file with `media loudness` or `ebur128` instead of assuming the target was reached.
 - **VMAF.** A score compares one output with one reference under one model. It does not certify upload quality and is not a platform requirement.
 - **MLT vs. FFmpeg.** `melt` still encodes through libavformat. Its value is a project file that an editor can open and re-render, not better encoding.
 - **OTIO.** It renders nothing. Only the built-in `otio_json`, `otioz` and `otiod` adapters are installed. Exporting `.fcpxml` fails with `NoKnownAdapterForExtensionError` until OpenTimelineIO-Plugins is installed at a matching version.
@@ -60,6 +60,141 @@ The `adopt` and `optional` verdicts describe fit with this repository. `optional
 - **Hardware encoders.** NVENC and VAAPI are FFmpeg encoders, not separate dependencies. On this host, VAAPI must target `renderD129` (AMD), because `renderD128` is the NVIDIA node and has no VA driver.
 - **Whisper.** `whisper-cli` is installed, but no ggml model was found, so transcription is `unavailable` and has not been tested. Provision a model explicitly with `-m`; do not let a tool download one silently. Feed it 16 kHz mono PCM: `ffmpeg -i in.mp4 -vn -ar 16000 -ac 1 -c:a pcm_s16le in.wav`.
 - **Generation stage.** AMR, Chromium, the OpenDesign daemon, Vela and opengame are judged in [GENERATION.md](GENERATION.md). Keys are needed only for `media generate`; `media compose` runs offline (Chromium host rules map every hostname to NOTFOUND).
+- **Music stage.** Packaging a music release needs no AMR key and no network. Chromium is used only to compose a cover, and FFmpeg does the audio and the wrap. See [Music releases](#music-releases).
+
+## Music releases
+
+A music release is a second deliverable class: audio files, a square cover and release metadata. A platform opts in with the optional `music` block on its profile; a profile without that block keeps the existing video-only behavior. The code paths are [`media.py`](../src/trndsttr_media/media.py), `music.py`, `release.py` and [`clients/youtube.py`](../src/trndsttr_media/clients/youtube.py). Sources were accessed on 2026-12-12. Nothing in this section was executed as a music release by this writer: the command lines are the contracted interfaces and the checks they name, not observed results. Labels are therefore `documented` and `environment_observed` only; no music path is `empirically_tested` here.
+
+No new runtime dependency is introduced. Every path is Python 3.11+ standard library plus the FFmpeg and Chromium already adopted above. `media release`, `media plan`, `media render`, `media verify`, `media loudness` and `media compose cover` make no network call and need no `AMR_API_KEY`: AMR is only `media generate`, and a release uses the operator's audio plus a local cover. The YouTube API path needs `YOUTUBE_ACCESS_TOKEN` in the environment; the token is never printed and never written to a manifest or to `release.json`.
+
+### Platform roles
+
+| Platform | `music.role` | `music.ingestion` | Package built here | Documented constraint |
+| --- | --- | --- | --- | --- |
+| Spotify | `distributor` | `distributor` | `audio/NN - Title.wav`, 3000x3000 JPEG/PNG cover, `release.csv` | **Distributor-only.** Spotify has no public audio upload API; distributors and labels ingest audio. `documented`, [source](https://support.spotify.com/us/artists/article/getting-music-on-spotify), accessed 2026-12-12. |
+| YouTube | `wrap_video` | `upload` | `video/NN - Title.mp4`: the audio track over a still cover | **Wrap required.** YouTube accepts video files, not audio files; an audio-only file is not a valid YouTube upload. `documented`, [source](https://support.google.com/youtube/troubleshooter/2888402), accessed 2026-12-12. YouTube Music's audio catalogue is DDEX/distributor-only: [source](https://support.google.com/youtube/answer/4603579). |
+
+The repository's upload surfaces never turn either package into a claimed publication. Spotify audio has no ingest input to drive, so browser and Android surfaces stop at `operator_required` and the deliverable is the package from `media release`. The YouTube package may go through the documented `videos.insert` API, but processing stays asynchronous and publication stays operator-confirmed.
+
+Rules enforced from the contract: `role: distributor` has `wrap: null` and audio-only deliverables; `role: wrap_video` has a `wrap` object whose `frame` names an existing `profiles` entry and whose `container` is in `accepted_containers`; `role: unsupported` sets `ingestion: "none"` and is refused. `cover.width` and `cover.height` are positive even integers and `cover.formats` is non-empty. A video input on a `distributor` profile is refused with `<id> accepts audio deliverables, not video`; a `role: unsupported` profile is refused with `<id> does not accept music deliverables`; an audio input on a profile without a `music` block keeps the existing `input has no video stream` error.
+
+### FFmpeg components
+
+All of these are in the adopted FFmpeg build; none is a separate dependency. The host checks in [Probe and verify commands](#probe-and-verify-commands) list them.
+
+| Component | Kind | Music use | Evidence |
+| --- | --- | --- | --- |
+| `loudnorm` | audio filter | `-af loudnorm=I=<music.loudness_lufs>:TP=<music.true_peak_dbtp>:LRA=11` when `--normalize` is given | `environment_observed`: `loudnorm A->A` in `ffmpeg -filters`, 2026-12-12 |
+| `gradients` | lavfi source | deterministic `--background auto` still (1920x1920 PNG) for cover composition; no network, no model | `environment_observed`: `.S gradients \|->V` |
+| `scale`, `pad` | video filters | wrap: `scale=out_range=tv` plus the profile frame's contain/pad geometry | `environment_observed`: both listed |
+| `libx264` | encoder | wrap video: `-c:v libx264 -pix_fmt yuv420p -color_range tv -crf 20 -preset medium` | `environment_observed`: encoder listed |
+| `aac` | encoder | wrap audio: `-c:a aac -b:a 192k -ar 48000` | `environment_observed`: encoder listed |
+| `pcm_s24le` | encoder | WAV deliverable when the track is transcoded | `environment_observed`: encoder listed |
+| `flac` | encoder | FLAC deliverable | `environment_observed`: encoder listed |
+| `wav`, `flac`, `mp4` | muxers | `wav`/`flac` for distributable audio, `mp4` for the wrap | `environment_observed`: all three listed |
+
+`pcm_s16le` is accepted for the passthrough decision and is present in the same build; a `pcm_s16le` WAV whose codec, container, sample rate and bit depth all match the profile is copied rather than re-encoded. A transcode to WAV writes `pcm_s24le`; a transcode to FLAC writes `flac`.
+
+### Files each command writes
+
+| Command | Reads | Writes |
+| --- | --- | --- |
+| `media probe SONG --json` | the audio file | stdout only; no file |
+| `media plan SONG --platform ID [--cover ART] --json` | the file and the profile | stdout only; no file |
+| `media render SONG --platform ID --out OUT.wav\|OUT.flac\|OUT.mp4 [--cover ART] [--normalize]` | the file, the profile; the cover for a wrap | `OUT`, and `OUT.manifest.json` only on success. A failed verification leaves neither the deliverable nor a manifest. |
+| `media verify OUT --platform ID --json` | `OUT` and the profile | stdout only; no file. The audio-only set is the contract's `verify_probe(..., audio_only=True)`, which `media render` runs before writing an audio manifest. |
+| `media loudness OUT --json` | `OUT` | stdout only; no file |
+| `media compose cover --background BG --title T --platform ID --out COVER.jpg` | `BG`, the template and headless Chromium | `COVER` plus `COVER.generation.json`; size is the profile's `generation.targets.cover`, 3000x3000 for Spotify |
+| `media release --source DIR --platform ID --out DIR [--artist NAME] [--background PATH\|auto] [--cover-dir DIR] [--normalize] [--recursive] [--overwrite] [--json] [--ffmpeg PATH] [--ffprobe PATH]` | the audio tree, the profile, `--cover-dir` or Chromium | `audio/NN - Title.wav` (`distributor`) or `video/NN - Title.mp4` (`wrap_video`), plus `release.json`, `release.csv` and `SHA256SUMS` in `DIR` |
+| `media upload api\|webbridge\|agent-browser\|android … --kind audio` | the deliverable | stdout JSON only; no local file and no publication |
+
+`media release` discovers direct-child audio files (`.mp3`, `.wav`, `.flac`, `.ogg`, `.m4a`) sorted by name; `--recursive` adds subdirectories such as `original-ogg/`. The title comes from the format tag when present, otherwise from the filename (suffix dropped, `_` to space, spaces collapsed, `Ol'_Fan` to `Ol' Fan`, no re-casing); the cover is `<cover-dir>/<slug>.jpg|png`, otherwise composed at the platform cover target from `--background`, and `--background auto` synthesises a deterministic 1920x1920 PNG through `lavfi gradients` with no network or model. `--normalize` inserts `loudnorm` on the audio deliverable. A distributor profile writes `audio/NN - Title.wav`; a wrap profile writes `video/NN - Title.mp4` with the cover. `media render --out OUT.flac` produces the lossless audio variant through the same plan and verification path. `media plan --cover ART` probes the image and overrides the profile's `music.cover` dimensions as the target. On a `wrap_video` profile the frame still comes from `music.wrap.frame`, and `media render --cover ART` names the still image the wrap uses.
+
+`release.json` is always written, with `kind: "media-release"`, `schema_version: 1`, `platform`, `artist`, `source`, `out`, `normalize`, `tracks[]` (`index`, `source`, `title`, `sha256`, `deliverable`, `ok`, and `error` on failure), `checks` and `evidence`. `release.csv` carries the columns `file,title,artist,duration_seconds,isrc,upc,explicit,language,genre`. `SHA256SUMS` covers the deliverables. One failed track is recorded and the run continues; no partial deliverable is kept for it, and the exit code is 1 when any track failed, 0 when all succeeded, 2 for invalid arguments.
+
+### Upload surfaces for audio
+
+`--kind {auto,video,audio}` exists on `api`, `webbridge`, `agent-browser` and `android`. `auto` probes the file and infers `audio` when there is no video stream; an explicit `--kind` wins.
+
+| Surface | Audio behaviour |
+| --- | --- |
+| `api --platform youtube --file OUT.mp4` (the wrap) | Token-gated resumable `videos.insert` through `clients/youtube.py` (stdlib `http.client`): POST the session, PUT 8 MiB chunks, resume on `308`. The token comes from `YOUTUBE_ACCESS_TOKEN` or `--token-env` and is never logged. Returns `video_id` and `upload_status`; `poll_status` reads `status`/`processingDetails`. `categoryId` defaults to `10` (Music); `snippet.title` is capped at 100 characters with no `<`/`>`, privacy is one of `public\|unlisted\|private`, and `publishAt` is only valid with `private`. 401/403 map to `auth_failed`/`quota_exceeded`; transport failures map to `unavailable`. |
+| `api` on `youtube`, `vimeo`, `tiktok` or `x` with `--kind audio` | `invalid_arguments` with the hint `media render SONG --platform <id> --cover ART --out OUT.mp4`: those surfaces take video files. |
+| `api --platform spotify` with `--kind audio` | `unavailable`: Spotify audio ingestion is distributor/label-only, with the support page as the upstream doc. |
+| `webbridge`, `agent-browser`, `android` with `--kind audio` on Spotify | `operator_required`: no audio ingest input exists on the page or in the app. Build the package with `media release`. |
+| `webbridge`, `agent-browser`, `android` on the wrap platforms | Unchanged video attach/share; the operator reviews and publishes. No surface claims publication. |
+
+For the browser surfaces the Spotify entry URL is `https://artists.spotify.com/providers`, and `artists.spotify.com` is the only allowed host for it.
+
+### Probe and verify commands
+
+Host prerequisites, executed on this host on 2026-12-12 (`environment_observed`):
+
+```sh
+ffmpeg -hide_banner -version                    # ffmpeg version n9.0.2
+ffmpeg -hide_banner -filters | rg 'loudnorm|gradients'
+#  .. loudnorm          A->A       EBU R128 loudness normalization
+#  .S gradients         |->V       Draw a gradients.
+ffmpeg -hide_banner -encoders | rg 'libx264 | aac | flac |pcm_s24le |pcm_s16le '
+ffmpeg -hide_banner -muxers | rg '^  E  (wav|flac|mp4) '
+chromium --version                              # Chromium 155.0.8059.84 Arch Linux
+```
+
+The music commands below are the contracted command shapes; this writer did not run them, so each line states the check it is meant to satisfy (`documented`). None of them contacts a network.
+
+```sh
+SONG=path/to/song.mp3
+COVER=path/to/cover.jpg
+OUT=path/to/deliverable
+MUSIC_DIR=~/Music/ost
+RELEASE_DIR=path/to/release
+
+# 1. What the source actually is: container, audio stream, no video stream.
+media probe "$SONG" --json
+ffprobe -v error -show_entries stream=codec_type,codec_name,sample_rate,channels \
+  -of json "$SONG"
+
+# 2. Plan is local and writes nothing. Spotify: kind "audio" and cover target 3000x3000.
+media plan "$SONG" --platform spotify --json
+# YouTube: kind "wrap", action "transcode", reason
+# "audio-only input wrapped on a still cover image".
+media plan "$SONG" --platform youtube --cover "$COVER" --json
+
+# 3. Distributor render. A zero exit and the manifest are the audio-only check set
+# (audio_stream/audio_codec/container); then measure and decode what was written.
+media render "$SONG" --platform spotify --out "$OUT.wav" --normalize
+test -f "$OUT.wav.manifest.json"
+ffmpeg -hide_banner -nostats -i "$OUT.wav" -af ebur128=peak=true -f null -
+media loudness "$OUT.wav" --json
+
+# 4. Wrap render, then video verification plus a full decode.
+media render "$SONG" --platform youtube --cover "$COVER" --out "$OUT.mp4"
+media verify "$OUT.mp4" --platform youtube --json
+ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height,pix_fmt \
+  -of default=nw=1 "$OUT.mp4"
+ffmpeg -v error -i "$OUT.mp4" -f null -
+
+# 5. A release package and its own integrity record.
+media release --source "$MUSIC_DIR" --platform spotify --out "$RELEASE_DIR" \
+  --artist "Artist" --background auto --normalize
+(cd "$RELEASE_DIR" && sha256sum -c SHA256SUMS)
+```
+
+Expected assertions:
+
+| Check | Expected |
+| --- | --- |
+| `media probe` | One audio stream with codec, `sample_rate` and channels; no video stream; `format.container` names the source container. |
+| `media plan --platform spotify` | `decisions.kind` is `audio`; action is `audio_passthrough` or `audio_transcode`; `decisions.target` is the profile cover size, 3000x3000 on Spotify. |
+| `media plan --platform youtube --cover` | `decisions.kind` is `wrap`; action is `transcode`; `expected.video_codec` is `h264` and `expected.audio_codec` is `aac`. |
+| `media render … --out OUT.wav` | Exit 0 and `OUT.wav.manifest.json` written; `decisions.kind` is `audio`; the checks include `audio_stream` and no `video_stream`; `audio_codec` is in the profile list; `normalize` is recorded when applied. |
+| `media verify OUT.mp4 --platform youtube` | `ok: true`; h264, yuv420p, aac, `mp4` accepted. |
+| `ffmpeg -v error -i OUT -f null -` | Exit 0: the whole file decodes, not just its header. |
+| `media loudness OUT.wav` | Measured integrated loudness and true peak; compare with the profile target after `--normalize` rather than assuming it. |
+| `sha256sum -c SHA256SUMS` | Every deliverable in the release directory matches. |
+
+The YouTube `videos.insert` API path is the only music API call that sends bytes off the host, and it is opt-in through `--execute --yes` with a token. Nothing above turns a `200`, a session URI or a `video_id` into a publication claim; `poll_status` reports processing, and the operator still confirms visibility.
 
 ## MoneyPrinterTurbo prior art
 
