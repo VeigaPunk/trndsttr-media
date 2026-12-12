@@ -331,6 +331,36 @@ def test_verify(capsys, src):
     assert code == 1 and failed == ["max_bytes"]
 
 
+def test_verify_distributor_audio(capsys, tmp_path, platforms_env):
+    profile = {
+        **PLATFORM, "id": "music", "accepted_containers": ["flac"], "video_codecs": [],
+        "audio_codecs": ["flac"], "profiles": {"square": {"width": 3000, "height": 3000}},
+        "default_frame": "square",
+        "music": {"role": "distributor", "ingestion": "distributor",
+                  "accepted_containers": ["flac"], "audio_codecs": ["flac"],
+                  "sample_rate": 44100, "bit_depth": 24, "loudness_lufs": -14,
+                  "true_peak_dbtp": -1,
+                  "cover": {"width": 3000, "height": 3000, "formats": ["jpg"], "max_bytes": None},
+                  "wrap": None, "notes": [], "sources": []},
+    }
+    (platforms_env / "music.json").write_text(json.dumps(profile))
+    track = tmp_path / "a.flac"
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "sine=duration=0.5:sample_rate=44100",
+                    "-c:a", "flac", str(track)], check=True)
+    report = run_json(capsys, "verify", track, "--platform", "music", "--json")
+    assert report["ok"] is True
+    names = {c["name"] for c in report["checks"]}
+    assert "audio_stream" in names and "video_stream" not in names
+
+
+def test_verify_audio_on_video_platform_fails(capsys, tmp_path):
+    track = tmp_path / "a.flac"
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "sine=duration=0.5",
+                    "-c:a", "flac", str(track)], check=True)
+    code, _, err = run(capsys, "verify", track, "--platform", "fixture", "--json")
+    assert code == 2 and "no video stream" in err
+
+
 def test_loudness_json(capsys, src):
     data = run_json(capsys, "loudness", src, "--json")
     for key in ("integrated_lufs", "loudness_range_lu", "true_peak_dbfs", "integrated_threshold_lufs",

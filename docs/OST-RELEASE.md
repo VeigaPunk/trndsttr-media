@@ -3,7 +3,7 @@
 Operator runbook for the 21-track OST at `/home/vgpnk/Music/ost`. It builds two local packages and
 lists the manual steps that follow:
 
-- a **distributor package** for Spotify: 24-bit/44.1 kHz WAV audio, 3000x3000 artwork, metadata CSV;
+- a **distributor package** for Spotify: 24-bit/44.1 kHz FLAC audio, 3000x3000 artwork, metadata CSV;
 - a **cover-video package** for YouTube: one MP4 per track, a still cover image plus the audio.
 
 Packaging is local. Spotify has no audio upload API — only distributors and labels ingest audio
@@ -27,8 +27,8 @@ Measured with `ffprobe` on every direct child on 2026-12-12:
 - 21 MP3 files (ffprobe codec `mp3`), **32 kHz, mono**, 6.6 s to 43.6 s, **500.9 s total**.
 - `format.tags.title` is **empty for all 21 files**; there is no title tag to read. The filename is
   the only title source.
-- The MP3 set is 5.5 MiB. A 24-bit/44.1 kHz mono WAV package is about **63 MiB** of audio
-  (`44100 x 3 x 500.9`), before covers and MP4s.
+- The MP3 set is 5.5 MiB. A 24-bit/44.1 kHz mono FLAC package is about **68 MiB** of audio on this
+  host (measured), before covers and MP4s.
 - `original-ogg/` is a subdirectory, so it is **excluded by default**. `--recursive` includes it and
   would package 42 tracks; see [§5](#5-build-the-youtube-package). All 21 OGGs are Vorbis, 32 kHz,
   mono, and their `format.tags.title` is empty too.
@@ -36,7 +36,7 @@ Measured with `ffprobe` on every direct child on 2026-12-12:
 The list is sorted by file name, case-sensitively, so uppercase names come first (`Mad hatter's
 March` is track 07, `combat-battle` is track 11). The `NN` prefix in every deliverable follows this
 order. Titles and slugs in the table are derived by the documented rules in [§3](#3-titles-slugs-and-cover-files);
-no release run produced them in this checkout.
+the 2026-12-12 release run produced these exact titles and slugs.
 
 | # | Source file | Title used | Cover slug | Duration |
 | --- | --- | --- | --- | --- |
@@ -50,19 +50,19 @@ no release run produced them in this checkout.
 | 08 | `Pyrite.mp3` | Pyrite | `pyrite` | 0:08.7 |
 | 09 | `Silence.mp3` | Silence | `silence` | 0:25.0 |
 | 10 | `Tiny_Violin.mp3` | Tiny Violin | `tiny-violin` | 0:27.5 |
-| 11 | `combat-battle.mp3` | combat-battle | `combat-battle` | 0:25.4 |
-| 12 | `defeat-theme.mp3` | defeat-theme | `defeat-theme` | 0:09.5 |
+| 11 | `combat-battle.mp3` | combat battle | `combat-battle` | 0:25.4 |
+| 12 | `defeat-theme.mp3` | defeat theme | `defeat-theme` | 0:09.5 |
 | 13 | `fiesta_del_sombrerero_loco.mp3` | fiesta del sombrerero loco | `fiesta-del-sombrerero-loco` | 0:27.0 |
 | 14 | `funeral_de_gana.mp3` | funeral de gana | `funeral-de-gana` | 0:28.5 |
-| 15 | `good-ol-banger.mp3` | good-ol-banger | `good-ol-banger` | 0:06.6 |
-| 16 | `killing-me-softly.mp3` | killing-me-softly | `killing-me-softly` | 0:43.6 |
-| 17 | `menu-theme.mp3` | menu-theme | `menu-theme` | 0:29.9 |
-| 18 | `peaceful-meadow.mp3` | peaceful-meadow | `peaceful-meadow` | 0:22.5 |
-| 19 | `royal-parade.mp3` | royal-parade | `royal-parade` | 0:23.9 |
+| 15 | `good-ol-banger.mp3` | good ol banger | `good-ol-banger` | 0:06.6 |
+| 16 | `killing-me-softly.mp3` | killing me softly | `killing-me-softly` | 0:43.6 |
+| 17 | `menu-theme.mp3` | menu theme | `menu-theme` | 0:29.9 |
+| 18 | `peaceful-meadow.mp3` | peaceful meadow | `peaceful-meadow` | 0:22.5 |
+| 19 | `royal-parade.mp3` | royal parade | `royal-parade` | 0:23.9 |
 | 20 | `stare_away_to_heaven.mp3` | stare away to heaven | `stare-away-to-heaven` | 0:29.0 |
-| 21 | `the-bards-tale.mp3` | the-bards-tale | `the-bards-tale` | 0:25.0 |
+| 21 | `the-bards-tale.mp3` | the bards tale | `the-bards-tale` | 0:25.0 |
 
-**Lossy source.** The MP3s and OGGs are 32 kHz mono lossy files. A 24-bit/44.1 kHz WAV deliverable
+**Lossy source.** The MP3s and OGGs are 32 kHz mono lossy files. A 24-bit/44.1 kHz FLAC deliverable
 is an honest container for that source, not a restoration: the extra bit depth and sample rate do
 not add information. If higher-quality masters exist, point `--source` at those instead; the
 deliverable contract is the same.
@@ -131,7 +131,9 @@ directory changes the track list.
 
 The `spotify` profile has `music.role = distributor`: audio-only deliverables, no wrap. Every OST
 track plans as `audio_transcode` because the accepted containers are WAV/FLAC and the source is
-MP3; the output is 24-bit PCM (`pcm_s24le`), 44.1 kHz, mono, duration preserved.
+MP3; the default output is 24-bit FLAC (`flac`), 44.1 kHz, mono, duration preserved. FLAC is the
+default because FFmpeg writes 24-bit WAV as `WAVE_FORMAT_EXTENSIBLE` (`0xFFFE`), which Spotify's
+WAV rule rejects; the profile still accepts WAV, and `media render --out OUT.wav` can produce it.
 
 ```sh
 export OST=/home/vgpnk/Music/ost
@@ -186,7 +188,7 @@ use your own artwork directly.
 
 Spotify does not ingest audio from artists or tools. A distributor/label delivers the release, and
 the platform's own documentation says so (source at the top of this page). The package has the shape
-a distributor form asks for: the WAVs, your 3000x3000 artwork, and the metadata. There is no Spotify
+a distributor form asks for: the FLACs, your 3000x3000 artwork, and the metadata. There is no Spotify
 upload endpoint to call. The command `media upload api --platform spotify --file <audio>` reports
 `unavailable` with the distributor documentation rather than pretending otherwise.
 
@@ -243,7 +245,7 @@ The same pipeline is available per track, which is the quickest way to retry one
 mkdir -p /home/vgpnk/Music/ost-work
 
 media render "/home/vgpnk/Music/ost/Azurra.mp3" --platform spotify \
-  --out /home/vgpnk/Music/ost-work/Azurra.wav
+  --out /home/vgpnk/Music/ost-work/Azurra.flac
 
 media render "/home/vgpnk/Music/ost/Azurra.mp3" --platform youtube \
   --cover /home/vgpnk/Music/ost-release/covers/azurra.jpg \
@@ -264,7 +266,7 @@ What `plan` reports:
 
 | Input | Platform role | `decisions.kind` | Action | Result |
 | --- | --- | --- | --- | --- |
-| MP3 | distributor | `audio` | `audio_transcode` | WAV |
+| MP3 | distributor | `audio` | `audio_transcode` | FLAC |
 | MP3 | wrap_video | `wrap` | `transcode` | MP4 |
 | MP3 | no `music` block | — | — | `MediaError: input has no video stream` |
 | MP3 | unsupported | — | — | `MediaError: <id> does not accept music deliverables` |
@@ -274,12 +276,11 @@ What `plan` reports:
 
 ```
 /home/vgpnk/Music/ost-release/spotify/
-  audio/01 - Azurra.wav            # 21 files, NN - Title.wav
+  audio/01 - Azurra.flac           # 21 files, NN - Title.flac
+  covers/azurra.jpg                # 21 per-track 3000x3000 covers
   release.json
   release.csv
   SHA256SUMS
-  album-cover.jpg                  # if you composed one; see §4
-  …                                # any per-track covers the run composed or used
 
 /home/vgpnk/Music/ost-release/youtube/
   video/01 - Azurra.mp4            # 21 files, NN - Title.mp4
@@ -363,28 +364,29 @@ jq '{tracks: (.tracks|length), ok: ([.tracks[]|select(.ok)]|length),
 jq -e '.tracks|length == 21 and all(.ok)' "$OUT/release.json"
 
 # Exactly 21 deliverables:
-ls "$OUT"/audio/*.wav | wc -l
+ls "$OUT"/audio/*.flac | wc -l
 ```
 
 ### Audio deliverable facts
 
-The WAV contract is `pcm_s24le`, 44100 Hz, 24-bit, mono, duration equal to the source. The run
-already applies the audio-only probe (audio stream present; no video checks). Re-check by hand:
+The FLAC contract is `flac`, 44100 Hz, 24-bit, mono, duration equal to the source. The run already
+applies the audio-only probe (audio stream present; no video checks), and `media verify` now accepts
+an audio deliverable on a distributor profile. Re-check by hand:
 
 ```sh
-for f in "$OUT"/audio/*.wav; do
+for f in "$OUT"/audio/*.flac; do
   ffprobe -v error -select_streams a:0 \
     -show_entries stream=codec_name,sample_rate,channels,bits_per_sample,bits_per_raw_sample \
     -of csv=p=0 "$f"
 done | sort | uniq -c
-# 21 pcm_s24le,44100,1,24,24
+# 21 flac,44100,1,24,24
 ```
 
 Duration and integrated loudness:
 
 ```sh
-ffprobe -v error -show_entries format=duration -of csv=p=0 "$OUT/audio/01 - Azurra.wav"
-media loudness "$OUT/audio/01 - Azurra.wav" --json
+ffprobe -v error -show_entries format=duration -of csv=p=0 "$OUT/audio/01 - Azurra.flac"
+media loudness "$OUT/audio/01 - Azurra.flac" --json
 ```
 
 The release run already applied the audio check to each deliverable: the audio stream is present,
@@ -468,7 +470,7 @@ is a partner agreement outside this tool, not a public endpoint the CLI can call
 ### Submission steps
 
 1. Create the release and set artist, title, genre, language, explicit flag and release date.
-2. Upload the 21 WAVs in `NN` order; set each track title from `release.csv` (the filenames are the
+2. Upload the 21 FLACs in `NN` order; set each track title from `release.csv` (the filenames are the
    fallback titles, not necessarily the presentation titles).
 3. Upload the 3000x3000 cover.
 4. Enter ISRC/UPC or accept the distributor's assignment; confirm territories and stores.
@@ -554,14 +556,14 @@ YouTube app registered no SEND handler, so this route is a real-phone route; che
 
 | Command | Result |
 | --- | --- |
-| `media upload api --platform spotify --file "$AUDIO/audio/01 - Azurra.wav" --kind audio` | `unavailable`: distributor/label-only audio ingestion; use `media release` |
-| `media upload webbridge attach --platform spotify --file "$AUDIO/audio/01 - Azurra.wav" --kind audio --execute --yes` | `operator_required`: no ingest file input exists |
-| `media upload agent-browser attach --platform spotify --file "$AUDIO/audio/01 - Azurra.wav" --kind audio --execute --yes` | `operator_required` |
+| `media upload api --platform spotify --file "$AUDIO/audio/01 - Azurra.flac" --kind audio` | `unavailable`: distributor/label-only audio ingestion; use `media release` |
+| `media upload webbridge attach --platform spotify --file "$AUDIO/audio/01 - Azurra.flac" --kind audio --execute --yes` | `operator_required`: no ingest file input exists |
+| `media upload agent-browser attach --platform spotify --file "$AUDIO/audio/01 - Azurra.flac" --kind audio --execute --yes` | `operator_required` |
 | Android audio share (`media upload android share --file <audio> --kind audio --execute --yes`) | `operator_required`: no app ingests a local audio file as a Spotify release |
 | any upload surface, `--platform youtube` with an audio file | `invalid_arguments` and the hint `media render SONG --platform <id> --cover ART --out OUT.mp4` |
 
 `--kind auto` probes the file and treats a stream with no video as audio, so the gate also fires
-when the flag is omitted. There is no path that uploads a WAV or MP3 to Spotify or to YouTube Music
+when the flag is omitted. There is no path that uploads a FLAC or MP3 to Spotify or to YouTube Music
 from this tool.
 
 ## 10. What the tool will never do
@@ -650,11 +652,20 @@ Measured for this page on 2026-12-12 on the reference host:
   H.264 `yuv420p` 1080x1080 + AAC 48 kHz, duration 6.600 s, with `-shortest -map_metadata 1`.
 - `lavfi gradients` with a fixed `seed` and `speed=0` produced byte-identical PNGs across two runs;
   two runs with the filter defaults produced different bytes. `--background auto` must pin the seed
-  (and fix the rotation, as the observed pair did with `speed=0`) to be deterministic.
-- A 24-bit/44.1 kHz WAV transcode of one track probes as `pcm_s24le`, `sample_fmt` `s32`,
-  44100 Hz, 1 channel, 24 bits; the command shape is the contract's.
-- Not run: `media release` on the full folder, `media verify` on an OST deliverable, any distributor
-  portal, any YouTube or Spotify upload, any Android share.
+  (and fix the rotation, as the observed pair did with `speed=0`) to be deterministic; the release
+  run does both.
+- Both full packages were built on 2026-12-12: 21/21 Spotify FLACs (24-bit, 44.1 kHz, mono, 21
+  3000x3000 covers) and 21/21 YouTube MP4s (H.264 `yuv420p` 1920x1080 + AAC 48 kHz mono); both
+  `SHA256SUMS` files verify and `jq -e 'all(.tracks[].ok)'` is true. `media verify` passes on a FLAC
+  deliverable. `--normalize` is single-pass: track 01 measured -15.7 LUFS / -0.9 dBTP after
+  requesting -14 / -1, so measure and, if needed, master externally.
+- Live surfaces probed read-only: WebBridge Studio is reachable but has no file input until the
+  operator opens Create → Upload videos (`selector_required`); the Spotify providers page has no
+  ingest input (`selector_required`), and Spotify audio attach stops at `operator_required`.
+  `upload api --platform spotify` returns `unavailable`; `upload api --platform youtube` returns
+  `unavailable` because `YOUTUBE_ACCESS_TOKEN` is unset.
+- Not run: any distributor portal submission, any YouTube publish, any Android share. The 21
+  wrapped MP4s are ready to attach; the FLAC package is ready to hand to a distributor.
 
 Documented sources:
 

@@ -390,15 +390,18 @@ media release --source ~/Music/ost --platform youtube --out work/ost/youtube --a
   `--background PATH` is the image behind the composition; `--background auto` synthesizes a
   deterministic 1920x1920 PNG with the local ffmpeg `lavfi gradients` source, no network and no
   model.
-- **Normalize.** `--normalize` adds `loudnorm=I=<loudness_lufs>:TP=<true_peak_dbtp>:LRA=11` to audio
-  deliverables. A wrapped MP4 is written as rendered (AAC 48 kHz) and is not loudness-normalized.
-- **Codec.** A distributor renders to the profile's audio contract: `wav` → `pcm_s24le`, `flac` →
-  `flac`, at the profile's `music.sample_rate` (44100) and `music.bit_depth` (24); a wrap renders
-  MP4 (H.264/AAC) on the profile's `music.wrap.frame`.
+- **Normalize.** `--normalize` adds `loudnorm=I=<loudness_lufs>:TP=<true_peak_dbtp>:LRA=11` to the
+  audio deliverable and to a wrapped MP4's AAC track. The filter is single-pass; measure the result
+  instead of assuming the target was hit exactly.
+- **Codec.** A distributor renders to the profile's audio contract: `flac` → `flac` (the default,
+  24-bit), `wav` → `pcm_s24le`, at the profile's `music.sample_rate` (44100) and `music.bit_depth`
+  (24); a wrap renders MP4 (H.264/AAC) on the profile's `music.wrap.frame`. The 24-bit WAV path is
+  kept for profiles that accept it; FFmpeg writes it as `WAVE_FORMAT_EXTENSIBLE`, which Spotify's
+  WAV rule rejects, so the Spotify package uses FLAC.
 
 | Output | Contents |
 | --- | --- |
-| `audio/NN - Title.wav` | distributor deliverable, one per track |
+| `audio/NN - Title.flac` | distributor deliverable, one per track (FLAC default; WAV only where accepted) |
 | `video/NN - Title.mp4` | wrap deliverable: still cover, `-shortest`, faststart |
 | `release.json` | `kind: "media-release"`, `schema_version: 1`, `platform`, `artist`, `source`, `out`, `normalize`, `tracks[{index, source, title, sha256, deliverable, ok, error?}]`, `checks`, `evidence` |
 | `release.csv` | `file,title,artist,duration_seconds,isrc,upc,explicit,language,genre`, for the distributor's form |
@@ -461,11 +464,11 @@ on YouTube stops with `invalid_arguments` and the hint
 ### 6.3 Spotify — package + distributor portal, no upload fallback
 
 ```bash
-media upload api --platform spotify --file "work/ost/spotify/audio/01 - Title.wav"     # unavailable
+media upload api --platform spotify --file "work/ost/spotify/audio/01 - Title.flac"    # unavailable
 media upload webbridge inspect --platform spotify                        # providers page; selector_required
 media upload webbridge attach --platform spotify \
-  --file "work/ost/spotify/audio/01 - Title.wav" --execute --yes                       # operator_required
-media upload android share --file "work/ost/spotify/audio/01 - Title.wav"              # operator_required
+  --file "work/ost/spotify/audio/01 - Title.flac" --execute --yes                      # operator_required
+media upload android share --file "work/ost/spotify/audio/01 - Title.flac"             # operator_required
 ```
 
 - **API.** `unavailable`, exit 3: ingestion is distributor/label-only and there is no audio upload
@@ -482,7 +485,7 @@ media upload android share --file "work/ost/spotify/audio/01 - Title.wav"       
 - **Android.** No installed app ingests an audio file for distribution → `operator_required`,
   nothing pushed.
 - **Operator step.** Build the package (§6.1), sign in to the distributor's portal (the providers
-  page links it, or use the distributor's own dashboard), create the release, upload the WAVs and the
+  page links it, or use the distributor's own dashboard), create the release, upload the FLACs and the
   3000x3000 cover, paste the `release.csv` fields, enter ISRC/UPC from the distributor, and submit
   for review. Availability on Spotify then follows the distributor's delivery, which this tool
   cannot observe or assert.

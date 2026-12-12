@@ -766,7 +766,7 @@ class FakeYouTube:
                 "status": {"privacyStatus": privacy}}
 
     def upload(self, file, metadata, token, *, connect=None, timeout=60.0):
-        self.calls.append({"file": str(file), "metadata": metadata, "token": token})
+        self.calls.append({"file": file, "metadata": metadata, "token": token})
         return {"video_id": "vid-123", "upload_status": "uploaded"}
 
     def poll_status(self, video_id, token, *, connect=None, timeout=60.0):
@@ -783,7 +783,7 @@ def fake_youtube(monkeypatch):
 
 def test_youtube_dry_run_defaults_to_music_category(fake_youtube, video):
     code, out = run(upload.Deps(env={"YOUTUBE_ACCESS_TOKEN": TOKEN}), "api", "--platform", "youtube",
-                    "--file", str(video), "--title", "Song")
+                    "--file", str(video), "--title", "Song", "--synthetic-media", "false")
     assert code == 0 and out["code"] == "dry_run" and out["token_env_present"] is True
     assert out["token_env"] == "YOUTUBE_ACCESS_TOKEN"
     assert out["metadata"]["snippet"]["categoryId"] == "10"
@@ -795,7 +795,7 @@ def test_youtube_dry_run_defaults_to_music_category(fake_youtube, video):
 
 def test_youtube_token_env_override_stays_dry(fake_youtube, video):
     code, out = run(upload.Deps(env={"ALT": TOKEN}), "api", "--platform", "youtube", "--file", str(video),
-                    "--title", "Song", "--token-env", "ALT")
+                    "--title", "Song", "--token-env", "ALT", "--synthetic-media", "false")
     assert code == 0 and out["token_env"] == "ALT" and out["token_env_present"] is True
     assert fake_youtube.calls == []
 
@@ -827,20 +827,29 @@ def test_youtube_execute_requires_yes(fake_youtube, video):
 def test_youtube_execute_uploads_without_claiming_publication(fake_youtube, video):
     code, out = run(upload.Deps(env={"YOUTUBE_ACCESS_TOKEN": TOKEN}), "api", "--platform", "youtube",
                     "--file", str(video), "--title", "Song", "--privacy", "private",
-                    "--check-status", "--execute", "--yes")
+                    "--synthetic-media", "false", "--check-status", "--execute", "--yes")
     assert code == 0 and out["code"] == "upload_accepted"
     assert out["video_id"] == "vid-123" and out["publication"] == "not_asserted"
     assert out["native_status"]["status"]["uploadStatus"] == "uploaded"
     assert len(fake_youtube.calls) == 2
     sent = fake_youtube.calls[0]
-    assert sent["token"] == TOKEN and sent["file"] == str(video.resolve())
+    assert sent["token"] == TOKEN
+    assert sent["file"].path == video.resolve() and sent["file"].size == video.stat().st_size
     assert sent["metadata"]["status"]["privacyStatus"] == "private"
     assert fake_youtube.calls[1] == {"poll": "vid-123"}
 
 
+def test_youtube_requires_a_disclosure_declaration(fake_youtube, video):
+    code, out = run(upload.Deps(env={"YOUTUBE_ACCESS_TOKEN": TOKEN}), "api", "--platform", "youtube",
+                    "--file", str(video), "--title", "Song", "--execute", "--yes")
+    assert code == 3 and out["code"] == "disclosure_unacknowledged"
+    assert out["field"] == "status.containsSyntheticMedia"
+    assert fake_youtube.calls == []
+
+
 def test_youtube_title_rules(fake_youtube, video):
     code, out = run(upload.Deps(env={"YOUTUBE_ACCESS_TOKEN": TOKEN}), "api", "--platform", "youtube",
-                    "--file", str(video), "--title", "bad <title>")
+                    "--file", str(video), "--title", "bad <title>", "--synthetic-media", "false")
     assert code == 2 and out["code"] == "invalid_arguments"
     assert fake_youtube.calls == []
 

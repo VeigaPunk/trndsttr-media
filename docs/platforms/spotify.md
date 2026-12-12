@@ -8,7 +8,7 @@ Spotify is a **distributor-only** target. Spotify has no public audio upload API
 
 1. **Access.** No Spotify account or OAuth scope grants audio ingestion. The Web API's only upload scope is `ugc-image-upload`, whose only endpoint is "Add Custom Playlist Cover Image"; there is no audio, release or delivery scope or endpoint. [documented — Web API scopes]
 2. **Distributor.** The operator picks a distributor from Spotify's Provider Directory ("a list of our preferred and recommended providers"). "Distributors handle music distribution and pay streaming royalties"; a signed artist's label likely already delivers. Distributor onboarding, fees, terms and rights declarations are `operator_required`. [documented]
-3. **Package.** `media release` builds the deliverable from a source folder: one WAV per track at the profile target, a 3000x3000 JPG/PNG cover, `release.csv` for the distributor's metadata form, `release.json` and `SHA256SUMS`. Everything in this step is local and offline. [documented for the rules; the build itself was not run here]
+3. **Package.** `media release` builds the deliverable from a source folder: one FLAC per track at the profile target (FLAC is the default; 24-bit WAV is avoided because FFmpeg writes it as `WAVE_FORMAT_EXTENSIBLE`, which this profile's WAV rule rejects), a 3000x3000 JPG/PNG cover, `release.csv` for the distributor's metadata form, `release.json` and `SHA256SUMS`. Everything in this step is local and offline. [documented for the rules; the 21-track OST build was run on 2026-12-12]
 4. **Delivery.** The operator uploads the package through the distributor's own portal. The distributor performs QC, encodes metadata to the delivery spec (DDEX/XML or its own pipeline), and delivers to Spotify. Spotify needs 5 business days to get new music live. [documented]
 5. **Status.** Labels and distributors with a direct Spotify licence or Merlin Network membership read delivery status, start/end dates, territory rights and pre-release artist/album/track URIs in Spotify for Music Providers. Ordinary artists rely on the distributor's dashboard and Spotify for Artists. [documented]
 6. **Release date.** Availability is set per territory and the live date is a distributor field; a live date at least 7 days out is recommended for playlist pitching. [documented]
@@ -41,17 +41,17 @@ Spotify is a **distributor-only** target. Spotify has no public audio upload API
 There is no Spotify API for this. The commands below build and verify the distributor package; **none was executed by this writer**, and the distributor upload is an operator step.
 
 ```bash
-# 1) build the whole release package (distributor role -> audio/NN - Title.wav)
+# 1) build the whole release package (distributor role -> audio/NN - Title.flac)
 media release --source /home/vgpnk/Music/ost --platform spotify \
   --artist "ARTIST NAME" --out dist/ost-spotify --cover-dir covers --normalize
 
 # 2) one track: inspect the plan (no video stream is expected), then render
 media plan "/home/vgpnk/Music/ost/01 Song.mp3" --platform spotify --cover covers/01-song.png
 media render "/home/vgpnk/Music/ost/01 Song.mp3" --platform spotify \
-  --out "dist/ost-spotify/audio/01 - Song.wav" --cover covers/01-song.png --normalize
+  --out "dist/ost-spotify/audio/01 - Song.flac" --cover covers/01-song.png --normalize
 
 # 3) verify the deliverable (audio-only checks: no video stream required)
-media verify "dist/ost-spotify/audio/01 - Song.wav" --platform spotify --json
+media verify "dist/ost-spotify/audio/01 - Song.flac" --platform spotify --json
 
 # 4) prove the local package is intact
 sha256sum -c dist/ost-spotify/SHA256SUMS
@@ -61,8 +61,9 @@ What the package contains:
 
 ```text
 dist/ost-spotify/
-  audio/01 - Song.wav        # PCM s24le, 44100 Hz, stereo, loudnorm -14/-1 when --normalize
-  audio/02 - Other.wav
+  audio/01 - Song.flac       # FLAC 24-bit, 44100 Hz, mono or stereo, loudnorm when --normalize
+  audio/02 - Other.flac
+  covers/01-song.jpg         # 3000x3000, one per track
   release.json               # kind=media-release, schema_version=1, platform=spotify, tracks[], checks, evidence
   release.csv                # file,title,artist,duration_seconds,isrc,upc,explicit,language,genre
   SHA256SUMS                 # sha256 of every deliverable
@@ -101,7 +102,7 @@ Operator steps (all `operator_required`, none automated by this CLI):
 sha256sum -c dist/ost-spotify/SHA256SUMS
 # Local audio structure of one deliverable
 ffprobe -v error -show_entries stream=codec_name,sample_rate,channels,bits_per_raw_sample \
-  -of json "dist/ost-spotify/audio/01 - Song.wav"
+  -of json "dist/ost-spotify/audio/01 - Song.flac"
 ```
 
 An HTTP 200 on an `open.spotify.com` page, a distributor "upload complete" toast, or a green progress bar is not public success: geographic availability, account state and release date all gate playback.

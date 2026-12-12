@@ -281,7 +281,14 @@ def cmd_render(args: argparse.Namespace) -> int:
 def cmd_verify(args: argparse.Namespace) -> int:
     platform = load_platform(args.platform)
     info = media.probe(Path(args.input), args.ffprobe)
-    checks = media.verify_probe(info, platform)
+    role = (platform.get("music") or {}).get("role")
+    audio_only = media.video_stream(info) is None
+    if audio_only and role != "distributor":
+        raise media.MediaError(
+            "input has no video stream; this platform needs a rendered video "
+            f"(media render INPUT --platform {platform['id']} --cover ART --out OUT.mp4)"
+        )
+    checks = media.verify_probe(info, platform, audio_only=audio_only)
     ok = all(c["ok"] for c in checks)
     if args.json:
         _emit({"kind": "media-verify", "schema_version": 1, "platform": platform["id"],

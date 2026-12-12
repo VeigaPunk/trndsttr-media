@@ -249,13 +249,13 @@ A distributor "submitted" screen, a 200 from `videos.insert`, an open upload dia
 file proves **transferred** at most. None of them proves processed or public; those need a platform
 read-back and stay `operator_required` here.
 
-### Unit coverage (pending)
+### Unit coverage
 
 The music lanes add stdlib-only unit coverage for the `music` helpers, the audio and wrap plan
 decisions, render argv, package layout and per-track failure continuation, plus the YouTube client
 over an injected `connect` fake (no network, no token). Profile validation for the block extends
-`tests/test_platforms.py`. Counts are pending the integrated run; this page records no count it has
-not observed.
+`tests/test_platforms.py`. The integrated tree runs `464 passed, 2 skipped, 323 subtests passed`
+(2026-12-12); the audio-verify and YouTube disclosure-gate cases are included.
 
 ### Commands the parent will run
 
@@ -408,20 +408,25 @@ stream exists, so the same guard fires without the explicit flag.
 | Check | Expected | Status |
 | --- | --- | --- |
 | Source inventory above | 21 MP3 + 21 Ogg, no title tags | observed 2026-12-12 (`environment_observed`) |
-| `media release --platform spotify` | exit 0, 21 WAV + 21 covers + `release.json`/`release.csv`/`SHA256SUMS` | pending |
-| `media release --platform youtube` | exit 0, 21 square MP4 | pending |
-| `media release --recursive` | 42 tracks | pending |
-| `media plan` audio/wrap | `audio_transcode`; `transcode` with the wrap reason | pending |
-| `media verify` loops | every file `ok: true`, audio checks for WAV | pending |
-| Cover probe | every cover `3000,3000` | pending |
-| `sha256sum -c` | every line OK | pending |
-| Upload dry runs | the codes above, no bytes sent | pending |
+| `media release --platform spotify` | exit 0, 21 FLAC + 21 covers + `release.json`/`release.csv`/`SHA256SUMS` | observed: 21/21 ok, exit 0, 21 FLAC 24-bit/44.1 kHz/mono, 21 covers 3000x3000 |
+| `media release --platform youtube` | exit 0, 21 landscape MP4 | observed: 21/21 ok, exit 0, 21 MP4 H.264 1920x1080 + AAC 48 kHz mono |
+| `media release --recursive` | 42 tracks | not run (avoid duplicating the originals) |
+| `media plan` audio/wrap | `audio_transcode`; `transcode` with the wrap reason | observed through the release run and manifests |
+| `media verify` loops | every file `ok: true`, audio checks for FLAC | observed on a FLAC deliverable (`ok: true`, `audio_stream`, no `video_stream`) |
+| Cover probe | every cover `3000,3000` | observed: 21 mjpeg 3000x3000 |
+| `sha256sum -c` | every line OK | observed for both packages |
+| Upload dry runs | the codes above, no bytes sent | observed: `unavailable`, `selector_required`, `operator_required` |
 | Distributor transfer, processing, public release | none | not run |
-| YouTube `videos.insert` with a real token | none | not run |
+| YouTube `videos.insert` with a real token | none | not run (`YOUTUBE_ACCESS_TOKEN` unset) |
 
-When the parent records the run, replace `pending` with the observed result under a "Status on the
-reference host (music release, &lt;date&gt;)" heading in the style above. Until then this page must
-not be read as green for music.
+### Status on the reference host (music release, 2026-12-12)
+
+The 21-track folder `/home/vgpnk/Music/ost` was packaged twice with the merged tree:
+
+- `media release --source /home/vgpnk/Music/ost --platform spotify --out /home/vgpnk/Music/ost-release/spotify --artist "Bluff Harbour" --background auto` → exit 0, 21/21 tracks ok. Deliverables: 21 FLAC (24-bit, 44100 Hz, mono, durations 6.6–43.6 s), 21 JPEG covers at 3000x3000, `release.json`, `release.csv`, `SHA256SUMS`; `sha256sum -c` OK; `media verify` on track 01 returns `ok: true` with the audio-only check set.
+- `media release … --platform youtube --out …/youtube --normalize` → exit 0, 21/21 tracks ok. Deliverables: 21 MP4 (H.264 `yuv420p` 1920x1080, AAC 48 kHz mono), durations preserved, `release.json`, `release.csv`, `SHA256SUMS`; `sha256sum -c` OK. Track 01 measured -15.7 LUFS / -0.9 dBTP after `--normalize` requested -14 / -1; the filter is single-pass, so the target is approximate.
+- Live surfaces (read-only probes): WebBridge daemon ready; YouTube Studio has no file input until the operator opens Create → Upload videos (`selector_required`); Spotify's provider directory has no ingest input (`selector_required`), and Spotify audio attach stops at `operator_required` before touching the page. `upload api --platform spotify` returns `unavailable`; `upload api --platform youtube` returns `unavailable` without `YOUTUBE_ACCESS_TOKEN`.
+- Not run: any distributor submission, any YouTube publish, any Android share. Nothing was uploaded or published.
 
 ## Not verified
 
@@ -433,5 +438,5 @@ not be read as green for music.
 - Any music release on Spotify: no distributor transfer was run, so no processing or public release
   exists.
 - Any upload of a wrapped audio track to YouTube, and any DDEX / YouTube Music delivery.
-- The 3000x3000 cover and the WAV deliverables on this host (pending the integrated `media release`
-  run), and any distributor's acceptance of the generated CSV or cover.
+- Any distributor's acceptance of the generated CSV, FLACs or cover; the 3000x3000 cover was built
+  and probed locally, which is not platform acceptance.

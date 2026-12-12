@@ -250,6 +250,9 @@ def add_parser(subparsers: argparse._SubParsersAction[argparse.ArgumentParser]) 
                           "VIMEO_ACCESS_TOKEN for vimeo, YOUTUBE_ACCESS_TOKEN for youtube")
     api.add_argument("--category-id",
                      help=f"YouTube categoryId (default {YOUTUBE_CATEGORY_MUSIC}: Music)")
+    api.add_argument("--synthetic-media", choices=("true", "false"),
+                     help="declare YouTube status.containsSyntheticMedia; required for every YouTube "
+                          "API upload so the operator, not the tool, answers the disclosure")
     api.add_argument("--check-status", action="store_true",
                      help="after a verified transfer, read the native upload/transcode status once")
     _live_flags(api)
@@ -431,7 +434,14 @@ def _youtube_api(args: argparse.Namespace, deps: Deps) -> dict[str, Any]:
                        evidence="unavailable",
                        reason="videos.insert needs an OAuth access token with the youtube.upload scope",
                        upstream_docs=YOUTUBE_DOCS, see=FALLBACKS_DOC)
-    fields: dict[str, Any] = {"category_id": args.category_id or YOUTUBE_CATEGORY_MUSIC}
+    if args.synthetic_media is None:
+        raise UploadError("disclosure_unacknowledged",
+                          "YouTube needs an explicit containsSyntheticMedia declaration; pass "
+                          "--synthetic-media true|false (true for realistic altered or synthetic "
+                          "content, false only when the operator confirms it is not)",
+                          field="status.containsSyntheticMedia", see=FALLBACKS_DOC)
+    fields: dict[str, Any] = {"category_id": args.category_id or YOUTUBE_CATEGORY_MUSIC,
+                              "contains_synthetic_media": args.synthetic_media == "true"}
     if args.privacy is not None:
         fields["privacy"] = args.privacy
     metadata = youtube.build_metadata(args.title, args.description, **fields)
@@ -444,7 +454,7 @@ def _youtube_api(args: argparse.Namespace, deps: Deps) -> dict[str, Any]:
                        platform="youtube", file={"name": media.name, "bytes": media.size},
                        token_env=token_env, token_env_present=True, metadata=metadata,
                        request=request, docs=YOUTUBE_DOCS, **kind.fields())
-    uploaded = youtube.upload(media.path, metadata, token)
+    uploaded = youtube.upload(media, metadata, token)
     video_id = uploaded.get("video_id") if isinstance(uploaded, dict) else None
     if not video_id:
         raise UploadError("transfer_incomplete",

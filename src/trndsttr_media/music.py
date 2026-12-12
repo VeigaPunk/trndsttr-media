@@ -49,8 +49,8 @@ def read_tags(path: Path | str, *, ffprobe: str = "ffprobe", runner: Any = run_a
 
 
 def title_from_filename(path: Path | str) -> str:
-    """Human title from a file stem: underscores become spaces, spacing collapses, case is kept."""
-    text = Path(path).stem.replace("_", " ")
+    """Human title from a file stem: separators become spaces, spacing collapses, case is kept."""
+    text = Path(path).stem.replace("_", " ").replace("-", " ")
     return _SPACES.sub(" ", text).strip()
 
 

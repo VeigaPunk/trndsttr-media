@@ -2,6 +2,7 @@
 
 import copy
 import json
+import math
 import re
 import tempfile
 import unittest
@@ -14,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PLATFORM_DIR = ROOT / "platforms"
 DOCS_DIR = ROOT / "docs" / "platforms"
 
-EXPECTED_IDS = {"youtube", "vimeo", "pornhub", "tiktok", "x"}
+EXPECTED_IDS = {"youtube", "vimeo", "pornhub", "tiktok", "x", "spotify"}
 TOP_KEYS = {
     "schema_version", "id", "sources", "accepted_containers", "video_codecs", "audio_codecs",
     "max_bytes", "max_duration_seconds", "metadata", "profiles", "default_frame", "api", "notes",
@@ -165,7 +166,7 @@ class PlatformCatalogTest(unittest.TestCase):
     def setUpClass(cls):
         cls.platforms = load_all()
 
-    def test_exactly_the_five_targets(self):
+    def test_exactly_the_six_targets(self):
         self.assertEqual(set(self.platforms), EXPECTED_IDS)
 
     def test_contract_shape(self):
@@ -188,7 +189,7 @@ class PlatformCatalogTest(unittest.TestCase):
                 for source in data["sources"]:
                     self.assertEqual(set(source), {"url", "accessed", "section", "claims"})
                     self.assertTrue(is_https(source["url"]), source["url"])
-                    self.assertEqual(source["accessed"], "2026-12-09")
+                    self.assertRegex(source["accessed"], r"^20\d{2}-\d{2}-\d{2}$")
                     self.assertTrue(source["section"].strip())
                     self.assertIn(source["claims"], CLAIMS)
 
@@ -227,17 +228,24 @@ class PlatformCatalogTest(unittest.TestCase):
         for pid, data in self.platforms.items():
             with self.subTest(platform=pid):
                 profiles = data["profiles"]
-                self.assertEqual(set(profiles), FRAMES)
+                # A distributor-role profile renders only the cover frame (Spotify's square 3000),
+                # so it is not required to declare landscape/portrait video targets.
+                role = (data.get("music") or {}).get("role")
+                expected_frames = {data["default_frame"]} if role == "distributor" else set(FRAMES)
+                self.assertEqual(set(profiles), expected_frames)
                 for frame, size in profiles.items():
                     self.assertEqual(set(size), {"width", "height"})
                     w, h = size["width"], size["height"]
                     self.assertTrue(is_positive_int(w) and is_positive_int(h))
                     # yuv420p H.264 targets need even dimensions
                     self.assertEqual((w % 2, h % 2), (0, 0), frame)
-                self.assertGreater(profiles["landscape"]["width"], profiles["landscape"]["height"])
-                self.assertGreater(profiles["portrait"]["height"], profiles["portrait"]["width"])
-                self.assertEqual(profiles["square"]["width"], profiles["square"]["height"])
-                self.assertIn(data["default_frame"], FRAMES)
+                if "landscape" in profiles:
+                    self.assertGreater(profiles["landscape"]["width"], profiles["landscape"]["height"])
+                if "portrait" in profiles:
+                    self.assertGreater(profiles["portrait"]["height"], profiles["portrait"]["width"])
+                if "square" in profiles:
+                    self.assertEqual(profiles["square"]["width"], profiles["square"]["height"])
+                self.assertIn(data["default_frame"], profiles)
 
     def test_notes_are_nonempty_strings(self):
         for pid, data in self.platforms.items():
@@ -322,7 +330,8 @@ class GenerationBlockTest(unittest.TestCase):
                 clip = data["generation"]["targets"]["clip"]
                 frame = data["profiles"][data["default_frame"]]
                 self.assertEqual((clip["width"], clip["height"]), (frame["width"], frame["height"]))
-                self.assertEqual(clip["aspect"], "16:9" if frame["width"] > frame["height"] else "9:16")
+                divisor = math.gcd(clip["width"], clip["height"])
+                self.assertEqual(clip["aspect"], f"{clip['width'] // divisor}:{clip['height'] // divisor}")
 
     def test_documented_api_disclosure_fields(self):
         expected = {"youtube": "status.containsSyntheticMedia", "tiktok": "post_info.is_aigc", "x": "made_with_ai"}

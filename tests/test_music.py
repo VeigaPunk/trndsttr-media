@@ -25,6 +25,8 @@ def result(payload, returncode: int = 0, stderr: str = "") -> subprocess.Complet
     ("Chill_Ol'_Fan.mp3", "Chill Ol' Fan"),
     ("fiesta_del_sombrerero_loco.ogg", "fiesta del sombrerero loco"),
     ("Mad hatter's March.mp3", "Mad hatter's March"),
+    ("good-ol-banger.mp3", "good ol banger"),
+    ("stare-away-to-heaven.mp3", "stare away to heaven"),
     ("  double__space  name .flac", "double space name"),
 ])
 def test_title_from_filename(filename, expected):

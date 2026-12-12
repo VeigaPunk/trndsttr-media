@@ -1,0 +1,83 @@
+{
+  "kind": "music-release-evidence",
+  "schema_version": 1,
+  "date": "2026-12-12",
+  "source": {
+    "path": "/home/vgpnk/Music/ost",
+    "direct_mp3": 21,
+    "original_ogg": 21,
+    "codec": "mp3 / vorbis",
+    "sample_rate": 32000,
+    "channels": 1,
+    "title_tags": "none",
+    "total_duration_seconds": 500.9,
+    "inventory": "evidence/ost-inventory-2026-12-12.json",
+    "provenance": "uploaded to the opengame asset library as Bluff Harbour OST; no embedded author or generation manifest, so synthetic-media disclosure is an operator decision"
+  },
+  "command": {
+    "spotify": "PYTHONPATH=src .venv/bin/python -m trndsttr_media release --source /home/vgpnk/Music/ost --platform spotify --out /home/vgpnk/Music/ost-release/spotify --artist \"Bluff Harbour\" --background auto --json",
+    "youtube": "PYTHONPATH=src .venv/bin/python -m trndsttr_media release --source /home/vgpnk/Music/ost --platform youtube --out /home/vgpnk/Music/ost-release/youtube --artist \"Bluff Harbour\" --background auto --normalize --json"
+  },
+  "packages": {
+    "spotify": {
+      "path": "/home/vgpnk/Music/ost-release/spotify",
+      "role": "distributor",
+      "tracks": 21,
+      "tracks_ok": 21,
+      "deliverables": 21,
+      "container": "flac",
+      "codec": "flac",
+      "sample_rate": 44100,
+      "bit_depth": 24,
+      "channels": 1,
+      "covers": 21,
+      "cover": "mjpeg 3000x3000",
+      "release_json_sha256": "104df370b2be2f5ff88a15a780e6f9a8f383836327a949ff481d8f35a0b8939f",
+      "release_csv_sha256": "ba16aa9946a537f17e8e69ae18c84a138477293da6106bde1d21839832c7e160",
+      "sha256sums_sha256": "0ec3049528f753a1fe76ca5c77dfa4d1e6504b38ee8f9fe48ada5a1fd7d4e2f6",
+      "sha256sums_verified": true,
+      "bytes": 74206055,
+      "why_flac": "FFmpeg n9.0.2 writes 24-bit WAV as WAVE_FORMAT_EXTENSIBLE (0xFFFE); Spotify's audio-file page requires WAVE_FORMAT_PCM (0x0001). FLAC is Spotify's stated preference and avoids the container flag."
+    },
+    "youtube": {
+      "path": "/home/vgpnk/Music/ost-release/youtube",
+      "role": "wrap_video",
+      "tracks": 21,
+      "tracks_ok": 21,
+      "deliverables": 21,
+      "container": "mp4",
+      "video": "h264 yuv420p 1920x1080",
+      "audio": "aac 48000 Hz 1 channel",
+      "durations_preserved": true,
+      "normalize_requested": {"integrated_lufs": -14, "true_peak_dbtp": -1},
+      "normalize_measured_track_01": {"integrated_lufs": -15.7, "true_peak_dbfs": -0.9, "loudness_range_lu": 3.0},
+      "normalize_note": "single-pass loudnorm; the measured result is approximate, not the requested target",
+      "release_json_sha256": "3d42b00ba868248d76995255bc6c5ff64cb1d4cb3ec8bfc014cf031a169efed2",
+      "release_csv_sha256": "5a73f92fa45218fa85445bc15f484dfc670b1d409ccd071bd6dd46811512991c",
+      "sha256sums_sha256": "6c8d2a9ee3e10f6bb65efa6a965ca5a2e0a5058ee8092589a04e07a1e6f730b5",
+      "sha256sums_verified": true,
+      "bytes": 16893744
+    }
+  },
+  "live_probes": {
+    "webbridge_status": {"code": "ready", "daemon_version": "v2.0.36", "extension_connected": true},
+    "youtube_studio_inspect": {"code": "selector_required", "host": "studio.youtube.com", "file_inputs": 0},
+    "youtube_attach": {"code": "selector_required", "file_inputs": 0, "bytes_sent": false},
+    "spotify_providers_inspect": {"code": "selector_required", "host": "artists.spotify.com", "file_inputs": 0},
+    "spotify_attach": {"code": "operator_required", "bytes_sent": false},
+    "spotify_api": {"code": "unavailable", "reason": "distributor/label-only ingestion"},
+    "youtube_api": {"code": "unavailable", "reason": "YOUTUBE_ACCESS_TOKEN is not set", "bytes_sent": false}
+  },
+  "tests": {
+    "command": ".venv/bin/python -m pytest -q",
+    "result": "468 passed, 2 skipped, 323 subtests passed"
+  },
+  "operator_gates": [
+    "Spotify: hand the FLAC package and one 3000x3000 album cover to a distributor portal; the tool cannot submit or observe it.",
+    "YouTube: open Studio Create -> Upload videos (or supply YOUTUBE_ACCESS_TOKEN), then attach a wrapped MP4; publication and the AI-use declaration stay operator actions.",
+    "Titles are mechanical filename conversions (lowercase kept); edit release.csv for presentation titles before distribution.",
+    "Synthetic-media provenance is not embedded; the operator must answer the distributor and YouTube disclosures."
+  ],
+  "published": false,
+  "uploaded": false
+}
