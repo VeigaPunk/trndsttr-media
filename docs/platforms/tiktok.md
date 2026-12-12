@@ -1,6 +1,6 @@
 # TikTok
 
-[Access verdict](#access-verdict) · [Lifecycle](#lifecycle) · [Deliverables](#deliverables) · [API commands](#api-commands) · [UI and fallbacks](#ui-and-fallbacks) · [Success evidence](#success-evidence) · [Conflicts and open items](#conflicts-and-open-items) · [Sources](#sources)
+[Access verdict](#access-verdict) · [Lifecycle](#lifecycle) · [Deliverables](#deliverables) · [Music releases](#music-releases) · [API commands](#api-commands) · [UI and fallbacks](#ui-and-fallbacks) · [Success evidence](#success-evidence) · [Conflicts and open items](#conflicts-and-open-items) · [Sources](#sources)
 
 ## Access verdict
 
@@ -58,6 +58,44 @@ Each surface has its own limits, so do not validate one surface against another'
 | App upload | not stated | not stated | 60 min (10 min when recorded in-app) | not stated | a selected sound can bound length |
 
 The 1920x1080 supplied sample fits the API surface as-is. For the web surface, render portrait 1080x1920: the page's 720x1280 minimum states no orientation, and a landscape upload is untested.
+
+## Music releases
+
+**TikTok accepts no audio-only file.** The Content Posting API prerequisites ask for "a valid video" (local file or a verified URL) or "a valid photo" (URL only); there is no audio media type, so a track is delivered as a portrait MP4 with one still cover baked in. `platforms/tiktok.json` records this as `music.role: "wrap_video"`, `music.ingestion: "upload"` and `music.wrap: {"frame": "portrait", "container": "mp4"}`. The two API sources below were accessed 2026-12-12; nothing in this section was run. [documented]
+
+**Package the folder.** `media release` writes one MP4 per track plus the package files:
+
+```bash
+media release --source /home/vgpnk/Music/ost --platform tiktok \
+  --out out/ost-tiktok --background auto --normalize
+# out/ost-tiktok/video/01 - Azurra.mp4, ...; release.json, release.csv, SHA256SUMS
+```
+
+- Each deliverable is 1080x1920 H.264 (`yuv420p`, limited range, CRF 20) with AAC 192 kbit/s at 48 kHz, `-shortest`, `+faststart`; the still cover is frame 0. [documented for the video-shape fields; the render settings are this catalog's choices]
+- `--normalize` applies `loudnorm=I=-14:TP=-1:LRA=11`, and the manifest records `normalize: {lufs, true_peak}`. TikTok documents no loudness target: −14 LUFS / −1 dBTP is a working choice, not a platform rule. [unavailable for a platform target]
+- Covers come from `--cover-dir` (`<slug>.jpg|png`, e.g. `Chill_Ol'_Fan` → `chill-ol-fan`) or are composed at the `music.cover` 1080x1920 target from `--background`; `auto` synthesizes a deterministic PNG locally with ffmpeg `lavfi gradients` (no network, no AI). The API itself takes no cover image bytes (see below).
+- The scan covers direct children only by default. `--recursive` also enters subdirectories, so on a folder that holds both the MP3s and `original-ogg/` every title is packaged twice; pass it only for a source layout without duplicates. [documented for the flag; the duplicate consequence follows from the same title rule]
+
+**Wrap one track by hand:**
+
+```bash
+media render "/home/vgpnk/Music/ost/Chill_Ol'_Fan.mp3" --platform tiktok \
+  --cover out/covers/chill-ol-fan.jpg --out out/tiktok/chill-ol-fan.mp4
+```
+
+`media plan … --cover ART` prints the same decision (`kind: "wrap"`, action `transcode`, reason "audio-only input wrapped on a still cover image") with the cover's dimensions. A raw track needs no `--poster-at`; cover selection is the wrap image.
+
+**Privacy and consent caveats (identical to the video path, not relaxed by music):**
+
+- Direct Post from an unaudited client is `SELF_ONLY`; at most 5 users per 24 h and those accounts must be private, and a public account fails at init with `403 unaudited_client_can_only_post_to_private_accounts`. [documented]
+- Audit eligibility excludes utility uploaders, so public Direct Post from this CLI is `unavailable`. Building a music package does not change that verdict; the package can still be posted privately or by hand. [documented]
+- **Upload to inbox** (`video.upload`) is the honest automated route: the wrapped MP4 arrives as a draft with no `post_info`, and the creator sets caption, cover frame and privacy, picks the sound and accepts TikTok's **Music Usage Confirmation** consent in the app. That consent and any rights declaration remain `operator_required`; the CLI never accepts them on the operator's behalf. [documented / `operator_required`]
+- Direct Post's `brand_content_toggle` and `brand_organic_toggle` are required; branded content cannot be `SELF_ONLY`. Direct Post also selects the cover by frame time (`video_cover_timestamp_ms`, default first frame), which is why the wrap bakes the still into frame 0. [documented]
+
+**Publishing gate (unchanged):**
+
+- Raw audio is refused before any transport step. `media upload … --kind audio` (or `--kind auto` on a file with no video stream) on `tiktok` returns `invalid_arguments` with the hint `media render SONG --platform tiktok --cover ART --out OUT.mp4`. [documented as the command contract]
+- A wrapped MP4 then follows the ordinary video gate: same surfaces, same operator token/consent requirements, same evidence rules. `media upload api --platform tiktok` still reports `unavailable`; the Studio/inbox/Android routes stay `operator_required`. No command in this repository publishes a music release. [documented / `unavailable`]
 
 ## API commands
 
@@ -129,5 +167,6 @@ Assets from `media generate` carry `<asset>.generation.json`; pass them to `medi
 - https://developers.tiktok.com/doc/content-posting-api-media-transfer-guide: chunk restrictions, pull from URL, video restrictions
 - https://developers.tiktok.com/doc/content-posting-api-reference-query-creator-info: request/response, error codes
 - https://developers.tiktok.com/doc/content-posting-api-reference-get-video-status: status overview, fetch, webhooks, fail reasons
+- https://developers.tiktok.com/doc/content-posting-api-get-started: Content Posting API prerequisites (video or photo only), photo-post example, unaudited-content privacy note (updated 2026-11-26; music source accessed 2026-12-12)
 - https://www.tiktok.com/support/faq_detail?id=7581820704895703564: Features in TikTok Studio, web Upload
 - https://www.tiktok.com/support/faq_detail?id=7581821547946580492: Video length
