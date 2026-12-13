@@ -72,6 +72,7 @@ equal `--platform`.
 | --- | --- |
 | No `--metadata-file`, or `synthetic_media` null / `declared: false` | No gate |
 | Declared, dry run | Normal dry run; result carries `synthetic_media` and the message asks for `--ack-disclosure` |
+| Declared, `api --platform youtube --synthetic-media false` | `invalid_arguments`, exit 2; nothing is sent |
 | Declared, `--execute --yes`, no `--ack-disclosure` | `disclosure_unacknowledged`, exit 3; nothing is sent |
 | Declared, `--execute --yes --ack-disclosure` | Transport step runs; result carries `synthetic_media` with `acknowledged: true`, `evidence: operator_required` and the operator step |
 
@@ -81,7 +82,7 @@ any surface.**
 | Surface | Platform profile used | What happens to the disclosure field |
 | --- | --- | --- |
 | `api --platform vimeo` | vimeo (web surface) | Not sent: the documented API has no write for it. Operator ticks "Includes AI-generated content that appears real" in video settings. |
-| `api --platform youtube` | youtube (api surface) | `status.containsSyntheticMedia` is the documented writable field; the client's metadata defaults it to `false`, so the operator confirms YouTube Studio's "AI use" control before publishing. |
+| `api --platform youtube` | youtube (api surface) | `status.containsSyntheticMedia` is the documented writable field and is sent with the value of the required `--synthetic-media true\|false`. A declared metadata file with `--synthetic-media false` is refused with `invalid_arguments` before any request. The operator still confirms YouTube Studio's "AI use" control before publishing. |
 | `api --platform tiktok\|x` | that platform (api surface) | The result shows `planned_api_payload` (`{"post_info":{"is_aigc":true}}`, `{"made_with_ai":true}`); the command itself returns `unavailable`, so nothing is sent. |
 | `api --platform pornhub` | pornhub (web surface) | `unavailable`; operator self-declares in the upload form. |
 | `webbridge` / `agent-browser` | `--platform` | Only the file is attached. The operator sets the control in the page (YouTube Studio "AI use", Vimeo Content checkbox, Pornhub form; X has no documented toggle, so disclose in the post text). |

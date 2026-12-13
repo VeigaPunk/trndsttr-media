@@ -847,6 +847,19 @@ def test_youtube_requires_a_disclosure_declaration(fake_youtube, video):
     assert fake_youtube.calls == []
 
 
+@pytest.mark.parametrize("live", [(), ("--execute", "--yes", "--ack-disclosure")])
+def test_youtube_refuses_a_flag_that_contradicts_the_declaration(fake_youtube, video, tmp_path, live):
+    meta = declared_metadata(tmp_path, "youtube")
+    deps = upload.Deps(env={"YOUTUBE_ACCESS_TOKEN": TOKEN})
+    argv = ("api", "--platform", "youtube", "--file", str(video), "--title", "Song", "--metadata-file", str(meta))
+    code, out = run(deps, *argv, "--synthetic-media", "false", *live)
+    assert code == 2 and out["code"] == "invalid_arguments"
+    assert out["field"] == "status.containsSyntheticMedia" and out["synthetic_media"]["value"] is True
+    assert fake_youtube.calls == []
+    code, out = run(deps, *argv, "--synthetic-media", "true")
+    assert code == 0 and out["code"] == "dry_run"
+
+
 def test_youtube_title_rules(fake_youtube, video):
     code, out = run(upload.Deps(env={"YOUTUBE_ACCESS_TOKEN": TOKEN}), "api", "--platform", "youtube",
                     "--file", str(video), "--title", "bad <title>", "--synthetic-media", "false")

@@ -326,6 +326,14 @@ def execute_upload(args: argparse.Namespace, deps: Deps) -> dict[str, Any]:
     disclosure = None
     try:
         disclosure = _load_disclosure(args)
+        if (disclosure is not None and args.upload_surface == "api" and args.platform == "youtube"
+                and args.synthetic_media == "false"):
+            raise UploadError(
+                "invalid_arguments",
+                "--synthetic-media false contradicts the metadata file, which declares synthetic media; "
+                "pass --synthetic-media true",
+                field="status.containsSyntheticMedia",
+            )
         if disclosure is not None and args.execute and not args.ack_disclosure:
             raise UploadError(
                 "disclosure_unacknowledged",
