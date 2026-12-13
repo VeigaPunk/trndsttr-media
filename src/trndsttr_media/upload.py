@@ -229,13 +229,15 @@ def _live_flags(parser: argparse.ArgumentParser) -> None:
 def add_parser(subparsers: argparse._SubParsersAction[argparse.ArgumentParser]) -> argparse.ArgumentParser:
     parser = subparsers.add_parser(
         "upload", help="native API upload or explicit browser/Android handoff",
-        description="Upload via a native API (Vimeo tus) or attach/share a file through WebBridge, "
-                    "agent-browser or ADB. Dry run unless --execute --yes. See docs/FALLBACKS.md.")
+        description="Upload via a native API (Vimeo tus, YouTube videos.insert) or attach/share a file "
+                    "through WebBridge, agent-browser or ADB. Dry run unless --execute --yes. "
+                    "See docs/FALLBACKS.md.")
     surfaces = parser.add_subparsers(dest="upload_surface", metavar="SURFACE", required=True)
 
-    api = surfaces.add_parser("api", help="native platform API (Vimeo implemented)",
-                              description="Native API upload. Only Vimeo tus is implemented; other "
-                                          "platforms report 'unavailable' with their upstream docs.")
+    api = surfaces.add_parser("api", help="native platform API (Vimeo and YouTube implemented)",
+                              description="Native API upload. Vimeo tus and YouTube resumable videos.insert "
+                                          "are implemented; other platforms report 'unavailable' with their "
+                                          "upstream docs.")
     api.add_argument("--platform", required=True, choices=PLATFORMS)
     api.add_argument("--file", required=True, help="local media file")
     api.add_argument("--title", help="video title (Vimeo 'name')")
@@ -243,8 +245,9 @@ def add_parser(subparsers: argparse._SubParsersAction[argparse.ArgumentParser]) 
     api.add_argument("--privacy",
                      help="Vimeo privacy.view (anybody/contacts/disable/nobody/password/unlisted/users) "
                           "or YouTube public|unlisted|private")
-    api.add_argument("--metadata-json", help="JSON object with documented keys: name, description, "
-                                             "privacy{view,embed,download}, password")
+    api.add_argument("--metadata-json", metavar="FILE",
+                     help="Vimeo only: JSON file holding an object with documented keys: name, description, "
+                          "privacy{view,embed,download}, password")
     api.add_argument("--token-env",
                      help="environment variable holding the access token (never printed); default "
                           "VIMEO_ACCESS_TOKEN for vimeo, YOUTUBE_ACCESS_TOKEN for youtube")

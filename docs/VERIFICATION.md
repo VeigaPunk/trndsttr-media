@@ -385,13 +385,15 @@ media upload api --platform spotify --kind audio \
 
 ```sh
 media upload webbridge inspect --platform spotify --kind audio --json
-media upload android share --platform spotify --kind audio \
+media upload android share --kind audio \
   --file /home/vgpnk/Music/ost/Azurra.mp3 --json
 ```
 
-`pending`. Expected: exit 3 `operator_required`; the only Spotify entry URL is
+`pending`. Expected: the WebBridge row exits 3 `operator_required`; the only Spotify entry URL is
 `https://artists.spotify.com/providers` (a distributor directory with no ingest input), and the
-message points to `media release` for packaging.
+message points to `media release` for packaging. The Android row has no `--platform`; it exits 2
+`invalid_arguments` before any `adb` call, because an audio-only file has no `ACTION_SEND` upload
+target.
 
 ```sh
 media upload webbridge attach --platform youtube --kind audio \

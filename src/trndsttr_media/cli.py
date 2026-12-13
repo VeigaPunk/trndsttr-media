@@ -157,7 +157,8 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("render", help="render a verified deliverable and its manifest")
     p.add_argument("input", metavar="INPUT")
     _add_plan_options(p)
-    p.add_argument("--out", required=True, metavar="FILE", help="output file (.mp4 or .mov)")
+    p.add_argument("--out", required=True, metavar="FILE",
+                   help="output file (.mp4 or .mov; .flac or .wav for an audio deliverable)")
     p.add_argument("--poster-out", metavar="PNG", help="also extract one poster frame (requires --poster-at)")
     p.add_argument("--overwrite", action="store_true", help="replace existing output files")
     p.add_argument("--normalize", action="store_true",
