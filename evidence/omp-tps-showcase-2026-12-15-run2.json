@@ -1,0 +1,460 @@
+{
+  "schema_version": 1,
+  "kind": "showcase-upload",
+  "date": "2026-12-15",
+  "slug": "omp-tps-run2",
+  "source": "second live run: two real-capture PTY recordings of fresh `omp-tps --quick` runs (asciinema + agg), synthetic_media false; run 1 lives in omp-tps-showcase-2026-12-15.json",
+  "claims": {
+    "source": "OMP model picker screenshot, 2026-12-15 (origin of picker t/s not established)",
+    "picker_tps": {
+      "amr/deepseek-v4.1-flash-1214": 216,
+      "mistral/deepseek-v4-1-flash-1017": 198,
+      "opencode-go/deepseek-v4.1-flash": 107,
+      "commandcode/deepseek/deepseek-v4.1-flash-ultrafast": 230,
+      "mistral-vibe/deepseek-v4-1-flash-1017": 186,
+      "commandcode/deepseek/deepseek-v4.1-flash": 117
+    }
+  },
+  "runs": {
+    "landscape": {
+      "timestamp": "2026-12-15 20:07:03 UTC",
+      "omp_version": "omp/19.6.0",
+      "probes": 2,
+      "max_tokens": 2048,
+      "models": [
+        {
+          "selector": "amr/deepseek-v4.1-flash-1214",
+          "status": "2/2",
+          "valid": 2,
+          "medians": {
+            "ttftSeconds": 0.700227988,
+            "tps": 210.52210739067115,
+            "decodeTps": 226.84257579134257
+          },
+          "served": {
+            "endpoint": "https://amr-link.open-design.ai/v1/chat/completions",
+            "wireModel": "deepseek-v4.1-flash-1214",
+            "reportedModel": "deepseek-v4.1-flash-1214",
+            "effort": "high",
+            "reasoningTokens": true,
+            "captureUnavailable": false
+          },
+          "notes": []
+        },
+        {
+          "selector": "mistral/deepseek-v4-1-flash-1017",
+          "status": "2/2",
+          "valid": 2,
+          "medians": {
+            "ttftSeconds": 0.51371945,
+            "tps": 206.33327475060074,
+            "decodeTps": 233.03499551383365
+          },
+          "served": {
+            "endpoint": "https://api.mistral.ai/v1/chat/completions",
+            "wireModel": "deepseek-v4-1-flash-1017",
+            "reportedModel": "deepseek-v4-1-flash-1017",
+            "effort": "high",
+            "reasoningTokens": true,
+            "captureUnavailable": false
+          },
+          "notes": []
+        },
+        {
+          "selector": "opencode-go/deepseek-v4.1-flash",
+          "status": "0/2",
+          "valid": 0,
+          "medians": {
+            "ttftSeconds": null,
+            "tps": null,
+            "decodeTps": null
+          },
+          "served": {
+            "endpoint": null,
+            "wireModel": null,
+            "reportedModel": null,
+            "effort": null,
+            "reasoningTokens": null,
+            "captureUnavailable": true
+          },
+          "notes": [
+            "- `opencode-go/deepseek-v4.1-flash`: 0/2 valid; 2 failed; first error: 402 Your OpenCode Go limit is used up. Use balance is on, but the workspace balance is empty. An owner or admin can add balance at <provider-url-redacted>",
+            "- `opencode-go/deepseek-v4.1-flash`: served capture was unavailable for one or more probes; missing cells show —"
+          ]
+        },
+        {
+          "selector": "commandcode/deepseek/deepseek-v4.1-flash-ultrafast",
+          "status": "2/2 inflated",
+          "valid": 2,
+          "medians": {
+            "ttftSeconds": 1.0944769315,
+            "tps": 473.8465095739285,
+            "decodeTps": 985.8163678915748
+          },
+          "served": {
+            "endpoint": "https://api.commandcode.ai/provider/v1/responses",
+            "wireModel": "deepseek/deepseek-v4.1-flash-ultrafast",
+            "reportedModel": "deepseek/deepseek-v4.1-flash-ultrafast",
+            "effort": "high",
+            "reasoningTokens": true,
+            "captureUnavailable": false
+          },
+          "notes": [
+            "- `commandcode/deepseek/deepseek-v4.1-flash-ultrafast`: 2/2 valid; 1 inflated (decode rate at least 2× TPS, likely hidden reasoning: decode rate not used, E2E uses TPS)"
+          ]
+        },
+        {
+          "selector": "mistral-vibe/deepseek-v4-1-flash-1017",
+          "status": "2/2 inflated",
+          "valid": 2,
+          "medians": {
+            "ttftSeconds": 3.7060629809999996,
+            "tps": 171.8745137962586,
+            "decodeTps": null
+          },
+          "served": {
+            "endpoint": "https://api.mistral.ai/v1/chat/completions",
+            "wireModel": "deepseek-v4-1-flash-1017",
+            "reportedModel": "deepseek-v4-1-flash-1017",
+            "effort": "high",
+            "reasoningTokens": true,
+            "captureUnavailable": false
+          },
+          "notes": [
+            "- `mistral-vibe/deepseek-v4-1-flash-1017`: 2/2 valid; 2 inflated (decode rate at least 2× TPS, likely hidden reasoning: decode rate not used, E2E uses TPS)"
+          ]
+        },
+        {
+          "selector": "commandcode/deepseek/deepseek-v4.1-flash",
+          "status": "2/2",
+          "valid": 2,
+          "medians": {
+            "ttftSeconds": 2.1028325155,
+            "tps": 71.57215402801498,
+            "decodeTps": 79.3187129084841
+          },
+          "served": {
+            "endpoint": "https://api.commandcode.ai/provider/v1/responses",
+            "wireModel": "deepseek/deepseek-v4.1-flash",
+            "reportedModel": "deepseek/deepseek-v4.1-flash",
+            "effort": "high",
+            "reasoningTokens": true,
+            "captureUnavailable": false
+          },
+          "notes": []
+        }
+      ]
+    },
+    "portrait": {
+      "timestamp": "2026-12-15 20:08:53 UTC",
+      "omp_version": "omp/19.6.0",
+      "probes": 2,
+      "max_tokens": 2048,
+      "models": [
+        {
+          "selector": "amr/deepseek-v4.1-flash-1214",
+          "status": "2/2",
+          "valid": 2,
+          "medians": {
+            "ttftSeconds": 0.7241523055,
+            "tps": 205.80514347052429,
+            "decodeTps": 224.87490235479305
+          },
+          "served": {
+            "endpoint": "https://amr-link.open-design.ai/v1/chat/completions",
+            "wireModel": "deepseek-v4.1-flash-1214",
+            "reportedModel": "deepseek-v4.1-flash-1214",
+            "effort": "high",
+            "reasoningTokens": true,
+            "captureUnavailable": false
+          },
+          "notes": []
+        },
+        {
+          "selector": "mistral/deepseek-v4-1-flash-1017",
+          "status": "2/2",
+          "valid": 2,
+          "medians": {
+            "ttftSeconds": 0.48109659950000006,
+            "tps": 206.64235186539696,
+            "decodeTps": 225.63935107277933
+          },
+          "served": {
+            "endpoint": "https://api.mistral.ai/v1/chat/completions",
+            "wireModel": "deepseek-v4-1-flash-1017",
+            "reportedModel": "deepseek-v4-1-flash-1017",
+            "effort": "high",
+            "reasoningTokens": true,
+            "captureUnavailable": false
+          },
+          "notes": []
+        },
+        {
+          "selector": "opencode-go/deepseek-v4.1-flash",
+          "status": "0/2",
+          "valid": 0,
+          "medians": {
+            "ttftSeconds": null,
+            "tps": null,
+            "decodeTps": null
+          },
+          "served": {
+            "endpoint": null,
+            "wireModel": null,
+            "reportedModel": null,
+            "effort": null,
+            "reasoningTokens": null,
+            "captureUnavailable": true
+          },
+          "notes": [
+            "- `opencode-go/deepseek-v4.1-flash`: 0/2 valid; 2 failed; first error: 402 Your OpenCode Go limit is used up. Use balance is on, but the workspace balance is empty. An owner or admin can add balance at <provider-url-redacted>",
+            "- `opencode-go/deepseek-v4.1-flash`: served capture was unavailable for one or more probes; missing cells show —"
+          ]
+        },
+        {
+          "selector": "commandcode/deepseek/deepseek-v4.1-flash-ultrafast",
+          "status": "2/2 inflated",
+          "valid": 2,
+          "medians": {
+            "ttftSeconds": 1.6238825295,
+            "tps": 447.76108837137497,
+            "decodeTps": 853.7780581417796
+          },
+          "served": {
+            "endpoint": "https://api.commandcode.ai/provider/v1/responses",
+            "wireModel": "deepseek/deepseek-v4.1-flash-ultrafast",
+            "reportedModel": "deepseek/deepseek-v4.1-flash-ultrafast",
+            "effort": "high",
+            "reasoningTokens": true,
+            "captureUnavailable": false
+          },
+          "notes": [
+            "- `commandcode/deepseek/deepseek-v4.1-flash-ultrafast`: 2/2 valid; 1 inflated (decode rate at least 2× TPS, likely hidden reasoning: decode rate not used, E2E uses TPS)"
+          ]
+        },
+        {
+          "selector": "mistral-vibe/deepseek-v4-1-flash-1017",
+          "status": "2/2",
+          "valid": 2,
+          "medians": {
+            "ttftSeconds": 1.9940365895000003,
+            "tps": 163.51662745327732,
+            "decodeTps": 264.2679557693913
+          },
+          "served": {
+            "endpoint": "https://api.mistral.ai/v1/chat/completions",
+            "wireModel": "deepseek-v4-1-flash-1017",
+            "reportedModel": "deepseek-v4-1-flash-1017",
+            "effort": "high",
+            "reasoningTokens": true,
+            "captureUnavailable": false
+          },
+          "notes": []
+        },
+        {
+          "selector": "commandcode/deepseek/deepseek-v4.1-flash",
+          "status": "2/2",
+          "valid": 2,
+          "medians": {
+            "ttftSeconds": 2.1378979179999997,
+            "tps": 70.3363655466471,
+            "decodeTps": 80.62120215387922
+          },
+          "served": {
+            "endpoint": "https://api.commandcode.ai/provider/v1/responses",
+            "wireModel": "deepseek/deepseek-v4.1-flash",
+            "reportedModel": "deepseek/deepseek-v4.1-flash",
+            "effort": "high",
+            "reasoningTokens": true,
+            "captureUnavailable": false
+          },
+          "notes": []
+        }
+      ]
+    }
+  },
+  "dimensions": {
+    "youtube": "1920x1080 (landscape run)",
+    "vimeo": "1920x1080 (landscape run)",
+    "tiktok": "1080x1920 (portrait run)",
+    "x": "1080x1920 (portrait run)"
+  },
+  "excluded_platforms": {
+    "pornhub": "no verified upload route; not an appropriate host for this demo",
+    "spotify": "music-only profile"
+  },
+  "verification": "each item checked from an unauthenticated client (parent curl + per-lane astra-high): YouTube oEmbed + channel RSS + watch page, Vimeo oEmbed 200, TikTok permalink/oEmbed 200, X status/syndication 200",
+  "summary": {
+    "youtube": {
+      "ok": 1
+    },
+    "vimeo": {
+      "ok": 1
+    },
+    "tiktok": {
+      "ok": 1
+    },
+    "x": {
+      "ok": 1
+    }
+  },
+  "limitations": [
+    "opencode-go/deepseek-v4.1-flash failed 0/2 in both runs (HTTP 402, provider quota exhausted)",
+    "landscape: 2 of 6 rows flagged inflated (ultrafast, mistral-vibe; mistral-vibe decode median null); portrait: 1 of 6 (ultrafast)",
+    "2 probes per model; host/account/time specific",
+    "idle gaps >1 s compressed to 1 s in the recordings",
+    "YouTube description: angle brackets replaced (Studio refuses them); replacement noted in the description",
+    "TikTok collapsed caption newlines to spaces; TikTok applied Only me server-side, flipped to Everyone via the post privacy control",
+    "X post text drops \"on 6 providers\" to fit the 280 weighted limit with the run-2 marker",
+    "Vimeo content rating left unset",
+    "run 1 items untouched; run 2 titles carry the (run 2) suffix"
+  ],
+  "items": [
+    {
+      "slug": "omp-tps-run2",
+      "platform": "youtube",
+      "ok": true,
+      "url": "https://youtu.be/jWmDJjzDLU8",
+      "video_id": "jWmDJjzDLU8",
+      "visibility": "Public",
+      "public": true,
+      "title": "omp-tps: OMP picker t/s vs measured TPS — DeepSeek V4.1 Flash on 6 providers (run 2)",
+      "transferred": "WebBridge session omp-tps2-youtube: preflight catalogued run-1 PqHJIqc3b8A and found no run-2 item; upload dialog opened via Create > Upload videos; `media upload webbridge attach --platform youtube --session omp-tps2-youtube --execute --yes` attached capture/final/omp-tps-youtube.mp4 (5590176 bytes, 1920x1080 h264 + aac, 36.83 s) and Studio showed the Details step; title read back 84/100 chars with (run 2); description read back 2777 chars, no angle brackets; Audience = No, it is not made for kids; AI use = No; Initial check: No issues found; Visibility = Public; done button Publish clicked; share dialog: Video published 0:37, Published Dec 15, 2026, https://youtu.be/jWmDJjzDLU8. Studio content row: Public / Dec 15, 2026 / Published. Edit page: Visibility Public, not made for kids, AI use No.",
+      "processed": "oEmbed 200, title byte-exact. Anonymous watch page 200, playabilityStatus OK, lengthSeconds 37, channelId UC2S26NyGB0b-ZAlAyscB5yg, author veigapunk, isPrivate false, shortDescription byte-equal to desc.txt (2777 chars, 0 ASCII angle brackets). Channel RSS 200: entry yt:video:jWmDJjzDLU8 is the first/newest entry, title byte-exact, published 2026-12-15T20:18:04+00:00. hqdefault.jpg 200 JPEG. Watch page served a signed-out bot wall on one attempt earlier and OK on retry. Microformat playerMicroformatRenderer.isUnlisted=false.",
+      "started_at": "2026-12-15T20:07:19Z",
+      "attached_at": "2026-12-15T20:15:17Z",
+      "published_at": "2026-12-15T20:18:04Z",
+      "rss_seen_at": "2026-12-15T20:21:36Z",
+      "verified_at": "2026-12-15T20:21:58Z",
+      "limitations": "Description built from the fixed capture metadata (Capture2 corrected make_texts.py after an initial defect that published a raw `120x['amr/...']` list repr; the lane had repaired it locally too). YouTube rejects angle brackets, so the two command-block greater-than signs are written as ≥ and →, disclosed in one note line; the rest of the command block is verbatim. Paid-promotion question left unanswered (both radios false), as run 1. Verification is a point-in-time anonymous-client check; RSS lag was ~3.5 min. RSS: the Chrome-UA client saw the entry at 20:21:36Z while an independent default-UA client first saw it at 20:24:46Z (edge-cache variance); both feeds then carried the entry."
+    },
+    {
+      "slug": "omp-tps-run2",
+      "platform": "vimeo",
+      "ok": true,
+      "url": "https://vimeo.com/1255611169",
+      "visibility": "public",
+      "transferred": "File selected on https://vimeo.com/upload (WebBridge upload, fileCount=1, 5590176-byte mp4, sha256 ac16789a28365ff7…); Vimeo created item 1255611169 and showed 'Optimizing...'; Video information: 1920 x 1080, MP4 / H.264, AAC Stereo (L R), 30 fps, File size 5.3MB, duration 00:37.",
+      "processed": "oEmbed duration 37 s; manage page reports Resolution 1920 x 1080, MP4 / H.264, AAC Stereo (L R), Encoded FPS 30, Uploaded Dec 15, 2026; public page HTML 200 and loads.",
+      "public": true,
+      "started_at": "2026-12-15T20:15:53Z",
+      "finished_at": "2026-12-15T20:29:30Z",
+      "limitations": [
+        "Account type free (oEmbed account_type=free); Managed storage after upload 45MB of 3GB; no plan upgrade and no upload/plan limit refusal observed.",
+        "Content rating left unset (Vimeo warns some viewers cannot watch videos without one), same as run 1; AI-generated-content checkbox never ticked (verified unchecked in the final page state).",
+        "Description persisted only after the rich-text editor Save button (2657/5000 after reload). The title commits on leaving the settings page (a beforeunload prompt appears); verified by exact title (84 chars) and description matches in unauthenticated oEmbed.",
+        "Capture2 regenerated the metadata after a make_texts.py bug; the published text equals the final metadata byte-for-byte (metadata sha256 87f9aaf0ab17e3a4ec57ace825e1524dc3d19a0abd17013f0f114925b0ae1c7e, description 2657 chars / 2681 bytes). Later metadata/mp4 rewrites at 20:26Z and 20:28Z were byte-identical (same sha256; mp4 ac16789a28365ff774e577f3568071ea835cf3000bedade3b51cc740c31dc8a6, 5590176 bytes), so the published artifact is the uploaded one.",
+        "oEmbed upload_date displays 15:15:55 under the site -05:00 offset, i.e. about 20:15:55Z, ~2 s after the 20:15:53Z file attach.",
+        "Unauthenticated player.vimeo.com embed/config returns 401/403 for non-browser clients, identical to the known-public run-1 item; public evidence is the 200 public page HTML and the oEmbed response."
+      ]
+    },
+    {
+      "slug": "omp-tps-run2",
+      "platform": "tiktok",
+      "ok": true,
+      "url": "https://www.tiktok.com/@joaov6868/video/7719627854266371349",
+      "item_id": "7719627854266371349",
+      "visibility": "Everyone",
+      "transferred": "Studio upload card 'omp-tps-tiktok.mp4 1080P Uploaded (5.62MB)'; caption set via Draft editor state (plainText 1477 == source, counter 1477/4000); settings read from DOM: Everyone, Now, AI-generated content off, Disclose post content off, Audience control off, Comment/Reuse on; single Post click 2026-12-15T20:18:58Z; no reattach",
+      "processed": "Studio Posts row 'omp-tps: OMP picker t/s vs measured TPS — DeepSeek V4.1... (run 2)' Dec 15, 5:18 PM, Everyone, 00:40, no review label; item_list visibility=1 status=102 in_review=false desc_len=1474 duration=40300ms createTime=1797365939; public page renders 00:40 video frame; initially 'Only me' + 'Content under review' server-side, corrected via the row's privacy control (no re-upload)",
+      "public": true,
+      "started_at": "2026-12-15T20:05:54Z",
+      "post_time_utc": "2026-12-15T20:18:59Z",
+      "finished_at": "2026-12-15T20:20:23Z",
+      "metadata_sha256": "d2233c49f5e8d1c562ad095642d3412447bf1f8702cfb6f311adbbc48f8ef7f3",
+      "media_sha256": "34df19226bb512550d187a16968eab6006940c02bb05dcb62b674fa92bb8a299",
+      "independent_verify": "browser/indy.json (astra-high, read-only): permalink 200, oEmbed 200, privateItem=false, isReviewing=false, IsAigc=false; caption rule re.sub(r'\\n+',' ',src).strip()==desc; run-1 item unchanged",
+      "limitations": [
+        "Caption not byte-identical: all 15 newline runs (11 single, 4 double) collapsed to single spaces, 1477 -> 1474 chars; re.sub(r'\\n+',' ',source) equals the stored desc byte-for-byte. Whether the collapse happens in Studio's serializer or server-side is not separable from this lane's evidence.",
+        "Final capture metadata was briefly regenerated at 2026-12-15T20:26:06Z with a different line-2 wording (1478 chars), after this item was posted at 20:18:59Z; Studio offers no caption edit on a published item and re-upload is forbidden, so the live caption kept the 1477-char run-2 text. RESOLVED: the canonical capture/final/omp-tps-tiktok.metadata.json was aligned back to the published artefact (sha256 d2233c49…f8ef7f3, byte-identical title), so deliverable == live caption.",
+        "TikTok again applied 'Only me' + 'Content under review' server-side immediately after Post although Everyone was selected and verified in the form; corrected through that row's own privacy dropdown and re-verified (no upload, no media edit).",
+        "TikTok oEmbed has no title field; caption verified from the public page itemStruct desc and Studio item_list desc.",
+        "playAddr/downloadAddr returned 403 to an unauthenticated curl for both run-1 and run-2, so CDN byte serving was not used; playability evidenced by the public page rendering the video frame and 00:40 duration.",
+        "Visibility enum (item_list visibility=1) is inferred to mean Everyone from the Studio UI and privateItem=false.",
+        "WebBridge fill on Draft.js left an inconsistent state (counter 54/4000); the caption was then set via the Draft editorState through React fiber and verified before posting (plainText 1477 == source, counter 1477/4000)."
+      ],
+      "final_metadata_sha256": "d2233c49f5e8d1c562ad095642d3412447bf1f8702cfb6f311adbbc48f8ef7f3",
+      "metadata_resolution": "canonical metadata == published caption artefact"
+    },
+    {
+      "slug": "omp-tps-run2",
+      "platform": "x",
+      "ok": true,
+      "url": "https://x.com/veigapunk/status/2132932394311365111",
+      "visibility": "Public",
+      "transferred": "omp-tps: OMP picker t/s vs measured TPS — DeepSeek V4.1 Flash (run 2)\n2026-12-15 (run 2), 2 probes: 70.3-447.8 TPS vs picker 107-230; 1 inflated, 1 over quota.\nomp-tps --quick $SEL --json\nhttps://github.com/VeigaPunk/omp-tps\nRecorded from a real local run; no AI-generated media.",
+      "processed": "omp-tps: OMP picker t/s vs measured TPS — DeepSeek V4.1 Flash (run 2)\n2026-12-15 (run 2), 2 probes: 70.3-447.8 TPS vs picker 107-230; 1 inflated, 1 over quota.\nomp-tps --quick $SEL --json\nhttps://t.co/tGFRGl0CB0\nRecorded from a real local run; no AI-generated media. https://t.co/bXOKtBATES",
+      "public": true,
+      "started_at": "2026-12-15T20:14:31Z",
+      "finished_at": "2026-12-15T20:14:45Z",
+      "verified_at": "2026-12-15T20:16:10Z",
+      "chars": 279,
+      "weighted": 266,
+      "composer_counter": "266 of 25,000 characters",
+      "media": {
+        "source_sha256": "34df19226bb512550d187a16968eab6006940c02bb05dcb62b674fa92bb8a299",
+        "source": "1080x1920 h264+aac 40.3 s",
+        "posted_duration_millis": 40300,
+        "aspect_ratio": [
+          9,
+          16
+        ],
+        "mp4_variants": 4,
+        "hls_variants": 1,
+        "highest_variant_probe": {
+          "http": 200,
+          "content_type": "video/mp4",
+          "bytes": 4533456,
+          "width": 1080,
+          "height": 1920,
+          "duration": 40.3,
+          "codecs": [
+            "h264",
+            "aac"
+          ]
+        }
+      },
+      "anonymous_checks": {
+        "status_page": 200,
+        "oembed": 200,
+        "oembed_note": "301 -> publish.x.com, followed",
+        "syndication": 200,
+        "fxtwitter": 200,
+        "vxtwitter": 200,
+        "protected_false_occurrences": 2,
+        "protected_true_occurrences": 0
+      },
+      "drafts": "none containing omp-tps; drafts list rechecked after posting (60023 chars, no match)",
+      "limitations": [
+        "Frame is 1080x1920 (ytchan profile target); X documents 1280x720/720x1280 as recommended, so this frame is untested there. Public poster is 1080x1920.",
+        "Displayed text differs only by t.co shortening of the GitHub URL (36 chars -> 23 weight; display_text_range [0,266]), $SEL auto-linked to a search URL, and an appended media t.co link outside display_text_range.",
+        "Composer showed 266 of 25,000 characters; local weighted calc (any URL=23) also 266.",
+        "Audience was the account default 'Everyone'; Content Disclosures was not opened or ticked, no AI/synthetic control was set; no account or audience setting changed.",
+        "The composer auto-closed on Post; a stale visible composer node with a blob preview and empty text disappeared within ~6 s. No omp-tps draft exists in the Drafts list.",
+        "Metadata used was capture/final/omp-tps-x.metadata.json sha256 68d621c4a57ace106efff947554ee22a6c30c9378eca91b411af123820a72a83 (mtime 2026-12-15T20:14:01Z, unchanged through posting); its text contained no list repr, no 'cols x rows' token, and marked run 2 twice. No re-upload was made; post stands.",
+        "Verified unauthenticated: status page + syndication + oEmbed + fxtwitter + vxtwitter all 200, privacy.protected=false twice, protected=true zero; highest mp4 variant downloaded, probed 1080x1920 40.3 s h264+aac, then deleted.",
+        "Independent astra-high check (unauthenticated curl only) matched all 8 assertions: author, time, range 266, byte-equal text prefix, video 40300 ms 1080x1920, sensitive=false, protected=false, variant probe; t.co GitHub link resolves 200 to the repo. Note in upload-x/independent-verify-note.md.",
+        "Capture2 regenerated omp-tps-x.metadata.json at 20:15:32Z (after posting): title text is identical to what was posted (279 chars, no list repr, no cols x rows); mp4 sha256 unchanged. No re-upload, one run-2 item only."
+      ],
+      "metadata_snapshot": {
+        "path": "<scratch>",
+        "sha256_at_post": "68d621c4a57ace106efff947554ee22a6c30c9378eca91b411af123820a72a83",
+        "sha256_current": "9fe218a8af68fca4913e02df708c8ffc5e595fb103a20ed51c2cfbb5b05c8f82",
+        "regenerated_at": "2026-12-15T20:15:32Z",
+        "drift": "none in title text; current title string is identical to posted text (279 chars); only file bytes/hash changed",
+        "mp4_sha256": "34df19226bb512550d187a16968eab6006940c02bb05dcb62b674fa92bb8a299",
+        "mp4_drift": "none"
+      },
+      "independent_check": {
+        "agent": "astra-high UploadX2.VerifyXPost",
+        "verdict": "8/8 MATCH, 0 MISMATCH",
+        "note": "upload-x/independent-verify-note.md",
+        "method": "unauthenticated curl only",
+        "highest_variant_sha256": "0481f09142cbb9a5880eee8af5b1ee9f0edd4b6b8eed9be67d52a033a9bf5055",
+        "psnr_db": 46.4,
+        "ssim": 0.9952,
+        "tco_github_resolves": "https://github.com/VeigaPunk/omp-tps (HTTP 200)"
+      }
+    }
+  ]
+}
