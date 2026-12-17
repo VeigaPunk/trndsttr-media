@@ -1,0 +1,188 @@
+{
+  "platform": "tiktok",
+  "direct_url": "https://www.tiktok.com/@joaov6868/video/7720113335831694598",
+  "item_id": "7720113335831694598",
+  "author": "joaov6868",
+  "status": "verified_public",
+  "ok": true,
+  "session": "lunar-verify-tiktok",
+  "tab_id": 494268100,
+  "group_title": "Lunar Spellcast verify — tiktok",
+  "started_at": "2026-12-17T03:49:00Z",
+  "finished_at": "2026-12-17T03:53:00Z",
+  "timestamps": {
+    "anonymous_direct_page_fetched_at": "2026-12-17T03:49:03Z",
+    "anonymous_oembed_fetched_at": "2026-12-17T03:49:04Z",
+    "anonymous_origin_cover_fetched_at": "2026-12-17T03:49:28Z",
+    "logged_in_player_playing_observed_at": "2026-12-17T03:51:22Z",
+    "logged_in_direct_state_observed_at": "2026-12-17T03:51:27Z",
+    "studio_content_row_observed_at": "2026-12-17T03:51:48Z",
+    "anonymous_custom_cover_fetched_at": "2026-12-17T03:50:45Z",
+    "final_direct_url_revalidated_at": "2026-12-17T03:52:19Z",
+    "finished_at": "2026-12-17T03:53:00Z"
+  },
+  "logged_in_validation": {
+    "url_loaded": true,
+    "url_load_detail": "Kimi WebBridge session lunar-verify-tiktok opened one new tab (tabId 494268100) via navigate newTab:true group_title \"Lunar Spellcast verify — tiktok\" to the direct URL. Logged-in session active (profile avatar and notifications badge visible). A TikTok ToS notice modal was dismissed with its normal OK button. Final URL unchanged, page title \"LUNAR SPELLCAST — 923 to 1510 | 347s arcane edit with synthetic VFX + ... | TikTok\", readyState complete.",
+    "title_match": true,
+    "title_expected": "LUNAR SPELLCAST — 923 to 1510 | 347s arcane edit with synthetic VFX + SFX #lunarspellcast #vfx #sounddesign #edit",
+    "title_observed": "LUNAR SPELLCAST — 923 to 1510 | 347s arcane edit with synthetic VFX + SFX #lunarspellcast #vfx #sounddesign #edit",
+    "title_chars_utf16": 113,
+    "title_exact_equal_metadata_title": true,
+    "visibility": "Everyone (Public)",
+    "visibility_readback": "TikTok Studio content list row for item 7720113335831694598 shows Privacy button \"Everyone\" (no \"Only me\", no \"Content under review\"); privacy menu options observed Everyone/Friends/Only me; logged-in watch page __UNIVERSAL_DATA_FOR_REHYDRATION__ webapp.video-detail statusCode=0, statusMsg=\"\", privateItem=false, isReviewing=false, warnInfo=[]; screenshot tiktok-studio-content.png.",
+    "player": {
+      "present": true,
+      "playable": true,
+      "readyState": 4,
+      "paused": false,
+      "currentTime_observed_s": [6.016724, 11.107436, 5.612358],
+      "videoWidth": 576,
+      "videoHeight": 1024,
+      "muted_during_test": true,
+      "note": "Background tab video required Emulation.setFocusEmulationEnabled enabled via WebBridge cdp before metadata loaded; afterwards player reached readyState 4 and played (currentTime advancing across two separate evaluations)."
+    },
+    "media_duration": {
+      "expected_s": 347,
+      "player_duration_s": 347.15090702947845,
+      "displayed_duration": "05:47",
+      "itemstruct_duration_s": 347,
+      "itemstruct_resolution": "720x1280",
+      "matches_expected": true
+    },
+    "cover": {
+      "source_file": "deliverables/tiktok/cover/tiktok-cover.jpg",
+      "source_dimensions": "1080x1920",
+      "public_field": "video.cover",
+      "public_cover_http_status": 200,
+      "public_cover_content_type": "image/png",
+      "public_cover_dimensions": "486x648",
+      "public_cover_bytes": 497677,
+      "source_crop_3x4_similarity": "MAE=3.285, Pearson corr=0.9854 (source center-cropped to 1080x1440 3:4 then resized to 486x648 vs public cover)",
+      "studio_content_row_thumbnail": "img 300x400 webp loaded from the same custom cover asset id as video.cover (tplv-tiktokx-cropcenter:300:400); visually LUNAR SPELLCAST title-band cover in tiktok-studio-content.png",
+      "origin_cover_note": "video.originCover (540x960 JPEG, auto first-frame poster) is a separate field and is what the watch-page DOM uses as its background/poster; the uploaded custom cover is video.cover and is what Studio content row and video metadata expose. Both fetched anonymously HTTP 200.",
+      "matches_uploaded_cover": true
+    },
+    "disclosure": {
+      "field": "public itemStruct ShowAIGC / aigcLabelType + rendered public label; Studio web toggle persistence",
+      "value": {
+        "ShowAIGC": true,
+        "aigcLabelType": "1",
+        "IsAigc": false,
+        "AIGCDescription": ""
+      },
+      "ui_control": "Public watch page renders visible P.TUXText \"Creator labeled as AI-generated\" below the caption/author block. TikTok Studio content list exposes no Edit entry for this post: row actions menu contains only \"Pin to top\", \"Download\", \"Delete\" (no edit/settings entry to reopen the AI toggle post-publish).",
+      "observed": "Logged-in direct page body contains \"Creator labeled as AI-generated\" and a visible leaf element P.TUXText (rect x=132 y=1163 w=181 h=16) in screenshots tiktok-direct-loggedin-01.png, -02-playing.png, -03-final.png; page metadata ShowAIGC=true, aigcLabelType=\"1\".",
+      "readback": "Across initial load, playback and post-Studio-return reload the label remained visible and itemStruct stayed ShowAIGC=true / aigcLabelType=\"1\"; anonymous HTML also contains the label. Publish-lane evidence lunar-publish-tiktok-2026-12-17.json recorded the Studio AI-generated content toggle switched ON with preview tag and public ShowAIGC=true after posting.",
+      "consistent_with_publish_evidence": true
+    },
+    "chapters": "TikTok caption is a single-line 113-char title with hashtags equal to metadata title; chapters exist only in the deliverable description document and are not a TikTok caption/description field for this published title-only post (no TikTok chapter UI observed)."
+  },
+  "anonymous_verification": {
+    "method": "curl without cookies (UA Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36) to the direct URL, https://www.tiktok.com/oembed?url=..., and public video.cover/originCover/playAddr URLs from the embedded __UNIVERSAL_DATA_FOR_REHYDRATION__ itemStruct",
+    "http_status": 200,
+    "detail": {
+      "direct_page": {
+        "http_status": 200,
+        "final_url": "https://www.tiktok.com/@joaov6868/video/7720113335831694598",
+        "html_bytes": 431523,
+        "sha256": "2f3703d541f2c5dd2ab3065f548d6e5a2c94133a8c32c09a07a39879232666ee",
+        "statusCode": 0,
+        "statusMsg": "",
+        "item_id": "7720113335831694598",
+        "author": "joaov6868",
+        "desc_matches_metadata_title_exactly": true,
+        "desc_chars_utf16": 113,
+        "privateItem": false,
+        "isReviewing": false,
+        "warnInfo": [],
+        "ShowAIGC": true,
+        "aigcLabelType": "1",
+        "IsAigc": false,
+        "AIGCDescription": "",
+        "video": {
+          "duration": 347,
+          "width": 720,
+          "height": 1280,
+          "ratio": "720p"
+        },
+        "html_contains_ai_label": true
+      },
+      "oembed": {
+        "http_status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "type": "video",
+        "provider_name": "TikTok",
+        "embed_product_id": "7720113335831694598",
+        "sha256": "9477980f294dd1b1eddb4e6295316bbc81c01fa4fc794a67e34046e83724fd8c"
+      },
+      "public_cover": {
+        "field": "video.cover",
+        "http_status": 200,
+        "content_type": "image/png",
+        "bytes": 497677,
+        "dimensions": "486x648",
+        "sha256": "ba6a68864526be68634f20cf4155fabdc1b1e536541aedd2d62a32ed7dd4ef86"
+      },
+      "public_origin_cover": {
+        "field": "video.originCover",
+        "http_status": 200,
+        "content_type": "image/jpeg",
+        "bytes": 127418,
+        "dimensions": "540x960",
+        "sha256": "a9b992c14bb482595bf23537d5b9dc51016a9b2e5edeadd9a2ac3095b459a932"
+      },
+      "public_playaddr_range_request": {
+        "http_status": 403,
+        "content_type": "text/html",
+        "bytes": 498,
+        "note": "CDN edge returned 403 to anonymous curl range GET of itemStruct.video.playAddr; media streaming was verified via logged-in player playback and not claimed anonymously."
+      }
+    },
+    "evidence": [
+      "direct.page.html",
+      "direct.headers.txt",
+      "direct.extract.json",
+      "oembed.json",
+      "oembed.headers.txt",
+      "anon-cover.png",
+      "anon-cover.headers.txt",
+      "anon-cover.status.txt",
+      "anon-cover-field.jpg",
+      "anon-cover-field.status.txt",
+      "anon-media.headers.txt",
+      "anon-media.status.txt",
+      "loggedin-direct-state.json",
+      "vidplay-state2.json",
+      "studio-row.json",
+      "privacy-menu.json",
+      "actions-menu.json",
+      "content-probe.json",
+      "loggedin-final-state.json"
+    ]
+  },
+  "screenshots": [
+    "tiktok-direct-loggedin-01.png",
+    "tiktok-direct-loggedin-02-playing.png",
+    "tiktok-studio-content.png",
+    "tiktok-direct-loggedin-03-final.png"
+  ],
+  "blockers": [],
+  "fixes_applied": [],
+  "nested_m_ast": [],
+  "limitations": [
+    "Watch-page player background/poster uses video.originCover (auto first-frame 540x960 JPEG), while the uploaded custom cover is video.cover (486x648 PNG, 3:4 center crop of deliverables/tiktok/cover/tiktok-cover.jpg) and appears in the Studio content row thumbnail; the custom cover was matched by visual inspection and 64x64/486x648 pixel comparison (MAE 3.285, corr 0.9854).",
+    "Anonymous curl of playAddr returned HTTP 403 from the CDN edge; anonymous reachability is proven by direct page HTTP 200 with public itemStruct, oEmbed HTTP 200, and cover fetches, not by anonymous video stream download.",
+    "TikTok Studio content list has no Edit/settings entry (row actions menu shows only Pin to top/Download/Delete), so the Studio AI-generated content switch could not be re-opened for post-publish UI readback; persistence is verified via public ShowAIGC=true/aigcLabelType=\"1\" and visible \"Creator labeled as AI-generated\" label on logged-in and anonymous HTML.",
+    "Background tab video required CDP Emulation.setFocusEmulationEnabled before metadata loaded; after enabling it the player reached readyState 4 and played (muted).",
+    "Tab group kept open per protocol; no close_session called; no other tabs touched.",
+    "Automated caption field on TikTok web is the 113-char title; the longer metadata description with chapters was not part of the posted caption, so chapters are not displayed on TikTok."
+  ],
+  "not_claimed": [
+    "Did not modify any setting on the published post (no blocker found, no fixes needed).",
+    "Did not verify anonymous video CDN streaming beyond HTTP 200 public pages/oEmbed/cover fetches.",
+    "Did not touch other platform tabs or user tabs; only tab 494268100 in session lunar-verify-tiktok was used.",
+    "No installs or updates performed."
+  ],
+  "installs": []
+}
