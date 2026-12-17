@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 from typing import Any, Sequence
 
-from . import __version__, compose, edit, generate, media, release, timeline
+from . import __version__, compose, edit, generate, media, opentv, release, timeline
 from .clients.amr import AMRClient
 from .platforms import FRAMES, PlatformError, load_platform
 
@@ -112,6 +112,11 @@ def _add_release_parser(sub: argparse._SubParsersAction) -> None:
                         help="folder with audio files (direct children unless --recursive)")
     parser.add_argument("--platform", required=True, help="platform id (platforms/<id>.json)")
     parser.add_argument("--out", required=True, type=Path, metavar="DIR", help="output package directory")
+    _add_release_options(parser)
+    _add_tools(parser)
+
+
+def _add_release_options(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--artist", help="artist name written to release.csv")
     parser.add_argument("--background", metavar="PATH|auto",
                         help="cover background image, or 'auto' for a deterministic ffmpeg gradient")
@@ -121,7 +126,101 @@ def _add_release_parser(sub: argparse._SubParsersAction) -> None:
     parser.add_argument("--recursive", action="store_true", help="include audio files in subdirectories")
     parser.add_argument("--overwrite", action="store_true", help="replace existing deliverables and covers")
     parser.add_argument("--json", action="store_true", help="JSON output")
-    _add_tools(parser)
+
+
+def _add_metadata_options(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("--platform", required=True, help="platform id")
+    parser.add_argument("--title", required=True)
+    parser.add_argument("--description")
+    parser.add_argument("--chapters", metavar="FILE.json", help="JSON list of {time: 'MM:SS'|'HH:MM:SS', title}")
+    parser.add_argument("--tags", metavar="FILE.json", help="JSON list of tag strings")
+    parser.add_argument("--generated", action="append", default=[], metavar="MANIFEST",
+                        help="generation manifest to declare (repeatable)")
+    parser.add_argument("--out", required=True, metavar="FILE")
+    parser.add_argument("--overwrite", action="store_true", help="replace an existing output file")
+
+
+def _add_opentv_parser(sub: argparse._SubParsersAction) -> None:
+    parser = sub.add_parser(
+        "opentv", help="inspect, deliver and export OpenTV projects",
+        description="Read OpenTV project folders or .opentv.zip archives (never executing or trusting "
+                    "their paths), deliver their final video or audio through plan/render/verify/"
+                    "metadata/release, and package an MP4 as an importable OpenTV project.")
+    kinds = parser.add_subparsers(dest="opentv_kind", required=True, metavar="ACTION")
+    source_help = "OpenTV project folder or .opentv.zip archive"
+    asset_help = "project asset (relative path, asset id, name or file name; default: the final video)"
+
+    p = kinds.add_parser("inspect", help="describe a project without extracting it")
+    p.add_argument("source", metavar="SOURCE", help=source_help)
+    p.add_argument("--json", action="store_true", help="JSON output")
+
+    p = kinds.add_parser("extract", help="safely extract an OpenTV archive")
+    p.add_argument("source", metavar="SOURCE", help="OpenTV .zip archive")
+    p.add_argument("--out", required=True, type=Path, metavar="DIR", help="destination project folder")
+    p.add_argument("--overwrite", action="store_true", help="replace an existing non-empty destination")
+    p.add_argument("--json", action="store_true", help="JSON output")
+
+    p = kinds.add_parser("plan", help="plan a platform deliverable from a project asset")
+    p.add_argument("source", metavar="SOURCE", help=source_help)
+    _add_opentv_plan_options(p, asset_help)
+    p.add_argument("--json", action="store_true", help="JSON output")
+    _add_tools(p, ffmpeg=False)
+
+    p = kinds.add_parser("render", help="render a verified deliverable from a project asset")
+    p.add_argument("source", metavar="SOURCE", help=source_help)
+    _add_opentv_plan_options(p, asset_help)
+    p.add_argument("--out", required=True, metavar="FILE", help="output file (.mp4 or .mov)")
+    p.add_argument("--poster-out", metavar="PNG", help="also extract one poster frame (requires --poster-at)")
+    p.add_argument("--overwrite", action="store_true", help="replace existing output files")
+    p.add_argument("--json", action="store_true", help="JSON output")
+    _add_tools(p)
+
+    p = kinds.add_parser("verify", help="check a project asset against a platform profile")
+    p.add_argument("source", metavar="SOURCE", help=source_help)
+    p.add_argument("--platform", required=True, help="platform id")
+    p.add_argument("--asset", metavar="NAME", help=asset_help)
+    p.add_argument("--json", action="store_true", help="JSON output")
+    _add_tools(p, ffmpeg=False)
+
+    p = kinds.add_parser("metadata", help="write validated platform metadata for a project asset")
+    p.add_argument("source", metavar="SOURCE", help=source_help)
+    _add_metadata_options(p)
+    p.add_argument("--asset", metavar="NAME", help=asset_help)
+    p.add_argument("--json", action="store_true", help="JSON output")
+    _add_tools(p, ffmpeg=False)
+
+    p = kinds.add_parser("release", help="build a music release package from project audio")
+    p.add_argument("source", metavar="SOURCE", help=source_help)
+    p.add_argument("--platform", required=True, help="platform id (platforms/<id>.json)")
+    p.add_argument("--out", required=True, type=Path, metavar="DIR", help="output package directory")
+    p.add_argument("--asset", metavar="NAME", help="one audio asset (default: every project audio asset)")
+    _add_release_options(p)
+    _add_tools(p)
+
+    p = kinds.add_parser("export", help="package an MP4 or project final video as an OpenTV project")
+    p.add_argument("input", metavar="INPUT", help="MP4 file, OpenTV project folder or .opentv.zip archive")
+    p.add_argument("--out", required=True, type=Path, metavar="PATH",
+                   help="output project folder, or a .zip path for an archive")
+    p.add_argument("--name", help="project name (default: source project name or input file name)")
+    p.add_argument("--description", help="project description")
+    p.add_argument("--project-id", metavar="ID", help="project id (letters, digits, '-' and '_')")
+    p.add_argument("--kind", choices=opentv.PROJECT_KINDS, help="project kind (default: video)")
+    p.add_argument("--aspect-ratio", metavar="RATIO",
+                   help=f"one of {', '.join(opentv.ASPECT_RATIOS)} (default: from the video dimensions)")
+    p.add_argument("--asset", metavar="NAME", help=asset_help)
+    p.add_argument("--overwrite", action="store_true", help="replace an existing output")
+    p.add_argument("--json", action="store_true", help="JSON output")
+    _add_tools(p, ffmpeg=False)
+
+
+def _add_opentv_plan_options(parser: argparse.ArgumentParser, asset_help: str) -> None:
+    parser.add_argument("--platform", required=True, help="platform id (platforms/<id>.json)")
+    parser.add_argument("--asset", metavar="NAME", help=asset_help)
+    parser.add_argument("--frame", choices=FRAMES, help="output frame (default: the platform's default_frame)")
+    parser.add_argument("--fit", choices=media.FITS, default="contain", help="geometry fit (default: contain)")
+    parser.add_argument("--clip", metavar="START:DURATION", help="clip window in seconds, e.g. 2.5:30")
+    parser.add_argument("--poster-at", type=_seconds, metavar="SECONDS",
+                        help="poster frame time on the output timeline")
 
 
 def _add_timeline_parser(sub: argparse._SubParsersAction) -> None:
@@ -215,15 +314,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser("metadata", help="write validated platform metadata JSON")
     p.add_argument("input", metavar="INPUT")
-    p.add_argument("--platform", required=True, help="platform id")
-    p.add_argument("--title", required=True)
-    p.add_argument("--description")
-    p.add_argument("--chapters", metavar="FILE.json", help="JSON list of {time: 'MM:SS'|'HH:MM:SS', title}")
-    p.add_argument("--tags", metavar="FILE.json", help="JSON list of tag strings")
-    p.add_argument("--generated", action="append", default=[], metavar="MANIFEST",
-                   help="generation manifest to declare (repeatable)")
-    p.add_argument("--out", required=True, metavar="FILE")
-    p.add_argument("--overwrite", action="store_true", help="replace an existing output file")
+    _add_metadata_options(p)
     _add_tools(p, ffmpeg=False)
 
     _add_timeline_parser(sub)
@@ -231,6 +322,7 @@ def build_parser() -> argparse.ArgumentParser:
     _add_compose_parser(sub)
     _add_generate_parser(sub)
     _add_release_parser(sub)
+    _add_opentv_parser(sub)
     if upload is not None:
         upload.add_parser(sub)
     return parser
@@ -286,6 +378,11 @@ def cmd_plan(args: argparse.Namespace) -> int:
     if args.json:
         _emit(plan)
         return 0
+    _print_plan(plan)
+    return 0
+
+
+def _print_plan(plan: dict[str, Any]) -> None:
     d = plan["decisions"]
     print(f"action: {plan['action']}")
     print(f"frame: {d['frame']} {d['target']['width']}x{d['target']['height']} fit={d['fit']}")
@@ -296,7 +393,6 @@ def cmd_plan(args: argparse.Namespace) -> int:
         print(f"  ! {warning}")
     for note in plan["skipped"]:
         print(f"  ? {note}")
-    return 0
 
 
 def cmd_timeline(args: argparse.Namespace) -> int:
@@ -368,11 +464,15 @@ def cmd_verify(args: argparse.Namespace) -> int:
         _emit({"kind": "media-verify", "schema_version": 1, "platform": platform["id"],
                "input": {"name": Path(args.input).name}, "ok": ok, "checks": checks})
     else:
-        for c in checks:
-            status = "SKIP" if c.get("skipped") else ("PASS" if c["ok"] else "FAIL")
-            print(f"{status} {c['name']}: {c['detail']}")
-        print("ok" if ok else "FAILED")
+        _print_checks(checks, ok)
     return 0 if ok else 1
+
+
+def _print_checks(checks: list[dict[str, Any]], ok: bool) -> None:
+    for c in checks:
+        status = "SKIP" if c.get("skipped") else ("PASS" if c["ok"] else "FAIL")
+        print(f"{status} {c['name']}: {c['detail']}")
+    print("ok" if ok else "FAILED")
 
 
 def cmd_loudness(args: argparse.Namespace) -> int:
@@ -388,8 +488,7 @@ def cmd_loudness(args: argparse.Namespace) -> int:
     return 0
 
 
-def cmd_metadata(args: argparse.Namespace) -> int:
-    platform = load_platform(args.platform)
+def _metadata_inputs(args: argparse.Namespace) -> tuple[Path, Any, Any, list[dict[str, Any]]]:
     out = Path(args.out)
     if out.exists() and not args.overwrite:
         raise media.MediaError(f"refusing to overwrite existing {out}; pass --overwrite")
@@ -399,6 +498,12 @@ def cmd_metadata(args: argparse.Namespace) -> int:
     for path, manifest in zip(args.generated, generated):
         if not isinstance(manifest, dict):
             raise media.MediaError(f"generation manifest must be a JSON object: {path}")
+    return out, chapters, tags, generated
+
+
+def cmd_metadata(args: argparse.Namespace) -> int:
+    platform = load_platform(args.platform)
+    out, chapters, tags, generated = _metadata_inputs(args)
     info = media.probe(Path(args.input), args.ffprobe)
     options: dict[str, Any] = {"input_name": Path(args.input).name, "title": args.title,
                                "description": args.description, "chapters": chapters, "tags": tags}
@@ -426,17 +531,25 @@ def cmd_compose(args: argparse.Namespace) -> int:
     return 0
 
 
-def cmd_release(args: argparse.Namespace) -> int:
-    platform = load_platform(args.platform)
+def _background(args: argparse.Namespace) -> Path | str | None:
     background: Path | str | None = args.background
     if background is not None and background != release.AUTO_BACKGROUND:
         background = Path(background)
+    return background
+
+
+def cmd_release(args: argparse.Namespace) -> int:
+    platform = load_platform(args.platform)
     code, report = release.build_release(
         args.source, platform, args.out,
-        artist=args.artist, background=background, cover_dir=args.cover_dir,
+        artist=args.artist, background=_background(args), cover_dir=args.cover_dir,
         normalize=args.normalize, recursive=args.recursive, overwrite=args.overwrite,
         ffmpeg=args.ffmpeg, ffprobe=args.ffprobe,
     )
+    return _report_release(args, report, code)
+
+
+def _report_release(args: argparse.Namespace, report: dict[str, Any], code: int) -> int:
     if args.json:
         _emit(report)
         return code
@@ -450,6 +563,92 @@ def cmd_release(args: argparse.Namespace) -> int:
     ok = sum(1 for track in report["tracks"] if track["ok"])
     print(f"tracks: {ok}/{len(report['tracks'])} ok; report: {Path(args.out) / 'release.json'}")
     return code
+
+
+def _print_inspect(report: dict[str, Any]) -> None:
+    project = report["project"]
+    print(f"{report['source']['name']} ({report['source']['type']}): {project['name']} [{project['id']}] "
+          f"{project['kind']} {project['aspectRatio']}")
+    print(f"canvases: {project['canvasCount']}, nodes: {project['nodeCount']}, assets: {report['assetCount']}")
+    for canvas in report["canvases"]:
+        kinds = ", ".join(f"{kind}={count}" for kind, count in sorted(canvas["kinds"].items()))
+        print(f"  canvas {canvas['id']} {canvas['file']}: {canvas['nodes']} nodes ({kinds})")
+    print(f"final video: {report['finalVideo'] or 'none'}")
+    for path in report["outputVideos"]:
+        print(f"  output {path}")
+    for path in report["missingAssets"]:
+        print(f"  ! missing {path}")
+
+
+def cmd_opentv(args: argparse.Namespace) -> int:
+    kind = args.opentv_kind
+    if kind == "inspect":
+        report = opentv.inspect_project(args.source)
+        if args.json:
+            _emit(report)
+        else:
+            _print_inspect(report)
+        return 0
+    if kind == "extract":
+        report = opentv.extract_zip(args.source, args.out, overwrite=args.overwrite)
+        if args.json:
+            _emit(report)
+        else:
+            print(f"extracted {len(report['entries'])} files -> {report['projectRoot']}")
+        return 0
+    if kind == "export":
+        report = opentv.export_project(
+            args.input, args.out, name=args.name, description=args.description,
+            project_id=args.project_id, kind=args.kind, aspect_ratio=args.aspect_ratio,
+            asset=args.asset, overwrite=args.overwrite, ffprobe=args.ffprobe)
+        if args.json:
+            _emit(report)
+        else:
+            project = report["project"]
+            print(f"export: {project['name']} [{project['id']}] {project['aspectRatio']} -> "
+                  f"{report['out']} ({report['format']})")
+        return 0
+    platform = load_platform(args.platform)
+    if kind == "plan":
+        clip = media.parse_clip(args.clip) if args.clip is not None else None
+        plan = opentv.plan(args.source, platform, asset=args.asset, frame=args.frame, fit=args.fit,
+                           clip=clip, poster_at=args.poster_at, ffprobe=args.ffprobe)
+        if args.json:
+            _emit(plan)
+        else:
+            _print_plan(plan)
+        return 0
+    if kind == "render":
+        clip = media.parse_clip(args.clip) if args.clip is not None else None
+        code, report = opentv.render(
+            args.source, Path(args.out), platform, asset=args.asset, frame=args.frame, fit=args.fit,
+            clip=clip, poster_at=args.poster_at,
+            poster_out=Path(args.poster_out) if args.poster_out else None,
+            overwrite=args.overwrite, ffmpeg=args.ffmpeg, ffprobe=args.ffprobe)
+        _emit(report)
+        if code != 0:
+            print("media: error: rendered output failed verification; no manifest written", file=sys.stderr)
+        return code
+    if kind == "verify":
+        code, report = opentv.verify(args.source, platform, asset=args.asset, ffprobe=args.ffprobe)
+        if args.json:
+            _emit(report)
+        else:
+            _print_checks(report["checks"], report["ok"])
+        return code
+    if kind == "metadata":
+        out, chapters, tags, generated = _metadata_inputs(args)
+        doc = opentv.metadata(args.source, platform, title=args.title, description=args.description,
+                              chapters=chapters, tags=tags, generated=generated or None,
+                              asset=args.asset, ffprobe=args.ffprobe)
+        media.write_json_atomic(out, doc)
+        _emit(doc)
+        return 0
+    code, report = opentv.release(
+        args.source, platform, args.out, asset=args.asset, artist=args.artist,
+        background=_background(args), cover_dir=args.cover_dir, normalize=args.normalize,
+        recursive=args.recursive, overwrite=args.overwrite, ffmpeg=args.ffmpeg, ffprobe=args.ffprobe)
+    return _report_release(args, report, code)
 
 
 def cmd_generate(args: argparse.Namespace) -> int:
@@ -493,6 +692,7 @@ COMMANDS = {
     "generate": cmd_generate,
     "compose": cmd_compose,
     "release": cmd_release,
+    "opentv": cmd_opentv,
 }
 
 
