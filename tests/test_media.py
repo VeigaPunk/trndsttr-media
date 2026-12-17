@@ -425,6 +425,86 @@ def test_clip_rejected_for_audio(music_assets):
                    clip={"start": 0.0, "duration": 0.5})
 
 
+def audio_probe(channels: int | None, *, container: str = "wav", codec: str = "pcm_s24le",
+                sample_rate: int = 44100, bit_depth: int = 24, duration: float = 1.0) -> dict:
+    stream = {"codec_type": "audio", "codec_name": codec, "sample_rate": sample_rate,
+              "bits_per_raw_sample": bit_depth}
+    if channels is not None:
+        stream["channels"] = channels
+    return {"format": {"container": container, "duration": duration}, "streams": [stream]}
+
+
+def test_distributor_channel_mismatch_forces_transcode():
+    platform = music_platform("distributor", channels=2)
+    plan = media.plan_media(audio_probe(1), platform, input_name="mono.wav")
+    assert plan["action"] == "audio_transcode"
+    assert any("channels 1 != music-fixture music.channels 2" in reason for reason in plan["reasons"])
+    assert plan["input"]["channels"] == 1
+    assert plan["decisions"]["channels"] == 2
+    assert plan["expected"]["channels"] == 2
+
+
+def test_distributor_matching_stereo_keeps_passthrough():
+    platform = music_platform("distributor", channels=2)
+    plan = media.plan_media(audio_probe(2), platform, input_name="stereo.wav")
+    assert plan["action"] == "audio_passthrough"
+    assert plan["reasons"] == ["audio codec, container, sample rate, bit depth and channels already accepted"]
+    assert plan["input"]["channels"] == 2
+    assert plan["decisions"]["channels"] == 2
+    assert plan["expected"]["channels"] == 2
+    args = media.build_render_args(plan, "in.wav", "out.flac", "flac")
+    assert args[args.index("-ac") + 1] == "2"
+
+
+def test_distributor_unspecified_channels_stays_passthrough_and_skipped():
+    plan = media.plan_media(audio_probe(1), music_platform("distributor"), input_name="mono.wav")
+    assert plan["action"] == "audio_passthrough"
+    assert plan["decisions"]["channels"] is None
+    assert plan["expected"]["channels"] == 1
+    assert any("music.channels undocumented" in item for item in plan["skipped"])
+
+
+def test_music_render_args_add_ac_when_channels_specified(music_assets):
+    plan = plan_music(music_assets["mp3"], music_platform("distributor", channels=2))
+    flac_args = media.build_render_args(plan, "in.mp3", "out.flac", "flac")
+    assert flac_args[flac_args.index("-ac") + 1] == "2"
+    assert flac_args[flac_args.index("-c:a") + 1] == "flac"
+    assert flac_args[flac_args.index("-ar") + 1] == "44100"
+    assert flac_args[flac_args.index("-sample_fmt") + 1] == "s32"
+    wav_args = media.build_render_args(plan, "in.mp3", "out.wav", "wav", normalize=True)
+    assert wav_args[wav_args.index("-ac") + 1] == "2"
+    assert wav_args[wav_args.index("-c:a") + 1] == "pcm_s24le"
+    assert wav_args[wav_args.index("-af") + 1] == "loudnorm=I=-14:TP=-1:LRA=11"
+
+    no_channels = plan_music(music_assets["wav"], music_platform("distributor"))
+    assert "-ac" not in media.build_render_args(no_channels, "in.wav", "out.wav", "wav")
+
+
+def test_verify_channels_pass_and_fail():
+    platform = music_platform("distributor", channels=2)
+    mono_checks = media.verify_probe(audio_probe(1), platform, audio_only=True)
+    mono = next(check for check in mono_checks if check["name"] == "channels")
+    assert mono["ok"] is False and not mono.get("skipped")
+    assert mono["detail"] == "1 channels == music-fixture music.channels 2"
+    stereo_checks = media.verify_probe(audio_probe(2), platform, audio_only=True)
+    stereo = next(check for check in stereo_checks if check["name"] == "channels")
+    assert stereo["ok"] is True and not stereo.get("skipped")
+    assert stereo["detail"] == "2 channels == music-fixture music.channels 2"
+
+
+def test_verify_channels_skipped_when_profile_has_no_channels():
+    checks = media.verify_probe(audio_probe(1), music_platform("distributor"), audio_only=True)
+    channels = next(check for check in checks if check["name"] == "channels")
+    assert channels["ok"] is True and channels["skipped"] is True
+    assert "music.channels undocumented" in channels["detail"]
+
+
+def test_non_integer_music_channels_rejected():
+    with pytest.raises(media.MediaError, match="music.channels"):
+        media.plan_media(audio_probe(2), music_platform("distributor", channels="stereo"),
+                         input_name="stereo.wav")
+
+
 # ---------------------------------------------------------------- argv safety
 
 

@@ -340,6 +340,15 @@ def _loudness_targets(music: dict[str, Any], platform_id: str) -> dict[str, floa
     return targets
 
 
+def _channels_target(music: dict[str, Any], platform_id: str) -> int | None:
+    value = music.get("channels")
+    if value is None:
+        return None
+    if isinstance(value, bool) or not isinstance(value, int) or value <= 0:
+        raise MediaError(f"{platform_id} music.channels must be a positive integer, got {value!r}")
+    return value
+
+
 def _plan_audio(
     info: dict[str, Any],
     platform: dict[str, Any],
@@ -368,6 +377,8 @@ def _plan_audio(
     container = info["format"].get("container")
     sample_rate = audio.get("sample_rate")
     bit_depth = audio_bit_depth(audio)
+    channels = audio.get("channels")
+    target_channels = _channels_target(music, pid)
 
     codecs = known_set(music.get("audio_codecs") or [], normalize_codec)
     if codecs is None:
@@ -389,9 +400,16 @@ def _plan_audio(
         skipped.append(f"{pid} music.bit_depth undocumented; bit depth not checked")
     elif bit_depth != target_depth:
         reasons.append(f"bit depth {bit_depth} != {pid} music.bit_depth {target_depth}")
+    if target_channels is None:
+        skipped.append(f"{pid} music.channels undocumented; channel count not checked")
+    elif channels != target_channels:
+        reasons.append(f"channels {channels} != {pid} music.channels {target_channels}")
     passthrough = not reasons
     if passthrough:
-        reasons.append("audio codec, container, sample rate and bit depth already accepted")
+        if target_channels is None:
+            reasons.append("audio codec, container, sample rate and bit depth already accepted")
+        else:
+            reasons.append("audio codec, container, sample rate, bit depth and channels already accepted")
 
     documented_cover = music.get("cover") or {}
     if cover_dims is not None and (documented_cover.get("width"), documented_cover.get("height")) != cover_dims:
@@ -412,7 +430,8 @@ def _plan_audio(
         "schema_version": 1,
         "platform": pid,
         "input": {"name": input_name, "duration": duration, "width": None, "height": None,
-                  "video_codec": None, "audio_codec": codec, "container": container},
+                  "video_codec": None, "audio_codec": codec, "container": container,
+                  "channels": channels},
         "action": "audio_passthrough" if passthrough else "audio_transcode",
         "reasons": reasons,
         "warnings": warnings,
@@ -429,10 +448,12 @@ def _plan_audio(
             "scale": False,
             "sample_rate": target_rate if target_rate is not None else DEFAULT_SAMPLE_RATE,
             "bit_depth": target_depth,
+            "channels": target_channels,
             "loudness": _loudness_targets(music, pid),
         },
         "expected": {"width": None, "height": None, "video_codec": None, "audio_codec": None,
-                     "duration": duration},
+                     "duration": duration,
+                     "channels": target_channels if target_channels is not None else channels},
     }
 
 
@@ -703,6 +724,9 @@ def build_render_args(plan: dict[str, Any], input_path: str, output_path: str, m
             args += ["-af", _loudnorm_filter(decisions)]
         args += ["-c:a", codec,
                  "-ar", str(decisions.get("sample_rate") or DEFAULT_SAMPLE_RATE)]
+        channels = decisions.get("channels")
+        if channels is not None:
+            args += ["-ac", str(channels)]
         bit_depth = decisions.get("bit_depth")
         if muxer == "flac" and isinstance(bit_depth, int) and bit_depth > 16:
             # The FLAC encoder follows the input sample format; s32 stores 24-bit FLAC.
@@ -819,6 +843,14 @@ def verify_probe(info: dict[str, Any], platform: dict[str, Any], size: int | Non
             skip("audio_codec", f"{codec}; {pid} {label}audio_codecs undocumented")
         else:
             check("audio_codec", codec in codecs, f"{codec} in {pid} {label}audio_codecs {sorted(codecs)}")
+        if music is not None:
+            target_channels = _channels_target(music, pid)
+            if target_channels is None:
+                skip("channels", f"{audio.get('channels')} channels; {pid} music.channels undocumented")
+            else:
+                channels = audio.get("channels")
+                check("channels", channels == target_channels,
+                      f"{channels} channels == {pid} music.channels {target_channels}")
     max_bytes = platform.get("max_bytes")
     if size is None:
         size = info["format"].get("size")
