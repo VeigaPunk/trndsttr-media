@@ -1,0 +1,178 @@
+{
+  "schema": "lunar-publish-evidence/v1",
+  "kind": "live-upload",
+  "date": "2026-12-17",
+  "platform": "youtube",
+  "ok": true,
+  "status": "published",
+  "url": "https://www.youtube.com/watch?v=Pd6ME7fgB1I",
+  "short_url": "https://youtu.be/Pd6ME7fgB1I",
+  "video_id": "Pd6ME7fgB1I",
+  "channel": {
+    "name": "veigapunk",
+    "handle": "@xXveigapunkXx",
+    "channel_id": "UC2S26NyGB0b-ZAlAyscB5yg"
+  },
+  "visibility": "Public",
+  "started_at": "2026-12-17T03:38:59Z",
+  "finished_at": "2026-12-17T03:46:20Z",
+  "artifact_root_relative": "out/lunar-spellcast/publish/youtube",
+  "deliverables": {
+    "video": {
+      "path": "out/lunar-spellcast/deliverables/youtube/video/lunar-spellcast-youtube.mp4",
+      "bytes": 323024579,
+      "sha256": "bfae46c135c9e0b8b31a88b79f93d129082d9f85025e97f0e9e0897b448b68a6",
+      "probe": "1920x1080, 347.0s"
+    },
+    "cover": {
+      "path": "out/lunar-spellcast/deliverables/youtube/cover/youtube-cover.jpg",
+      "bytes": 384007,
+      "sha256": "36b03b376eccd44a28ff17b5511461ee55607b4dbd4ec8121dbcdba562c5d3b1",
+      "dimensions": "3840x2160"
+    },
+    "metadata": "out/lunar-spellcast/deliverables/youtube/metadata/youtube.metadata.json"
+  },
+  "title": "LUNAR SPELLCAST — 923 to 1510 | 347s Arcane Edit",
+  "text": {
+    "title": "LUNAR SPELLCAST — 923 to 1510 | 347s Arcane Edit",
+    "title_length": 48,
+    "description_length": 1474,
+    "description_equals_metadata": true,
+    "tags": [
+      "LUNAR SPELLCAST",
+      "lunar spell cast",
+      "923 to 1510",
+      "347s edit",
+      "arcane edit",
+      "synthetic vfx",
+      "sound design",
+      "lunar sigil",
+      "chidori bolt",
+      "AI-generated cover",
+      "cinematic edit",
+      "spell cast",
+      "cockblock evidence",
+      "blame lag",
+      "chidori needs editing",
+      "allience approval",
+      "lunar",
+      "synth drone",
+      "caption edit",
+      "A/V edit"
+    ],
+    "tags_equals_metadata": true,
+    "tags_studio_counter": "310/500",
+    "tags_anonymous_watch_keywords_match": true,
+    "audience": "No, it's not made for kids",
+    "audience_control": "tp-yt-paper-radio-button[name=VIDEO_MADE_FOR_KIDS_NOT_MFK]",
+    "audience_readback": "checked=true, aria-checked=true; Studio edit page text: 'not made for kids'",
+    "category_observed": "People & Blogs",
+    "thumbnail": {
+      "source": "out/lunar-spellcast/deliverables/youtube/cover/youtube-cover.jpg",
+      "uploaded_via": "WebBridge upload selector #file-loader (input[type=file] accept image/jpeg,image/png, exactly 1 file input in upload dialog)",
+      "studio_observed": "ytcp-thumbnail-uploader preview replaced by uploaded 320x180 image; after edit-page reload custom thumbnail URL https://i9.ytimg.com/vi/Pd6ME7fgB1I/mqdefault.jpg?v=6b2359ee rendered",
+      "anonymous_thumbnail_url": "https://i.ytimg.com/vi/Pd6ME7fgB1I/maxresdefault.jpg",
+      "anonymous_thumbnail_http": 200,
+      "anonymous_thumbnail_bytes": 195143,
+      "anonymous_thumbnail_dimensions": "1280x720 JPEG",
+      "cover_match_rmse_vs_resized_deliverable": 0.015873
+    }
+  },
+  "disclosure": {
+    "field": "status.containsSyntheticMedia / Studio UI 'AI use' (VIDEO_HAS_ALTERED_CONTENT_YES)",
+    "value": true,
+    "ui_control": "YouTube Studio upload dialog -> Details -> Show more -> section '#altered-content' ('AI use'): question 'Was AI used to generate or edit your content in any of the following ways?' -> radio 'Yes' (tp-yt-paper-radio-button[name=VIDEO_HAS_ALTERED_CONTENT_YES]); observed note: 'To follow YouTube’s policy, you’re required to tell us about your use of AI. This includes realistic sounds or visuals made or edited with AI'. Current Studio UI exposed AI use under Details -> Show more; no separate 'Attributes' tab was observed.",
+    "observed": true,
+    "evidence": "During upload: yesChecked=true, yesAria='true', noChecked=false (logs/resp-ai-verify.json; shots/yt-ai-use-yes-05.png). After publish and full reload of https://studio.youtube.com/video/Pd6ME7fgB1I/edit plus Show more: yes=true, yesAria='true', no=false (logs/edit-verify-final.json; shots/yt-edit-ai-use-persisted-17.png). Description also contains 'Synthetic media disclosure: ...' and anonymous watch page shortDescription equals metadata description (1474 chars). Logged-out watch HTML had 0 matches for 'Altered or synthetic content', 'How this content was made', and 'containsSyntheticMedia'."
+  },
+  "method": {
+    "transport": "Kimi WebBridge daemon http://127.0.0.1:10086 (running:true, extension_connected:true, extension v2.0.42); direct WebBridge upload/fill/mouse_click/evaluate/send_keys for UI; status checked before start",
+    "session": "lunar-publish-youtube",
+    "entry_url": "https://studio.youtube.com/",
+    "tab": {
+      "tabId": 494268096,
+      "group_title": "Lunar Spellcast publish — youtube",
+      "borrowed": false,
+      "kept_open": true,
+      "current_url": "https://studio.youtube.com/video/Pd6ME7fgB1I/edit"
+    },
+    "upload_flow": "Opened one new tab via navigate(newTab:true, group_title='Lunar Spellcast publish — youtube'); clicked #upload-icon ('Upload videos'); dialog exposed exactly one input[type=file] (name=Filedata, accept='', multiple=true); uploaded video via WebBridge upload selector 'input[type=file]' (fileCount=1); Studio auto-titled 'lunar spellcast youtube' and showed Details; filled title/description via fill on '#title-textarea #textbox' and '#description-textarea #textbox'; clicked #toggle-button ('Show more'); entered 20 tags as ytcp-chip chips using native input value setter + input event + Enter keydown on '#tags-container #text-input', verified exact metadata tag list; clicked Not made for kids radio; set AI use Yes; uploaded thumbnail via '#file-loader'; advanced Next -> Video elements -> Next -> Initial check ('Checks complete. No issues found.') -> Next -> Visibility; selected Public (radio name=PUBLIC, checked=true, aria-checked=true); clicked #done-button ('Publish'); share dialog showed 'Video published 5:48 ... Published Dec 17, 2026 ... Video link https://youtu.be/Pd6ME7fgB1I'; navigated current tab to edit page, verified values persisted after reload. All 20 tags, title, description and disclosure were re-verified against deliverables after reload.",
+    "deliverable_match": "title 48 chars exact; description 1474 chars exact; 20 tags exact (Studio counter 310/500; anonymous watch keywords exactly equal metadata.tags); audience not made for kids; visibility Public; custom thumbnail saved"
+  },
+  "tiers": {
+    "transferred": {
+      "observed": true,
+      "detail": "WebBridge upload reported success=true, selector='input[type=file]', fileCount=1 for the 323,024,579-byte lunar-spellcast-youtube.mp4; Studio dialog showed auto-title 'lunar spellcast youtube' and Details step. Thumbnail upload reported success=true, selector='#file-loader', fileCount=1, and preview replaced the placeholder. Upload checks completed with 'Checks complete. No issues found.' before publishing.",
+      "evidence": "logs/06-upload.json; logs/07-after-upload.json; logs/resp-thumb-upload.json; shots/yt-after-attach-01.png; shots/yt-details-filled-02.png; shots/yt-thumbnail-uploaded-06.png",
+      "observed_at": "2026-12-17T03:39:43Z"
+    },
+    "processed": {
+      "observed": true,
+      "detail": "Studio flow reached Visibility with Public radio checked and #done-button text 'Publish'; Initial check showed 'Checks complete. No issues found.'; clicked Publish; share dialog showed 'Video published', duration '5:48', 'Published Dec 17, 2026', 'Video link https://youtu.be/Pd6ME7fgB1I'. Fresh reload of https://studio.youtube.com/video/Pd6ME7fgB1I/edit showed title 48 chars, description 1474 chars, 20 tag chips 310/500, visibility Public, 'not made for kids', AI use Yes (aria-checked=true), custom thumbnail rendered. Anonymous player response playabilityStatus.status=OK and lengthSeconds=347.",
+      "evidence": "logs/resp-check-state.json; logs/resp-public-verify.json; logs/resp-publish-click.json; logs/resp-postpub-state.json; logs/edit-verify-final.json; logs/watch-parsed.json; shots/yt-checks-08.png; shots/yt-visibility-public-10.png; shots/yt-published-dialog-11.png; shots/yt-edit-verify-final-16.png; shots/yt-edit-ai-use-persisted-17.png; shots/yt-edit-tags-18.png; shots/yt-edit-thumbnail-19.png",
+      "observed_at": "2026-12-17T03:45:40Z"
+    },
+    "public": {
+      "observed": true,
+      "detail": "Anonymous (no cookies) oEmbed HTTP 200 returned title 'LUNAR SPELLCAST — 923 to 1510 | 347s Arcane Edit', author_name 'veigapunk', type 'video'; channel RSS HTTP 200 contains <yt:videoId>Pd6ME7fgB1I</yt:videoId> and title; watch page HTTP 200 with playabilityStatus.status='OK', isUnlisted=false, lengthSeconds='347', videoDetails.title exact, shortDescription exactly equals metadata.description (1474 chars), keywords exactly equal 20 metadata tags, publishDate 2026-12-16T19:43:16-08:00; maxresdefault thumbnail HTTP 200 1280x720 JPEG (RMSE 0.015873 vs resized deliverable cover).",
+      "evidence": "logs/oembed.json; logs/oembed.http; logs/rss.xml; logs/rss.http; logs/watch.html; logs/watch.http; logs/watch-parsed.json; logs/thumb-maxres.jpg; logs/thumb.http; logs/thumb-match.txt; logs/anon-verified-at.txt",
+      "observed_at": "2026-12-17T03:45:53Z"
+    }
+  },
+  "anonymous_verification": {
+    "method": "curl (no cookies, no browser session) against YouTube oEmbed, channel RSS, watch page and i.ytimg.com maxresdefault thumbnail; raw outputs saved under logs/",
+    "result": "public_confirmed",
+    "detail": "oEmbed HTTP 200 title and author match; RSS HTTP 200 contains video ID and title; watch HTTP 200 with playabilityStatus.status=OK, isUnlisted=false, title/description/keywords match deliverable metadata exactly; maxresdefault.jpg HTTP 200 1280x720 matching uploaded cover.",
+    "evidence": "logs/oembed.json; logs/rss.xml; logs/watch.html; logs/watch-parsed.json; logs/thumb-maxres.jpg; logs/thumb-match.txt"
+  },
+  "chapters": {
+    "chapters_displayed": true,
+    "observed_entries": [
+      {"time": "0:00", "title": "lunar spell cast — lunar sigil overlay, flash, cue"},
+      {"time": "0:54", "title": "allience approval — flash, cue"},
+      {"time": "1:37", "title": "lunar spell cast — lunar sigil overlay, flash, cue"},
+      {"time": "1:51", "title": "chidori needs editing for spell compatibility — chidori bolt overlay, flash, cue"},
+      {"time": "2:01", "title": "marker 11:24"},
+      {"time": "3:33", "title": "lunar spell cast — lunar sigil overlay, flash, cue"},
+      {"time": "3:38", "title": "marker 13:01"},
+      {"time": "4:10", "title": "cockblock evidence — flash, cue"},
+      {"time": "5:43", "title": "blame lag — flash, cue"}
+    ],
+    "detail": "Anonymous watch page ytInitialData contained 9 chapterRenderer entries in playerOverlays...multiMarkersPlayerBarRenderer and 9 macroMarkersListItemRenderer entries in macroMarkersListRenderer (27 renderers total including duplicates). YouTube auto-selected the second timestamp block in the description ('Cues and sound design:') rather than the 7-line 'Chapters' block, so titles carry cue suffixes and marker lines 2:01/3:38 appear as chapters. Description was left exact to metadata.",
+    "evidence": "logs/watch.html; logs/watch-parsed.json"
+  },
+  "screenshots": [
+    "shots/yt-studio-home-01.png",
+    "shots/yt-after-attach-01.png",
+    "shots/yt-details-filled-02.png",
+    "shots/yt-showmore-03.png",
+    "shots/yt-audience-notmfk-04.png",
+    "shots/yt-ai-use-yes-05.png",
+    "shots/yt-thumbnail-uploaded-06.png",
+    "shots/yt-video-elements-07.png",
+    "shots/yt-checks-08.png",
+    "shots/yt-visibility-step-09.png",
+    "shots/yt-visibility-public-10.png",
+    "shots/yt-published-dialog-11.png",
+    "shots/yt-postpublish-state-12.png",
+    "shots/yt-edit-page-13.png",
+    "shots/yt-edit-verify-final-16.png",
+    "shots/yt-edit-ai-use-persisted-17.png",
+    "shots/yt-edit-tags-18.png",
+    "shots/yt-edit-thumbnail-19.png"
+  ],
+  "limitations": [
+    "Studio viewport was 500x530 in this session so some screenshots are horizontally clipped; DOM/control readbacks in logs/ supplement screenshots.",
+    "In the current Studio UI the AI disclosure control is under Details -> Show more -> 'AI use' (#altered-content), not a tab labeled 'Attributes'; exact radio names/labels recorded.",
+    "No 'Altered or synthetic content' / 'How this content was made' public label string was observed in logged-out watch HTML; disclosure is verified via persisted Studio UI AI use = Yes (after reload) and description disclosure text, not a public label string.",
+    "YouTube auto-chapters used the description's 'Cues and sound design:' timestamp block (9 entries incl. markers 2:01/3:38) instead of the 7-line 'Chapters' block; description was not edited because deliverable metadata requires exact match.",
+    "Video was published via WebBridge Studio UI, not YouTube Data API; status.containsSyntheticMedia was set through Studio UI AI use = Yes.",
+    "During initial tag entry one tag was transiently edited from 'chidori needs editing' to a longer variant and then reverted; final reload readback, Studio counter 310/500 and anonymous watch keywords all match metadata.tags exactly."
+  ],
+  "not_claimed": [
+    "Did not claim a YouTube Data API videos.insert write or API response field status.containsSyntheticMedia.",
+    "Did not claim a public watch-page disclosure label string beyond observed Studio AI use = Yes and description disclosure text.",
+    "Did not claim analytics/views/comments beyond observed values at check time (viewCount '0').",
+    "Did not edit deliverable files or other platforms' paths."
+  ]
+}
