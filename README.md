@@ -67,6 +67,7 @@ Every invocation below was read from `PYTHONPATH=src python -m trndsttr_media <v
 | `media upload webbridge {status,inspect,attach} --platform ID …` | — (stdout JSON only) | Kimi WebBridge daemon in the user's browser |
 | `media upload agent-browser {status,inspect,attach} --platform ID …` | — (stdout JSON only) | `agent-browser` CLI in an isolated, signed-out session |
 | `media upload android {status,share} [--file FILE] …` | — (stdout JSON only) | ADB push + `ACTION_SEND` handoff |
+| `media opentv {inspect,extract,plan,render,verify,metadata,release,export} …` | — (`extract`/`export` write a folder or `.opentv.zip`; `plan`/`render`/`verify`/`metadata`/`release` follow the matching pipeline verb) | Read an OpenTV project folder or `.opentv.zip` safely, deliver its final video/audio through the existing plan/render/verify/metadata/release helpers, and package an MP4 as an OpenTV-importable project |
 
 Shared conventions:
 
@@ -112,6 +113,27 @@ What each artifact contains:
 - `plan` reports `reasons` for the chosen action, `warnings` (for example an input already over `max_bytes`) and `skipped` for constraints the profile leaves undocumented — an empty codec list or a `null` limit is *unknown*, not "unlimited", and is reported as skipped rather than silently passing.
 
 Transcoding profile: `libx264`, `yuv420p`, CRF 20, preset `medium`, AAC 192 kb/s at 48 kHz, `-movflags +faststart`. Passthrough/remux uses `-c copy`. Music audio uses `-map 0:a:0 -vn`, `pcm_s24le` for WAV or `flac` for FLAC at the profile's `music.sample_rate`, with `loudnorm` when `--normalize` is set. For `render`, `--out` must map to a container the profile accepts: `.mp4`, `.m4v` or `.mov` for video, `.wav` or `.flac` where a music profile lists them.
+
+## OpenTV project interop
+
+`media opentv` reads and writes OpenTV project folders and `.opentv.zip` / `.opendesign-tv.zip` archives (stdlib only, no network).
+
+```sh
+media opentv inspect project.opentv.zip --json
+media opentv extract project.opentv.zip --out out/project --overwrite
+media opentv plan project.opentv.zip --platform youtube --json
+media opentv render project.opentv.zip --asset assets/videos/final.mp4 --platform youtube --out out/youtube.mp4
+media opentv verify project.opentv.zip --asset assets/videos/final.mp4 --platform youtube --json
+media opentv metadata project.opentv.zip --asset assets/videos/final.mp4 --platform youtube --title "Title" --out out/meta.json
+media opentv release project.opentv.zip --asset assets/audio/track.wav --platform spotify --out out/spotify
+media opentv export source.mp4 --out out/project.opentv.zip --name "My Project"
+```
+
+- An OpenTV project is `project.json` (schemaVersion 1), `canvases/*.canvas.json`, `assets-index.json` and `assets/`; `--asset` accepts a project-relative path, asset id, name or file name and defaults to the final video. `--aspect-ratio` accepts the ten OpenTV project ratios (`auto`, `9:16`, `16:9`, `1:1`, `4:3`, `3:4`, `3:2`, `2:3`, `21:9`, `2.39:1`).
+- Archives are validated before extraction: relative POSIX paths only, no `..`, absolute, backslash or trailing-dot segments, no symlinks, and capped entry count/size. `inspect` reads in place and never executes project content.
+- `plan`, `render`, `verify`, `metadata` and `release` delegate to the matching pipeline helpers, so platform profiles, checks and the synthetic-media disclosure declaration stay identical to a direct `media` invocation.
+- `export` accepts an MP4 or an OpenTV project. An MP4 becomes a minimal single-editor OpenTV project (`project.json`, `canvases/canvas-1.canvas.json`, `assets-index.json`, `assets/videos/final.mp4`); a project input is re-exported with its canvases, nodes, edges and `assets/` preserved (the selected video becomes the final video). The output folder or archive imports into OpenTV via `POST /api/projects/import?wait=1` or its CLI.
+- `tests/test_opentv.py` covers project folders, archives and the CLI offline with synthetic FFmpeg fixtures.
 
 ## Timeline and edit workflow
 
@@ -315,7 +337,7 @@ python tests/fixtures/generate.py --out "$TMPDIR/fixtures" [--rgb24] [--overwrit
 
 - `pytest` writes through `tmp_path`, which follows `TMPDIR`; point it at a scratch directory so nothing lands in the host `/tmp`.
 - `tests/test_integration.py` runs the CLI as a subprocess. `MEDIA_CLI` (shell-split) overrides the prefix, e.g. `MEDIA_CLI=media`; the default is `<current python> -m trndsttr_media`, so the package must be installed or on `PYTHONPATH`. A missing or broken CLI fails those tests loudly instead of skipping them.
-- Collected tests: `test_media.py` 75, `test_upload.py` 66, `test_cli.py` 42, `test_generate.py` 30, `test_integration.py` 19, `test_platforms.py` 18, `test_catalog.py` 16, `test_compose.py` 14 — 280 in total.
+- Collected tests: `pytest --collect-only -q` reports 635 tests, including `test_opentv.py` (40 OpenTV adapter tests).
 - No test contacts AMR, a platform API or the network: `test_generate.py` points `AMR_BASE_URL` at a loopback `ThreadingHTTPServer` that plays both the router and the signed asset host, and the upload tests use fake runners and fakes.
 - `test_compose.py` skips its render cases when no Chromium is on `PATH`.
 - Every external program is run from an argv list with `shell=False`; nothing is interpolated into a shell string.

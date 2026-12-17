@@ -9,6 +9,7 @@ temporary directory.
 from __future__ import annotations
 
 import contextlib
+import copy
 import json
 import os
 import re
@@ -31,7 +32,8 @@ MAX_METADATA_BYTES = 32 * 1024 * 1024
 MAX_IMPORT_ARCHIVE_BYTES = 512 * 1024 * 1024
 
 PROJECT_KINDS = ("short-drama", "comic-drama", "video", "custom")
-ASPECT_RATIOS = ("9:16", "16:9", "1:1", "4:3")
+ASPECT_RATIOS = ("auto", "9:16", "16:9", "1:1", "4:3", "3:4", "3:2", "2:3", "21:9", "2.39:1")
+TIMELINE_ASPECT_RATIOS = ("9:16", "16:9", "1:1", "4:3")
 CANVAS_ID = "canvas-1"
 CANVAS_FILE = "canvases/canvas-1.canvas.json"
 FINAL_ASSET = "assets/videos/final.mp4"
@@ -263,6 +265,22 @@ class _Project:
         _copy_entry(self.archive, self.entries[rel], target)
         return target
 
+    @contextlib.contextmanager
+    def open_binary(self, rel: str) -> Iterator[Any]:
+        """A readable binary stream for the project file ``rel``."""
+        if rel not in self.files:
+            raise OpenTVError(f"asset file is missing from OpenTV project {self.name}: {rel}")
+        if self.archive is None:
+            with open(self.local_path(rel), "rb") as handle:
+                yield handle
+            return
+        try:
+            handle = self.archive.open(self.entries[rel])
+        except _ARCHIVE_READ_ERRORS as exc:
+            raise OpenTVError(f"corrupt archive entry {rel!r}: {exc}") from None
+        with handle:
+            yield handle
+
 
 def _check_schema(doc: dict[str, Any], label: str) -> None:
     if "schemaVersion" not in doc:
@@ -274,13 +292,18 @@ def _check_schema(doc: dict[str, Any], label: str) -> None:
         raise OpenTVError(f"{label}: unsupported schemaVersion {version} (supported: {SCHEMA_VERSION})")
 
 
-def _is_external_url(value: Any) -> bool:
-    return isinstance(value, str) and bool(re.match(r"^(?:https?://|data:|blob:)", value, re.IGNORECASE))
+def _external_url(url: Any) -> bool:
+    return isinstance(url, str) and re.match(r"(?:https?://|data:|blob:)", url, re.IGNORECASE) is not None
+
+
+def _foreign_ref(ref: Any) -> bool:
+    """Asset refs owned by another project or served from an external URL (OpenTV never checks them locally)."""
+    return isinstance(ref, dict) and (bool(ref.get("sourceProjectId")) or _external_url(ref.get("url")))
 
 
 def _asset_ref_path(ref: Any) -> Any:
     if isinstance(ref, dict):
-        if ref.get("sourceProjectId") or _is_external_url(ref.get("url")):
+        if _foreign_ref(ref):
             return None
         return ref.get("relativePath")
     return ref
@@ -292,6 +315,25 @@ def _list_field(value: Any, label: str, field: str) -> list[Any]:
     if not isinstance(value, list):
         raise OpenTVError(f"{label}: {field} must be a list")
     return value
+
+
+def _ref_groups(data: dict[str, Any]) -> list[list[Any]]:
+    groups = [data.get("inputAssets"), data.get("outputAssets")]
+    groups += [take.get("outputAssets") for take in data.get("takeHistory") or [] if isinstance(take, dict)]
+    return [group for group in groups if isinstance(group, list)]
+
+
+def _stage_slots(data: dict[str, Any]) -> list[tuple[dict[str, Any], str]]:
+    """``(holder, key)`` slots of every stage3d asset path on a node (mirrors OpenTV's checkCanvasAssets)."""
+    stage = data.get("stage3d")
+    if not isinstance(stage, dict):
+        return []
+    slots = [(stage, "glbRelativePath"), (stage, "backdropImagePath")]
+    slots += [(prop, "glbRelativePath") for prop in stage.get("props") or [] if isinstance(prop, dict)]
+    slots += [(cam, "lastCapturePath") for cam in stage.get("cameras") or []
+              if isinstance(cam, dict) and not _external_url(cam.get("lastCaptureUrl"))]
+    slots += [(snap, "assetPath") for snap in stage.get("snapshots") or [] if isinstance(snap, dict)]
+    return slots
 
 
 def _canvas_refs(canvas: dict[str, Any], label: str) -> tuple[list[tuple[str, dict[str, Any]]], list[str]]:
@@ -318,33 +360,27 @@ def _canvas_refs(canvas: dict[str, Any], label: str) -> tuple[list[tuple[str, di
         data = node.get("data")
         if not isinstance(data, dict):
             continue
-        groups = [
+        for group in (
             _list_field(data.get("inputAssets"), label, "inputAssets"),
             _list_field(data.get("outputAssets"), label, "outputAssets"),
-        ]
+        ):
+            for ref in group:
+                if not _foreign_ref(ref):
+                    add(_asset_ref_path(ref), ref)
         for take in _list_field(data.get("takeHistory"), label, "takeHistory"):
             if isinstance(take, dict):
-                groups.append(_list_field(take.get("outputAssets"), label, "takeHistory.outputAssets"))
-        for group in groups:
-            for ref in group:
-                path = _asset_ref_path(ref)
-                if path is not None:
-                    add(path, ref)
+                for ref in _list_field(take.get("outputAssets"), label, "takeHistory.outputAssets"):
+                    if not _foreign_ref(ref):
+                        add(_asset_ref_path(ref), ref)
         stage3d = data.get("stage3d")
         if stage3d is not None:
             if not isinstance(stage3d, dict):
                 raise OpenTVError(f"{label}: stage3d must be an object")
-            add(stage3d.get("glbRelativePath"))
-            add(stage3d.get("backdropImagePath"))
-            for prop in _list_field(stage3d.get("props"), label, "stage3d.props"):
-                if isinstance(prop, dict):
-                    add(prop.get("glbRelativePath"))
-            for camera in _list_field(stage3d.get("cameras"), label, "stage3d.cameras"):
-                if isinstance(camera, dict) and not _is_external_url(camera.get("lastCaptureUrl")):
-                    add(camera.get("lastCapturePath"))
-            for snapshot in _list_field(stage3d.get("snapshots"), label, "stage3d.snapshots"):
-                if isinstance(snapshot, dict):
-                    add(snapshot.get("assetPath"))
+            _list_field(stage3d.get("props"), label, "stage3d.props")
+            _list_field(stage3d.get("cameras"), label, "stage3d.cameras")
+            _list_field(stage3d.get("snapshots"), label, "stage3d.snapshots")
+            for holder, key in _stage_slots(data):
+                add(holder.get(key), {})
         timeline = data.get("editorTimeline")
         if isinstance(timeline, dict):
             for clip in _list_field(timeline.get("clips"), label, "editorTimeline.clips"):
@@ -389,6 +425,7 @@ def _analyze(project: _Project) -> dict[str, Any]:
     canvas_files += [({}, file) for file in sorted(project.files) if _CANVAS_GLOB.match(file) and file not in listed]
 
     canvases: list[dict[str, Any]] = []
+    canvas_docs: list[tuple[dict[str, Any], str, dict[str, Any]]] = []
     refs: list[tuple[str, dict[str, Any]]] = []
     rendered: list[str] = []
     for entry, file in canvas_files:
@@ -409,8 +446,11 @@ def _analyze(project: _Project) -> dict[str, Any]:
         canvas_refs, canvas_rendered = _canvas_refs(canvas, file)
         refs += canvas_refs
         rendered += canvas_rendered
+        canvas_docs.append((entry, file, canvas))
+    refs += [(path, {}) for path in _project_paths(doc) if is_safe_rel_path(path)]
 
     index: dict[str, dict[str, Any]] = {}
+    raw: dict[str, Any] = {}
     if "assets-index.json" in project.files:
         raw = project.read_json("assets-index.json")
         if not isinstance(raw, dict):
@@ -471,7 +511,19 @@ def _analyze(project: _Project) -> dict[str, Any]:
         "finalVideo": final_video,
         "_index": index,
         "_files": project.files,
+        "_fields": fields,
+        "_project_doc": doc,
+        "_canvas_docs": canvas_docs,
+        "_raw_index": raw,
     }
+
+
+def _project_paths(doc: dict[str, Any]) -> list[Any]:
+    """Project-level asset paths: ``coverAssetPath`` and every ``entities[].refAssetPath``."""
+    entities = doc.get("entities")
+    return [doc.get("coverAssetPath")] + [
+        entity.get("refAssetPath") for entity in (entities if isinstance(entities, list) else [])
+        if isinstance(entity, dict)]
 
 
 def _public(report: dict[str, Any]) -> dict[str, Any]:
@@ -731,19 +783,37 @@ def _sanitize_id(raw: Any) -> str | None:
     return cleaned
 
 
+PROJECT_ASPECT_RATIOS = tuple(aspect for aspect in ASPECT_RATIOS if aspect != "auto")
+
+
+def _nearest_aspect(ratio: float, choices: tuple[str, ...]) -> str:
+    def distance(aspect: str) -> float:
+        width_part, height_part = (float(part) for part in aspect.split(":"))
+        return abs(ratio - width_part / height_part)
+    return min(choices, key=distance)
+
+
 def _aspect_from_dims(width: int, height: int) -> str:
     if width <= 0 or height <= 0:
         return "1:1"
-    ratio = width / height
-    def distance(aspect: str) -> float:
-        width_part, height_part = (int(part) for part in aspect.split(":"))
-        return abs(ratio - width_part / height_part)
-    return min(ASPECT_RATIOS, key=distance)
+    return _nearest_aspect(width / height, PROJECT_ASPECT_RATIOS)
 
 
-def _orientation(aspect: str) -> int:
-    width, height = (int(x) for x in aspect.split(":"))
+def _orientation(aspect: str) -> int | None:
+    """-1 portrait, 0 square, 1 landscape; None for ``auto`` (no fixed shape)."""
+    if aspect == "auto":
+        return None
+    width, height = (float(x) for x in aspect.split(":"))
     return (width > height) - (width < height)
+
+
+def _timeline_aspect(aspect: str, width: int, height: int) -> str:
+    """Editor timelines accept fewer ratios than projects; fall back to the video's own shape."""
+    if aspect in TIMELINE_ASPECT_RATIOS:
+        return aspect
+    if width <= 0 or height <= 0:
+        return "1:1"
+    return _nearest_aspect(width / height, TIMELINE_ASPECT_RATIOS)
 
 
 def _json_bytes(doc: Any) -> bytes:
@@ -767,7 +837,7 @@ def _export_docs(project_id: str, name: str, description: str, kind: str, aspect
         "schemaVersion": SCHEMA_VERSION, "id": CANVAS_ID, "projectId": project_id, "name": "Canvas 1",
         "nodes": [{"id": "final-video", "type": "editor", "position": {"x": 0, "y": 0}, "data": {
             "label": name, "nodeType": "editor", "status": "completed", "outputAssets": [ref],
-            "editorTimeline": {"aspectRatio": aspect, "fps": 30,
+            "editorTimeline": {"aspectRatio": _timeline_aspect(aspect, width, height), "fps": 30,
                                "resolution": "1080p" if max(width, height) >= 1920 else "720p",
                                "clips": [], "subtitles": [], "burnSubtitles": False, "keepClipAudio": True,
                                "lastRenderedAssetPath": FINAL_ASSET}}}],
@@ -823,11 +893,256 @@ def _write_export_zip(out: Path, prefix: str, docs: dict[str, bytes], video: Pat
         raise
 
 
+def _remap_canvas(canvas: dict[str, Any], remap: dict[str, str]) -> None:
+    """Rewrite every project-local asset path on ``canvas`` through ``remap`` (in place)."""
+    for node in canvas.get("nodes") or []:
+        data = node.get("data") if isinstance(node, dict) else None
+        if not isinstance(data, dict):
+            continue
+        for group in _ref_groups(data):
+            for i, ref in enumerate(group):
+                if isinstance(ref, dict):
+                    if not _foreign_ref(ref) and ref.get("relativePath") in remap:
+                        ref["relativePath"] = remap[ref["relativePath"]]
+                elif isinstance(ref, str) and ref in remap:
+                    group[i] = remap[ref]
+        slots = _stage_slots(data)
+        timeline = data.get("editorTimeline")
+        if isinstance(timeline, dict):
+            slots.append((timeline, "lastRenderedAssetPath"))
+            slots += [(clip, "assetPath") for clip in timeline.get("clips") or []
+                      if isinstance(clip, dict) and not clip.get("sourceProjectId")]
+        for holder, key in slots:
+            value = holder.get(key)
+            if isinstance(value, str) and value in remap:
+                holder[key] = remap[value]
+
+
+def _unused_path(taken: set[str]) -> str:
+    if FINAL_ASSET not in taken:
+        return FINAL_ASSET
+    candidate, n = "assets/videos/final-export.mp4", 1
+    while candidate in taken:
+        n += 1
+        candidate = f"assets/videos/final-export-{n}.mp4"
+    return candidate
+
+
+def _preserved_docs(report: dict[str, Any], selected: str, *, project_id: str, name: str, description: str,
+                    kind: str, aspect: str, width: int, height: int, duration: float | None, size: int,
+                    sha: str) -> tuple[dict[str, bytes], dict[str, str]]:
+    """``({output doc path: bytes}, {output asset path: source path})`` keeping the source graph and assets."""
+    ts = _now()
+    files = report["_files"]
+    copies = {rel: rel for rel in sorted(files) if rel.startswith("assets/")}
+    selected_out = selected
+    if not selected.startswith("assets/"):
+        selected_out = _unused_path(set(files) | {a["path"] for a in report["assets"]})
+    remap = {selected: selected_out} if selected_out != selected else {}
+    copies[selected_out] = selected
+    source_final = report["finalVideo"]
+    changed = remap.get(source_final, source_final) != selected_out
+
+    # canvases, in source order (listed first, then unlisted canvas files)
+    canvas_out: list[tuple[str, dict[str, Any], dict[str, Any]]] = []
+    for position, (entry, file, source_canvas) in enumerate(report["_canvas_docs"]):
+        canvas = copy.deepcopy(source_canvas)
+        canvas_id = str(entry.get("id") or canvas.get("id")
+                        or PurePosixPath(file).name.removesuffix(".canvas.json") or f"canvas-{position + 1}")
+        canvas.setdefault("id", canvas_id)
+        canvas.setdefault("name", str(entry.get("name") or f"Canvas {position + 1}"))
+        canvas["schemaVersion"] = SCHEMA_VERSION
+        canvas["projectId"] = project_id
+        for key in ("createdAt", "updatedAt"):
+            if not isinstance(canvas.get(key), str):
+                canvas[key] = ts
+        if not isinstance(canvas.get("nodes"), list):
+            canvas["nodes"] = []
+        if remap:
+            _remap_canvas(canvas, remap)
+        ref = copy.deepcopy(entry)
+        ref.update(id=canvas_id, name=str(entry.get("name") or canvas["name"]), file=file)
+        if not isinstance(ref.get("updatedAt"), str):
+            ref["updatedAt"] = canvas["updatedAt"]
+        canvas_out.append((file, canvas, ref))
+    if not canvas_out:
+        canvas = {"schemaVersion": SCHEMA_VERSION, "id": CANVAS_ID, "projectId": project_id, "name": "Canvas 1",
+                  "nodes": [], "edges": [], "viewport": {"x": 0, "y": 0, "zoom": 1}, "createdAt": ts, "updatedAt": ts}
+        canvas_out.append((CANVAS_FILE, canvas, {"id": CANVAS_ID, "name": "Canvas 1", "file": CANVAS_FILE,
+                                                  "updatedAt": ts}))
+    canvas_ids = [ref["id"] for _, _, ref in canvas_out]
+    source_doc = report["_project_doc"]
+    active = source_doc.get("activeCanvasId") if source_doc.get("activeCanvasId") in canvas_ids else canvas_ids[0]
+
+    # assets index
+    index: dict[str, Any] = {"schemaVersion": SCHEMA_VERSION}
+    for key, item in report["_raw_index"].items():
+        if key in _RESERVED_INDEX_KEYS:
+            continue
+        item = copy.deepcopy(item) if isinstance(item, dict) else {}
+        if item.get("relativePath") in remap:
+            item["relativePath"] = remap[item["relativePath"]]
+        item["projectId"], item["projectName"] = project_id, name
+        index[remap.get(key, key)] = item
+    final_fields = {"kind": "video", "category": "final", "role": "final"}
+    if changed:
+        for key, item in index.items():
+            if key in _RESERVED_INDEX_KEYS or key == selected_out:
+                continue
+            if item.get("category") == "final":
+                item["category"] = "video"
+            if item.get("role") == "final":
+                item["role"] = "clip"
+    entry_item = index.get(selected_out)
+    if entry_item is None:
+        base = {k: copy.deepcopy(v) for k, v in report["_fields"].get(selected, {}).items()
+                if k not in ("sourceProjectId", "url")}
+        entry_item = {"id": f"asset-{sha[:8]}", "name": PurePosixPath(selected_out).name, "mimeType": "video/mp4",
+                      "createdAt": ts, "source": "local", **base,
+                      "relativePath": selected_out, "width": width, "height": height, "durationSec": duration,
+                      "sizeBytes": size, "sha256": sha, "projectId": project_id, "projectName": name}
+        index[selected_out] = entry_item
+    entry_item.update(final_fields, relativePath=selected_out)
+
+    # point the graph at the selected video when it is not already the project's final video
+    if changed:
+        ref = {"id": entry_item.get("id") or f"asset-{sha[:8]}", "relativePath": selected_out, **final_fields,
+               "mimeType": "video/mp4", "name": entry_item.get("name") or PurePosixPath(selected_out).name,
+               "width": width, "height": height, "durationSec": duration, "sizeBytes": size, "createdAt": ts}
+        target: dict[str, Any] | None = None
+        for _, canvas, canvas_ref in canvas_out:
+            editors = [node for node in canvas["nodes"] if isinstance(node, dict)
+                       and isinstance(node.get("data"), dict) and isinstance(node["data"].get("editorTimeline"), dict)]
+            if canvas_ref["id"] == active:
+                target = target or (editors[0] if editors else None)
+                break
+            # a rendered timeline on a canvas ordered before the active one would still win OpenTV's lookup
+            target = target or next((node for node in editors
+                                     if node["data"]["editorTimeline"].get("lastRenderedAssetPath") in copies), None)
+        if target is not None:
+            data = target["data"]
+            data["editorTimeline"]["lastRenderedAssetPath"] = selected_out
+            data["editorTimeline"]["aspectRatio"] = _timeline_aspect(aspect, width, height)
+            outputs = data.get("outputAssets")
+            if not isinstance(outputs, list):
+                outputs = data["outputAssets"] = []
+            if not any(_asset_ref_path(r) == selected_out for r in outputs):
+                outputs.append(ref)
+        else:
+            canvas = next(c for _, c, r in canvas_out if r["id"] == active)
+            ids = {node.get("id") for node in canvas["nodes"] if isinstance(node, dict)}
+            node_id, suffix = "final-video", 1
+            while node_id in ids:
+                suffix += 1
+                node_id = f"final-video-{suffix}"
+            spots = [node["position"] for node in canvas["nodes"] if isinstance(node, dict)
+                     and isinstance(node.get("position"), dict) and isinstance(node["position"].get("x"), (int, float))]
+            right = max(spots, key=lambda p: p["x"]) if spots else None
+            y = right.get("y") if right is not None and isinstance(right.get("y"), (int, float)) else 0
+            canvas["nodes"].append({
+                "id": node_id, "type": "editor",
+                "position": {"x": right["x"] + 360 if right is not None else 0, "y": y},
+                "data": {"label": name, "nodeType": "editor", "status": "completed", "outputAssets": [ref],
+                         "editorTimeline": {"aspectRatio": _timeline_aspect(aspect, width, height), "fps": 30,
+                                            "resolution": "1080p" if max(width, height) >= 1920 else "720p",
+                                            "clips": [], "subtitles": [], "burnSubtitles": False,
+                                            "keepClipAudio": True, "lastRenderedAssetPath": selected_out}}})
+
+    # project
+    doc = copy.deepcopy(source_doc)
+    doc.pop("rootDir", None)
+    doc.pop("videoOrders", None)
+    canvas_refs = []
+    for order, (_, canvas, ref) in enumerate(canvas_out):
+        ref["order"], ref["nodeCount"] = order, len(canvas["nodes"])
+        canvas_refs.append(ref)
+    out_files = set(copies)
+
+    def keep(path: Any) -> str | None:
+        path = remap.get(path, path) if isinstance(path, str) else path
+        return path if is_safe_rel_path(path) and path in out_files else None
+
+    if "coverAssetPath" in doc:
+        cover = keep(doc["coverAssetPath"])
+        if cover is None:
+            del doc["coverAssetPath"]
+        else:
+            doc["coverAssetPath"] = cover
+    for entity in doc.get("entities") if isinstance(doc.get("entities"), list) else []:
+        if isinstance(entity, dict) and "refAssetPath" in entity:
+            ref_path = keep(entity["refAssetPath"])
+            if ref_path is None:
+                del entity["refAssetPath"]
+            else:
+                entity["refAssetPath"] = ref_path
+    doc.update(schemaVersion=SCHEMA_VERSION, id=project_id, name=name, description=description, kind=kind,
+               aspectRatio=aspect, linkedExternal=False, activeCanvasId=active, canvases=canvas_refs,
+               createdAt=doc["createdAt"] if isinstance(doc.get("createdAt"), str) else ts, updatedAt=ts)
+
+    docs = {"project.json": _json_bytes(doc), "assets-index.json": _json_bytes(index)}
+    for file, canvas, _ in canvas_out:
+        docs[file] = _json_bytes(canvas)
+    return docs, {rel: src for rel, src in copies.items() if rel not in docs}
+
+
+def _zip_info(name: str) -> zipfile.ZipInfo:
+    info = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
+    info.compress_type = zipfile.ZIP_DEFLATED
+    info.external_attr = (stat.S_IFREG | 0o644) << 16
+    return info
+
+
+def _write_preserved_folder(out: Path, docs: dict[str, bytes], copies: dict[str, str], project: _Project,
+                            overwrite: bool) -> None:
+    staging = _staging_dir(out)
+    try:
+        for rel in sorted(docs.keys() | copies.keys()):
+            target = staging / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            if rel in docs:
+                target.write_bytes(docs[rel])
+                continue
+            with project.open_binary(copies[rel]) as src, open(target, "xb") as dst:
+                shutil.copyfileobj(src, dst, _CHUNK)
+        _place_dir(staging, out, overwrite)
+    except BaseException:
+        shutil.rmtree(staging, ignore_errors=True)
+        raise
+
+
+def _write_preserved_zip(out: Path, prefix: str, docs: dict[str, bytes], copies: dict[str, str],
+                         project: _Project) -> None:
+    fd, tmp = media.sibling_temp(out, ".tmp")
+    try:
+        with os.fdopen(fd, "wb") as handle, zipfile.ZipFile(handle, "w", zipfile.ZIP_DEFLATED) as archive:
+            for rel in sorted(docs.keys() | copies.keys()):
+                info = _zip_info(f"{prefix}/{rel}")
+                if rel in docs:
+                    archive.writestr(info, docs[rel])
+                    continue
+                with project.open_binary(copies[rel]) as src, archive.open(info, "w", force_zip64=True) as dst:
+                    shutil.copyfileobj(src, dst, _CHUNK)
+        size = tmp.stat().st_size
+        if size > MAX_IMPORT_ARCHIVE_BYTES:
+            raise OpenTVError(
+                f"exported OpenTV archive is {size} bytes, exceeding OpenTV's "
+                f"{MAX_IMPORT_ARCHIVE_BYTES}-byte import limit"
+            )
+        os.replace(tmp, out)
+    except BaseException:
+        tmp.unlink(missing_ok=True)
+        raise
+
+
 def export_project(input_path: Path | str, out: Path | str, *, name: str | None = None,
                    description: str | None = None, project_id: str | None = None, kind: str | None = None,
                    aspect_ratio: str | None = None, asset: str | None = None, overwrite: bool = False,
                    ffprobe: str = "ffprobe", runner: media.Runner = media.run_argv) -> dict[str, Any]:
-    """Package an MP4 (or an OpenTV project's final video) as an importable OpenTV project."""
+    """Package an MP4 as a new importable OpenTV project, or re-export an OpenTV project with its graph and assets.
+
+    Project inputs keep every canvas, node, edge and ``assets/`` file; the selected video (``asset`` or the
+    project's final video) becomes the exported project's final video.
+    """
     input_path, out = Path(input_path), Path(out)
     if not input_path.exists():
         raise OpenTVError(f"input not found: {input_path}")
@@ -852,8 +1167,14 @@ def export_project(input_path: Path | str, out: Path | str, *, name: str | None 
         raise OpenTVError("--asset applies only to OpenTV project inputs (folder or .zip)")
     with contextlib.ExitStack() as stack:
         source: dict[str, Any] = {}
+        project: _Project | None = None
         if is_project:
-            video, rel, report = stack.enter_context(_selected(input_path, asset))
+            project = stack.enter_context(_Project(input_path))
+            report = _analyze(project)
+            rel = _resolve(report, asset)
+            tmp = Path() if project.archive is None else Path(
+                stack.enter_context(tempfile.TemporaryDirectory(prefix=".opentv-")))
+            video = project.materialize(rel, tmp)
             source = report["project"]
             label = rel
         else:
@@ -881,19 +1202,34 @@ def export_project(input_path: Path | str, out: Path | str, *, name: str | None 
         final_kind = kind or source_kind or "video"
         derived = _aspect_from_dims(width, height)
         source_aspect = source.get("aspectRatio")
-        if source_aspect not in ASPECT_RATIOS or _orientation(source_aspect) != _orientation(derived):
+        if source_aspect not in ASPECT_RATIOS or (
+                source_aspect != "auto" and _orientation(source_aspect) != _orientation(derived)):
             source_aspect = None  # the selected video's own shape wins over a mismatched project ratio
         aspect = aspect_ratio or source_aspect or derived
 
-        docs = _export_docs(final_id, final_name, final_description, final_kind, aspect,
-                            width, height, duration, size, sha)
-        if fmt == "zip":
-            _write_export_zip(out, final_id, docs, video)
+        if project is not None:
+            docs, copies = _preserved_docs(report, rel, project_id=final_id, name=final_name,
+                                           description=final_description, kind=final_kind, aspect=aspect,
+                                           width=width, height=height, duration=duration, size=size, sha=sha)
+            if fmt == "zip":
+                _write_preserved_zip(out, final_id, docs, copies, project)
+            else:
+                _write_preserved_folder(out, docs, copies, project, overwrite)
+            files = sorted(docs.keys() | copies.keys())
         else:
-            _write_export_folder(out, docs, video, overwrite)
-    return {"kind": "opentv-export", "schema_version": SCHEMA_VERSION, "ok": True, "out": str(out),
-            "format": fmt,
-            "project": {"id": final_id, "name": final_name, "kind": final_kind, "aspectRatio": aspect,
-                        "schemaVersion": SCHEMA_VERSION},
-            "files": sorted(EXPORT_FILES),
-            "video": {"sha256": sha, "width": width, "height": height, "duration": duration, "sizeBytes": size}}
+            docs = _export_docs(final_id, final_name, final_description, final_kind, aspect,
+                                width, height, duration, size, sha)
+            if fmt == "zip":
+                _write_export_zip(out, final_id, docs, video)
+            else:
+                _write_export_folder(out, docs, video, overwrite)
+            files = sorted(EXPORT_FILES)
+    result = {"kind": "opentv-export", "schema_version": SCHEMA_VERSION, "ok": True, "out": str(out),
+              "format": fmt,
+              "project": {"id": final_id, "name": final_name, "kind": final_kind, "aspectRatio": aspect,
+                          "schemaVersion": SCHEMA_VERSION},
+              "files": files,
+              "video": {"sha256": sha, "width": width, "height": height, "duration": duration, "sizeBytes": size}}
+    if project is not None:
+        result["preserved"] = True
+    return result
