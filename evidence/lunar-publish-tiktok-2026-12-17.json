@@ -1,0 +1,169 @@
+{
+  "platform": "tiktok",
+  "ok": true,
+  "status": "published_public",
+  "url": "https://www.tiktok.com/@joaov6868/video/7720113335831694598",
+  "item_id": "7720113335831694598",
+  "author": "joaov6868",
+  "visibility": "Everyone",
+  "title/text": "LUNAR SPELLCAST — 923 to 1510 | 347s arcane edit with synthetic VFX + SFX #lunarspellcast #vfx #sounddesign #edit",
+  "deliverables": {
+    "video": "deliverables/tiktok/video/lunar-spellcast-tiktok.mp4",
+    "cover": "deliverables/tiktok/cover/tiktok-cover.jpg",
+    "metadata": "deliverables/tiktok/metadata/tiktok.metadata.json",
+    "note": "all deliverable and evidence paths are relative to out/lunar-spellcast/ or out/lunar-spellcast/publish/tiktok/ as indicated by the shots/ or logs/ prefix"
+  },
+  "caption_verification": {
+    "source": "deliverables/tiktok/metadata/tiktok.metadata.json title",
+    "source_chars_utf16": 113,
+    "editor_plainText_chars": 113,
+    "editor_plainText_equals_source": true,
+    "counter_readback": "113/4000",
+    "truncated": false,
+    "method": "React fiber memoizedProps.editorState/onChange with ContentState.createFromText + EditorState.moveFocusToEnd on .public-DraftEditor-content (WebBridge fill not used)"
+  },
+  "disclosure": {
+    "field": "AI-generated content (Studio web toggle; metadata reference post_info.is_aigc=true)",
+    "value": true,
+    "ui_control": "TikTok Studio upload editor → Settings → Show more → [data-e2e=\"aigc_container\"] input[role=switch] labeled \"AI-generated content\" (helper \"Add this label for aigc. Learn more\"); clicked switch; preview showed tag \"Creator labeled as AI-generated\".",
+    "observed": {
+      "before": "aria-checked=\"false\", data-state=\"unchecked\", input.checked=false",
+      "confirmation_modal": "not shown in this run (prior demo session recorded the \"Labeling AI-generated content\" modal with Not now/Turn on; likely acknowledged at account level); clicking the switch transitioned directly to checked",
+      "after": "aria-checked=\"true\", data-state=\"checked\", input.checked=true",
+      "studio_preview": "preview metadata tag \"Creator labeled as AI-generated\" (DIV.jsx-1168182418 tag-text)",
+      "post_reload_check": "Studio content list has no edit entry; disclosure persistence verified via anonymous public page after post",
+      "anonymous_public_page": {
+        "ShowAIGC": true,
+        "aigcLabelType": "1",
+        "IsAigc": false,
+        "AIGCDescription": "",
+        "html_contains": "Creator labeled as AI-generated"
+      }
+    },
+    "evidence": [
+      "logs/aigc-before-resp.json",
+      "logs/aigc-click-req.json",
+      "logs/aigc-modal-resp.json",
+      "logs/aigc-modal2-req.json",
+      "logs/aigc-verify1-req.json",
+      "logs/prepost-resp.json",
+      "logs/anon-extract.json",
+      "logs/anon-page.html",
+      "shots/tiktok-03-aigc-on.png"
+    ],
+    "screenshot_notes": "tiktok-03-aigc-on.png shows the editor viewport after toggle ON; the toggle row sits below the 1266px viewport, so toggle state readback is in logs/aigc-* and logs/prepost-resp.json."
+  },
+  "cover": {
+    "file": "deliverables/tiktok/cover/tiktok-cover.jpg",
+    "uploaded_in": "Edit cover dialog input[type=file] accept image/jpeg,image/png,image/jpg; preview ImageUpload__preview blob 1080x1920 -> Save",
+    "observed_after_save": "dialog closed; .cover-image rendered blob 486x648",
+    "public_readback": "anonymous fetch of origin cover returned HTTP 200 image/png 486x648 (logs/anon-cover.jpg)"
+  },
+  "method": "WebBridge direct actions in session lunar-publish-tiktok: navigate newTab:true with group_title; action=upload selector=\"input[type=file]\" for 716025555-byte MP4; React-fiber Draft.js EditorState update for caption; DOM click on AI switch; Edit cover dialog upload tiktok-cover.jpg + Save; click Post; row privacy dropdown → real mouse_click on Everyone; 4 reloads to confirm persisted state; anonymous curl checks.",
+  "session": "lunar-publish-tiktok",
+  "tab_id": "494268097",
+  "entry_url": "https://www.tiktok.com/tiktokstudio/upload",
+  "content_list_url": "https://www.tiktok.com/tiktokstudio/content",
+  "started_at": "2026-12-17T03:39:03Z",
+  "video_attached_at": "2026-12-17T03:39:29Z",
+  "upload_completed_at": "2026-12-17T03:40:16Z",
+  "caption_set_at": "2026-12-17T03:40:21Z",
+  "cover_saved_at": "2026-12-17T03:42:47Z",
+  "prepost_verified_at": "2026-12-17T03:42:51Z",
+  "post_click_utc": "2026-12-17T03:42:53Z",
+  "review_cleared_observed_at": "2026-12-17T03:45:25Z",
+  "anonymous_verified_at": "2026-12-17T03:45:57Z",
+  "final_reload_persisted_until": "2026-12-17T03:47:15Z",
+  "finished_at": "2026-12-17T03:48:10Z",
+  "tiers": {
+    "transferred": {
+      "observed": true,
+      "detail": "Studio upload card showed \"lunar-spellcast-tiktok.mp4 / 1080P / Uploaded（682.85MB）\" (716,025,555 B source, ~47s upload); caption 113/4000; cover preview ImageUpload__preview blob 1080x1920 in Edit cover dialog then Saved.",
+      "evidence": [
+        "logs/nav-resp.json",
+        "logs/upload-video-resp.json",
+        "logs/wait3-resp.json",
+        "logs/caption-resp.json",
+        "logs/caption-verify-resp.json",
+        "logs/cover-after-upload-resp.json",
+        "logs/cover-after-save-resp.json",
+        "shots/tiktok-01-upload-page.png",
+        "shots/tiktok-04-cover-editor.png",
+        "shots/tiktok-05-prepost.png"
+      ],
+      "observed_at": "2026-12-17T03:42:51Z"
+    },
+    "processed": {
+      "observed": true,
+      "detail": "Single Post click at 2026-12-17T03:42:53Z navigated to content list. First row initially showed \"05:47\", exact caption, \"Content under review\", \"Only me\"; anonymous page returned statusCode 10204 statusMsg \"status_reviewing\". While under review the row privacy reload reverted to Only me. After review cleared (~03:45:25Z) the row showed \"Dec 17, 12:42 AM / Everyone / 0 0 0\" with no review label and persisted through 4 page reloads until 03:47:15Z.",
+      "evidence": [
+        "logs/row-probe-resp.json",
+        "logs/anon-page1.html",
+        "logs/after-mouse-req.json",
+        "logs/after-reload2-resp.json",
+        "logs/final-state-resp.json",
+        "shots/tiktok-06-posted-onlyme-review.png",
+        "shots/tiktok-07-posts-everyone.png"
+      ],
+      "observed_at": "2026-12-17T03:47:24Z"
+    },
+    "public": {
+      "observed": true,
+      "detail": "Anonymous curl at 2026-12-17T03:45:57Z: permalink HTTP 200 (432103 bytes, final URL unchanged); webapp.video-detail statusCode=0, itemStruct id=7720113335831694598, author=joaov6868, desc equals caption source byte-for-byte (113 chars), privateItem=false, isReviewing=false, warnInfo=[], ShowAIGC=true, aigcLabelType=\"1\", IsAigc=false, video 720x1280 duration 347s; HTML contains \"Creator labeled as AI-generated\"; oEmbed HTTP 200 embed_product_id=7720113335831694598; origin cover HTTP 200 486x648 PNG.",
+      "evidence": [
+        "logs/anon-page.html",
+        "logs/anon-extract.json",
+        "logs/anon-oembed.json",
+        "logs/anon-cover.jpg",
+        "logs/anon-verified-at.txt"
+      ],
+      "observed_at": "2026-12-17T03:45:57Z"
+    }
+  },
+  "anonymous_verification": {
+    "method": "curl without cookies (UA Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36) to https://www.tiktok.com/@joaov6868/video/7720113335831694598 and https://www.tiktok.com/oembed?url=https://www.tiktok.com/@joaov6868/video/7720113335831694598",
+    "result": "public",
+    "detail": "Permalink HTTP 200, 431012 chars / 432103 bytes, final URL unchanged; webapp.video-detail statusCode=0, statusMsg=\"\"; itemStruct id=7720113335831694598, author joaov6868, desc equals metadata title exactly (113 chars), privateItem=false, isReviewing=false, warnInfo=[], ShowAIGC=true, aigcLabelType=\"1\", IsAigc=false, AIGCDescription=\"\", video 720x1280 duration 347s; HTML contains \"Creator labeled as AI-generated\" and all caption hashtags; oEmbed HTTP 200 type=video provider=TikTok embed_product_id=7720113335831694598.",
+    "sha256": {
+      "anon-page.html": "4937f3d67088289d577667cad3711fa8e72dfcba558f39c75feb2d75a1160b04",
+      "anon-oembed.json": "9477980f294dd1b1eddb4e6295316bbc81c01fa4fc794a67e34046e83724fd8c"
+    },
+    "evidence": [
+      "logs/anon-page.html",
+      "logs/anon-page-headers.txt",
+      "logs/anon-extract.json",
+      "logs/anon-oembed.json",
+      "logs/anon-oembed-headers.txt",
+      "logs/anon-cover.jpg",
+      "logs/anon-verified-at.txt"
+    ]
+  },
+  "screenshots": [
+    "shots/tiktok-01-upload-page.png",
+    "shots/tiktok-02-cover-dialog-state.png",
+    "shots/tiktok-03-aigc-on.png",
+    "shots/tiktok-04-cover-editor.png",
+    "shots/tiktok-05-prepost.png",
+    "shots/tiktok-06-posted-onlyme-review.png",
+    "shots/tiktok-07-posts-everyone.png"
+  ],
+  "limitations": [
+    "Public transcode reports video 720x1280 (ratio \"720p\", duration 347s) versus 1080x1920 source upload; Studio upload card showed 1080P and Uploaded（682.85MB） for the 716,025,555-byte file.",
+    "Confirmation modal \"Labeling AI-generated content\" did not appear on this run; clicking the switch transitioned directly to aria-checked=true/data-state=checked and preview showed \"Creator labeled as AI-generated\"; public page confirms ShowAIGC=true/aigcLabelType=\"1\".",
+    "Immediately after Post, TikTok showed \"Content under review\"/\"Only me\" and anonymous page returned statusCode 10204 statusMsg \"status_reviewing\"; a synthetic DOM click on privacy option Everyone did not register, a real mouse_click selected Everyone but the row reverted to Only me on reload while review was pending; after review cleared (~2.5 min) the row persisted Everyone across 4 reloads and anonymous page shows privateItem=false/isReviewing=false.",
+    "TikTok Studio timestamps show \"Dec 17, 12:42 AM\" in the browser's local timezone (UTC-03; post click 2026-12-17T03:42:53Z).",
+    "Public itemStruct reports ShowAIGC=true and aigcLabelType=\"1\" while IsAigc=false; the Studio web toggle state is recorded separately from the API field post_info.is_aigc. No claim is made that post_info.is_aigc API flag is true.",
+    "Studio content list row action menu exposes only Pin to top/Download/Delete (no Edit entry), so post-publish AI toggle persistence was verified via public page ShowAIGC/aigcLabelType and HTML label rather than reopening the editor.",
+    "oEmbed response has no title/caption field; caption was verified from the public page itemStruct desc and Studio editor readback.",
+    "Anonymous origin cover is 486x648 PNG derived from the 1080x1920 JPEG upload; no pixel-level visual comparison against the source cover was performed.",
+    "AI toggle row is below the viewport in shots/tiktok-03-aigc-on.png; toggle state readback is recorded in logs/aigc-* and logs/prepost-resp.json.",
+    "Tab group kept open; no close_session called."
+  ],
+  "not_claimed": [
+    "Did not set the TikTok API post_info.is_aigc field (web Studio AI-generated content toggle used).",
+    "Did not use the TikTok mobile app More options AI-generated content control.",
+    "Did not verify playAddr CDN streaming anonymously beyond the public page itemStruct, oEmbed metadata and origin cover fetch.",
+    "No repo edits beyond this evidence file; no other platform tabs touched; user's existing tabs untouched."
+  ],
+  "installs": []
+}
