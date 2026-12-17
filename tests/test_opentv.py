@@ -64,6 +64,7 @@ PROJECT_FILES = {"project.json", "canvases/canvas-1.canvas.json", "assets-index.
                  "final.mp4"}
 EXPORT_FILES = {"project.json", "canvases/canvas-1.canvas.json", "assets-index.json", "assets/videos/final.mp4",
                 "final.mp4"}
+PRESERVED_FILES = {"project.json", "canvases/canvas-1.canvas.json", "assets-index.json", FINAL, CLIP, TRACK}
 
 
 @pytest.fixture(autouse=True)
@@ -591,19 +592,27 @@ def test_export_project_zip_to_zip(capsys, tmp_path, project_zip, files):
     assert report["project"]["id"] == "renamed-demo" and report["project"]["name"] == "Renamed"
     assert report["project"]["aspectRatio"] == "9:16"
     assert report["video"]["sha256"] == sha(files["clip"])
+    assert report["preserved"] is True and set(report["files"]) == PRESERVED_FILES
     with zipfile.ZipFile(out) as archive:
         names = [n for n in archive.namelist() if not n.endswith("/")]
         roots = {n.split("/", 1)[0] for n in names}
         assert len(roots) == 1 and all("/" in n for n in names)
         root = roots.pop()
-        assert {n.split("/", 1)[1] for n in names} == EXPORT_FILES
+        assert root == "renamed-demo"
+        assert {n.split("/", 1)[1] for n in names} == PRESERVED_FILES
         assert all(opentv.is_safe_rel_path(n) for n in names)
-        assert hashlib.sha256(archive.read(f"{root}/final.mp4")).hexdigest() == sha(files["clip"])
+        assert all(i.date_time == (1980, 1, 1, 0, 0, 0) for i in archive.infolist())
+        assert hashlib.sha256(archive.read(f"{root}/{FINAL}")).hexdigest() == sha(files["clip"])
+        assert hashlib.sha256(archive.read(f"{root}/{CLIP}")).hexdigest() == sha(files["other"])
         project = json.loads(archive.read(f"{root}/project.json"))
         assert "rootDir" not in project and project["id"] == "renamed-demo"
+        canvas = json.loads(archive.read(f"{root}/canvases/canvas-1.canvas.json"))
+        assert [(n["id"], n["type"]) for n in canvas["nodes"]] == [("editor-1", "editor"), ("clip-1", "video")]
+        assert canvas["edges"] == [] and canvas["projectId"] == "renamed-demo"
 
     report = run_json(capsys, "opentv", "inspect", out, "--json")
-    assert report["finalVideo"] == "assets/videos/final.mp4" and report["project"]["id"] == "renamed-demo"
+    assert report["finalVideo"] == FINAL and report["project"]["id"] == "renamed-demo"
+    assert report["missingAssets"] == [] and report["project"]["nodeCount"] == 2
     rendered = tmp_path / "exp-render" / "out.mp4"
     run_json(capsys, "opentv", "render", out, "--platform", "fixture", "--out", rendered)
     v = stream(ffprobe(rendered), "video")
@@ -615,6 +624,196 @@ def test_export_project_zip_to_zip(capsys, tmp_path, project_zip, files):
     assert report["project"]["aspectRatio"] == "16:9"
     assert report["video"]["sha256"] == sha(files["other"])
     assert (report["video"]["width"], report["video"]["height"]) == (320, 180)
+    assert run_json(capsys, "opentv", "inspect", landscape, "--json")["finalVideo"] == CLIP
+
+
+def add_graph_extras(project: Path) -> None:
+    """An edge, extra node data and project metadata that a preserving export must carry over."""
+    doc = json.loads((project / "project.json").read_text())
+    doc.update(rootDir="/home/someone/OpenTV/demo-project", totalCostUsd=1.25, videoOrders={"x": 1},
+               coverAssetPath=CLIP, entities=[{"id": "e1", "name": "Hero", "kind": "character", "description": "",
+                                                "visualPrompt": "", "refAssetPath": CLIP},
+                                               {"id": "e2", "name": "Gone", "kind": "prop", "description": "",
+                                                "visualPrompt": "", "refAssetPath": MISSING}],
+               customField={"keep": True})
+    write_json(project / "project.json", doc)
+    canvas = json.loads((project / "canvases/canvas-1.canvas.json").read_text())
+    canvas["edges"] = [{"id": "edge-1", "source": "clip-1", "target": "editor-1"}]
+    canvas["nodes"][1]["data"]["prompt"] = "rainy street"
+    canvas["nodes"][1]["position"] = {"x": 300, "y": 40}
+    write_json(project / "canvases/canvas-1.canvas.json", canvas)
+
+
+def read_out(root: Path) -> tuple[dict, dict, dict]:
+    return tuple(json.loads((root / rel).read_text(encoding="utf-8"))
+                 for rel in ("project.json", "canvases/canvas-1.canvas.json", "assets-index.json"))
+
+
+def test_export_project_folder_preserves_graph(capsys, tmp_path, project, files):
+    add_graph_extras(project)
+    source_canvas = json.loads((project / "canvases/canvas-1.canvas.json").read_text())
+    out = tmp_path / "preserved"
+    report = run_json(capsys, "opentv", "export", project, "--out", out, "--name", "Kept", "--json")
+    assert report["format"] == "folder" and report["preserved"] is True
+    assert tree(out) == PRESERVED_FILES == set(report["files"])
+    assert sha(out / FINAL) == sha(files["clip"]) and sha(out / TRACK) == sha(files["track"])
+
+    doc, canvas, index = read_out(out)
+    assert doc["id"] == "Kept" and doc["name"] == "Kept" and doc["kind"] == "short-drama"
+    assert doc["description"] == "Demo description" and doc["aspectRatio"] == "9:16"
+    assert "rootDir" not in doc and "videoOrders" not in doc and doc["linkedExternal"] is False
+    assert doc["tags"] == ["demo"] and doc["totalCostUsd"] == 1.25 and doc["createdAt"] == STAMP
+    assert doc["customField"] == {"keep": True} and doc["coverAssetPath"] == CLIP
+    assert [e.get("refAssetPath") for e in doc["entities"]] == [CLIP, None]
+    assert doc["activeCanvasId"] == "canvas-1"
+    assert doc["canvases"] == [{"id": "canvas-1", "name": "Canvas 1", "file": "canvases/canvas-1.canvas.json",
+                                "order": 0, "nodeCount": 2, "updatedAt": STAMP}]
+
+    assert canvas["projectId"] == "Kept"
+    assert {k: v for k, v in canvas.items() if k != "projectId"} == \
+        {k: v for k, v in source_canvas.items() if k != "projectId"}
+    assert set(index) == {"schemaVersion", FINAL, CLIP, TRACK}
+    assert all(item["projectId"] == "Kept" and item["projectName"] == "Kept"
+               for key, item in index.items() if key != "schemaVersion")
+    assert (index[FINAL]["category"], index[FINAL]["role"]) == ("final", "final")
+    assert (index[CLIP]["category"], index[CLIP]["role"]) == ("video", "clip")
+
+    inspected = run_json(capsys, "opentv", "inspect", out, "--json")
+    assert inspected["finalVideo"] == FINAL and inspected["missingAssets"] == []
+    assert inspected["project"]["nodeCount"] == 2
+
+
+def test_export_project_explicit_asset_becomes_final(capsys, tmp_path, project, files):
+    add_graph_extras(project)
+    out = tmp_path / "clip-final"
+    report = run_json(capsys, "opentv", "export", project, "--out", out, "--asset", "clip.mp4", "--json")
+    assert report["project"]["aspectRatio"] == "16:9" and report["video"]["sha256"] == sha(files["other"])
+    assert tree(out) == PRESERVED_FILES
+
+    doc, canvas, index = read_out(out)
+    assert doc["aspectRatio"] == "16:9" and doc["canvases"][0]["nodeCount"] == 2
+    assert (index[CLIP]["kind"], index[CLIP]["category"], index[CLIP]["role"]) == ("video", "final", "final")
+    assert (index[FINAL]["category"], index[FINAL]["role"]) == ("video", "clip")
+    assert [(n["id"], n["type"]) for n in canvas["nodes"]] == [("editor-1", "editor"), ("clip-1", "video")]
+    assert canvas["edges"] == [{"id": "edge-1", "source": "clip-1", "target": "editor-1"}]
+    editor = canvas["nodes"][0]["data"]
+    assert editor["editorTimeline"]["lastRenderedAssetPath"] == CLIP
+    assert editor["editorTimeline"]["aspectRatio"] == "16:9"
+    assert [a["relativePath"] for a in editor["outputAssets"]] == [FINAL, CLIP]
+    assert canvas["nodes"][1]["data"]["prompt"] == "rainy street"
+
+    inspected = run_json(capsys, "opentv", "inspect", out, "--json")
+    assert inspected["finalVideo"] == CLIP and inspected["missingAssets"] == []
+
+
+def test_export_project_root_final_is_mapped(capsys, tmp_path, files):
+    project = tmp_path / "root-final"
+    write_json(project / "project.json", {
+        "schemaVersion": 1, "id": "root-final", "name": "Root Final", "kind": "video", "aspectRatio": "9:16",
+        "activeCanvasId": "main", "coverAssetPath": "final.mp4", "totalCostUsd": 0, "createdAt": STAMP,
+        "updatedAt": STAMP,
+        "canvases": [{"id": "main", "name": "Main", "file": "canvases/main.canvas.json", "order": 0,
+                      "nodeCount": 1, "updatedAt": STAMP}]})
+    write_json(project / "canvases/main.canvas.json", {
+        "schemaVersion": 1, "id": "main", "projectId": "root-final", "name": "Main", "edges": [],
+        "viewport": {"x": 0, "y": 0, "zoom": 1}, "createdAt": STAMP, "updatedAt": STAMP,
+        "nodes": [{"id": "shot-1", "type": "video", "position": {"x": 0, "y": 0},
+                   "data": {"label": "Shot", "nodeType": "video", "status": "completed",
+                            "outputAssets": [{"relativePath": "final.mp4", "kind": "video"}]}}]})
+    write_json(project / "assets-index.json", {"schemaVersion": 1})
+    shutil.copyfile(files["clip"], project / "final.mp4")
+    assert opentv.inspect_project(project)["finalVideo"] == "final.mp4"
+
+    out = tmp_path / "root-final.opentv.zip"
+    report = run_json(capsys, "opentv", "export", project, "--out", out, "--json")
+    assert set(report["files"]) == {"project.json", "canvases/main.canvas.json", "assets-index.json",
+                                    "assets/videos/final.mp4"}
+    extracted = tmp_path / "root-final-out"
+    run_json(capsys, "opentv", "extract", out, "--out", extracted, "--json")
+    assert sha(extracted / "assets/videos/final.mp4") == sha(files["clip"])
+    assert not (extracted / "final.mp4").exists()
+    doc = json.loads((extracted / "project.json").read_text())
+    canvas = json.loads((extracted / "canvases/main.canvas.json").read_text())
+    index = json.loads((extracted / "assets-index.json").read_text())
+    assert doc["coverAssetPath"] == "assets/videos/final.mp4" and doc["activeCanvasId"] == "main"
+    assert [n["id"] for n in canvas["nodes"]] == ["shot-1"]
+    assert canvas["nodes"][0]["data"]["outputAssets"][0]["relativePath"] == "assets/videos/final.mp4"
+    item = index["assets/videos/final.mp4"]
+    assert (item["kind"], item["category"], item["role"]) == ("video", "final", "final")
+    assert item["sha256"] == sha(files["clip"]) and item["projectId"] == "root-final"
+
+    inspected = run_json(capsys, "opentv", "inspect", out, "--json")
+    assert inspected["finalVideo"] == "assets/videos/final.mp4" and inspected["missingAssets"] == []
+
+
+def test_export_project_adds_editor_node_without_timeline(capsys, tmp_path, files):
+    project = tmp_path / "no-editor"
+    write_json(project / "project.json", {
+        "schemaVersion": 1, "id": "no-editor", "name": "No Editor", "kind": "video", "aspectRatio": "16:9",
+        "activeCanvasId": "canvas-1", "createdAt": STAMP, "updatedAt": STAMP,
+        "canvases": [{"id": "canvas-1", "name": "Canvas 1", "file": "canvases/canvas-1.canvas.json", "order": 0}]})
+    write_json(project / "canvases/canvas-1.canvas.json", {
+        "schemaVersion": 1, "id": "canvas-1", "name": "Canvas 1", "edges": [],
+        "nodes": [{"id": "final-video", "type": "video", "position": {"x": 120, "y": 80}, "data": {
+            "label": "Shot", "nodeType": "video", "outputAssets": [asset_ref(CLIP, "video", "video", "clip")]}}]})
+    write_json(project / "assets-index.json", {"schemaVersion": 1, FINAL: asset_item(FINAL, "video", "final",
+                                                                                      "final", "video/mp4")})
+    for rel, src in ((FINAL, files["clip"]), (CLIP, files["other"])):
+        (project / rel).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(src, project / rel)
+
+    out = tmp_path / "no-editor-out"
+    run_json(capsys, "opentv", "export", project, "--out", out, "--asset", CLIP, "--json")
+    doc, canvas, index = read_out(out)
+    added = canvas["nodes"][-1]
+    assert [n["id"] for n in canvas["nodes"]] == ["final-video", "final-video-2"]
+    assert added["type"] == "editor" and added["position"] == {"x": 480, "y": 80}
+    assert added["data"]["editorTimeline"]["lastRenderedAssetPath"] == CLIP
+    assert doc["canvases"][0]["nodeCount"] == 2 and index[FINAL]["role"] == "clip"
+    assert run_json(capsys, "opentv", "inspect", out, "--json")["finalVideo"] == CLIP
+
+
+def test_export_video_wide_project_ratio(capsys, tmp_path, files):
+    out = tmp_path / "wide"
+    report = run_json(capsys, "opentv", "export", files["other"], "--out", out, "--aspect-ratio", "21:9", "--json")
+    assert report["project"]["aspectRatio"] == "21:9"
+    doc, canvas, _ = read_out(out)
+    assert doc["aspectRatio"] == "21:9"
+    assert canvas["nodes"][0]["data"]["editorTimeline"]["aspectRatio"] == "16:9"
+    assert run_json(capsys, "opentv", "inspect", out, "--json")["project"]["aspectRatio"] == "21:9"
+
+
+@pytest.mark.parametrize("ratio", ["21:9", "2.39:1", "auto"])
+def test_export_project_keeps_wide_ratio(capsys, tmp_path, project, files, ratio):
+    doc = json.loads((project / "project.json").read_text())
+    doc["aspectRatio"] = ratio
+    write_json(project / "project.json", doc)
+    out = tmp_path / "wide-project"
+    report = run_json(capsys, "opentv", "export", project, "--out", out, "--asset", "clip.mp4", "--json")
+    assert report["project"]["aspectRatio"] == ratio
+    doc, canvas, index = read_out(out)
+    assert doc["aspectRatio"] == ratio and index[CLIP]["relativePath"] == CLIP
+    assert canvas["nodes"][0]["data"]["editorTimeline"]["aspectRatio"] == "16:9"
+    assert run_json(capsys, "opentv", "inspect", out, "--json")["finalVideo"] == CLIP
+
+
+def test_inspect_reports_stage3d_and_cover_missing(capsys, tmp_path, project):
+    doc = json.loads((project / "project.json").read_text())
+    doc["coverAssetPath"] = "assets/images/cover.png"
+    write_json(project / "project.json", doc)
+    canvas = json.loads((project / "canvases/canvas-1.canvas.json").read_text())
+    canvas["nodes"].append({"id": "stage", "type": "stage3d", "position": {"x": 600, "y": 0}, "data": {
+        "label": "Stage", "nodeType": "stage3d",
+        "outputAssets": [{"relativePath": "assets/shared/other/x.png", "sourceProjectId": "other"},
+                         {"url": "https://example.com/x.png"}],
+        "stage3d": {"glbRelativePath": "assets/models/set.glb", "cameras": [
+            {"id": "c1", "lastCapturePath": "assets/images/capture.png"},
+            {"id": "c2", "lastCapturePath": "assets/images/remote.png", "lastCaptureUrl": "https://x/y.png"}],
+            "actors": [], "snapshots": [{"id": "s1", "assetPath": "assets/images/snap.png"}]}}})
+    write_json(project / "canvases/canvas-1.canvas.json", canvas)
+    report = run_json(capsys, "opentv", "inspect", project, "--json")
+    assert report["missingAssets"] == ["assets/images/capture.png", "assets/images/cover.png",
+                                       "assets/images/snap.png", "assets/models/set.glb"]
 
 
 def test_export_overwrite_and_bad_inputs(capsys, tmp_path, files):
