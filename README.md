@@ -129,10 +129,10 @@ media opentv release project.opentv.zip --asset assets/audio/track.wav --platfor
 media opentv export source.mp4 --out out/project.opentv.zip --name "My Project"
 ```
 
-- An OpenTV project is `project.json` (schemaVersion 1), `canvases/*.canvas.json`, `assets-index.json` and `assets/`; `--asset` accepts a project-relative path, asset id, name or file name and defaults to the final video.
+- An OpenTV project is `project.json` (schemaVersion 1), `canvases/*.canvas.json`, `assets-index.json` and `assets/`; `--asset` accepts a project-relative path, asset id, name or file name and defaults to the final video. `--aspect-ratio` accepts the ten OpenTV project ratios (`auto`, `9:16`, `16:9`, `1:1`, `4:3`, `3:4`, `3:2`, `2:3`, `21:9`, `2.39:1`).
 - Archives are validated before extraction: relative POSIX paths only, no `..`, absolute, backslash or trailing-dot segments, no symlinks, and capped entry count/size. `inspect` reads in place and never executes project content.
 - `plan`, `render`, `verify`, `metadata` and `release` delegate to the matching pipeline helpers, so platform profiles, checks and the synthetic-media disclosure declaration stay identical to a direct `media` invocation.
-- `export` writes a minimal single-editor OpenTV project (`project.json`, `canvases/canvas-1.canvas.json`, `assets-index.json`, `assets/videos/final.mp4`); it preserves the final video bytes and sha256 but not a richer source node graph (use OpenTV's own exporter for graph fidelity). The output folder or archive imports into OpenTV via `POST /api/projects/import?wait=1` or its CLI.
+- `export` accepts an MP4 or an OpenTV project. An MP4 becomes a minimal single-editor OpenTV project (`project.json`, `canvases/canvas-1.canvas.json`, `assets-index.json`, `assets/videos/final.mp4`); a project input is re-exported with its canvases, nodes, edges and `assets/` preserved (the selected video becomes the final video). The output folder or archive imports into OpenTV via `POST /api/projects/import?wait=1` or its CLI.
 - `tests/test_opentv.py` covers project folders, archives and the CLI offline with synthetic FFmpeg fixtures.
 
 ## Timeline and edit workflow
