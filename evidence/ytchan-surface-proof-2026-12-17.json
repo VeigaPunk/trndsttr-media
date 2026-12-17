@@ -1,0 +1,843 @@
+{
+  "schema": "trndsttr-media/evidence/v1",
+  "record": "ytchan-surface-proof",
+  "date": "2026-12-17",
+  "generated_at": "2026-12-17T23:20:18Z",
+  "title": "YTCHAN SURFACE PROOF — 8s synthetic demo across all six mapped platform surfaces: 3 rounds, 18 m_flash leads, WebBridge publish, anonymous public URL verification",
+  "evidence": "empirically_tested",
+  "scratch_root": "/fast/scratch/ytchan-surface-proof-20261217",
+  "source": {
+    "note": "8s cut from the prior Tidal Blue AMR-generated master (A1/L1/L2/happywan), overlay 'YTCHAN SURFACE PROOF · 2026-12-17'; 8s 48k/24-bit stereo audio bed; honest local-ffmpeg-compose generation sidecars pass through media metadata synthetic_media disclosure.",
+    "landscape": {
+      "path": "source/surface_proof_landscape_1920x1080.mp4",
+      "sha256": "6b2fabc6c07c58d6a7a970fc8b0bdd63a2f96f1a3407a9292994281ede61a513",
+      "bytes": 3279313,
+      "width": 1920,
+      "height": 1080,
+      "duration_seconds": 8.0
+    },
+    "portrait": {
+      "path": "source/surface_proof_portrait_1080x1920.mp4",
+      "sha256": "fd26d8e6d065d7e737acd3de0a522ff5352bc321f1ef47c78d8cfa4ccd5289ba",
+      "bytes": 3141599,
+      "width": 1080,
+      "height": 1920,
+      "duration_seconds": 8.0
+    },
+    "audio": {
+      "path": "source/surface_proof_audio.wav",
+      "sha256": "1405fd5eaeefcaba7c77ef9353649a33abd07ac07eb2c98ff1b350bdd448d68a",
+      "bytes": 2304102,
+      "sample_rate": 48000,
+      "bit_depth": 24,
+      "channels": 2,
+      "duration_seconds": 8.0
+    },
+    "background": {
+      "path": "source/surface_proof_background.png",
+      "sha256": "d1996ce28e73358d83011cda8496de475b7ad6eeea9661089ca9836cc35c408c",
+      "bytes": 959137,
+      "width": 1024,
+      "height": 1024,
+      "provider": "amr",
+      "model": "gpt-image-2.6-flare"
+    }
+  },
+  "method": {
+    "round1": "6 m_flash leads, one per mapped surface, each in its own linked git worktree/branch tower/surface-proof/<platform>; ran ytchan media probe/plan/render/verify/compose cover/metadata and three dry-run upload surfaces per platform; no live upload in round 1.",
+    "round2": "6 m_flash leads: one Kimi WebBridge session per surface (surface-publish-<platform>) driving the user's real Chromium; YouTube/Vimeo/TikTok/X published via platform UI; Pornhub/Spotify gate checks read-only; tabs kept open for round 3.",
+    "round3": "6 m_flash verification leads, one per mapped surface, anonymous credential-free curl only; independently verified HTTP status, public metadata, disclosure state and platform-specific endpoints.",
+    "delegation": "18 m_flash lanes total (6 + 6 + 6); no nested m_ast helpers needed (0); no fixes applied; no tools installed.",
+    "parent_recheck": "Parent independently re-fetched all four public URLs anonymously (oEmbed/watch/page/oEmbed/syndication/status), verified Pornhub /upload 301->/login and Spotify providers HTTP 200, and verified both GitHub Pages session exports HTTP 200 with byte-identical sha256."
+  },
+  "platforms": {
+    "youtube": {
+      "platform": "youtube",
+      "deliverable": {
+        "path": "/fast/scratch/ytchan-surface-proof-20261217/deliverables/youtube/surface_proof_youtube.mp4",
+        "bytes": 3279313,
+        "sha256": "6de3d80d6abf7dbca5a1f2b783154fe6e4060f3b30bf42532c6cf031dff84bdb",
+        "width": 1920,
+        "height": 1080,
+        "duration_seconds": 8.0
+      },
+      "cover": {
+        "path": "/fast/scratch/ytchan-surface-proof-20261217/deliverables/youtube/youtube-cover.jpg",
+        "bytes": 203307,
+        "sha256": "9e0df7e83cd0716347b620f90019fc55bc7f163b91113ec856ae968c74df355b",
+        "width": 3840,
+        "height": 2160
+      },
+      "metadata": {
+        "path": "/fast/scratch/ytchan-surface-proof-20261217/deliverables/youtube/metadata.json",
+        "title": "YTCHAN SURFACE PROOF — 2026-12-17 (8s Synthetic Demo)",
+        "description_chars": 340,
+        "tags_count": 6,
+        "synthetic_media": {
+          "declared": true,
+          "field": "status.containsSyntheticMedia",
+          "value": true,
+          "surface": "api",
+          "assets": 2
+        }
+      },
+      "pipeline_verify_ok": true,
+      "publish_status": "published",
+      "url": "https://www.youtube.com/watch?v=gXLuuoF0KFk",
+      "visibility": "Public",
+      "disclosure_observed": true,
+      "verify_status": "verified_public",
+      "anonymous_http_status": 200,
+      "blocker": null,
+      "evidence": {
+        "deliverable_summary": "deliverables/youtube/summary.json",
+        "publish_result": "publish/youtube/result.json",
+        "verify_result": "verify/youtube/result.json"
+      },
+      "limitations": [
+        "初始标签页为背景页（visibilityState=hidden）且视口仅 305x564；首次点击 Publish 弹出 'We're still checking your content' 预检查警告，Got it/Publish anyway 按钮超出 305px 视口。使用 cdp Emulation.setDeviceMetricsOverride(1280x900)+Emulation.setFocusEmulationEnabled 后点击 'Got it' 关闭弹窗，等待 Studio 显示 'Checks complete. No issues found.' 才点击 Publish，未走 'Publish anyway'。",
+        "点击 #upload-icon 后 ytcp-uploads-dialog 的 DOM rect/innerText 读回为 0/空（但截图可见、唯一 input[type=file] 可用），按选择器直接上传成功。",
+        "匿名 watch 页 ytInitialPlayerResponse.videoDetails.isUnlisted 字段为 null/缺失；根据 isPrivate=false、playabilityStatus=OK、watch/oEmbed HTTP 200 与 RSS 收录判定为公开。",
+        "Studio 标签计数器显示 84/500（YouTube 自身计数），实际 6 个 ytcp-chip 文本与 metadata.tags 逐项一致；未改动任何输入文件。",
+        "刚发布未验证搜索索引/观看计数；同组标签页保持打开（https://studio.youtube.com/video/gXLuuoF0KFk/edit），未调用 close_session。"
+      ]
+    },
+    "vimeo": {
+      "platform": "vimeo",
+      "deliverable": {
+        "path": "/fast/scratch/ytchan-surface-proof-20261217/deliverables/vimeo/surface_proof_vimeo.mp4",
+        "bytes": 3279313,
+        "sha256": "6de3d80d6abf7dbca5a1f2b783154fe6e4060f3b30bf42532c6cf031dff84bdb",
+        "width": 1920,
+        "height": 1080,
+        "duration_seconds": 8.0
+      },
+      "cover": {
+        "path": "/fast/scratch/ytchan-surface-proof-20261217/deliverables/vimeo/vimeo-cover.jpg",
+        "bytes": 78370,
+        "sha256": "033eae9492591bb28252039dcb61b03de16a5e52425a4aa90c52c0f32f34dcd3",
+        "width": 1920,
+        "height": 1080
+      },
+      "metadata": {
+        "path": "/fast/scratch/ytchan-surface-proof-20261217/deliverables/vimeo/metadata.json",
+        "title": "YTCHAN SURFACE PROOF — 2026-12-17 (8s Synthetic Demo)",
+        "description_chars": 340,
+        "tags_count": 6,
+        "synthetic_media": {
+          "declared": true,
+          "field": "Includes AI-generated content that appears real",
+          "value": true,
+          "surface": "web",
+          "assets": [
+            {
+              "role": "master",
+              "model": "ffmpeg-surface-proof",
+              "sha256": "6b2fabc6c07c58d6a7a970fc8b0bdd63a2f96f1a3407a9292994281ede61a513"
+            },
+            {
+              "role": "cover",
+              "model": "title-band",
+              "sha256": "033eae9492591bb28252039dcb61b03de16a5e52425a4aa90c52c0f32f34dcd3"
+            }
+          ],
+          "operator_required": "vimeo exposes 'Includes AI-generated content that appears real' only in its web/app UI; the operator must set it to true when publishing"
+        }
+      },
+      "pipeline_verify_ok": true,
+      "publish_status": "published_public",
+      "url": "https://vimeo.com/1256328712",
+      "visibility": "Public",
+      "disclosure_observed": true,
+      "verify_status": "verified_public",
+      "anonymous_http_status": 200,
+      "blocker": null,
+      "evidence": {
+        "deliverable_summary": "deliverables/vimeo/summary.json",
+        "publish_result": "publish/vimeo/result.json",
+        "verify_result": "verify/vimeo/result.json"
+      },
+      "limitations": [
+        "Content rating left unset (Select a content rating...); Vimeo warns videos without a content rating cannot be watched by some viewers. Not required by assignment or metadata.",
+        "The Includes AI badge is client-rendered: not present in anonymous server HTML (public-page.html). Verified via logged-in public page DOM span.chakra-badge + screenshot, manage-page checkbox readback after two reloads, and API metadata.ai_content {audio:true,visual:true} after reload.",
+        "Anonymous player config/playback not claimed (Vimeo player bot protection as in prior run); anonymous verification used oEmbed HTTP 200, public page HTML HTTP 200 with matching meta tags, and public thumbnail HTTP 200 (JPEG 295x166 visually matching uploaded cover).",
+        "Rapid tag entry caused overlapping PUT /tags requests that dropped 3 tags initially (surface proof, AI generated, pipeline demo); re-added one at a time with 2.5s waits and final server readback after reload confirmed total=6 with original casing.",
+        "Title counter widget displayed 0/128 after reload despite title value persisting; DOM title input value and API GET name matched metadata exactly.",
+        "Checking the main AI disclosure auto-checked Audio and Visuals; final API readback metadata.ai_content shows audio:true, visual:true, audio_auto:false, visual_auto:false.",
+        "Auto-transcript status is no_speech per API; not requested.",
+        "No tool installs were performed. WebBridge tab group kept open."
+      ]
+    },
+    "tiktok": {
+      "platform": "tiktok",
+      "deliverable": {
+        "path": "/fast/scratch/ytchan-surface-proof-20261217/deliverables/tiktok/surface_proof_tiktok.mp4",
+        "bytes": 3141599,
+        "sha256": "04b6b3b2ec94f6d3ba2e96898e4650bb8fd73b8540e005c743b1d00e4ced2713",
+        "width": 1080,
+        "height": 1920,
+        "duration_seconds": 8.0
+      },
+      "cover": {
+        "path": "/fast/scratch/ytchan-surface-proof-20261217/deliverables/tiktok/tiktok-cover.jpg",
+        "bytes": 71804,
+        "sha256": "6915e0836285bd9d8a890f1b93ef67456d712e02fe92d4b427a0fad304a2b472",
+        "width": 1080,
+        "height": 1920
+      },
+      "metadata": {
+        "path": "/fast/scratch/ytchan-surface-proof-20261217/deliverables/tiktok/metadata.json",
+        "title": "YTCHAN SURFACE PROOF — 2026-12-17 (8s Synthetic Demo) #AIGenerated #SyntheticMedia",
+        "description_chars": 0,
+        "tags_count": 6,
+        "synthetic_media": {
+          "declared": true,
+          "field": "post_info.is_aigc",
+          "value": true,
+          "surface": "api",
+          "assets": [
+            {
+              "role": "master",
+              "model": "ffmpeg-surface-proof",
+              "sha256": "fd26d8e6d065d7e737acd3de0a522ff5352bc321f1ef47c78d8cfa4ccd5289ba"
+            },
+            {
+              "role": "cover",
+              "model": "title-band",
+              "sha256": "6915e0836285bd9d8a890f1b93ef67456d712e02fe92d4b427a0fad304a2b472"
+            }
+          ],
+          "operator_required": null
+        }
+      },
+      "pipeline_verify_ok": true,
+      "publish_status": "published_public",
+      "url": "https://www.tiktok.com/@joaov6868/video/7720414637006671125",
+      "visibility": "Everyone",
+      "disclosure_observed": true,
+      "verify_status": "verified_public",
+      "anonymous_http_status": 200,
+      "blocker": null,
+      "evidence": {
+        "deliverable_summary": "deliverables/tiktok/summary.json",
+        "publish_result": "publish/tiktok/result.json",
+        "verify_result": "verify/tiktok/result.json"
+      },
+      "limitations": [
+        "Public transcode reports video 576x1024 (ratio \"540p\", duration 8s) versus 1080x1920 source upload; Studio upload card showed 1080P and Uploaded（2.99MB） for the 3,141,599-byte file.",
+        "Confirmation modal \"Labeling AI-generated content\" did not appear on this run; clicking [data-e2e=\"aigc_container\"] .Switch__root via real mouse_click transitioned directly to aria-checked=true/data-state=checked and editor preview showed \"Creator labeled as AI-generated\"; anonymous public page confirms ShowAIGC=true/aigcLabelType=\"1\".",
+        "First upload attempts (before activate_tab/Emulation.setFocusEmulationEnabled) did not visibly render the editor within 10s; after CDP focus emulation + activate_tab the editor was present and showed surface_proof_tiktok.mp4 Uploaded（2.99MB）. Initial screenshot shots/tiktok-02-after-upload.png shows the upload chooser before the editor rendered.",
+        "Browser viewport was 860x564; the Edit cover modal Dialog__content is fixed 1280x720 and its Save button sat outside the viewport (mouse_click outside_viewport). Used CDP Emulation.setDeviceMetricsOverride 1400x900 to click Save (mouse_click succeeded at x=1312,y=60), then Emulation.clearDeviceMetricsOverride restored 860x564; final row readback after clearing override still shows Everyone.",
+        "Immediately after Post the Studio row showed \"Content under review\"/\"Only me\" and anonymous page returned statusCode 10204 statusMsg \"status_reviewing\"; review cleared within ~37s and the row already showed \"Everyone\" without using the row privacy menu, persisting across two reloads.",
+        "Public itemStruct reports ShowAIGC=true and aigcLabelType=\"1\" while IsAigc=false; the Studio web toggle state is recorded separately from the API field post_info.is_aigc. No claim is made that post_info.is_aigc API flag is true.",
+        "TikTok Studio row timestamp shows \"Dec 17, 8:12 PM\" in the browser's local timezone (UTC-3; post click 2026-12-17T23:12:00Z); itemStruct createTime=1797549121.",
+        "oEmbed response has no title/caption field; caption was verified from public page itemStruct desc and Studio editor readback.",
+        "Anonymous origin cover is 540x960 JPEG derived from the 1080x1920 source cover upload; no pixel-level comparison was performed.",
+        "AIGC toggle row sits below the small initial viewport in shots/tiktok-03-aigc-on.png; toggle state readback is recorded in probe-aigc3-resp.json and prepost-resp.json.",
+        "Tab group kept open at https://www.tiktok.com/tiktokstudio/content (tabId 494268731); no close_session called; no other sessions' tabs touched."
+      ]
+    },
+    "x": {
+      "platform": "x",
+      "deliverable": {
+        "path": "/fast/scratch/ytchan-surface-proof-20261217/deliverables/x/surface_proof_x.mp4",
+        "bytes": 3141599,
+        "sha256": "04b6b3b2ec94f6d3ba2e96898e4650bb8fd73b8540e005c743b1d00e4ced2713",
+        "width": 1080,
+        "height": 1920,
+        "duration_seconds": 8.0
+      },
+      "cover": {
+        "path": "/fast/scratch/ytchan-surface-proof-20261217/deliverables/x/x-cover.jpg",
+        "bytes": 71804,
+        "sha256": "6915e0836285bd9d8a890f1b93ef67456d712e02fe92d4b427a0fad304a2b472",
+        "width": 1080,
+        "height": 1920
+      },
+      "metadata": {
+        "path": "/fast/scratch/ytchan-surface-proof-20261217/deliverables/x/metadata.json",
+        "title": "YTCHAN SURFACE PROOF — 2026-12-17 (8s Synthetic Demo). Synthetic-media pipeline demo: AI-generated visuals + locally mixed ambient audio. #AIGenerated #SyntheticMedia",
+        "description_chars": 0,
+        "tags_count": 0,
+        "synthetic_media": {
+          "declared": true,
+          "field": "made_with_ai",
+          "value": true,
+          "surface": "api",
+          "assets": [
+            {
+              "role": "master",
+              "model": "ffmpeg-surface-proof",
+              "sha256": "fd26d8e6d065d7e737acd3de0a522ff5352bc321f1ef47c78d8cfa4ccd5289ba"
+            },
+            {
+              "role": "cover",
+              "model": "title-band",
+              "sha256": "6915e0836285bd9d8a890f1b93ef67456d712e02fe92d4b427a0fad304a2b472"
+            }
+          ],
+          "operator_required": null
+        }
+      },
+      "pipeline_verify_ok": true,
+      "publish_status": "published_public",
+      "url": "https://x.com/veigapunk/status/2133701454997413942",
+      "visibility": "Everyone (public)",
+      "disclosure_observed": true,
+      "verify_status": "verified_public",
+      "anonymous_http_status": 200,
+      "blocker": null,
+      "evidence": {
+        "deliverable_summary": "deliverables/x/summary.json",
+        "publish_result": "publish/x/result.json",
+        "verify_result": "verify/x/result.json"
+      },
+      "limitations": [
+        "X web composer v2 没有独立的封面/缩略图上传控件（只有一个合并的媒体文件输入），因此 x-cover.jpg 未上传，X 自动取视频帧作为 poster（pbs.twimg.com/amplify_video_thumb/2133701326059999232/img/FmdGq36g9iVt-Njh.jpg，1080x1920）。",
+        "后台标签页 document.visibilityState=hidden 时视频不解码（readyState=0）；使用 WebBridge cdp Emulation.setFocusEmulationEnabled(true) 让后台标签解码处理（非伪造 DOM 状态），完成后已禁用。",
+        "Composer 中仍存在隐藏的 Retry 按钮 DOM 节点（visibility:hidden、父元素 opacity:0、aria-hidden），但 progressbar 已消失、video readyState=4、Post 按钮 enabled，见 resp-probe-retry.json。",
+        "X syndication tweet-result JSON 本身不含 content_disclosure 字段；AI 披露通过状态页 DOM、CreateTweet 请求/响应 JSON、以及匿名 status HTML 内嵌 content_disclosure + meta digitalsourcetype + 渲染文本 \"Made with AI\" 验证。",
+        "X 状态页显示时间为 8:10 PM · Dec 17, 2026（浏览器本地时区 UTC-3）；syndication created_at 为 2026-12-17T23:10:43.000Z。",
+        "匿名验证为无 cookie 的 curl 请求公开 HTML/oEmbed/syndication，未使用独立未登录 GUI 浏览器配置。",
+        "未关闭 WebBridge 标签页（按 Round 2 要求保留 tabs 供 Round 3 使用），未执行 close_session。"
+      ]
+    },
+    "pornhub": {
+      "platform": "pornhub",
+      "deliverable": {
+        "path": "/fast/scratch/ytchan-surface-proof-20261217/deliverables/pornhub/surface_proof_pornhub.mp4",
+        "bytes": 16004936,
+        "sha256": "01ca686b888f0c2b9ae69687eeee2d395b061cf70312cbcc8eaaacdaaffbdce4",
+        "width": 1920,
+        "height": 1080,
+        "duration_seconds": 8.0
+      },
+      "cover": {
+        "path": "/fast/scratch/ytchan-surface-proof-20261217/deliverables/pornhub/surface_proof_pornhub_cover.jpg",
+        "bytes": 23063,
+        "sha256": "dbf2238c540bdd69ec301aa8ac98cbe0a3d7ad6febb2aab3004a8e925fe0255b",
+        "width": 640,
+        "height": 360
+      },
+      "metadata": {
+        "path": "/fast/scratch/ytchan-surface-proof-20261217/deliverables/pornhub/metadata.json",
+        "title": "YTCHAN SURFACE PROOF — 2026-12-17 (8s Synthetic Demo)",
+        "description_chars": 340,
+        "tags_count": 6,
+        "synthetic_media": {
+          "declared": true,
+          "field": "AI-generated content self-declaration (upload form)",
+          "value": "fully or partially AI-generated",
+          "surface": "web",
+          "operator_required": "pornhub exposes 'AI-generated content self-declaration (upload form)' only in its web/app UI; the operator must set it to \"fully or partially AI-generated\" when publishing"
+        }
+      },
+      "pipeline_verify_ok": true,
+      "publish_status": "operator_required",
+      "url": null,
+      "visibility": null,
+      "disclosure_observed": false,
+      "verify_status": "operator_required",
+      "anonymous_http_status": 301,
+      "blocker": "operator_required：匿名访问 /upload 被 301 重定向到 /login；且 Round 2 记录登录账号 COVIDadoVIP 无上传权限（仅 Model Program / Content Partner Program 成员可上传），并有年龄/法律自声明弹窗，需操作者本人处理。",
+      "evidence": {
+        "deliverable_summary": "deliverables/pornhub/summary.json",
+        "publish_result": "publish/pornhub/result.json",
+        "verify_result": "verify/pornhub/result.json"
+      },
+      "limitations": [
+        "只读门禁探测：未点击年龄/法律声明弹窗任何按钮，未上传任何文件，未申请任何计划，未修改页面状态。",
+        "tab 保留在 WebBridge session surface-publish-pornhub / group_title 'YTCHAN surface proof — pornhub' 中，未关闭。",
+        "页面视口较窄（截图 290x620 / 305x620），弹窗与页面正文/ARIA 快照/DOM 读取均已确认门禁文本。"
+      ],
+      "expected_status": "operator_required",
+      "not_uploaded": true
+    },
+    "spotify": {
+      "platform": "spotify",
+      "deliverable": {
+        "path": "/fast/scratch/ytchan-surface-proof-20261217/deliverables/spotify/audio/01 - surface proof audio.flac",
+        "bytes": 1354840,
+        "sha256": "9954a7a6b1620c81dfc56777b864a87b84d0200def103bb6c62d7a81fcd7e047",
+        "width": null,
+        "height": null,
+        "duration_seconds": 8.0
+      },
+      "cover": {
+        "path": "/fast/scratch/ytchan-surface-proof-20261217/deliverables/spotify/covers/surface-proof-audio.jpg",
+        "bytes": 193466,
+        "sha256": "cac8396c2f2aa24424f46cd281d2dc3f7d2171ef557cf91fe350e526e4eb4a31",
+        "width": 3000,
+        "height": 3000
+      },
+      "metadata": {
+        "path": "/fast/scratch/ytchan-surface-proof-20261217/deliverables/spotify/spotify.metadata.json",
+        "title": "YTCHAN SURFACE PROOF — 2026-12-17",
+        "description_chars": 340,
+        "tags_count": 0,
+        "synthetic_media": {
+          "declared": true,
+          "field": null,
+          "value": null,
+          "surface": "none",
+          "assets": [
+            {
+              "role": "cover",
+              "model": "title-band",
+              "sha256": "cac8396c2f2aa24424f46cd281d2dc3f7d2171ef557cf91fe350e526e4eb4a31"
+            }
+          ],
+          "operator_required": "spotify has no documented synthetic-media disclosure control (unavailable); the operator must disclose AI-generated content manually (e.g. in the description) per https://support.spotify.com/us/artists/article/ai-credits"
+        }
+      },
+      "pipeline_verify_ok": true,
+      "publish_status": "operator_required",
+      "url": null,
+      "visibility": "not_published",
+      "disclosure_observed": false,
+      "verify_status": "operator_required",
+      "anonymous_http_status": 200,
+      "blocker": "operator_required：Spotify 仅接受通过第三方 distributor/label 投递的音乐，https://artists.spotify.com/providers 是只读 Provider Directory（无文件/音频上传表单、无登录提示、无 AI/合成媒体声明控件）；本地 release 包已就绪，需操作者通过自选 distributor 完成发行并在 distributor 流程中填写 AI credits/合成媒体披露。",
+      "evidence": {
+        "deliverable_summary": "deliverables/spotify/summary.json",
+        "publish_result": "publish/spotify/result.json",
+        "verify_result": "verify/spotify/result.json"
+      },
+      "limitations": [
+        "Spotify is distributor-only: no public audio upload API or artist-facing web uploader; https://artists.spotify.com/providers is a read-only Provider Directory.",
+        "No upload attempted, no login performed, no distributor portal opened; WebBridge tab 494268728 remains open in group 'YTCHAN surface proof — spotify' for Round 3.",
+        "No public release URL exists; nothing transferred, processed, or published on Spotify.",
+        "No synthetic-media disclosure control exists on the platform page; operator must handle AI credits/disclosure via the chosen distributor."
+      ],
+      "expected_status": "operator_required",
+      "distro_role": "distributor",
+      "release": {
+        "release_json": "deliverables/spotify/release.json",
+        "tracks": [
+          {
+            "title": "surface proof audio",
+            "deliverable": "audio/01 - surface proof audio.flac",
+            "sha256": "1405fd5eaeefcaba7c77ef9353649a33abd07ac07eb2c98ff1b350bdd448d68a",
+            "ok": true
+          }
+        ],
+        "checks": [
+          {
+            "name": "music_role",
+            "ok": true
+          },
+          {
+            "name": "audio_files",
+            "ok": true
+          },
+          {
+            "name": "covers",
+            "ok": true
+          },
+          {
+            "name": "deliverables",
+            "ok": true
+          }
+        ]
+      }
+    }
+  },
+  "publish_results": {
+    "youtube": {
+      "url": "https://www.youtube.com/watch?v=gXLuuoF0KFk",
+      "video_id": "gXLuuoF0KFk",
+      "visibility": "Public",
+      "title": "YTCHAN SURFACE PROOF — 2026-12-17 (8s Synthetic Demo)",
+      "disclosure_observed": true,
+      "session": "surface-publish-youtube"
+    },
+    "vimeo": {
+      "url": "https://vimeo.com/1256328712",
+      "video_id": "1256328712",
+      "visibility": "Public",
+      "title": "YTCHAN SURFACE PROOF — 2026-12-17 (8s Synthetic Demo)",
+      "disclosure_observed": true,
+      "session": "surface-publish-vimeo"
+    },
+    "tiktok": {
+      "url": "https://www.tiktok.com/@joaov6868/video/7720414637006671125",
+      "video_id": "7720414637006671125",
+      "visibility": "Everyone",
+      "title": "YTCHAN SURFACE PROOF — 2026-12-17 (8s Synthetic Demo) #AIGenerated #SyntheticMedia",
+      "disclosure_observed": true,
+      "session": "surface-publish-tiktok"
+    },
+    "x": {
+      "url": "https://x.com/veigapunk/status/2133701454997413942",
+      "video_id": "2133701454997413942",
+      "visibility": "Everyone (public)",
+      "title": "YTCHAN SURFACE PROOF — 2026-12-17 (8s Synthetic Demo). Synthetic-media pipeline demo: AI-generated visuals + locally mixed ambient audio. #AIGenerated #SyntheticMedia",
+      "disclosure_observed": true,
+      "session": "surface-publish-x"
+    },
+    "pornhub": {
+      "status": "operator_required",
+      "url": null,
+      "blocker": "两重硬门禁：(1) 年龄/法律自声明弹窗要求操作者本人确认 18+ 并同意成人内容；(2) 已登录账号 COVIDadoVIP 不具备上传权限，页面显示 .disabledUploads 提示且无任何上传表单或文件输入。"
+    },
+    "spotify": {
+      "status": "operator_required",
+      "url": null,
+      "reason": "distributor-only; no public audio upload surface",
+      "page_title": "Provider Directory – Spotify for Artists"
+    }
+  },
+  "verification_results": {
+    "youtube": {
+      "status": "verified_public",
+      "url": "https://www.youtube.com/watch?v=gXLuuoF0KFk",
+      "http_status": 200,
+      "blocker": null,
+      "checks": [
+        {
+          "name": "oembed",
+          "ok": true
+        },
+        {
+          "name": "watch_http_200_no_redirect",
+          "ok": true
+        },
+        {
+          "name": "watch_playability_ok",
+          "ok": true
+        },
+        {
+          "name": "watch_visibility_public",
+          "ok": true
+        },
+        {
+          "name": "watch_metadata_match",
+          "ok": true
+        },
+        {
+          "name": "watch_synthetic_disclosure",
+          "ok": true
+        },
+        {
+          "name": "mobile_watch",
+          "ok": true
+        },
+        {
+          "name": "embed",
+          "ok": true
+        },
+        {
+          "name": "channel_rss",
+          "ok": true
+        },
+        {
+          "name": "maxres_thumbnail",
+          "ok": true
+        },
+        {
+          "name": "youtu_be_short_url",
+          "ok": true
+        },
+        {
+          "name": "anonymous_curl_no_credentials",
+          "ok": true
+        }
+      ]
+    },
+    "vimeo": {
+      "status": "verified_public",
+      "url": "https://vimeo.com/1256328712",
+      "http_status": 200,
+      "blocker": null,
+      "checks": [
+        {
+          "name": "public_page_http_200_no_redirect",
+          "ok": true
+        },
+        {
+          "name": "oembed_http_200_metadata",
+          "ok": true
+        },
+        {
+          "name": "public_html_title_meta_og_twitter",
+          "ok": true
+        },
+        {
+          "name": "api_v2_public_metadata",
+          "ok": true
+        },
+        {
+          "name": "tags_match",
+          "ok": true
+        },
+        {
+          "name": "duration_8s_and_geometry",
+          "ok": true
+        },
+        {
+          "name": "public_video_element_and_embed",
+          "ok": true
+        },
+        {
+          "name": "thumbnail_fetch_http_200",
+          "ok": true
+        },
+        {
+          "name": "ai_disclosure_anonymous_exposure",
+          "ok": true
+        },
+        {
+          "name": "player_bot_protection_noted",
+          "ok": true
+        },
+        {
+          "name": "anonymous_only_no_mutation",
+          "ok": true
+        },
+        {
+          "name": "round2_consistency",
+          "ok": true
+        }
+      ]
+    },
+    "tiktok": {
+      "status": "verified_public",
+      "url": "https://www.tiktok.com/@joaov6868/video/7720414637006671125",
+      "http_status": 200,
+      "blocker": null,
+      "checks": [
+        {
+          "name": "direct_page_http_200_no_login_redirect",
+          "ok": true
+        },
+        {
+          "name": "webapp_video_detail_status_code_0",
+          "ok": true
+        },
+        {
+          "name": "item_id_and_author",
+          "ok": true
+        },
+        {
+          "name": "caption_exact_match",
+          "ok": true
+        },
+        {
+          "name": "visibility_review_flags",
+          "ok": true
+        },
+        {
+          "name": "aigc_disclosure_fields",
+          "ok": true
+        },
+        {
+          "name": "html_contains_creator_labeled_as_ai_generated",
+          "ok": true
+        },
+        {
+          "name": "video_duration_dimensions",
+          "ok": true
+        },
+        {
+          "name": "origin_cover_http_200",
+          "ok": true
+        },
+        {
+          "name": "cover_http_200",
+          "ok": true
+        },
+        {
+          "name": "oembed_http_200",
+          "ok": true
+        },
+        {
+          "name": "credential_free_anonymous",
+          "ok": true
+        }
+      ]
+    },
+    "x": {
+      "status": "verified_public",
+      "url": "https://x.com/veigapunk/status/2133701454997413942",
+      "http_status": 200,
+      "blocker": null,
+      "checks": [
+        {
+          "name": "status_page_s20_http200_no_redirect",
+          "ok": true
+        },
+        {
+          "name": "status_page_bare_http200_no_redirect",
+          "ok": true
+        },
+        {
+          "name": "text_exact_match_166_chars",
+          "ok": true
+        },
+        {
+          "name": "oembed_publish_http200",
+          "ok": true
+        },
+        {
+          "name": "syndication_http200_id_str",
+          "ok": true
+        },
+        {
+          "name": "syndication_video_media_1080x1920_8s",
+          "ok": true
+        },
+        {
+          "name": "embedded_content_disclosure_ai_generated",
+          "ok": true
+        },
+        {
+          "name": "poster_cdn_head_200",
+          "ok": true
+        },
+        {
+          "name": "video_variants_cdn_head_200",
+          "ok": true
+        },
+        {
+          "name": "public_visibility_anonymous",
+          "ok": true
+        }
+      ]
+    },
+    "pornhub": {
+      "status": "operator_required",
+      "url": null,
+      "http_status": 301,
+      "blocker": "operator_required：匿名访问 /upload 被 301 重定向到 /login；且 Round 2 记录登录账号 COVIDadoVIP 无上传权限（仅 Model Program / Content Partner Program 成员可上传），并有年龄/法律自声明弹窗，需操作者本人处理。",
+      "checks": [
+        {
+          "name": "anonymous HEAD https://www.pornhub.com/upload",
+          "ok": true
+        },
+        {
+          "name": "anonymous HEAD -L https://www.pornhub.com/upload",
+          "ok": true
+        },
+        {
+          "name": "anonymous GET -L https://www.pornhub.com/upload",
+          "ok": true
+        },
+        {
+          "name": "anonymous HEAD https://www.pornhub.com/login",
+          "ok": true
+        },
+        {
+          "name": "anonymous GET https://www.pornhub.com/login",
+          "ok": true
+        },
+        {
+          "name": "Round 2 publish/pornhub/result.json 门禁证据",
+          "ok": true
+        },
+        {
+          "name": "无公开 URL / 无上传",
+          "ok": true
+        }
+      ]
+    },
+    "spotify": {
+      "status": "operator_required",
+      "url": null,
+      "http_status": 200,
+      "blocker": "operator_required：Spotify 仅接受通过第三方 distributor/label 投递的音乐，https://artists.spotify.com/providers 是只读 Provider Directory（无文件/音频上传表单、无登录提示、无 AI/合成媒体声明控件）；本地 release 包已就绪，需操作者通过自选 distributor 完成发行并在 distributor 流程中填写 AI credits/合成媒体披露。",
+      "checks": [
+        {
+          "name": "anonymous GET https://artists.spotify.com/providers",
+          "ok": true
+        },
+        {
+          "name": "页面标题匹配",
+          "ok": true
+        },
+        {
+          "name": "HTML 零文件/音频上传输入",
+          "ok": true
+        },
+        {
+          "name": "Round 2 publish/spotify/result.json 门禁证据",
+          "ok": true
+        },
+        {
+          "name": "deliverables/spotify/release.json 存在且已校验",
+          "ok": true
+        },
+        {
+          "name": "无公开 URL / 无上传",
+          "ok": true
+        }
+      ]
+    }
+  },
+  "session_exports": {
+    "note": "Two OMP session exports published on the public VeigaPunk.github.io GitHub Pages repo (commit 1ac7b61); query strings preserved in public URLs; hashes verified byte-identical to source files.",
+    "afd_demo": {
+      "source": "/fast/scratch/tower-opentv-apk/wt/afd-demo/omp-session-2026-12-17T22-00-15-604Z_01a28605-2bf4-70bd-b6e9-11f59235483d.html",
+      "public_url": "https://veigapunk.github.io/demos/afd-omp-session-2026-12-17.html?leafId=f1dda364&targetId=f1dda364",
+      "sha256": "2e3d6c07942c6d36040ea6bf074acce23fc0965b67db735a172ddc3a217bcbc9",
+      "bytes": 1793312,
+      "title": "afd DEMO: Demo afd and trndsttr-media pipeline",
+      "leafId": "f1dda364",
+      "targetId": "f1dda364"
+    },
+    "ytchan_opentv": {
+      "source": "/fast/scratch/tower-opentv-apk/wt/ytchan-opentv/omp-session-2026-12-17T22-00-05-179Z_01a28605-033b-7747-bc5f-3f37244b19f7.html",
+      "public_url": "https://veigapunk.github.io/demos/ytchan-opentv-omp-session-2026-12-17.html?leafId=224eae4a&targetId=224eae4a",
+      "sha256": "76d24f60542e6fbf6dd9d95c98f49ceaed6ddfc52bf7b4ab64c7dc0cbb8f635e",
+      "bytes": 4023892,
+      "title": "OTV: Add OpenTV adapter module",
+      "leafId": "224eae4a",
+      "targetId": "224eae4a"
+    },
+    "index_url": "https://veigapunk.github.io/demos/index.html"
+  },
+  "wave_summary": {
+    "mapped_surfaces": [
+      "youtube",
+      "vimeo",
+      "tiktok",
+      "x",
+      "pornhub",
+      "spotify"
+    ],
+    "deliverable_leads": 6,
+    "publish_leads": 4,
+    "gate_check_leads": 2,
+    "verify_leads": 6,
+    "verified_public": [
+      "youtube",
+      "vimeo",
+      "tiktok",
+      "x"
+    ],
+    "operator_required": [
+      "pornhub",
+      "spotify"
+    ],
+    "public_urls": 4,
+    "nested_m_ast_helpers_used": 0,
+    "fixes_applied": 0,
+    "tool_installs": []
+  },
+  "limitations": [
+    "Pornhub: logged-in account COVIDadoVIP sees unclicked age/legal modal and .disabledUploads notice (Model Program / Content Partner Program only), 0 input[type=file]; anonymous /upload 301->/login. No upload attempted; deliverable ready (16,004,936 B >= 11 MB).",
+    "Spotify: distributor-only; artists.spotify.com/providers has no upload form/input; local FLAC/3000x3000 cover/release.csv/SHA256SUMS package ready; operator must deliver via distributor and set AI credits.",
+    "Vimeo: Includes AI badge is client-rendered and anonymous API v3/player config hit bot protection; disclosure verified in logged-in DOM and API metadata.ai_content {audio:true,visual:true} after reloads.",
+    "YouTube: anonymous watch intermittently hit bot-check LOGIN_REQUIRED on one request; oEmbed and retried watch with hl=en returned 200 OK (isPrivate=false, playabilityStatus OK, Made with AI / How this was made).",
+    "TikTok: public transcode reports 576x1024 (540p) vs 1080x1920 source; ShowAIGC=true/aigcLabelType=1 while IsAigc=false (not claiming API post_info.is_aigc=true); oEmbed has no caption field; caption verified from itemStruct desc and Studio readback exact 82 chars.",
+    "X: no separate custom cover control in composer v2 (X auto-generates poster); syndication JSON lacks content_disclosure, verified in anonymous status HTML embedded content_disclosure.ai_generated_disclosure (UserDeclared, has_ai_generated_media=true), meta digitalsourcetype=trainedAlgorithmicMedia, CreateTweet request/response, and rendered Made with AI.",
+    "Parent recheck for YouTube first saw LOGIN_REQUIRED in watch HTML; retry with Chrome/131 UA and hl=en returned OK and was saved as yt-watch-ok.html."
+  ],
+  "not_claimed": [
+    "No platform native API publication was claimed (all 4 public videos were published through the real browser UI via Kimi WebBridge sessions surface-publish-*).",
+    "No Pornhub upload or age/eligibility gate bypass; no Spotify login/upload or distributor submission.",
+    "No long-term indexing, retention, reach or playback beyond observed anonymous HTTP/DOM state at check time.",
+    "No separate X cover upload; no captions/chapters on platforms that do not expose them anonymously.",
+    "No additional nested m_ast helpers were dispatched because no round-3 verification failed (all 6 lanes completed verified_public or operator_required as expected)."
+  ],
+  "tool_installs": []
+}
