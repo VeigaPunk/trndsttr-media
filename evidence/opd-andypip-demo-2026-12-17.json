@@ -1,0 +1,275 @@
+{
+  "schema": "trndsttr-media/evidence/v1",
+  "record": "opd-andypip-demo",
+  "date": "2026-12-17",
+  "generated_at": "2026-12-17T01:55:00Z",
+  "title": "OPD Studio APK on andypip: all 21 models swept, recursive prompt loop, 6-platform ytchan deliverables, 4 live uploads",
+  "evidence": "empirically_tested",
+  "environment": {
+    "host_os": "Arch Linux x86_64",
+    "android_guest": {
+      "emulator": "emulator-5590",
+      "os": "Android 16 (SDK 36)",
+      "display": "540x960@240dpi",
+      "rooted": true,
+      "host_bridge": "adb reverse tcp:8790 tcp:8790"
+    },
+    "gateway": {
+      "name": "OPD Studio",
+      "version": "0.1.0",
+      "base_url": "http://127.0.0.1:8790",
+      "state": "file-backed SQLite in scratch; no secrets committed",
+      "open_design_daemon": "0.27.4 (headless)",
+      "amr_gateway": "http://127.0.0.1:8791 (AMR)",
+      "paid_slots_per_day": 100,
+      "paid_slots_used_today_at_sweep_end": 25
+    },
+    "tool_installs": []
+  },
+  "apk": {
+    "application_id": "com.opdapk",
+    "version_name": "0.1.2",
+    "version_code": 3,
+    "min_sdk": 29,
+    "target_sdk": 36,
+    "release_apk_bytes": 19955812,
+    "release_apk_sha256": "af6656bd393548417b3b7eab3f977e147afed8572c45167179029f4522d063e2",
+    "signing": "v3 verified; certificate CN=OPD Studio, OU=Mobile, O=OpenDesign; cert SHA-256 1a5d4dc3ee0132999dbc467572466d00e1b3d360c35e4f0d56c2152cd831bf4f",
+    "host_prereq": "opendesign daemon 0.27.4 headless on 127.0.0.1:7456; AMR gateway proxy on 127.0.0.1:8791; token in scratch gateway.env",
+    "installed_on_andypip": true,
+    "minimal_packaging_finding": "Existing universal release APK (19.95 MB) already minimal: app code <1% of archive; fonts ~56%. ABI splits save <1% and would add build/install variance; no APK code change needed for demo. No shipping change made to APK.",
+    "paired_with_scratch_gateway": true,
+    "pairing_survived_gateway_restart": true,
+    "evidence_device": {
+      "path": "../opdapk/evidence/device/d1217-sweep-01-image-gpt-image-2.png",
+      "note": "Representative Studio UI screenshots for the 21-model sweep are committed in opdapk/evidence/device/d1217-*."
+    }
+  },
+  "fixes_landed": {
+    "opdapk": {
+      "commit": "face8d3",
+      "subject": "fix(gateway): fall back across text models for AMR drafts",
+      "changes": [
+        "Try the configured draft model then _DRAFT_MODELS candidates when no model is requested.",
+        "Retry metadata JSON within a candidate, then move on when text is empty or invalid.",
+        "Keep explicit model requests strict; raise draft max_tokens to 700 prompt / 1200 metadata; add offline fallback tests.",
+        "Existing /v1/draft and metadata routes unchanged."
+      ],
+      "verification": "gateway/tests/test_draft_fallback.py (8 tests) + tests/test_od_routes.py (62 tests) -> 70 passed; ruff clean on changed files gateway/src/opdgw/amr.py and gateway/tests/test_draft_fallback.py; live /v1/amr/draft returned 200 with model deepseek-v4.1-flash."
+    },
+    "ytchan": {
+      "commit": "6e02c5b",
+      "subject": "media: enforce Spotify stereo channel compliance",
+      "changes": [
+        "Add music.channels=2 to platforms/spotify.json.",
+        "Plan audio_transcode on channel mismatch, keep passthrough when matching; include -ac <channels> in render args and a channels check in verify_probe.",
+        "Add deterministic unit tests and real-ffmpeg stereo tests; release package renders a stereo FLAC from the mono source."
+      ],
+      "verification": "uv run --offline --project .venv pytest tests/ -q -> 480 passed, 2 skipped, 323 subtests passed in 23.12s; ruff check on tests/test_audio_channels.py clean; repo-wide ruff check src tests reports 16 style findings."
+    },
+    "harmonypip": {
+      "commit": "3828416",
+      "subject": "OPD Studio HarmonyOS consumer client (ArkTS)",
+      "changes": [
+        "Added apps/opd-studio-harmony ArkTS HAP targeting HarmonyOS consumer phone/foldable: gateway pairing, models catalogue, Improve prompt draft, paid image generation with explicit confirm.",
+        "Built bundle com.opdstudio.harmony 0.1.0 from main commit 3828416."
+      ],
+      "verification": "Lead03 built HAP on worktree, installed/launched on harmonyconsumerpip consumer phone emulator, paired to gateway, catalogue/status/draft/paid image job succeeded; parent rebuilt HAP from main commit and installed/launched; 5 evidence screenshots copied to harmonypip/apps/opd-studio-harmony/screenshots/."
+    }
+  },
+  "model_sweep": {
+    "sweep_id": "opd-andypip-v012-all21-ui-2026-12-17",
+    "surface": "APK Studio Generate UI only for generation; gateway GET-only API for job/asset correlation",
+    "device": "emulator-5590",
+    "theme": "Tidal Blue - Calm Ocean at Dusk",
+    "window": {
+      "first_confirm": "2026-12-17T01:07:49Z",
+      "last_terminal": "2026-12-17T01:49:08Z"
+    },
+    "summary": {
+      "attempted": 21,
+      "succeeded": 5,
+      "failed": 16,
+      "refused": 16,
+      "ui_automation_errors": 0,
+      "by_kind": {
+        "image": {"attempted": 10, "succeeded": 3, "failed": 7},
+        "video": {"attempted": 7, "succeeded": 2, "failed": 5},
+        "audio": {"attempted": 4, "succeeded": 0, "failed": 4}
+      },
+      "failure_codes": {"quota_exceeded": 16},
+      "notes": [
+        "All 16 failures were upstream HTTP 402 quota_exceeded; no automatic retries.",
+        "AMR credit exhaustion happened partway through the sweep; success/failure is recorded per model exactly as observed.",
+        "Success outputs were downloaded by the gateway into its asset store; dimensions/hashes below are gateway-reported for each job.",
+        "One UI automation retry occurred for seedream-5.0-flash (prompt input only 10px visible); result still 402.",
+        "magi-2 rendering crashed qemu gfxstream; emulator restarted and remaining models completed; no com.opdapk crash entries."
+      ]
+    },
+    "runs": [
+      {"run_id": "mr-001", "kind": "image", "model": "gpt-image-2", "outcome": "failed", "job_id": "da972333618441a79d9ef7248b6d1fed", "asset_id": null, "error": {"code": "quota_exceeded", "http_status": 402}, "started_at": "2026-12-17T01:06:47.769Z", "finished_at": "2026-12-17T01:07:56.274Z"},
+      {"run_id": "mr-002", "kind": "image", "model": "gpt-image-2.6-flare", "outcome": "succeeded", "job_id": "283c8a82c3804ec2a9c3aba715f633c8", "asset_id": "as_G6063d0t7Aigchi4WeqB0CeH", "output": {"bytes": 1020660, "width": 1024, "height": 1024, "sha256": "1b6b44c0d9efb02ba870519c93819f24211c73702af0417c73d8a2aab3e024a4"}, "started_at": "2026-12-17T01:09:39.844Z", "finished_at": "2026-12-17T01:11:40.819Z"},
+      {"run_id": "mr-003", "kind": "image", "model": "gpt-image-2.6-sunburst", "outcome": "failed", "job_id": "64fcafd98a0248ad9f4abd53144b83be", "asset_id": null, "error": {"code": "quota_exceeded", "http_status": 402}, "started_at": "2026-12-17T01:11:40.820Z", "finished_at": "2026-12-17T01:12:54.209Z"},
+      {"run_id": "mr-004", "kind": "image", "model": "nano-banana-2", "outcome": "failed", "job_id": "83794f623e08477987ef398c023b646f", "asset_id": null, "error": {"code": "quota_exceeded", "http_status": 402}, "started_at": "2026-12-17T01:12:54.210Z", "finished_at": "2026-12-17T01:14:06.776Z"},
+      {"run_id": "mr-005", "kind": "image", "model": "nano-banana-2-lite", "outcome": "failed", "job_id": "750bfcdd316649ffa4e223901df69727", "asset_id": null, "error": {"code": "quota_exceeded", "http_status": 402}, "started_at": "2026-12-17T01:14:06.777Z", "finished_at": "2026-12-17T01:15:14.874Z"},
+      {"run_id": "mr-006", "kind": "image", "model": "nano-banana-3", "outcome": "succeeded", "job_id": "004a116e1b914bedb22bc8f539fdaf1f", "asset_id": "as_Td6TL5RlJYHiwNjjeEJMXLw1", "output": {"bytes": 918659, "width": 1024, "height": 1024, "sha256": "30861234845f4e48ec7134bf353eedba4f3732e29482d58c6006862038bdf011"}, "started_at": "2026-12-17T01:15:14.874Z", "finished_at": "2026-12-17T01:17:05.669Z"},
+      {"run_id": "mr-007", "kind": "image", "model": "seedream-5.0", "outcome": "failed", "job_id": "38880e551bad4ef5be1ba30b41340f22", "asset_id": null, "error": {"code": "quota_exceeded", "http_status": 402}, "started_at": "2026-12-17T01:17:05.670Z", "finished_at": "2026-12-17T01:18:16.733Z"},
+      {"run_id": "mr-008", "kind": "image", "model": "seedream-5.0-flash", "outcome": "failed", "job_id": "1cf3845485c24ac4acead1734a927fee", "asset_id": null, "error": {"code": "quota_exceeded", "http_status": 402}, "started_at": "2026-12-17T01:34:30.581Z", "finished_at": "2026-12-17T01:35:42.479Z"},
+      {"run_id": "mr-009", "kind": "image", "model": "seedream-5.0-pro", "outcome": "failed", "job_id": "a2b18bfcb0cf48b48299220583f8a23a", "asset_id": null, "error": {"code": "quota_exceeded", "http_status": 402}, "started_at": "2026-12-17T01:19:21.413Z", "finished_at": "2026-12-17T01:20:40.231Z"},
+      {"run_id": "mr-010", "kind": "image", "model": "seedream-5.5", "outcome": "succeeded", "job_id": "38623c9865404e17a47e0f2eb00689d7", "asset_id": "as_Klms7jFkjDqflPjRmhHavUVv", "output": {"bytes": 1379088, "width": 1024, "height": 1024, "sha256": "45ed305e94ac6c57d58ec07f4e3408e601db618fae9ccf2e3bc8d20aa2440c1e"}, "started_at": "2026-12-17T01:20:40.233Z", "finished_at": "2026-12-17T01:22:50.037Z"},
+      {"run_id": "mr-011", "kind": "video", "model": "doubao-seedance-2-5-260628", "outcome": "failed", "job_id": "12702ccb0b154e30b67f7f2f5d72154d", "asset_id": null, "error": {"code": "quota_exceeded", "http_status": 402}, "started_at": "2026-12-17T01:22:50.038Z", "finished_at": "2026-12-17T01:24:00.679Z"},
+      {"run_id": "mr-012", "kind": "video", "model": "doubao-seedance-2-5-flash-261115", "outcome": "failed", "job_id": "5d56af906ff94b8e8115fe274df406dd", "asset_id": null, "error": {"code": "quota_exceeded", "http_status": 402}, "started_at": "2026-12-17T01:24:00.680Z", "finished_at": "2026-12-17T01:25:11.547Z"},
+      {"run_id": "mr-013", "kind": "video", "model": "happywan", "outcome": "succeeded", "job_id": "f48ac74398764ddea9924317f5d974f7", "asset_id": "as_4-2N_1JU53dUKZ3ZQ3ml_ZbF", "output": {"bytes": 2061418, "width": 992, "height": 432, "duration_seconds": 5.041667, "sha256": "e8292540e9235e5dfc638df83309d425e1492366a0f82ad874046b7e1af4a376"}, "started_at": "2026-12-17T01:25:11.548Z", "finished_at": "2026-12-17T01:31:56.749Z"},
+      {"run_id": "mr-014", "kind": "video", "model": "kling-4.5-preview", "outcome": "failed", "job_id": "c0d25847389b434fb9c66a57e740124f", "asset_id": null, "error": {"code": "quota_exceeded", "http_status": 402}, "started_at": "2026-12-17T01:35:42.481Z", "finished_at": "2026-12-17T01:36:55.394Z"},
+      {"run_id": "mr-015", "kind": "video", "model": "magi-2", "outcome": "succeeded", "job_id": "2984862f9b454ff1bbe98cc5b8d4345f", "asset_id": "as_z8RI9LNenwAxjdZroi3aMomu", "output": {"bytes": 8971364, "width": 1920, "height": 1080, "duration_seconds": 5.2, "sha256": "555429dc8eb8ea265f3ea3498d69186cae429f14405bbc266d4fcfecaf262ff8"}, "started_at": "2026-12-17T01:36:55.396Z", "finished_at": "2026-12-17T01:42:38.256Z"},
+      {"run_id": "mr-016", "kind": "video", "model": "wan-2.7", "outcome": "failed", "job_id": "5a53a78abf6348bdb4955d770269d976", "asset_id": null, "error": {"code": "quota_exceeded", "http_status": 402}, "started_at": "2026-12-17T01:42:43.441Z", "finished_at": "2026-12-17T01:43:51.627Z"},
+      {"run_id": "mr-017", "kind": "video", "model": "wan3.0-video", "outcome": "failed", "job_id": "84cbc3fb34644e609c9a0b2e87f592cd", "asset_id": null, "error": {"code": "quota_exceeded", "http_status": 402}, "started_at": "2026-12-17T01:43:51.630Z", "finished_at": "2026-12-17T01:44:58.831Z"},
+      {"run_id": "mr-018", "kind": "audio", "model": "byteplus-tts-2", "outcome": "failed", "job_id": "dbfd58ed0f3d4b34b1b358329e33b23b", "asset_id": null, "error": {"code": "quota_exceeded", "http_status": 402}, "started_at": "2026-12-17T01:44:58.833Z", "finished_at": "2026-12-17T01:46:03.825Z"},
+      {"run_id": "mr-019", "kind": "audio", "model": "elevenlabs-v3", "outcome": "failed", "job_id": "7b2ba556405743729fac973922dcb038", "asset_id": null, "error": {"code": "quota_exceeded", "http_status": 402}, "started_at": "2026-12-17T01:46:03.828Z", "finished_at": "2026-12-17T01:47:11.192Z"},
+      {"run_id": "mr-020", "kind": "audio", "model": "elevenlabs-music-v2", "outcome": "failed", "job_id": "d9e3a75064c84d8ea46618171a99bb34", "asset_id": null, "error": {"code": "quota_exceeded", "http_status": 402}, "started_at": "2026-12-17T01:47:11.195Z", "finished_at": "2026-12-17T01:48:08.946Z"},
+      {"run_id": "mr-021", "kind": "audio", "model": "elevenlabs-sound-v3", "outcome": "failed", "job_id": "fa863d6bc6d84a148f489d287113b09d", "asset_id": null, "error": {"code": "quota_exceeded", "http_status": 402}, "started_at": "2026-12-17T01:48:08.949Z", "finished_at": "2026-12-17T01:49:08.970Z"}
+    ]
+  },
+  "recursive_self_improvement": {
+    "loop": "prompt draft -> seed generation -> feedback note -> revised draft -> reference edit attempt -> fallback local composition -> metadata draft -> validate/package",
+    "status": "partial",
+    "iteration_count": 11,
+    "gateway_draft_loop": {
+      "fixed": true,
+      "commit": "face8d3",
+      "live_prompt_draft": {"http_status": 200, "model": "deepseek-v4.1-flash", "returned_headline": true},
+      "live_metadata_draft": {"http_status": 200, "model": "deepseek-v4.1-flash", "trimmed_fields": []}
+    },
+    "paid_generation_attempts": [
+      {"iteration": 2, "model": "gpt-image-2.6-flare", "job_id": "393b8bd828f84fffbba5ed9af7b49b08", "asset_id": "as_0Rt3uDWGE-HmfI4wEM6T0AHM", "outcome": "succeeded", "bytes": 959137, "width": 1024, "height": 1024, "sha256": "d1996ce28e73358d83011cda8496de475b7ad6eeea9661089ca9836cc35c408c"},
+      {"iteration": 5, "model": "gpt-image-2.6-flare", "job_id": "8f6f31d92a394e8cbb219c5c398e2451", "outcome": "failed", "error": {"code": "quota_exceeded", "http_status": 402}},
+      {"iteration": 6, "model": "seedream-5.5", "job_id": "6394e86c7bfe45bd84c076bfbe0b41a6", "outcome": "failed", "error": {"code": "quota_exceeded", "http_status": 402}}
+    ],
+    "outcomes": [
+      {"step": "seed_image", "status": "succeeded", "asset": "as_0Rt3uDWGE-HmfI4wEM6T0AHM"},
+      {"step": "revised_prompt_draft", "status": "succeeded", "gateway_model": "deepseek-v4.1-flash"},
+      {"step": "reference_image_edit", "status": "blocked", "reason": "HTTP 402 quota_exceeded on 2 attempts"},
+      {"step": "reference_video_edit", "status": "blocked", "reason": "not submitted; upstream 402 quota state and opaque input"},
+      {"step": "local_showreel_fallback", "status": "succeeded", "tool": "local FFmpeg composition from A1 + earlier AMR-generated yesterday assets", "asset_master_sha256": "0257c4ab18154b59e560e97a4ffb7696f8d226f21bfb6e5b0ae88cd924f447c0", "duration_sec": 13.27},
+      {"step": "metadata_draft", "status": "succeeded", "gateway_model": "deepseek-v4.1-flash", "fields": ["title", "description", "tags"], "tags_count": 15, "trimmed": []},
+      {"step": "deliverables_verify", "status": "succeeded", "platforms": 6}
+    ],
+    "ledger_conclusion": "Recursive loop demonstrated end to end on the paid side until upstream AMR credit exhaustion (HTTP 402). Fallback local composition produced the final showreel from self-generated A1 plus yesterday's generated assets; final metadata is marked synthetic and all six platform packages verified locally."
+  },
+  "deliverables": {
+    "workdir_relative": "deliverables/",
+    "all_local_verified": true,
+    "platforms": {
+      "youtube": {
+        "verify_ok": true,
+        "video": {"relative_path": "youtube/Tidal_Blue_youtube.mp4", "sha256": "3e3a35d5f8b6d61a60e1d248e8fa00447ccc734ca5d3505d3c199bd2c0e6226e", "bytes": 8228983, "width": 1920, "height": 1080, "fps": 30, "duration_sec": 13.266667, "video_codec": "h264", "pix_fmt": "yuv420p", "audio_codec": "aac", "audio_rate": 48000, "audio_channels": 2},
+        "cover": {"relative_path": "youtube/youtube-cover.jpg", "sha256": "57813dcf72fa730f1c27d17f7d6eb89d053f71dc1bf0e606cc9788f5a347d527", "bytes": 198223, "width": 3840, "height": 2160},
+        "metadata_sha256": "3972883b828caf955f2e5ee0fe64a3eb20d4a80a1172246ecb3e900663fc6d38",
+        "title": "Tidal Blue - Calm Ocean at Dusk | AI-Generated Short",
+        "synthetic_disclosure_field": "status.containsSyntheticMedia=true (API upload metadata) + Studio UI 'AI use' Yes"
+      },
+      "vimeo": {
+        "verify_ok": true,
+        "video": {"relative_path": "vimeo/Tidal_Blue_vimeo.mp4", "sha256": "3e3a35d5f8b6d61a60e1d248e8fa00447ccc734ca5d3505d3c199bd2c0e6226e", "bytes": 8228983, "width": 1920, "height": 1080, "fps": 30, "duration_sec": 13.266667, "video_codec": "h264", "pix_fmt": "yuv420p", "audio_codec": "aac", "audio_rate": 48000, "audio_channels": 2},
+        "cover": {"relative_path": "vimeo/vimeo-cover.jpg", "sha256": "d85e28d36d43eeb8bc788fd032f624a084d341b3279982198f53dd7c0e564102", "bytes": 75419, "width": 1920, "height": 1080},
+        "metadata_sha256": "393f0469013710317da5ca6835a410d3c6bc8326adc2c45ac954cc73ace41907",
+        "title": "Tidal Blue - Calm Ocean at Dusk (AI-Generated Ambient Short)",
+        "synthetic_disclosure_field": "Video settings > Content > 'Includes AI-generated content that appears real' + Audio and Visuals sub-checkboxes"
+      },
+      "tiktok": {
+        "verify_ok": true,
+        "video": {"relative_path": "tiktok/Tidal_Blue_tiktok.mp4", "sha256": "fcd035357e0b53c23b18db34cbd9ee50c3b02d29743d72c1cbd538dc1c52e0a8", "bytes": 8213719, "width": 1080, "height": 1920, "fps": 30, "duration_sec": 13.266667, "video_codec": "h264", "pix_fmt": "yuv420p", "audio_codec": "aac", "audio_rate": 48000, "audio_channels": 2},
+        "cover": {"relative_path": "tiktok/tiktok-cover.jpg", "sha256": "a66b1552d9916cc791e13253dc4e2c7f10a9b35cc6417c73ab5dd576f31bd6f5", "bytes": 72560, "width": 1080, "height": 1920},
+        "metadata_sha256": "a5cad5bbfac6b27cd862da5c063da7c07c5c0d7f16a875e259fb2aa17b92518a",
+        "caption_chars": 249,
+        "synthetic_disclosure_field": "AI-generated content toggle on (ShowAIGC=true; aigcLabelType=1)"
+      },
+      "x": {
+        "verify_ok": true,
+        "video": {"relative_path": "x/Tidal_Blue_x.mp4", "sha256": "fcd035357e0b53c23b18db34cbd9ee50c3b02d29743d72c1cbd538dc1c52e0a8", "bytes": 8213719, "width": 1080, "height": 1920, "fps": 30, "duration_sec": 13.266667, "video_codec": "h264", "pix_fmt": "yuv420p", "audio_codec": "aac", "audio_rate": 48000, "audio_channels": 2},
+        "fallback_720p": {"relative_path": "x/Tidal_Blue_x_720x1280.mp4", "sha256": "38bd4384d2734966e803c4022964dd925f03f0fce51c15268d1b9d10e92b96ac", "bytes": 3012324, "width": 720, "height": 1280},
+        "cover": {"relative_path": "x/x-cover.jpg", "sha256": "a66b1552d9916cc791e13253dc4e2c7f10a9b35cc6417c73ab5dd576f31bd6f5", "bytes": 72560, "width": 1080, "height": 1920},
+        "metadata_sha256": "dc8f0ff3576f478576787ee2e7d1cd4c8071457466a06fce6bddf3ad5463ca91",
+        "synthetic_disclosure_field": "Content Disclosures > Made with AI; public page has has_ai_generated_media=true and detection_source=UserDeclared"
+      },
+      "pornhub": {
+        "verify_ok": true,
+        "video": {"relative_path": "pornhub/Tidal_Blue_pornhub.mp4", "sha256": "a917955944cde4f384ebeda711a850f3bf8aab9635c1c01521084f9fbae80d97", "bytes": 29853771, "width": 1920, "height": 1080, "fps": 30, "duration_sec": 13.266667, "video_codec": "h264", "audio_codec": "aac"},
+        "cover": {"relative_path": "pornhub/pornhub-thumb-640x360.jpg", "sha256": "415c02eba001856bd2725613bc203d7134375c004eac27867a2761c5959e3f77", "bytes": 20664, "width": 640, "height": 360},
+        "metadata_sha256": "618cbcc5c688e3dea979857c4412126953a51111b51af1532922a4eb51b3380a",
+        "synthetic_disclosure_field": "operator disclosure text in metadata; upload surface requires Model/Content Partner Program"
+      },
+      "spotify": {
+        "verify_ok": true,
+        "audio": {"relative_path": "spotify/audio/01 - Tidal Blue (Calm Ocean at Dusk).flac", "sha256": "d081734b5bc3931bea3bf1730f73fc65689831ef59131f47e75f652a2c111b43", "bytes": 2226400, "codec": "flac", "sample_rate": 44100, "bit_depth": 24, "channels": 2, "duration_sec": 13.262517},
+        "cover": {"relative_path": "spotify/album-cover.png", "sha256": "facd13dbcff486c1376d361a2bde070568f38a784a9cb98fce22cb51efff9d42", "bytes": 2041988, "width": 3000, "height": 3000, "format": "PNG"},
+        "release_json_sha256": "ec952f95f7a69f7a11f7585b9cb631c42abb86d2e473fef551ec51b6ec138c24",
+        "release_csv_sha256": "a8d0888c247b325c707e28ab3938291bea65ceee1c7cdbbfe7d21c26d8b2a844",
+        "sha256sums_sha256": "9294044d017bcb2d8495ca19ae9ab799db143adda202024994ad82ead0484f96",
+        "package_checks": "5/5 SHA256SUMS verified; release.json checks 4/4 ok; stereo rule applied (mono source upmixed to stereo FLAC)"
+      }
+    },
+    "deliverable_manifest_note": "Full manifest with render/verify details lives in the scratch deliverables/manifest.json; every listed file above was verified by verify.json with zero failed checks."
+  },
+  "uploads": {
+    "method": "Second wave: one Kimi WebBridge Chrome tab per platform; read-only inspect/status first; publish only after login/owner gates; account logins already existed in browser profiles. No CAPTCHA bypass, no credential extraction.",
+    "youtube": {"status": "published", "ok": true, "url": "https://www.youtube.com/watch?v=sZQbv4qxfA8", "short_url": "https://youtu.be/sZQbv4qxfA8", "visibility": "Public", "made_for_kids": false, "disclosure": {"field": "Studio UI 'AI use' -> VIDEO_HAS_ALTERED_CONTENT_YES", "value": true, "persisted_after_publish": true}, "cover_uploaded": true, "anonymous_verification": {"oembed_http": 200, "watch_http": 200, "playability_status": "OK", "is_private": false, "is_unlisted": false, "title": "Tidal Blue - Calm Ocean at Dusk | AI-Generated Short"}, "notes": "RSS, description, tags, disclosure readback and maxresdefault cover verified by publish lane; parent independently rechecked oEmbed/watch."},
+    "vimeo": {"status": "published", "ok": true, "url": "https://vimeo.com/1256014582", "visibility": "Public", "disclosure": {"field": "Video settings > Content > Includes AI-generated content that appears real + Audio + Visuals", "value": true}, "cover_uploaded": true, "anonymous_verification": {"oembed_http": 200, "public_page_http": 200, "title": "Tidal Blue - Calm Ocean at Dusk (AI-Generated Ambient Short)", "public_badge_observed_by_lane": "Includes AI"}, "notes": "Public visibility, badge, title, description, tags, cover persisted on logged-in readback by publish lane."},
+    "tiktok": {"status": "published_public", "ok": true, "url": "https://www.tiktok.com/@joaov6868/video/7720079283498110214", "visibility": "Everyone", "disclosure": {"field": "AI-generated content toggle", "value": true, "modal_action": "Turn on", "public_flags": {"ShowAIGC": true, "aigcLabelType": 1}}, "cover_uploaded": true, "caption_matches_metadata": true, "anonymous_verification": {"oembed_http": 200, "embed_product_id": "7720079283498110214", "page_http": 200, "private_item": false, "is_reviewing": false}, "notes": "TikTok oEmbed returned embed_product_id but null title/author fields on anonymous curl; public page flags and lane's logged-in readback confirmed caption, cover, AI label."},
+    "x": {"status": "published", "ok": true, "url": "https://x.com/veigapunk/status/2133374757974180104", "visibility": "Everyone (public)", "disclosure": {"field": "Content Disclosures -> Made with AI", "value": true}, "cover_uploaded": true, "text_matches_metadata": true, "anonymous_verification": {"status_page_http": 200, "syndication_api_http": 200, "has_ai_generated_media": true, "detection_source": "UserDeclared", "syndication_media": "video 1080x1920 duration 13266 ms"}, "notes": "Parent final check: publish.x.com/oEmbed returned 404, while status page and cdn.syndication.twimg.com returned 200 with AI flag and video variants; lane observed oEmbed 200 earlier after posting."},
+    "pornhub": {"status": "operator_required", "ok": false, "url": null, "stop_condition": "operator_required", "blocker": "Logged-in account shows age disclaimer modal and disabledUploads page ('Uploads are only available to members of our Model Program and Content Partner Program'); anonymous /upload 301 redirects to /login; no file input reachable.", "deliverable_ready": true, "notes": "No upload was attempted; deliverable and metadata are ready for an eligible account. Anonymous check re-run by parent: HTTP 301 -> /login."},
+    "spotify": {"status": "operator_required", "ok": false, "url": null, "stop_condition": "operator_required", "blocker": "Spotify has no public upload API; artists.spotify.com/providers page exposes distributor handoff only; no file input.", "deliverable_ready": true, "notes": "Release package locally verified. Operator must hand the FLAC/cover/release.csv to a Spotify distributor and complete AI credits disclosures. No publication claimed."}
+  },
+  "extensions": {
+    "harmonyconsumerpip": {
+      "target": "HarmonyOS consumer phone emulator (Huawei official Linux Emulator, HarmonyOS 7.0.0 / API 26, China-region C00), hdc 127.0.0.1:15556",
+      "app": "com.opdstudio.harmony",
+      "version": "0.1.0",
+      "source_path": "harmonypip/apps/opd-studio-harmony",
+      "commit": "3828416",
+      "hap_bytes": 177343,
+      "hap_sha256": "5f03e82067fcae49169cfaeaf2a954c631cab7ba47b5dc154958353c8e9d5d7b",
+      "ui_files": ["entry/src/main/ets/pages/Index.ets", "entry/src/main/ets/net/Gateway.ets"],
+      "flow_verified": ["install HAP", "launch ability", "pair via single-use code to gateway at 10.0.2.2:8790", "show paired device and health", "fetch catalogue 10 image / 7 video / 4 audio / 54 text", "prompt Improve (draft) via deepseek-v4.1-flash returned non-empty draft", "paid image generate with confirm=true -> job 5df8e93747784d18bf9201c94d50a7b6 -> succeeded; asset as_7qg3xnqNKvTJn7sDgDCFrLCc 1024x1024 1,787,374 B sha256 bdb06b858cc6e7bc0f8cb2c2ceba53924cea57d571b0b67abe83206b52e2d63c"],
+      "rendering_note": "Native ArkUI HAP; uitest layout dumps captured visible text fields and screenshots are the visual evidence.",
+      "evidence_screenshots": [
+        "harmonypip/apps/opd-studio-harmony/screenshots/harmony-01-pair.jpeg",
+        "harmonypip/apps/opd-studio-harmony/screenshots/harmony-02-paired.jpeg",
+        "harmonypip/apps/opd-studio-harmony/screenshots/harmony-03-draft.jpeg",
+        "harmonypip/apps/opd-studio-harmony/screenshots/harmony-04-generated.jpeg",
+        "harmonypip/apps/opd-studio-harmony/screenshots/harmony-final-main-hap.jpeg"
+      ],
+      "scope_limit": "Experimental test HAP signed with debug/test material; not a store-ready release. Verified phone profile flow; foldable profile not exercised in this demo."
+    }
+  },
+  "verification": {
+    "opdapk": "gateway/tests/test_draft_fallback.py (8) + tests/test_od_routes.py (62) -> 70 passed; ruff clean on changed files; live draft/metadata 200 with deepseek-v4.1-flash; APK 0.1.2 installed on emulator-5590; 21-model UI sweep complete 21/21 accounted (5 success, 16 upstream 402); no com.opdapk crashes in logcat.",
+    "ytchan": "uv run --offline --project .venv pytest tests/ -q -> 480 passed, 2 skipped, 323 subtests passed; ruff check src tests reports 16 style findings (changed test_audio_channels.py clean); all six platform verify.json ok=true with zero failed checks; local deliverables SHA256SUMS verified.",
+    "harmonypip": "HAP built, installed, launched on consumer phone emulator; pairing/status/catalogue/draft/paid image flow observed with screenshots; parent rebuilt from main commit and installed/launched verifying paired layout persisted.",
+    "anonymous_upload_checks": "Parent ran cookieless HTTP checks after publish: YouTube oEmbed 200/watch 200/playability OK/not private/not unlisted; Vimeo oEmbed 200/public 200; TikTok oEmbed 200 (embed_product_id) / page 200 (privateItem=false, isReviewing=false); X status page 200 + syndication 200 with has_ai_generated_media=true; Pornhub /upload 301 to /login; Spotify providers page 200."
+  },
+  "limitations": [
+    "Upstream AMR media quota was exhausted mid-run: 16/21 swept models and the second recursive reference-edit attempts returned HTTP 402 quota_exceeded. This is an external credit limit, not an APK or gateway defect.",
+    "Audio generation models (4) all hit HTTP 402, so they are verified installed-and-selectable/runnable through the Studio UI request path but no audio asset was produced in this demo.",
+    "The final showreel uses a locally composed fallback (A1 self-generated image + earlier AMR-generated assets + local ambient audio), because reference image/video edits were blocked by 402.",
+    "Pornhub upload is gated by upload-program eligibility and age modal; Spotify is distributor-only. Neither was uploaded; both have local deliverables ready.",
+    "HarmonyOS consumer client validated on the phone profile only; test-signed HAP; foldable profile untested.",
+    "TikTok anonymous oEmbed returned null title/author fields (embed_product_id present); login readback and public page flags provided the stronger confirmation.",
+    "X publish.x.com/oEmbed returned 404 during parent final check (200 observed by lane earlier); status page and syndication API confirmed public post and AI disclosure."
+  ],
+  "not_claimed": [
+    "Pornhub or Spotify publication.",
+    "Successful generation from any of the 16 HTTP-402 models or from audio models.",
+    "Successful reference image/video edit via A2/V1/V2 attempts.",
+    "Production-ready HarmonyOS HAP signing, foldable verification, or store submission.",
+    "Any APK code change for minimal packaging; the existing universal APK was used unchanged.",
+    "Any credential extraction, CAPTCHA bypass, or private endpoint use."
+  ],
+  "artifacts": [
+    "evidence/opd-andypip-demo-2026-12-17.json",
+    "../opdapk/evidence/VERIFICATION.md (demo section added)",
+    "../opdapk/evidence/device/d1217-* (sweep screenshots)",
+    "../harmonypip/apps/opd-studio-harmony/ (ArkTS client + screenshots)"
+  ],
+  "tool_installs": []
+}
