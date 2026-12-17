@@ -27,6 +27,8 @@ SCHEMA_VERSION = 1
 MAX_ARCHIVE_ENTRIES = 50_000
 MAX_ARCHIVE_BYTES = 4 * 1024**3
 MAX_METADATA_BYTES = 32 * 1024 * 1024
+# OpenTV's own archive reader (shared/project-archive.ts) rejects imports above 512 MiB.
+MAX_IMPORT_ARCHIVE_BYTES = 512 * 1024 * 1024
 
 PROJECT_KINDS = ("short-drama", "comic-drama", "video", "custom")
 ASPECT_RATIOS = ("9:16", "16:9", "1:1", "4:3")
@@ -59,7 +61,7 @@ def is_safe_rel_path(rel: str) -> bool:
     """True for a relative POSIX path that cannot escape or alias its root."""
     if not isinstance(rel, str) or not rel:
         return False
-    if "\0" in rel or "\\" in rel or rel.startswith("/") or _DRIVE.match(rel):
+    if "\0" in rel or ":" in rel or "\\" in rel or rel.startswith("/") or _DRIVE.match(rel):
         return False
     return all(part and not part.endswith((".", " ")) for part in rel.split("/"))
 
@@ -117,7 +119,14 @@ def _scan_zip(archive: zipfile.ZipFile) -> tuple[str, dict[str, zipfile.ZipInfo]
     if not files:
         raise OpenTVError("invalid OpenTV archive: no files found")
     prefix = _project_prefix(files)
-    return prefix, {info.filename[len(prefix):]: info for info in files if info.filename.startswith(prefix)}
+    entries: dict[str, zipfile.ZipInfo] = {}
+    for info in files:
+        name = info.filename
+        if name.startswith(prefix):
+            entries[name[len(prefix):]] = info
+        elif "/" in name:
+            raise OpenTVError(f"invalid OpenTV archive: entry outside project folder: {name!r}")
+    return prefix, entries
 
 
 def _project_prefix(files: list[zipfile.ZipInfo]) -> str:
@@ -265,8 +274,24 @@ def _check_schema(doc: dict[str, Any], label: str) -> None:
         raise OpenTVError(f"{label}: unsupported schemaVersion {version} (supported: {SCHEMA_VERSION})")
 
 
+def _is_external_url(value: Any) -> bool:
+    return isinstance(value, str) and bool(re.match(r"^(?:https?://|data:|blob:)", value, re.IGNORECASE))
+
+
 def _asset_ref_path(ref: Any) -> Any:
-    return ref.get("relativePath") if isinstance(ref, dict) else ref
+    if isinstance(ref, dict):
+        if ref.get("sourceProjectId") or _is_external_url(ref.get("url")):
+            return None
+        return ref.get("relativePath")
+    return ref
+
+
+def _list_field(value: Any, label: str, field: str) -> list[Any]:
+    if value is None:
+        return []
+    if not isinstance(value, list):
+        raise OpenTVError(f"{label}: {field} must be a list")
+    return value
 
 
 def _canvas_refs(canvas: dict[str, Any], label: str) -> tuple[list[tuple[str, dict[str, Any]]], list[str]]:
@@ -277,24 +302,53 @@ def _canvas_refs(canvas: dict[str, Any], label: str) -> tuple[list[tuple[str, di
     def add(value: Any, fields: Any = None) -> str | None:
         if value is None or value == "":
             return None
-        if not is_safe_rel_path(value):
+        if not isinstance(value, str) or not is_safe_rel_path(value):
             raise OpenTVError(f"unsafe asset path in {label}: {value!r}")
         refs.append((value, fields if isinstance(fields, dict) else {}))
         return value
 
-    for node in canvas.get("nodes") or []:
-        data = node.get("data") if isinstance(node, dict) else None
+    nodes = canvas.get("nodes")
+    if nodes is None:
+        nodes = []
+    if not isinstance(nodes, list):
+        raise OpenTVError(f"{label}: nodes must be a list")
+    for node in nodes:
+        if not isinstance(node, dict):
+            continue
+        data = node.get("data")
         if not isinstance(data, dict):
             continue
-        groups = [data.get("inputAssets"), data.get("outputAssets")]
-        groups += [take.get("outputAssets") for take in data.get("takeHistory") or [] if isinstance(take, dict)]
+        groups = [
+            _list_field(data.get("inputAssets"), label, "inputAssets"),
+            _list_field(data.get("outputAssets"), label, "outputAssets"),
+        ]
+        for take in _list_field(data.get("takeHistory"), label, "takeHistory"):
+            if isinstance(take, dict):
+                groups.append(_list_field(take.get("outputAssets"), label, "takeHistory.outputAssets"))
         for group in groups:
-            for ref in group or []:
-                add(_asset_ref_path(ref), ref)
+            for ref in group:
+                path = _asset_ref_path(ref)
+                if path is not None:
+                    add(path, ref)
+        stage3d = data.get("stage3d")
+        if stage3d is not None:
+            if not isinstance(stage3d, dict):
+                raise OpenTVError(f"{label}: stage3d must be an object")
+            add(stage3d.get("glbRelativePath"))
+            add(stage3d.get("backdropImagePath"))
+            for prop in _list_field(stage3d.get("props"), label, "stage3d.props"):
+                if isinstance(prop, dict):
+                    add(prop.get("glbRelativePath"))
+            for camera in _list_field(stage3d.get("cameras"), label, "stage3d.cameras"):
+                if isinstance(camera, dict) and not _is_external_url(camera.get("lastCaptureUrl")):
+                    add(camera.get("lastCapturePath"))
+            for snapshot in _list_field(stage3d.get("snapshots"), label, "stage3d.snapshots"):
+                if isinstance(snapshot, dict):
+                    add(snapshot.get("assetPath"))
         timeline = data.get("editorTimeline")
         if isinstance(timeline, dict):
-            for clip in timeline.get("clips") or []:
-                if isinstance(clip, dict):
+            for clip in _list_field(timeline.get("clips"), label, "editorTimeline.clips"):
+                if isinstance(clip, dict) and not clip.get("sourceProjectId"):
                     add(clip.get("assetPath"))
             path = add(timeline.get("lastRenderedAssetPath"))
             if path is not None:
@@ -678,11 +732,13 @@ def _sanitize_id(raw: Any) -> str | None:
 
 
 def _aspect_from_dims(width: int, height: int) -> str:
-    if height > width:
-        return "9:16"
-    if width > height:
-        return "16:9"
-    return "1:1"
+    if width <= 0 or height <= 0:
+        return "1:1"
+    ratio = width / height
+    def distance(aspect: str) -> float:
+        width_part, height_part = (int(part) for part in aspect.split(":"))
+        return abs(ratio - width_part / height_part)
+    return min(ASPECT_RATIOS, key=distance)
 
 
 def _orientation(aspect: str) -> int:
@@ -755,6 +811,12 @@ def _write_export_zip(out: Path, prefix: str, docs: dict[str, bytes], video: Pat
                 with open(video, "rb") as src, archive.open(info, "w", force_zip64=True) as dst:
                     while block := src.read(_CHUNK):
                         dst.write(block)
+        size = tmp.stat().st_size
+        if size > MAX_IMPORT_ARCHIVE_BYTES:
+            raise OpenTVError(
+                f"exported OpenTV archive is {size} bytes, exceeding OpenTV's "
+                f"{MAX_IMPORT_ARCHIVE_BYTES}-byte import limit"
+            )
         os.replace(tmp, out)
     except BaseException:
         tmp.unlink(missing_ok=True)

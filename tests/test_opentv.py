@@ -252,7 +252,7 @@ def test_safe_rel_path_accepts(path):
 
 
 @pytest.mark.parametrize("path", ["", "/abs", "a/../b", "..", "a\\b", "C:\\x", "C:x", "a//b", ".", "a/./b",
-                                  "a/\x00b", "a/b ", "a/b.", "a/"])
+                                  "a/\x00b", "a/b ", "a/b.", "a/", "a:b", "assets/file:stream"])
 def test_safe_rel_path_rejects(path):
     assert not opentv.is_safe_rel_path(path)
 
@@ -320,7 +320,7 @@ def test_inspect_zip_prefixed_and_root(capsys, tmp_path, project, project_zip):
 
 
 def build_bad_zip(path: Path, project: Path, case: str) -> Path:
-    good = case in ("traversal", "absolute", "symlink", "nested-traversal")
+    good = case in ("traversal", "absolute", "symlink", "nested-traversal", "colon", "outside-prefix")
     with zipfile.ZipFile(path, "w") as archive:
         if good:
             for file in sorted(p for p in project.rglob("*") if p.is_file()):
@@ -344,6 +344,10 @@ def build_bad_zip(path: Path, project: Path, case: str) -> Path:
         elif case == "multiple":
             for folder in ("one", "two"):
                 archive.writestr(f"{folder}/project.json", (project / "project.json").read_text())
+        elif case == "colon":
+            archive.writestr("demo-project/assets/file:stream", "x")
+        elif case == "outside-prefix":
+            archive.writestr("unrelated/escape.txt", "escape")
     if case == "encrypted":
         with zipfile.ZipFile(path, "w", zipfile.ZIP_STORED) as archive:
             archive.writestr("demo-project/project.json", (project / "project.json").read_text())
@@ -357,7 +361,7 @@ def build_bad_zip(path: Path, project: Path, case: str) -> Path:
 
 
 @pytest.mark.parametrize("case", ["traversal", "nested-traversal", "absolute", "symlink", "no-project",
-                                  "malformed", "multiple", "encrypted"])
+                                  "malformed", "multiple", "encrypted", "colon", "outside-prefix"])
 def test_bad_archives_rejected(capsys, tmp_path, project, case):
     bad = build_bad_zip(tmp_path / f"{case}.opentv.zip", project, case)
     with pytest.raises(opentv.OpenTVError):
@@ -383,6 +387,59 @@ def test_bad_folder_rejected(capsys, tmp_path, project):
     code, _, err = run(capsys, "opentv", "inspect", project, "--json")
     assert code == 2 and err.startswith("media: error:")
     assert run(capsys, "opentv", "inspect", tmp_path / "nope")[0] == 2
+
+
+@pytest.mark.parametrize("field,value", [
+    ("outputAssets", True),
+    ("takeHistory", 1),
+    ("editorTimeline", {"clips": 42}),
+    ("stage3d", "bad"),
+    ("stage3d", {"props": 7}),
+])
+def test_malformed_canvas_fields_rejected(capsys, tmp_path, project, field, value):
+    broken = tmp_path / "broken"
+    shutil.copytree(project, broken)
+    canvas_path = broken / "canvases" / "canvas-1.canvas.json"
+    canvas = json.loads(canvas_path.read_text())
+    canvas["nodes"][0]["data"][field] = value
+    write_json(canvas_path, canvas)
+    code, out, err = run(capsys, "opentv", "inspect", broken, "--json")
+    assert code == 2 and not out and err.startswith("media: error:")
+    assert "Traceback" not in err
+
+
+def test_inspect_stage3d_refs_and_ignores_foreign_refs(capsys, tmp_path, project):
+    broken = tmp_path / "stage"
+    shutil.copytree(project, broken)
+    canvas_path = broken / "canvases" / "canvas-1.canvas.json"
+    canvas = json.loads(canvas_path.read_text())
+    canvas["nodes"].append({
+        "id": "stage-1", "type": "stage3d", "position": {"x": 0, "y": 0},
+        "data": {
+            "label": "Stage", "nodeType": "stage3d", "status": "completed",
+            "stage3d": {
+                "glbRelativePath": "assets/models/hero.glb",
+                "cameras": [
+                    {"lastCapturePath": "assets/images/cam.png"},
+                    {"lastCapturePath": "assets/images/ext.png", "lastCaptureUrl": "https://example.com/ext.png"},
+                ],
+            },
+            "outputAssets": [
+                {"relativePath": "assets/shared/other/foo.mp4", "sourceProjectId": "other"},
+                {"relativePath": "assets/images/remote.png", "url": "https://example.com/remote.png"},
+            ],
+        },
+    })
+    write_json(canvas_path, canvas)
+    (broken / "assets/models").mkdir(parents=True, exist_ok=True)
+    (broken / "assets/models/hero.glb").write_text("glb")
+    report = run_json(capsys, "opentv", "inspect", broken, "--json")
+    assets = {a["path"]: a for a in report["assets"]}
+    assert assets["assets/models/hero.glb"]["present"] is True
+    assert "assets/images/cam.png" in report["missingAssets"]
+    assert "assets/images/ext.png" not in report["missingAssets"]
+    assert "assets/shared/other/foo.mp4" not in assets
+    assert "assets/images/remote.png" not in assets
 
 
 # ---------------------------------------------------------------- extract
@@ -640,3 +697,28 @@ def test_export_overwrite_and_bad_inputs(capsys, tmp_path, files):
         code, out_text, err = run(capsys, "opentv", "export", bad, "--out", target)
         assert code == 2 and err.startswith("media: error:"), bad
         assert not target.exists()
+
+
+def test_export_4_3_video_keeps_aspect(capsys, tmp_path):
+    video = tmp_path / "classic.mp4"
+    ffmpeg("-f", "lavfi", "-i", "testsrc2=size=320x240:rate=25:duration=1",
+           "-f", "lavfi", "-i", "sine=frequency=440:sample_rate=48000:duration=1",
+           "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest", video)
+    out = tmp_path / "classic-project"
+    report = run_json(capsys, "opentv", "export", video, "--out", out, "--json")
+    assert report["project"]["aspectRatio"] == "4:3"
+    project = json.loads((out / "project.json").read_text(encoding="utf-8"))
+    assert project["aspectRatio"] == "4:3"
+    canvas = json.loads((out / "canvases/canvas-1.canvas.json").read_text(encoding="utf-8"))
+    assert canvas["nodes"][0]["data"]["editorTimeline"]["aspectRatio"] == "4:3"
+
+
+def test_export_zip_enforces_opentv_archive_limit(capsys, tmp_path, files, monkeypatch):
+    monkeypatch.setattr(opentv, "MAX_IMPORT_ARCHIVE_BYTES", 1024)
+    out_dir = tmp_path / "limited"
+    out_dir.mkdir()
+    out = out_dir / "too-big.opentv.zip"
+    code, out_text, err = run(capsys, "opentv", "export", files["clip"], "--out", out, "--json")
+    assert code == 2 and not out_text and err.startswith("media: error:")
+    assert "import limit" in err
+    assert not out.exists() and list(out_dir.iterdir()) == []
