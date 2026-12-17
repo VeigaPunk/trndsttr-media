@@ -1,0 +1,217 @@
+{
+  "schema": "trndsttr-media/evidence/v1",
+  "record": "lunar-publish",
+  "date": "2026-12-17",
+  "generated_at": "2026-12-17T03:54:03Z",
+  "title": "Lunar Spellcast 347s live publish wave: YouTube, Vimeo, TikTok, X public + direct-URL verification; Pornhub operator_required",
+  "evidence": "empirically_tested",
+  "method": {
+    "transport": "Kimi WebBridge with one browser tab/session per platform for publish and verification; credential-free anonymous curl for public reachability",
+    "publish_wave": "5 m_flash leads, one per platform, WebBridge sessions lunar-publish-<platform>",
+    "verify_wave": "5 m_flash leads, one per platform, WebBridge sessions lunar-verify-<platform> opening the direct published URLs and validating anonymous reachability",
+    "nested_m_ast": "up to 2 nested astra-high workers allowed per lead for blockers; Pornhub verify used 2, all other leads 0",
+    "fixes_applied": 0,
+    "tool_installs": 0
+  },
+  "platforms": {
+    "youtube": {
+      "status": "verified_public",
+      "url": "https://www.youtube.com/watch?v=Pd6ME7fgB1I",
+      "visibility": "Public",
+      "video": {
+        "relative_path": "deliverables/youtube/video/lunar-spellcast-youtube.mp4",
+        "bytes": 323024579,
+        "sha256": "bfae46c135c9e0b8b31a88b79f93d129082d9f85025e97f0e9e0897b448b68a6",
+        "dimensions": "1920x1080",
+        "duration_sec": 347.0
+      },
+      "disclosure": {
+        "field": "Studio AI use (VIDEO_HAS_ALTERED_CONTENT_YES) / status.containsSyntheticMedia",
+        "value": true,
+        "observed": true,
+        "readback": "Studio edit page after reload: AI use Yes checked=true, aria-checked=true; public watch page shows 'AI' badge and 'How this was made' -> 'Made with AI' / 'Sounds or visuals were altered or fully generated'; anonymous watch HTML contains both."
+      },
+      "anonymous_verification": {
+        "method": "curl without credentials: oEmbed, watch HTML, mobile watch HTML, embed HTML, channel RSS, maxres thumbnail, youtu.be short URL",
+        "http_status": {
+          "oembed": 200,
+          "watch_html": 200,
+          "mobile_watch_html": 200,
+          "embed_html": 200,
+          "rss_channel_feed": 200,
+          "thumbnail_maxres": 200,
+          "youtu_be_short_url": 303
+        },
+        "summary": "playabilityStatus OK, isUnlisted=false, lengthSeconds=347; title 48 chars, description 1474 chars and 20 tags match metadata; 9 auto-chapters; maxres thumbnail 1280x720 matches cover."
+      },
+      "publish_evidence": "evidence/lunar-publish-youtube-2026-12-17.json",
+      "verify_evidence": "evidence/lunar-verify-youtube-2026-12-17.json"
+    },
+    "vimeo": {
+      "status": "verified_public",
+      "url": "https://vimeo.com/1256037858",
+      "visibility": "Public",
+      "video": {
+        "relative_path": "deliverables/vimeo/video/lunar-spellcast-vimeo.mp4",
+        "bytes": 323024579,
+        "sha256": "bfae46c135c9e0b8b31a88b79f93d129082d9f85025e97f0e9e0897b448b68a6",
+        "dimensions": "1920x1080",
+        "duration_sec": 347.0
+      },
+      "disclosure": {
+        "field": "Includes AI-generated content that appears real (Audio + Visuals)",
+        "value": true,
+        "observed": true,
+        "readback": "Manage page after fresh navigation: main checkbox checked=true, Audio=true, Visuals=true, Contains advertisement=false; PATCH metadata.ai_content {audio:true, visual:true}; public page 'Includes AI' badge and manage player label 'INCLUDES AI'."
+      },
+      "anonymous_verification": {
+        "method": "curl without credentials: oEmbed, public page HTML, oEmbed/1280x720 thumbnail, player.vimeo.com",
+        "http_status": {
+          "oembed": 200,
+          "public_page": 200,
+          "thumbnail": 200,
+          "player_page": 401
+        },
+        "summary": "oEmbed title/description (1541 chars)/duration 347/video_id match; public page 200 with exact title and description, no login redirect; thumbnail 295x166 and 1280x720 match cover; player.vimeo.com 401 bot protection (not a visibility signal)."
+      },
+      "publish_evidence": "evidence/lunar-publish-vimeo-2026-12-17.json",
+      "verify_evidence": "evidence/lunar-verify-vimeo-2026-12-17.json"
+    },
+    "tiktok": {
+      "status": "verified_public",
+      "url": "https://www.tiktok.com/@joaov6868/video/7720113335831694598",
+      "visibility": "Everyone",
+      "video": {
+        "relative_path": "deliverables/tiktok/video/lunar-spellcast-tiktok.mp4",
+        "bytes": 716025555,
+        "sha256": "ccca42f238abb6269eb69aa278e19c8b9e9adc4fb889b36959edb38399ead02d",
+        "dimensions": "1080x1920",
+        "duration_sec": 347.0
+      },
+      "disclosure": {
+        "field": "AI-generated content toggle (public ShowAIGC / aigcLabelType)",
+        "value": true,
+        "observed": true,
+        "readback": "Studio toggle aria-checked=true; public itemStruct ShowAIGC=true, aigcLabelType=\"1\", IsAigc=false; visible public label 'Creator labeled as AI-generated' on page and in anonymous HTML."
+      },
+      "anonymous_verification": {
+        "method": "curl without credentials: direct page, oEmbed, public cover and originCover, playAddr range request",
+        "http_status": {
+          "direct_page": 200,
+          "oembed": 200,
+          "public_cover": 200,
+          "public_origin_cover": 200,
+          "playaddr": 403
+        },
+        "summary": "itemStruct statusCode=0, desc equals 113-char caption exactly, privateItem=false, isReviewing=false, video 720x1280 347s; oEmbed embed_product_id matches; cover 486x648 PNG; playAddr 403 CDN protection."
+      },
+      "publish_evidence": "evidence/lunar-publish-tiktok-2026-12-17.json",
+      "verify_evidence": "evidence/lunar-verify-tiktok-2026-12-17.json"
+    },
+    "x": {
+      "status": "verified_public",
+      "url": "https://x.com/veigapunk/status/2133406922275700815",
+      "visibility": "Everyone (public)",
+      "video": {
+        "relative_path": "deliverables/x/video/lunar-spellcast-x-720x1280.mp4",
+        "bytes": 315201712,
+        "sha256": "9e28f81887d8e4339a10ed4ac4e20f22e4ff3b86bf38baedda036c25d863ccd4",
+        "dimensions": "720x1280",
+        "duration_sec": 347.0,
+        "fallback_used": true,
+        "fallback_note": "1080x1920 source deliverables/x/video/lunar-spellcast-x.mp4 is 716025555 B and exceeds the common 512 MB default X limit; 720x1280 fallback accepted and published.",
+        "source_1080p": {
+          "relative_path": "deliverables/x/video/lunar-spellcast-x.mp4",
+          "bytes": 716025555,
+          "sha256": "ccca42f238abb6269eb69aa278e19c8b9e9adc4fb889b36959edb38399ead02d",
+          "used": false
+        }
+      },
+      "disclosure": {
+        "field": "Content Disclosures -> Made with AI",
+        "value": true,
+        "observed": true,
+        "readback": "Status page Content disclosure dialog: Made with AI switch checked=true, Paid partnership=false; status page shows 'Made with AI' chip; anonymous status HTML embeds content_disclosure ai_generated_disclosure {ai_generated_detection_source: UserDeclared, has_ai_generated_media: true}, meta digitalsourcetype trainedAlgorithmicMedia, rendered 'Made with AI'."
+      },
+      "anonymous_verification": {
+        "method": "curl without credentials: status page ?s=20, publish.x.com oEmbed, cdn.syndication tweet-result, video/poster CDN HEAD",
+        "http_status": {
+          "status_page": 200,
+          "oembed": 200,
+          "syndication": 200,
+          "video_cdn": 200,
+          "poster": 200
+        },
+        "summary": "status HTML 99267 B with og:description exact 143-char post text, protected=false, no withheld; syndication 720x1280, duration_millis=347000; oEmbed author JP Veiga and exact text; poster 675x1200 auto-generated (no separate cover upload control in X composer v2)."
+      },
+      "publish_evidence": "evidence/lunar-publish-x-2026-12-17.json",
+      "verify_evidence": "evidence/lunar-verify-x-2026-12-17.json"
+    }
+  },
+  "pornhub": {
+    "status": "operator_required",
+    "url": null,
+    "blocker": "Logged-in account COVIDadoVIP sees age/legal self-declaration modal (#modalWrapMTubes.ageDisclaimer.isVisibleMTubes, untouched) and .disabledUploads notice 'Video and Photo uploads are only available to members of our Model Program and Content Partner Program.' with input[type=file] count 0 and no upload form; anonymous /upload returns HTTP 301 to /login.",
+    "nested_m_ast_findings": [
+      "VerifyPornhubPub.GateConfirm (astra-high, read-only): independently confirmed logged-in age modal untouched, .disabledUploads visible, 0 file inputs, only /video/search form, no AI self-declaration control rendered; anonymous /upload 301 -> /login 200, /upload/photo 302 -> /login 200, /partners/submit-model-application and /user/verification 302 -> /partners/models 200; official help states only verified accounts may upload and Model Program/CPP require onboarding.",
+      "VerifyPornhubPub.PathAdvisor (astra-high, read-only): confirmed no compliant self-serve publish path; /upload,/upload/photo show .disabledUploads with 0 file inputs and partner pages are application pages; verified local deliverable 1920x1080 347.000s MP4 323024579 B, cover 640x360 JPEG 39758 B, metadata 41-char title / 1359-char description / 13 tags / 7 chapters, synthetic_media null; warned not to claim permanent ineligibility or an AI declaration field."
+    ],
+    "deliverable_ready": {
+      "ready": true,
+      "not_uploaded": true,
+      "video": {
+        "relative_path": "deliverables/pornhub/video/lunar-spellcast-pornhub.mp4",
+        "bytes": 323024579,
+        "sha256": "bfae46c135c9e0b8b31a88b79f93d129082d9f85025e97f0e9e0897b448b68a6",
+        "dimensions": "1920x1080",
+        "duration_sec": 347.0
+      },
+      "cover": {
+        "relative_path": "deliverables/pornhub/cover/pornhub-thumb-640x360.jpg",
+        "bytes": 39758,
+        "sha256": "ba4c5e4f4030dde5986888d64e1e2620afd67e185532d367a68758ed8323352d",
+        "dimensions": "640x360"
+      },
+      "metadata": {
+        "relative_path": "deliverables/pornhub/metadata/pornhub.metadata.json",
+        "title": "LUNAR SPELLCAST — 923 to 1510 (347s Edit)",
+        "description_chars": 1359,
+        "tags_count": 13,
+        "chapters_count": 7,
+        "synthetic_media": null
+      }
+    },
+    "publish_evidence": "evidence/lunar-publish-pornhub-2026-12-17.json",
+    "verify_evidence": "evidence/lunar-verify-pornhub-2026-12-17.json"
+  },
+  "wave_summary": {
+    "publish_lanes": 5,
+    "verify_lanes": 5,
+    "verified_public": ["youtube", "vimeo", "tiktok", "x"],
+    "operator_required": ["pornhub"],
+    "fixes_applied": 0,
+    "live_published_urls": 4
+  },
+  "parent_recheck": {
+    "observed": true,
+    "detail": "Parent session independently re-fetched all 4 published direct URLs anonymously (all HTTP 200) and Pornhub /upload (HTTP 301 to /login)."
+  },
+  "limitations": [
+    "Anonymous playback/config was limited on some platforms: player.vimeo.com returned 401 bot protection, TikTok playAddr returned 403 CDN protection, and X bare status URL without ?s=20 returned a JS shell; logged-in player playback was observed in WebBridge tabs (with CDP focus emulation for hidden tabs).",
+    "Vimeo and TikTok 'Includes AI' / 'Creator labeled as AI-generated' badges are client-rendered and not present in anonymous server HTML; disclosure was verified via logged-in DOM readback plus embedded public state (Vimeo PATCH metadata.ai_content; TikTok ShowAIGC/aigcLabelType).",
+    "YouTube auto-chapters (9) came from timestamp lines in the description, not the 7-line Chapters block; description was left exact to metadata.",
+    "Vimeo content rating remains unset; Vimeo warns videos without a rating may not be viewable by some viewers.",
+    "TikTok public transcode reports 720x1280 347s vs 1080x1920 source upload; X published the 720x1280 fallback because the 1080x1920 file exceeds the common 512 MB limit, and X composer v2 exposes no separate cover upload (auto poster frame).",
+    "Pornhub upload form, platform validation/transcoding and any AI self-declaration control were not observable because the age/legal modal was not accepted and the account is gated by .disabledUploads; Metadata synthetic_media is null (not an AI declaration).",
+    "Anonymous checks used credential-free curl, not a separate logged-out GUI browser profile."
+  ],
+  "not_claimed": [
+    "No platform Data/API write was claimed: YouTube, Vimeo, TikTok and X publications used the web UI over Kimi WebBridge; Pornhub had no upload.",
+    "No mobile app UI or iframe embed visual rendering was verified beyond anonymous HTTP/player-response checks.",
+    "No platform's long-term acceptance, retention, search indexing or reach beyond observed view counts at check time is claimed.",
+    "No Pornhub upload, age/legal consent, platform policy compliance or claims about eligibility beyond current gate state; no claim that Pornhub's eligible uploader exposes an AI declaration control.",
+    "No separate X cover upload, caption attachment, alt text or chapters were claimed.",
+    "No code changes or tool installs were performed in the publish or verification waves."
+  ],
+  "tool_installs": []
+}

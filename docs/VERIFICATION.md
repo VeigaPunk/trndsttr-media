@@ -450,10 +450,24 @@ The merged `media timeline`/`media edit` stack was exercised end to end on a 563
 
 Limits recorded for this run: the end-sentinel caption key `1510` starts at 347.0 s and is skipped by the strict trim (realized by the lunar-sigil overlay at 345.4–347.0 s and `mark-1510-end` SFX); no human listening or aesthetic review; no live upload, platform transcode, playback or publication; the X 1080x1920 file (716,025,555 B) exceeds the common 512 MB default post limit so a 720x1280 fallback (315,201,712 B) is also provided; the Pornhub thumbnail is a frame from the final video with no generation sidecar and Pornhub metadata `synthetic_media` is `null`; `reports/image-gen.json` retains the earlier composed Pornhub cover entry (41,469 B) superseded by the final 39,758 B frame-derived thumb; youtube/vimeo/pornhub landscape outputs are byte-identical because their profiles share one plan; parent-session `opdomp_image` returned HTTP 404 `image_task_not_found` and `opdomp_audio` SFX returned HTTP 402 `insufficient_balance` (no asset produced); the recursive-SI results are host-local microbenchmarks, not a universal claim.
 
+### Live publish + direct-URL verification (2026-12-17)
+
+Follow-up wave after the local package: 5 publish lanes (`lunar-publish-<platform>`) and 5 verification lanes (`lunar-verify-<platform>`), each one m_flash lead driving one Kimi WebBridge tab/session per platform, then opening the direct published URL and checking unauthenticated anonymous reachability with curl. Up to 2 nested astra-high workers were allowed per lead for blockers: Pornhub verification used 2, all other lanes 0; fixes applied: 0. Full record: [`evidence/lunar-publish-2026-12-17.json`](../evidence/lunar-publish-2026-12-17.json).
+
+| Platform | Public URL | Disclosure readback | Anonymous HTTP status | Result |
+| --- | --- | --- | --- | --- |
+| YouTube | https://www.youtube.com/watch?v=Pd6ME7fgB1I | Studio AI use Yes persisted after reload; public `AI` badge + "How this was made / Made with AI / Sounds or visuals were altered or fully generated" | oEmbed/watch/mobile/embed/RSS/thumbnail 200, short URL 303 | `verified_public` (Public, 347 s, 9 chapters, 20 tags) |
+| Vimeo | https://vimeo.com/1256037858 | "Includes AI-generated content" + Audio + Visuals checked; PATCH `metadata.ai_content {audio:true, visual:true}`; public "Includes AI" badge | oEmbed/page/thumbnail 200 (`player.vimeo` 401 bot protection) | `verified_public` (Public, 1920x1080, 347 s) |
+| TikTok | https://www.tiktok.com/@joaov6868/video/7720113335831694598 | Studio AI toggle ON; public `ShowAIGC=true` / `aigcLabelType="1"`; visible "Creator labeled as AI-generated" | direct page/oEmbed/cover 200 (`playAddr` 403 CDN protection) | `verified_public` (Everyone, 113-char caption exact, 720x1280, 347 s) |
+| X | https://x.com/veigapunk/status/2133406922275700815 | Content disclosure Made with AI checked; public "Made with AI" chip; anonymous HTML `has_ai_generated_media=true` / `UserDeclared` / `trainedAlgorithmicMedia` | status `?s=20`/oEmbed/syndication/CDN 200 | `verified_public` (Everyone, 720x1280 fallback, 347 s; auto poster) |
+| Pornhub | none | not observed (no upload form) | `/upload` 301 → `/login` 200 | `operator_required` — age/legal modal untouched + `.disabledUploads` Model Program/Content Partner Program gate, 0 file inputs; deliverable ready |
+
+Limits: X published the 720x1280 fallback (the 1080x1920 file is 716 MB > common 512 MB default) with no separate cover control; Vimeo content rating unset; TikTok public transcode is 720x1280; client-rendered AI badges were verified in logged-in DOM plus embedded public state; Pornhub eligibility requires operator action.
+
 ## Not verified
 
 - Playback and long-term availability of the public Vimeo, TikTok and X OST posts; Pornhub has no live upload.
-- Live upload, processing or publication of the 2026-12-17 lunar deliverables on any platform.
+- Live upload, processing or publication of the 2026-12-17 lunar deliverables: YouTube, Vimeo, TikTok and X live public publication and direct-URL reachability were verified (X via its 720x1280 fallback), while Pornhub remains `operator_required` at its upload gate; platform-side long-term acceptance is not claimed.
 - Any upload of a generated asset, and any AMR video generation outside the Go-Pro unlimited caps.
 - Any platform's long-term acceptance of a rendered file; only the live OST outcomes listed above were observed.
 - Rendering of the reference sample by the `media` CLI (pending the integrated run).
