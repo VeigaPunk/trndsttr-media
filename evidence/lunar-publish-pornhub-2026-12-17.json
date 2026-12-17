@@ -1,0 +1,185 @@
+{
+  "platform": "pornhub",
+  "wave": "lunar-spellcast-live-publish",
+  "date": "2026-12-17",
+  "ok": false,
+  "status": "operator_required",
+  "blocker": "Two hard stop gates on https://www.pornhub.com/upload: (1) visible age/legal self-declaration modal (#modalWrapMTubes.ageDisclaimer.isVisibleMTubes) requiring the operator to affirm 18+ and consent to adult content ('I am 18 or older - Enter' / 'I am under 18 - Exit') — not clicked; (2) logged-in account COVIDadoVIP is not an uploader: visible .disabledUploads notice 'Video and Photo uploads are only available to members of our Model Program and Content Partner Program.' with 0 input[type=file] elements and no upload form, no metadata fields, no AI self-declaration control. Anonymous /upload redirects 301 to /login.",
+  "entry_url": "https://www.pornhub.com/upload",
+  "final_url_path": "/upload/videodata?redirect=<redacted>",
+  "public_url": null,
+  "visibility": null,
+  "title_text": {
+    "intended_title": "LUNAR SPELLCAST — 923 to 1510 (347s Edit)",
+    "posted_title": null,
+    "page_readback": "Video and Photo uploads are only available to members of our Model Program and Content Partner Program."
+  },
+  "account": {
+    "logged_in": true,
+    "username": "COVIDadoVIP",
+    "profile_href": "/users/covidadovip",
+    "evidence": "a.username innerText 'COVIDadoVIP See Your Profile', href=/users/covidadovip; 0 login/sign-in links; read from DOM only, no cookie/token values read or printed"
+  },
+  "gates_observed": [
+    {
+      "type": "age/legal_self_declaration",
+      "selector": "#modalWrapMTubes.ageDisclaimer.isVisibleMTubes",
+      "visible": true,
+      "text": "This is an adult website — This website contains age-restricted materials including nudity and explicit depictions of sexual activity. By entering, you affirm that you are at least 18 years of age or the age of majority in the jurisdiction you are accessing the website from and you consent to viewing sexually explicit content.",
+      "buttons": [
+        "I am 18 or older - Enter (button.js-closeAgeModal.buttonOver18)",
+        "I am under 18 - Exit (button.ageDisclaimerExit.buttonUnder18)"
+      ],
+      "action_taken": "none (did not click Enter, did not accept age/legal disclaimer or Terms of Service)",
+      "screenshot": "shots/pornhub-01-entry.png"
+    },
+    {
+      "type": "verified_creator_model_or_cpp_eligibility",
+      "selector": ".disabledUploads",
+      "visible": true,
+      "text": "Video and Photo uploads are only available to members of our Model Program and Content Partner Program.",
+      "html": "<div class=\"disabledUploads\">\n    Video and Photo uploads are only available to members of our <a href=\"/partners/models\">Model Program</a> and <a href=\"/partners/cpp\">Content Partner Program</a>.</div>",
+      "upload_form_probe": {
+        "input_type_file": 0,
+        "forms": 1,
+        "inputs": 3,
+        "textareas": 0,
+        "title_inputs": 0,
+        "iframes": 0,
+        "uploader_links_hrefs": [
+          "/partners/submit-model-application",
+          "/partners/models",
+          "/partners/cpp",
+          "/user/verification"
+        ]
+      },
+      "action_taken": "none (did not apply, accept creator/2257/rights declarations, or attempt upload)",
+      "screenshot": "shots/pornhub-01-entry.png"
+    }
+  ],
+  "disclosure": {
+    "field": "AI-generated content self-declaration (upload form)",
+    "desired_value": "fully or partially AI-generated",
+    "ui_control": null,
+    "observed": false,
+    "evidence": "Uploader blocked by age/legal modal and .disabledUploads eligibility gate; input[type=file] count 0, 0 textareas, 0 title inputs, 0 elements matching /AI[- ]generated|self[- ]?declar|synthetic|artificial intelligence|aigc/i. No upload form or AI self-declaration control was rendered, so nothing was set or submitted and the existence of such a control is not claimed. Metadata synthetic_media is null (cover is a frame from final video; synthetic VFX/SFX noted in description text)."
+  },
+  "method": {
+    "surface": "webbridge",
+    "session": "lunar-publish-pornhub",
+    "entry_url": "https://www.pornhub.com/upload",
+    "new_tab": true,
+    "group_title": "Lunar Spellcast publish — pornhub",
+    "daemon": "http://127.0.0.1:10086/status running=true extension_connected=true extension_version=2.0.42",
+    "transport": "direct WebBridge navigate + evaluate + snapshot(aria) + screenshot + list_tabs",
+    "tab_id": 494268093,
+    "tab_kept_open": true,
+    "no_upload_attempted": true
+  },
+  "deliverable_ready": {
+    "ready": true,
+    "not_uploaded": true,
+    "video": {
+      "path": "deliverables/pornhub/video/lunar-spellcast-pornhub.mp4",
+      "width": 1920,
+      "height": 1080,
+      "duration_seconds": 347.0,
+      "size_bytes": 323024579,
+      "sha256": "bfae46c135c9e0b8b31a88b79f93d129082d9f85025e97f0e9e0897b448b68a6",
+      "codec": "h264/aac mp4 30fps 48000Hz stereo"
+    },
+    "cover": {
+      "path": "deliverables/pornhub/cover/pornhub-thumb-640x360.jpg",
+      "width": 640,
+      "height": 360,
+      "size_bytes": 39758
+    },
+    "metadata": {
+      "path": "deliverables/pornhub/metadata/pornhub.metadata.json",
+      "title": "LUNAR SPELLCAST — 923 to 1510 (347s Edit)",
+      "title_chars": 41,
+      "description_chars": 1359,
+      "tags_count": 13,
+      "tags_chars": 169,
+      "chapters_count": 7,
+      "synthetic_media": null,
+      "synthetic_note": "metadata synthetic_media=null; description states synthetic VFX/captions/SFX and a cover taken from the final video at 04:10; upload-form AI self-declaration would be answered 'fully or partially AI-generated' if the form were reachable"
+    }
+  },
+  "tiers": {
+    "transferred": {
+      "observed": false,
+      "detail": "No file transferred. Uploader blocked; 0 input[type=file]; no upload/attach call made.",
+      "evidence": "logs/02-probe1-value.json; logs/06-probe2-value.json",
+      "observed_at": "2026-12-17T03:39:03Z"
+    },
+    "processed": {
+      "observed": false,
+      "detail": "No upload submitted or processed; gate page only.",
+      "evidence": "logs/04-snapshot-response.json; shots/pornhub-01-entry.png",
+      "observed_at": "2026-12-17T03:39:03Z"
+    },
+    "public": {
+      "observed": false,
+      "detail": "No public URL exists for this deliverable.",
+      "evidence": "logs/anon-upload-headers.txt; logs/anon-upload-final-headers.txt",
+      "observed_at": "2026-12-17T03:39:10Z"
+    }
+  },
+  "anonymous_verification": {
+    "method": "curl -sS without cookies to https://www.pornhub.com/upload (HEAD/headers + -L follow), saved under logs/",
+    "result": "HTTP/2 301 -> location: /login?redirect=<redacted>; followed to https://www.pornhub.com/login?redirect=<redacted> HTTP/2 200 (login page). Anonymous uploader access is not possible; no public video URL to verify.",
+    "evidence": [
+      "logs/anon-upload-headers.txt",
+      "logs/anon-upload-final-headers.txt",
+      "logs/anon-upload-final-body.html"
+    ],
+    "observed_at": "2026-12-17T03:39:10Z"
+  },
+  "checks": [
+    {"command": "curl -sS http://127.0.0.1:10086/status", "exit": 0, "result": "running=true extension_connected=true extension_version=2.0.42"},
+    {"command": "curl -sS -X POST http://127.0.0.1:10086/command -d @logs/01-navigate-request.json", "exit": 0, "result": "ok=true tabId=494268093 url=https://www.pornhub.com/upload"},
+    {"command": "curl -sS -X POST http://127.0.0.1:10086/command -d @logs/02-probe1-request.json", "exit": 0, "result": "ok=true ageModal.visible=true disabledUploads.visible=true fileInputs=0 logged_in=COVIDadoVIP"},
+    {"command": "curl -sS -X POST http://127.0.0.1:10086/command -d @logs/03-screenshot-request.json", "exit": 0, "result": "shots/pornhub-01-entry.png 148542 bytes"},
+    {"command": "curl -sS -X POST http://127.0.0.1:10086/command -d @logs/04-snapshot-request.json", "exit": 0, "result": "aria dialog 'This is an adult website' + text 'Video and Photo uploads are only available to members of our'"},
+    {"command": "curl -sS -X POST http://127.0.0.1:10086/command -d @logs/06-probe2-request.json", "exit": 0, "result": "fileInputs=0 iframes=0 aiDisclosureTexts=[]"},
+    {"command": "curl -sS https://www.pornhub.com/upload (no cookies)", "exit": 0, "result": "HTTP/2 301 -> /login"}
+  ],
+  "screenshots": ["shots/pornhub-01-entry.png"],
+  "logs": [
+    "logs/01-navigate-request.json",
+    "logs/01-navigate-response.json",
+    "logs/02-probe1-request.json",
+    "logs/02-probe1-response.json",
+    "logs/02-probe1-value.json",
+    "logs/03-screenshot-request.json",
+    "logs/03-screenshot-response.json",
+    "logs/04-snapshot-request.json",
+    "logs/04-snapshot-response.json",
+    "logs/05-listtabs-request.json",
+    "logs/05-listtabs-response.json",
+    "logs/06-probe2-request.json",
+    "logs/06-probe2-response.json",
+    "logs/06-probe2-value.json",
+    "logs/probe1.js",
+    "logs/probe2.js",
+    "logs/anon-upload-headers.txt",
+    "logs/anon-upload-final-headers.txt",
+    "logs/anon-upload-final-body.html"
+  ],
+  "started_at": "2026-12-17T03:38:55Z",
+  "finished_at": "2026-12-17T03:39:40Z",
+  "limitations": [
+    "Age/legal consent modal was not accepted, so the underlying page beyond the modal could not be interacted with; DOM probes read behind-modal state (including .disabledUploads) without dismissing it.",
+    "Account eligibility for Pornhub Model Program / Content Partner Program cannot be changed by the agent; requires operator decision/application.",
+    "WebBridge tab was opened with the 303 redirect servlet path /upload/videodata?redirect=<redacted> (the /upload URL redirects server-side)."
+  ],
+  "not_claimed": [
+    "No video uploaded, processed, or published.",
+    "No age/legal consent accepted and no terms agreed.",
+    "No AI self-declaration control observed or set; no claim that the uploader exposes one.",
+    "No public URL exists.",
+    "No changes made outside evidence file, publish/pornhub logs and shots."
+  ],
+  "installs": []
+}
