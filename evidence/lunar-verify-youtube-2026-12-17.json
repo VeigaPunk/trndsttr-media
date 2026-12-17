@@ -1,0 +1,318 @@
+{
+  "schema": "lunar-verify-evidence/v1",
+  "kind": "publish-verification",
+  "date": "2026-12-17",
+  "platform": "youtube",
+  "direct_url": "https://www.youtube.com/watch?v=Pd6ME7fgB1I",
+  "video_id": "Pd6ME7fgB1I",
+  "status": "verified_public",
+  "ok": true,
+  "started_at": "2026-12-17T03:49:04Z",
+  "verified_at": "2026-12-17T03:52:20Z",
+  "finished_at": "2026-12-17T03:52:35Z",
+  "artifact_root_relative": "out/lunar-spellcast/publish/youtube",
+  "session": {
+    "webbridge_session": "lunar-verify-youtube",
+    "group_title": "Lunar Spellcast verify — youtube",
+    "tabs": [
+      {
+        "tabId": 494268101,
+        "url": "https://www.youtube.com/watch?v=Pd6ME7fgB1I",
+        "role": "logged-in watch page"
+      },
+      {
+        "tabId": 494268103,
+        "url": "https://studio.youtube.com/video/Pd6ME7fgB1I/edit",
+        "role": "logged-in YouTube Studio edit page"
+      }
+    ],
+    "kept_open": true,
+    "daemon_status": "running:true, extension_connected:true, extension v2.0.42, port 10086"
+  },
+  "logged_in_validation": {
+    "url_loaded": true,
+    "url": "https://www.youtube.com/watch?v=Pd6ME7fgB1I",
+    "page_title": "LUNAR SPELLCAST — 923 to 1510 | 347s Arcane Edit - YouTube",
+    "title_match": true,
+    "title": "LUNAR SPELLCAST — 923 to 1510 | 347s Arcane Edit",
+    "title_length": 48,
+    "description_match": true,
+    "description_length": 1474,
+    "description_equals_metadata": true,
+    "channel": {
+      "name": "veigapunk",
+      "channel_id": "UC2S26NyGB0b-ZAlAyscB5yg"
+    },
+    "visibility": {
+      "observed": "Public",
+      "studio_readback": "Visibility Public (Studio Details sidebar; DOM text 'Visibility\\nPublic', two occurrences)",
+      "audience": "No, it's not made for kids",
+      "audience_control": "tp-yt-paper-radio-button[name=VIDEO_MADE_FOR_KIDS_NOT_MFK]",
+      "audience_readback": "checked=true, aria-checked='true'; VIDEO_MADE_FOR_KIDS_MFK checked=false, aria-checked='false'",
+      "age_restriction": "No, don't restrict my video to viewers over 18 only (VIDEO_AGE_RESTRICTION_NONE checked=true, aria-checked='true')",
+      "player_listing_flag": "movie_player.getVideoData(): isListed=true, isPlayable=true, errorCode=null"
+    },
+    "player": {
+      "present": true,
+      "media_element": "video (blob MediaSource via #movie_player)",
+      "playback_observed": "Playing (player state 1) after focus emulation on verify tab; currentTime advanced to 12.04s at 10s readback, then paused at 21.32s by verification script",
+      "state": 1,
+      "ready_state": 4,
+      "video_dimensions": "854x480",
+      "video_width": 854,
+      "video_height": 480,
+      "buffered_seconds": 88.79,
+      "bandwidth_kbps": 31484,
+      "codecs": "av01.0.05M.08 (398) / opus (251)",
+      "error": null,
+      "note": "In a background (hidden) tab the player stayed buffering (state 3/readyState 0); after CDP Page.bringToFront enabled focus emulation (tab not activated, user focus preserved) the video loaded and played with readyState 4 and no error.",
+      "evidence": [
+        "verify-logs/wb-watch-play3.json",
+        "verify-logs/wb-watch-diag2.json",
+        "verify-shots/watch-loggedin-playing-04.png"
+      ]
+    },
+    "media_duration": {
+      "player_seconds": 347.021,
+      "metadata_seconds": 347.0,
+      "anonymous_lengthSeconds": "347",
+      "match": true
+    },
+    "cover": {
+      "studio_thumbnail_rendered": true,
+      "studio_thumbnail_url": "https://i9.ytimg.com/vi/Pd6ME7fgB1I/mqdefault.jpg?v=6b2359ee",
+      "studio_preview_dimensions": "320x180",
+      "anonymous_maxres_url": "https://i.ytimg.com/vi/Pd6ME7fgB1I/maxresdefault.jpg",
+      "anonymous_maxres_http": 200,
+      "anonymous_maxres_bytes": 195143,
+      "rmse_vs_deliverable_cover_resized_320x180": 0.004444,
+      "deliverable_cover_sha256": "36b03b376eccd44a28ff17b5511461ee55607b4dbd4ec8121dbcdba562c5d3b1",
+      "match": true,
+      "evidence": [
+        "verify-shot:studio-ai-tags-01.png",
+        "verify-shot:studio-visibility-public-05.png",
+        "verify-logs/thumb-maxres.jpg",
+        "verify-logs/thumb-maxres.headers.txt"
+      ]
+    },
+    "disclosure": {
+      "field": "Studio 'AI use' (tp-yt-paper-radio-button[name=VIDEO_HAS_ALTERED_CONTENT_YES]) / status.containsSyntheticMedia",
+      "value": true,
+      "ui_control": "YouTube Studio video edit page -> Details -> Show more (#toggle-button) -> #altered-content ('AI use'): radio 'Yes' (tp-yt-paper-radio-button[name=VIDEO_HAS_ALTERED_CONTENT_YES]); note in UI: 'To follow YouTube's policy, you're required to tell us about your use of AI. This includes realistic sounds or visuals made or edited with AI' and 'Selecting \"yes\" adds a label to your content.'",
+      "observed": true,
+      "readback": "yesChecked=true, aria-checked='true'; noChecked=false, aria-checked='false'. Public watch page (logged-in): 'AI' badge (ytBadgeShapeText 'AI') visible under title; expanding description shows YouTube's public 'How this was made' section with bodyHeader 'Made with AI' and bodyText 'Sounds or visuals were altered or fully generated. Learn more'. Anonymous watch HTML corroborates: videoPrimaryInfoRenderer.badges=[{label:'AI'}] and engagementPanels[5] structured description howThisWasMadeSectionViewModel {sectionTitle:'How this was made', bodyHeader:'Made with AI', bodyText:'Sounds or visuals were altered or fully generated. Learn more'}.",
+      "evidence": [
+        "verify-logs/wb-studio-ai.json",
+        "verify-logs/wb-studio-exact.parsed.json",
+        "verify-logs/wb-watch-expanded-read.json",
+        "verify-shots/studio-ai-use-yes-03.png",
+        "verify-shots/watch-loggedin-expanded-ai-08.png"
+      ]
+    },
+    "chapters": {
+      "count": 9,
+      "metadata_chapters_count": 7,
+      "source": "Auto-generated by YouTube from timestamp lines in description (7 chapter lines + 2 marker lines from 'Cues and sound design' / 'Markers' text); all appear on watch page",
+      "items": [
+        {
+          "time": "0:00",
+          "title": "lunar spell cast — lunar sigil overlay, flash, cue"
+        },
+        {
+          "time": "0:54",
+          "title": "allience approval — flash, cue"
+        },
+        {
+          "time": "1:37",
+          "title": "lunar spell cast — lunar sigil overlay, flash, cue"
+        },
+        {
+          "time": "1:51",
+          "title": "chidori needs editing for spell compatibility — chidori bolt overlay, flash, cue"
+        },
+        {
+          "time": "2:01",
+          "title": "marker 11:24"
+        },
+        {
+          "time": "3:33",
+          "title": "lunar spell cast — lunar sigil overlay, flash, cue"
+        },
+        {
+          "time": "3:38",
+          "title": "marker 13:01"
+        },
+        {
+          "time": "4:10",
+          "title": "cockblock evidence — flash, cue"
+        },
+        {
+          "time": "5:43",
+          "title": "blame lag — flash, cue"
+        }
+      ],
+      "evidence": [
+        "verify-logs/wb-watch-state.json",
+        "verify-shots/watch-loggedin-expanded-ai-08.png"
+      ]
+    },
+    "tags": {
+      "count": 20,
+      "equal_metadata_tags": true,
+      "studio_counter": "310/500",
+      "chips": [
+        "LUNAR SPELLCAST",
+        "lunar spell cast",
+        "923 to 1510",
+        "347s edit",
+        "arcane edit",
+        "synthetic vfx",
+        "sound design",
+        "lunar sigil",
+        "chidori bolt",
+        "AI-generated cover",
+        "cinematic edit",
+        "spell cast",
+        "cockblock evidence",
+        "blame lag",
+        "chidori needs editing",
+        "allience approval",
+        "lunar",
+        "synth drone",
+        "caption edit",
+        "A/V edit"
+      ],
+      "evidence": [
+        "verify-logs/wb-studio-ai.json",
+        "verify-shots/studio-ai-tags-01.png"
+      ]
+    },
+    "screenshots": [
+      "watch-loggedin-01.png",
+      "watch-loggedin-playing-04.png",
+      "watch-loggedin-expanded-ai-07.png",
+      "watch-loggedin-expanded-ai-08.png",
+      "studio-details-public-ai-02.png",
+      "studio-ai-use-yes-03.png",
+      "studio-visibility-public-05.png",
+      "studio-ai-tags-01.png"
+    ]
+  },
+  "anonymous_verification": {
+    "method": "curl without cookies (unauthenticated): YouTube oEmbed JSON, watch page HTML, mobile watch HTML (m.youtube.com), embed HTML, channel RSS feed, thumbnail HEAD/GET, youtu.be short URL redirect",
+    "http_status": {
+      "oembed": 200,
+      "watch_html": 200,
+      "mobile_watch_html": 200,
+      "embed_html": 200,
+      "rss_channel_feed": 200,
+      "thumbnail_maxres": 200,
+      "youtu_be_short_url": 303
+    },
+    "detail": {
+      "oembed": {
+        "title": "LUNAR SPELLCAST — 923 to 1510 | 347s Arcane Edit",
+        "author_name": "veigapunk",
+        "author_url": "https://www.youtube.com/@xXveigapunkXx",
+        "title_match": true,
+        "thumbnail_url": "https://i.ytimg.com/vi/Pd6ME7fgB1I/hqdefault.jpg"
+      },
+      "watch_html": {
+        "playabilityStatus": "OK",
+        "playableInEmbed": true,
+        "isUnlisted": false,
+        "isFamilySafe": true,
+        "availableCountries": 249,
+        "title": "LUNAR SPELLCAST — 923 to 1510 | 347s Arcane Edit",
+        "title_match": true,
+        "lengthSeconds": "347",
+        "description_length": 1474,
+        "description_equals_metadata": true,
+        "author": "veigapunk",
+        "channelId": "UC2S26NyGB0b-ZAlAyscB5yg",
+        "keywords_count": 20,
+        "keywords_equal_metadata_tags": true,
+        "publishDate": "2026-12-16T19:43:16-08:00",
+        "viewCount": "0",
+        "adaptive_formats": 11,
+        "public_ai_badge": [
+          "AI"
+        ],
+        "how_this_was_made": {
+          "section": "How this was made",
+          "bodyHeader": "Made with AI",
+          "bodyText": "Sounds or visuals were altered or fully generated. Learn more"
+        }
+      },
+      "mobile_watch_html": {
+        "playabilityStatus": "OK",
+        "title": "LUNAR SPELLCAST — 923 to 1510 | 347s Arcane Edit",
+        "lengthSeconds": "347",
+        "formats": 1,
+        "adaptiveFormats": 11,
+        "public_ai_label_strings_in_raw_html": 0
+      },
+      "embed_html": {
+        "http": 200,
+        "note": "JS-rendered iframe embed shell; no server-side playerResponse or AI label strings in raw HTML"
+      },
+      "channel_rss": {
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC2S26NyGB0b-ZAlAyscB5yg",
+        "video_present": true,
+        "video_id": "Pd6ME7fgB1I",
+        "title": "LUNAR SPELLCAST — 923 to 1510 | 347s Arcane Edit",
+        "published": "2026-12-17T03:43:16+00:00",
+        "description_length": 1474
+      },
+      "thumbnail": {
+        "maxres_http": 200,
+        "maxres_bytes": 195143,
+        "hq_http": 200,
+        "hq_bytes": 16227,
+        "rmse_vs_deliverable_cover_resized": 0.004444
+      },
+      "short_url": {
+        "youtu_be": "https://youtu.be/Pd6ME7fgB1I",
+        "http": 303,
+        "location": "https://www.youtube.com/watch?v=Pd6ME7fgB1I&feature=youtu.be"
+      },
+      "note_rss_video_id": "Querying the RSS feed with ?video_id=Pd6ME7fgB1I returns HTTP 400 (not a supported query); the channel-scoped feed returns HTTP 200 and contains the video."
+    },
+    "evidence": [
+      "verify-logs/oembed.json",
+      "verify-logs/oembed.headers.txt",
+      "verify-logs/watch.html",
+      "verify-logs/watch.headers.txt",
+      "verify-logs/watch.player.json",
+      "verify-logs/watch.initialdata.json",
+      "verify-logs/mwatch.html",
+      "verify-logs/mwatch.headers.txt",
+      "verify-logs/embed.html",
+      "verify-logs/embed.headers.txt",
+      "verify-logs/rss-channel.xml",
+      "verify-logs/rss-channel.headers.txt",
+      "verify-logs/thumb-maxres.jpg",
+      "verify-logs/thumb-maxres.headers.txt",
+      "verify-logs/thumb-maxres.head.txt",
+      "verify-logs/thumb-hq.jpg",
+      "verify-logs/youtu.be.head.txt",
+      "verify-logs/anonymous-summary.json"
+    ]
+  },
+  "blockers": [],
+  "fixes_applied": [],
+  "nested_m_ast": [],
+  "limitations": [
+    "YouTube's public 'Made with AI' label is exposed on desktop watch page as an 'AI' badge under the title and a 'How this was made' section inside the expanded description; no separate on-player overlay label was observed (the 'AI' badge and the 'How this was made / Made with AI / Sounds or visuals were altered or fully generated' panel are the observed public disclosure surfaces).",
+    "Anonymous mobile watch HTML exposes playabilityStatus OK and AI label was not present as raw strings in that HTML; desktop anonymous watch HTML contains the 'AI' badge and howThisWasMadeSectionViewModel.",
+    "iframe embed HTML is a JS-rendered shell; AI badge rendering inside the embed player was not observed server-side (playableInEmbed=true on watch playerResponse).",
+    "Logged-in playback required focus emulation on the verification tab (background hidden tab stayed buffering; tab was not brought to foreground in the user's browser).",
+    "viewCount observed as 0 on watch page and anonymous HTML at verification time (video published ~2026-12-17T03:43:16Z)."
+  ],
+  "not_claimed": [
+    "No platform settings were changed; all required fields (Public visibility, not made for kids, AI use Yes, tags, title, description, thumbnail) were already persisted and validated by readback.",
+    "Did not verify mobile app UI or embed iframe visual rendering beyond anonymous HTTP/player-response checks.",
+    "Did not claim any additional AI labels beyond the observed 'AI' badge and 'How this was made / Made with AI / Sounds or visuals were altered or fully generated' panel.",
+    "Did not push branch or touch main checkout."
+  ]
+}
