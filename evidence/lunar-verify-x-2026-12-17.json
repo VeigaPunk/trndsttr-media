@@ -1,0 +1,110 @@
+{
+  "platform": "x",
+  "direct_url": "https://x.com/veigapunk/status/2133406922275700815",
+  "direct_url_used": "https://x.com/veigapunk/status/2133406922275700815?s=20",
+  "status": "verified_public",
+  "ok": true,
+  "verification_method": "one Kimi WebBridge tab in session lunar-verify-x (logged-in Chromium, extension v2.0.42) plus cookieless anonymous curl with no cookies",
+  "started_at": "2026-12-17T03:48:20Z",
+  "finished_at": "2026-12-17T03:51:04Z",
+  "logged_in_validation": {
+    "url_loaded": true,
+    "url": "https://x.com/veigapunk/status/2133406922275700815?s=20",
+    "page_title": "JP Veiga on X: \"LUNAR SPELLCAST — 923 to 1510 | 347s arcane edit (09:23–15:10) with synthetic VFX + SFX + AI-generated cover. #LUNARSPELLCAST #VFX #SoundDesign\" / X",
+    "account": {
+      "handle": "@veigapunk",
+      "display_name": "JP Veiga",
+      "verified_badge": true,
+      "observed_in": "article innerText and status page screenshots"
+    },
+    "title_match": true,
+    "title_text": "LUNAR SPELLCAST — 923 to 1510 | 347s arcane edit (09:23–15:10) with synthetic VFX + SFX + AI-generated cover. #LUNARSPELLCAST #VFX #SoundDesign",
+    "title_length_chars": 143,
+    "title_exact_match_metadata": true,
+    "visibility": "Public (Everyone); status page loads logged in without login/consent/404/protected/withheld; post timestamp 12:40 AM · Dec 17, 2026, 5 Views, View activity analytics link present on own post; anonymous status HTML embedded user protected=false and no withheld flag.",
+    "player": {
+      "present": true,
+      "ready_state": 4,
+      "video_width": 720,
+      "video_height": 1280,
+      "paused": false,
+      "playback_observed": true,
+      "note": "Background tab required CDP Emulation.setFocusEmulationEnabled(true) so X decoded the player (same as publish lane); video then reached readyState=4, 720x1280, duration=347s and played (currentTime advanced 34.85s -> 41.53s -> 71.80s across probes). No DOM state was fabricated."
+    },
+    "media_duration": 347,
+    "cover": {
+      "type": "X auto-generated video poster frame",
+      "url": "https://pbs.twimg.com/amplify_video_thumb/2133406685825753088/img/ptcyDUGdwSsS22NV.jpg",
+      "images_dimensions": "675x1200 JPEG (file probe of downloaded poster; served 144152 bytes, HTTP 200)",
+      "note": "Separate cover upload was not used at publish time because X web composer v2 exposed no cover/thumbnail upload control; this matches publish evidence lunar-publish-x-2026-12-17.json (cover.uploaded=false). Poster frame displays the published video frame."
+    },
+    "disclosure": {
+      "field": "X Content disclosure → Made with AI (post label \"Made with AI\")",
+      "value": true,
+      "ui_control": "Status page post ⋯ More menu → menuitem \"Add/remove content disclosure\" → dialog \"Content disclosure\" with role=switch aria-label=\"Made with AI\" checked=true; Paid partnership switch checked=false (untouched).",
+      "observed": true,
+      "readback": "Dialog text: \"Content disclosure / Paid partnership ... / Made with AI — Mark this post as containing synthetically generated content.\"; switches [{aria:\"Paid partnership\", checked:\"false\"},{aria:\"Made with AI\", checked:\"true\"}]. Public status page shows \"Made with AI\" chip below the video; article innerText contains \"Made with AI\". Dialog closed without changing any switch.",
+      "evidence": [
+        "verify-logs/loggedin-disclosure-dialog.json",
+        "verify-logs/loggedin-post-probe.json",
+        "verify-logs/loggedin-checks.json",
+        "verify-shots/verify-02-more-menu.png",
+        "verify-shots/verify-03-content-disclosure-readback.png",
+        "verify-shots/verify-05-status-chip-video.png",
+        "verify-shots/verify-07-status-clean.png"
+      ]
+    },
+    "chapters": {
+      "applicable": false,
+      "detail": "X post text is the 143-char metadata title (chapters/description not part of X posts per metadata and publish lane); no chapter markers exist on the status page. Verified tags #LUNARSPELLCAST #VFX #SoundDesign render as hashtag links in article."
+    }
+  },
+  "anonymous_verification": {
+    "method": "Cookieless curl without cookies (no Cookie header, browser UA Mozilla/5.0 Chrome/142) from publish/x/verify-logs/: GET https://x.com/veigapunk/status/2133406922275700815?s=20; GET https://publish.x.com/oembed?url=...&omit_script=1; GET https://cdn.syndication.twimg.com/tweet-result?id=2133406922275700815&lang=en&token=566amzi9xpj; HEAD https://video.twimg.com/amplify_video/2133406685825753088/vid/avc1/720x1280/3EBXoCaNCPqXgVnT.mp4 (plus 480x852, 320x568, m3u8); HEAD and GET https://pbs.twimg.com/amplify_video_thumb/2133406685825753088/img/ptcyDUGdwSsS22NV.jpg.",
+    "http_status": 200,
+    "detail": "status_page_http=200 bytes=99267 final=https://x.com/veigapunk/status/2133406922275700815?s=20; og:description exact match to metadata title (143 chars); embedded tweet full_text = title + trailing media link https://t.co/VoDqJQ4dxr (display_text_range [0,143], exact 143-char text match after stripping t.co media link); embedded content_disclosure ai_generated_disclosure {ai_generated_detection_source:\"UserDeclared\", can_edit:true, has_ai_generated_media:true}; meta name=digitalsourcetype content=http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia; rendered \"Made with AI\" present; embedded user \"protected\":false; no withheld flag. oembed_http=200 bytes=1120 (author_name \"JP Veiga\", author_url https://x.com/veigapunk, html contains title + hashtags + pic.twitter.com/VoDqJQ4dxr; status 200). syndication_http=200 bytes=3279 (id_str 2133406922275700815, created_at 2026-12-17T03:40:21.000Z, mediaDetails[0].type=video, original_info 720x1280, video_info.duration_millis=347000, video.aspectRatio [9,16], MP4 variants 320x568/480x852/720x1280 + HLS m3u8; all HEAD 200, 720p content-type video/mp4 content-length 63854822). poster_head=200 content-type image/jpeg content-length 144152; poster download 200 bytes=144152 (675x1200 progressive JPEG). No login redirect, no private/unavailable/protected indication.",
+    "evidence": [
+      "verify-logs/anon-status.html",
+      "verify-logs/anon-status-headers.txt",
+      "verify-logs/anon-status-summary.txt",
+      "verify-logs/anon-oembed.json",
+      "verify-logs/anon-oembed-headers.txt",
+      "verify-logs/anon-syndication.json",
+      "verify-logs/anon-syndication-headers.txt",
+      "verify-logs/anon-video-head.txt",
+      "verify-logs/anon-poster-head.txt",
+      "verify-logs/anon-poster-dl.txt",
+      "verify-logs/anon-media-extra.txt",
+      "verify-logs/anon-disclosure-excerpt.txt",
+      "verify-logs/anon-checks.json",
+      "verify-logs/anon-summary.txt"
+    ]
+  },
+  "screenshots": [
+    "verify-shots/verify-01-x-status-loggedin.png",
+    "verify-shots/verify-02-more-menu.png",
+    "verify-shots/verify-03-content-disclosure-readback.png",
+    "verify-shots/verify-04-status-player.png",
+    "verify-shots/verify-05-status-chip-video.png",
+    "verify-shots/verify-06-status-clean.png",
+    "verify-shots/verify-07-status-clean.png"
+  ],
+  "blockers": [],
+  "fixes_applied": [],
+  "nested_m_ast": [],
+  "limitations": [
+    "Background WebBridge tab had document.visibilityState=hidden and video readyState=0 initially; CDP Emulation.setFocusEmulationEnabled(true) was enabled (same technique as the publish lane) so X decoded the player and it reached readyState=4/720x1280/347s and played. Focus emulation remains enabled on this verify tab.",
+    "X syndication tweet-result JSON and publish.x.com/oEmbed do not expose the AI disclosure fields (same as publish lane); disclosure was verified via logged-in status page UI readback (Content disclosure dialog switch checked + \"Made with AI\" chip) and anonymous status HTML embedded content_disclosure + meta digitalsourcetype + rendered \"Made with AI\".",
+    "Bare anonymous GET without ?s=20 historically returned a small JS shell (publish lane noted); this verification used https://x.com/veigapunk/status/2133406922275700815?s=20 as instructed, which returned full HTML with embedded tweet data (HTTP 200, 99267 bytes).",
+    "X web composer v2 exposed no separate cover upload control at publish time, so the thumbnail/cover is X's auto-generated poster frame from the published 720x1280 video (served 675x1200 JPEG).",
+    "Status page hover card from the profile avatar overlays part of the text in verify-shots/verify-05/06/07 screenshots; full text is visible unobstructed in verify-03 and confirmed via DOM/article innerText and anonymous HTML/oEmbed/syndication.",
+    "Anonymous verification used cookieless curl against public HTML/oEmbed/syndication/CDN, not a separate logged-out GUI browser profile."
+  ],
+  "not_claimed": [
+    "No post edits were made; no Content disclosure switch was toggled (dialog opened read-only and dismissed).",
+    "No separate cover/thumbnail upload, alt text, or chapter metadata was added; X has no cover-upload control in the web composer v2.",
+    "No claims about impressions/reach beyond the status page showing \"5 Views\" at check time.",
+    "No other user tabs or publish-lane tabs were navigated, attached, or closed; session lunar-verify-x tab (tabId 494268098) was kept open.",
+    "No nested astra-high workers were spawned (no validation blockers encountered)."
+  ]
+}
