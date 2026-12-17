@@ -1,0 +1,191 @@
+{
+  "platform": "vimeo",
+  "ok": true,
+  "status": "published",
+  "url": "https://vimeo.com/1256037858",
+  "manage_url": "https://vimeo.com/manage/videos/1256037858",
+  "video_id": "1256037858",
+  "visibility": "Public",
+  "visibility_readback": "Public — Anyone on the internet can find and view",
+  "title": "LUNAR SPELLCAST — 923 to 1510 | 347s Arcane Edit (Synthetic VFX + SFX)",
+  "text": {
+    "title": "LUNAR SPELLCAST — 923 to 1510 | 347s Arcane Edit (Synthetic VFX + SFX)",
+    "title_length": 70,
+    "title_matches_metadata": true,
+    "title_persisted_after_reload": true,
+    "description_source_length": 1541,
+    "description_saved_plain_text_length": 1541,
+    "description_counter_readback": "1541/5000",
+    "description_readback_matches_metadata": true,
+    "description_persisted_after_reload": true,
+    "description_saved_via": "Quill editor .ql-editor fill + Save button (real mouse click) -> PATCH https://vimeo.com/api/v3/videos/1256037858/versions/1206256438?fields=description HTTP 200; oEmbed description equals metadata description (1541 chars)",
+    "tags": [
+      "lunar spell cast",
+      "arcane edit",
+      "synthetic vfx",
+      "sound design",
+      "lunar sigil",
+      "chidori bolt",
+      "ai-generated cover",
+      "347s edit"
+    ],
+    "tags_readback_order": [
+      "chidori bolt",
+      "347s edit",
+      "lunar sigil",
+      "sound design",
+      "synthetic vfx",
+      "ai-generated cover",
+      "arcane edit",
+      "lunar spell cast"
+    ],
+    "tags_match_metadata": true,
+    "tags_persisted_after_reload": true,
+    "tags_saved_via": "Vimeo tags input pills (fill + Enter per tag) -> PUT https://vimeo.com/api/v3/videos/1256037858/tags HTTP 200, final server response total=8",
+    "thumbnail": {
+      "source": "deliverables/vimeo/cover/vimeo-cover.jpg",
+      "method": "Video details > Thumbnail > thumbnail-change-button > Add thumbnail dialog > 'Upload image' tab > hidden image file input upload",
+      "applied": true,
+      "picture_id": "2238639001",
+      "oembed_thumbnail_url": "https://i.vimeocdn.com/video/2238639001-915e129974305547e46380a551c76ea378522281e89a4aef4c8dd35684df6c18-d_295x166?region=us",
+      "persisted_after_reload": true,
+      "visual_match": "downloaded logs/public-thumb.jpg (JPEG 295x166, HTTP 200) visually matches uploaded vimeo-cover.jpg with the 'LUNAR SPELLCAST' title band"
+    }
+  },
+  "disclosure": {
+    "field": "Includes AI-generated content that appears real",
+    "value": true,
+    "sub_controls_checked": {
+      "audio": true,
+      "visuals": true
+    },
+    "ui_control": "Video details > Content: checkbox 'Includes AI-generated content that appears real. Learn more', then sub-checkboxes 'Audio, such as voices or sound' and 'Visuals, such as scenes or images'",
+    "observed": {
+      "includes_ai_generated_content_that_appears_real": true,
+      "audio": true,
+      "visuals": true,
+      "contains_advertisement": false,
+      "persisted_after_reload": true,
+      "reload_checks": 2,
+      "api_patch_body_observed": {
+        "metadata": {
+          "ai_content": {
+            "audio": true,
+            "audio_auto": false,
+            "visual": true,
+            "visual_auto": false
+          }
+        }
+      },
+      "manage_player_label": "INCLUDES AI",
+      "public_page_badge": "Includes AI"
+    },
+    "evidence": "WebBridge accessibility snapshots before/after reload (logs/snapshot-09-ai-clicked.json, logs/snapshot-14-final-readback.json) show checked=true for main+Audio+Visuals; PATCH https://vimeo.com/api/v3/videos/1256037858 HTTP 200 with metadata.ai_content {audio:true, visual:true}; logged-in public page https://vimeo.com/1256037858 displays 'Includes AI' badge (body text and DOM span.chakra-badge); screenshots shots/vimeo-03-disclosure.png, shots/vimeo-04-after-reload-final.png, shots/vimeo-05-settings-final.png, shots/vimeo-08-public-page-badge.png"
+  },
+  "method": "Kimi WebBridge session lunar-publish-vimeo, one new tab (tabId 494268094) opened via navigate {url:'https://vimeo.com/upload', newTab:true, group_title:'Lunar Spellcast publish — vimeo'}; video attached with WebBridge upload {selector:'input[type=file]', files:['deliverables/vimeo/video/lunar-spellcast-vimeo.mp4']}; title/description/tags/thumbnail/disclosure set via WebBridge commands in the same tab; visibility is Public by account default/upload setting and confirmed via Share panel",
+  "deliverables": {
+    "video": "deliverables/vimeo/video/lunar-spellcast-vimeo.mp4",
+    "video_bytes": 323024579,
+    "video_duration_s": 347.0,
+    "cover": "deliverables/vimeo/cover/vimeo-cover.jpg",
+    "metadata": "deliverables/vimeo/metadata/vimeo.metadata.json"
+  },
+  "session": "lunar-publish-vimeo",
+  "entry_url": "https://vimeo.com/upload",
+  "final_tab_url": "https://vimeo.com/manage/videos/1256037858",
+  "tab": {
+    "tabId": 494268094,
+    "groupTitle": "Lunar Spellcast publish — vimeo",
+    "borrowed": false,
+    "open_tabs_in_session": 1,
+    "left_open": true
+  },
+  "started_at": "2026-12-17T03:38:50Z",
+  "finished_at": "2026-12-17T03:47:30Z",
+  "tiers": {
+    "transferred": {
+      "observed": true,
+      "detail": "WebBridge upload action returned success=true, selector='input[type=file]', fileCount=1 for lunar-spellcast-vimeo.mp4 (323024579 B); page navigated to https://vimeo.com/manage/videos/1256037858 and upload progress reached 16% then completed ('Optimizing: 4 min left...' observed mid-upload).",
+      "evidence": [
+        "logs/req-upload.json",
+        "logs/res-upload.json",
+        "logs/snapshot-02-manage.json",
+        "shots/vimeo-01-upload-page.png"
+      ],
+      "observed_at": "2026-12-17T03:39:22Z"
+    },
+    "processed": {
+      "observed": true,
+      "detail": "Vimeo API GET /api/v3/videos/1256037858?fields=status,is_playable... returned HTTP 200 with status='available', is_playable=true. Video information readback: Resolution 1920 x 1080, File size 308.1MB, Video format MP4 / H.264, Audio format AAC Stereo (L R), Encoded FPS 30, Uploaded Dec 17, 2026 by Joao Pedro Veiga. After reloads title, 1541-char description (counter 1541/5000), 8 tags, custom thumbnail and AI disclosure all persisted. Logged-in public page <video>: readyState=4, duration=347.0, 1920x1080, playing.",
+      "evidence": [
+        "logs/status-is_playable.json",
+        "logs/snapshot-14-final-readback.json",
+        "shots/vimeo-04-after-reload-final.png",
+        "shots/vimeo-05-settings-final.png"
+      ],
+      "observed_at": "2026-12-17T03:46:20Z"
+    },
+    "public": {
+      "observed": true,
+      "detail": "Anonymous curl without cookies: oEmbed https://vimeo.com/api/oembed.json?url=https%3A%2F%2Fvimeo.com%2F1256037858 returned HTTP 200 with title matching metadata, description equal to metadata (1541 chars), duration 347, video_id 1256037858, thumbnail_url of uploaded cover; https://vimeo.com/1256037858 returned HTTP 200 (15829 bytes) with matching <title>, meta description, og:title/og:image/twitter:player tags. Share panel shows 'Public — Anyone on the internet can find and view'. Logged-in public page shows 'Includes AI' badge.",
+      "evidence": [
+        "logs/oembed.json",
+        "logs/oembed-headers.txt",
+        "logs/public-page.html",
+        "logs/public-page-headers.txt",
+        "logs/public-thumb.jpg",
+        "logs/public-thumb-headers.txt",
+        "logs/thumbnail-url.txt",
+        "shots/vimeo-07-public-page-top.png",
+        "shots/vimeo-07-public-page.png",
+        "shots/vimeo-08-public-page-badge.png"
+      ],
+      "observed_at": "2026-12-17T03:44:26Z"
+    }
+  },
+  "screenshots": [
+    "shots/vimeo-01-upload-page.png",
+    "shots/vimeo-02-after-upload-metadata.png",
+    "shots/vimeo-03-disclosure.png",
+    "shots/vimeo-04-after-reload-final.png",
+    "shots/vimeo-05-settings-final.png",
+    "shots/vimeo-07-public-page-top.png",
+    "shots/vimeo-07-public-page.png",
+    "shots/vimeo-08-public-page-badge.png"
+  ],
+  "screenshots_dir": "out/lunar-spellcast/publish/vimeo/shots/",
+  "raw_logs_dir": "out/lunar-spellcast/publish/vimeo/logs/",
+  "anonymous_verification": {
+    "method": "curl without cookies: GET https://vimeo.com/api/oembed.json?url=https%3A%2F%2Fvimeo.com%2F1256037858 ; GET https://vimeo.com/1256037858 ; GET thumbnail_url from oEmbed",
+    "commands": [
+      "curl -sS -D oembed-headers.txt -o oembed.json -w 'oembed HTTP %{http_code}\\n' 'https://vimeo.com/api/oembed.json?url=https%3A%2F%2Fvimeo.com%2F1256037858'",
+      "curl -sS -D public-page-headers.txt -o public-page.html -w 'page HTTP %{http_code} size %{size_download}\\n' 'https://vimeo.com/1256037858'",
+      "curl -sS -D public-thumb-headers.txt -o public-thumb.jpg -w 'thumb HTTP %{http_code} size %{size_download}\\n' \"$thumbnail_url\""
+    ],
+    "result": "pass",
+    "detail": "oEmbed HTTP 200 (content-type application/json, 2921 bytes): title='LUNAR SPELLCAST — 923 to 1510 | 347s Arcane Edit (Synthetic VFX + SFX)', description equals metadata description (1541 chars), duration=347, video_id=1256037858, author_name='Joao Pedro Veiga', thumbnail_url=https://i.vimeocdn.com/video/2238639001-915e129974305547e46380a551c76ea378522281e89a4aef4c8dd35684df6c18-d_295x166?region=us. Public page HTTP 200 (15829 bytes): <title>LUNAR SPELLCAST — 923 to 1510 | 347s Arcane Edit (Synthetic VFX + SFX)</title>, og:title matches, meta description/og:description present with description text, twitter:player=https://player.vimeo.com/video/1256037858?h=8fe3714456, tags present in meta description. Thumbnail HTTP 200 JPEG 295x166 visually matches uploaded vimeo-cover.jpg. Anonymous public HTML is server-rendered without the client-side 'Includes AI' badge string; the badge was verified on the logged-in public page DOM (span.chakra-badge 'Includes AI').",
+    "evidence": [
+      "logs/oembed.json",
+      "logs/oembed-headers.txt",
+      "logs/public-page.html",
+      "logs/public-page-headers.txt",
+      "logs/public-thumb.jpg",
+      "logs/public-thumb-headers.txt",
+      "logs/thumbnail-url.txt"
+    ]
+  },
+  "limitations": [
+    "Anonymous curl of https://player.vimeo.com/video/1256037858?h=8fe3714456 returned HTTP 401 and /config returned HTTP 403 (player bot protection), so anonymous player playback/config was not used as a visibility signal; anonymous oEmbed + public page HTML + public thumbnail were the public evidence.",
+    "The 'Includes AI' badge is client-rendered and not present in the anonymous server HTML; it was verified in the logged-in public page DOM/body text and screenshots, and the manage-page player label 'INCLUDES AI'. Persisted API state observed in a PATCH response body metadata.ai_content {audio:true, visual:true} and after two page reloads.",
+    "Content rating was left unset ('Select a content rating...'); Vimeo warns videos without a content rating can't be watched by some viewers. No content rating was required by the assignment or metadata.",
+    "Vimeo tags UI saved tags via individual pill entries; rapid entering caused overlapping PUTs and one tag (chidori bolt) was re-added after verifying server response total=8.",
+    "Transcript status for the video was 'failed' in the Vimeo API response (auto-transcript), not requested by the assignment."
+  ],
+  "not_claimed": [
+    "Not claiming anonymous end-to-end player video playback (anonymous player config 403); logged-in public page playback verified (video readyState=4, duration 347.0, playing).",
+    "No content rating, categories, credits, or license were set.",
+    "No external search indexing or view counts beyond '0 views' at observation time are claimed.",
+    "No paid calls or tool installs were performed."
+  ],
+  "tool_installs": []
+}
