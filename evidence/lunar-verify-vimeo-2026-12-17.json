@@ -1,0 +1,172 @@
+{
+  "platform": "vimeo",
+  "direct_url": "https://vimeo.com/1256037858",
+  "manage_url": "https://vimeo.com/manage/videos/1256037858",
+  "status": "verified_public",
+  "ok": true,
+  "started_at": "2026-12-17T03:48:45Z",
+  "finished_at": "2026-12-17T03:52:41Z",
+  "session": "lunar-verify-vimeo",
+  "tab_id": 494268099,
+  "logged_in_validation": {
+    "url_loaded": true,
+    "url_loaded_detail": "WebBridge navigate {url:'https://vimeo.com/1256037858', newTab:true, group_title:'Lunar Spellcast verify — vimeo'} opened tab 494268099. Page h1 = 'LUNAR SPELLCAST — 923 to 1510 | 347s Arcane Edit (Synthetic VFX + SFX)'; no login form, consent wall, 404, unavailable or private notice observed (body text 3.4k chars, video player present).",
+    "title_match": true,
+    "title": "LUNAR SPELLCAST — 923 to 1510 | 347s Arcane Edit (Synthetic VFX + SFX)",
+    "description_match": true,
+    "description_detail": "Public page DOM text normalized (whitespace-collapsed) contains the complete metadata description (1536 normalized chars vs metadata 1541 raw chars) and the full 'Tags: lunar spell cast, arcane edit, synthetic vfx, sound design, lunar sigil, chidori bolt, ai-generated cover, 347s edit' line; manage page description counter 1541/5000.",
+    "tags_match": true,
+    "tags": [
+      "lunar spell cast",
+      "arcane edit",
+      "synthetic vfx",
+      "sound design",
+      "lunar sigil",
+      "chidori bolt",
+      "ai-generated cover",
+      "347s edit"
+    ],
+    "tags_detail": "Manage page Tags section shows 8 pills in metadata order (chidori bolt, 347s edit, lunar sigil, sound design, synthetic vfx, ai-generated cover, arcane edit, lunar spell cast); public page renders all 8 hashtags (#arcane edit, #lunar spell cast, #chidori bolt, #347s edit, #lunar sigil, #sound design, #synthetic vfx, #ai-generated cover).",
+    "visibility": "Public",
+    "visibility_detail": "Manage page Share panel: 'Public — Anyone on the internet can find and view' (button 'Public'); readback after fresh navigation/reload. Manage top bar also shows 'Public'.",
+    "player": {
+      "readyState": 4,
+      "duration": 347.0000119999999,
+      "duration_display": "05:47",
+      "paused": false,
+      "currentTime_observed_s": 3.37,
+      "playing": true,
+      "error": null,
+      "source_resolution": "1920 x 1080",
+      "playback_rendition_observed": "1280x720 (adaptive HTML5 rendition at 860px viewport)",
+      "encoded_fps": 30,
+      "video_format": "MP4 / H.264",
+      "audio_format": "AAC, Stereo (L R)",
+      "file_size": "308.1MB",
+      "uploaded": "Dec 17, 2026 by Joao Pedro Veiga"
+    },
+    "media_duration": 347.0,
+    "cover": {
+      "applied": true,
+      "picture_id": "2238639001",
+      "oembed_thumbnail_url": "https://i.vimeocdn.com/video/2238639001-915e129974305547e46380a551c76ea378522281e89a4aef4c8dd35684df6c18-d_295x166?region=us",
+      "og_image_url": "https://i.vimeocdn.com/video/2238639001-915e129974305547e46380a551c76ea378522281e89a4aef4c8dd35684df6c18-d?f=webp&region=us",
+      "public_thumb_http_status": 200,
+      "public_thumb_sizes": "295x166 JPEG 10322 bytes (oEmbed URL); 1280x720 JPEG 112862 bytes (same picture id _1280)",
+      "mean_abs_diff_1280_vs_1920x1080_cover": 2.652,
+      "match_detail": "oEmbed thumbnail_url and og:image picture id 2238639001 match the published picture_id; manage Thumbnail tile selected shows the uploaded LUNAR SPELLCAST cover; downloaded 1280x720 thumbnail visually/statistically matches deliverables cover (source 1920x1080, mean abs diff 2.65/255)."
+    },
+    "disclosure": {
+      "field": "Includes AI-generated content that appears real",
+      "value": true,
+      "sub_controls": {
+        "audio": true,
+        "visuals": true,
+        "contains_advertisement": false
+      },
+      "ui_control": "Manage video details > Content: checkbox 'Includes AI-generated content that appears real. Learn more' + sub-checkboxes 'Audio, such as voices or sound' and 'Visuals, such as scenes or images' (plus 'Contains advertisement' unchecked)",
+      "observed": {
+        "includes_ai_generated_content_that_appears_real": true,
+        "audio": true,
+        "visuals": true,
+        "contains_advertisement": false,
+        "checkbox_names": [
+          "audio",
+          "visual",
+          "ads"
+        ],
+        "manage_player_label": "INCLUDES AI",
+        "public_page_badge": "Includes AI",
+        "public_badge_selector": "span.chakra-badge",
+        "persisted_after_reload": true
+      },
+      "readback": "Manage page DOM checkbox readback after fresh navigation: main 'Includes AI-generated content that appears real' checked=true; name=audio checked=true; name=visual checked=true; name=ads checked=false. Public page DOM badge span.chakra-badge text 'Includes AI' and body text includes 'Includes AI'. Manage page player label 'INCLUDES AI'."
+    },
+    "chapters": {
+      "in_description": true,
+      "count": 7,
+      "items": [
+        {"time": "00:00", "title": "lunar spell cast"},
+        {"time": "00:54", "title": "allience approval"},
+        {"time": "01:37", "title": "lunar spell cast"},
+        {"time": "01:51", "title": "chidori needs editing for spell compatibility"},
+        {"time": "03:33", "title": "lunar spell cast"},
+        {"time": "04:10", "title": "cockblock evidence"},
+        {"time": "05:43", "title": "blame lag"}
+      ],
+      "detail": "All 7 chapter lines (plus markers 02:01/03:38 and 10 cue lines), the Synthetic media disclosure paragraph, and the Tags line appear in the public page description text; timestamps render as links in the public description."
+    }
+  },
+  "anonymous_verification": {
+    "method": "curl without cookies or auth headers: GET https://vimeo.com/api/oembed.json?url=https://vimeo.com/1256037858 ; GET https://vimeo.com/1256037858 ; GET oEmbed thumbnail_url (295x166) and 1280x720 thumbnail; GET https://player.vimeo.com/video/1256037858?h=8fe3714456",
+    "http_status": 200,
+    "detail": "oEmbed HTTP 200 (application/json, 2921 bytes): title equals metadata, description equals metadata (1541 chars, exact match), duration=347, video_id=1256037858, author_name='Joao Pedro Veiga', thumbnail_url picture 2238639001. Public page HTTP 200 (15829 bytes, final URL https://vimeo.com/1256037858, no login redirect): <title> matches metadata; meta description/og:title/og:description contain metadata text; og:image points to picture 2238639001; twitter:player=https://player.vimeo.com/video/1256037858?h=8fe3714456; page contains 05:47/347. Thumbnail HTTP 200 image/jpeg 295x166 (10322 bytes) and 1280x720 (112862 bytes), matching cover. player.vimeo.com/video/1256037858?h=8fe3714456 returned HTTP 401 (player bot protection, external limitation).",
+    "evidence": {
+      "oembed": "verify-logs/oembed.json",
+      "oembed_headers": "verify-logs/oembed-headers.txt",
+      "public_page_html": "verify-logs/public-page.html",
+      "public_page_headers": "verify-logs/public-page-headers.txt",
+      "thumbnail": "verify-logs/thumb.jpg",
+      "thumbnail_headers": "verify-logs/thumb-headers.txt",
+      "thumbnail_1280": "verify-logs/thumb-1280.jpg",
+      "thumbnail_1280_headers": "verify-logs/thumb-1280-headers.txt",
+      "thumbnail_url": "verify-logs/thumbnail-url.txt",
+      "player_page": "verify-logs/player-page.html",
+      "player_page_headers": "verify-logs/player-page-headers.txt"
+    }
+  },
+  "blockers": [],
+  "fixes_applied": [],
+  "nested_m_ast": [],
+  "limitations": [
+    "Anonymous GET of https://player.vimeo.com/video/1256037858?h=8fe3714456 returned HTTP 401 (player bot protection); anonymous player playback/config was not used as a visibility signal. Anonymous oEmbed + public page HTML + public thumbnail were used.",
+    "Logged-in public page HTML5 video reports adaptive rendition 1280x720 at 860px viewport; source encoded resolution 1920 x 1080 confirmed in manage page 'Video information' panel (MP4 / H.264, 308.1MB, 30 fps, AAC stereo).",
+    "The 'Includes AI' badge is client-rendered (span.chakra-badge) and not present in anonymous server HTML; verified in the logged-in public page DOM/body text and screenshots, plus manage player label 'INCLUDES AI' and checked Audio+Visuals checkboxes after fresh reload.",
+    "Initial fetch in the background (hidden) tab showed video preload=none/readyState=0; after Page.bringToFront focus emulation the tab became visible and the player loaded readyState=4, duration 347.0s, playing. Normal background-tab browser behavior, not a platform/content failure.",
+    "Content rating remains unset (same as publish); Vimeo displays an informational warning that videos without a content rating can't be watched by some viewers.",
+    "Logged-in in-page fetch of /api/v3/videos/1256037858 returned HTTP 401 (web client attaches a separate authorization header), so settings were verified via manage-page DOM/UI readback and screenshots rather than API JSON."
+  ],
+  "not_claimed": [
+    "Not claiming anonymous end-to-end player playback (player.vimeo.com returned 401 to curl).",
+    "No content rating, categories, credits or license were set.",
+    "No edits/fixes were required; no installs, tool updates or paid calls performed."
+  ],
+  "screenshots": [
+    "vimeo-01-public-page.png",
+    "vimeo-02-public-description.png",
+    "vimeo-03-public-description-expanded.png",
+    "vimeo-04-public-player-playing.png",
+    "vimeo-05-manage-page.png",
+    "vimeo-06-manage-ai-disclosure.png",
+    "vimeo-07-manage-ai-checkboxes.png",
+    "vimeo-08-public-final-top.png",
+    "vimeo-09-manage-video-information.png",
+    "vimeo-10-public-player-title-badge.png"
+  ],
+  "logs": [
+    "oembed.json",
+    "oembed-headers.txt",
+    "public-page.html",
+    "public-page-headers.txt",
+    "public-page-wb-text.txt",
+    "public-page-wb-text-expanded.txt",
+    "public-page-wb-eval.json",
+    "public-page-wb-expanded.json",
+    "thumb.jpg",
+    "thumb-headers.txt",
+    "thumb-1280.jpg",
+    "thumb-1280-headers.txt",
+    "thumbnail-url.txt",
+    "player-page.html",
+    "player-page-headers.txt",
+    "wb-snapshot-public.json",
+    "wb-navigate-manage.json",
+    "wb-manage-eval.json",
+    "wb-manage-checkboxes.json",
+    "wb-checkboxes-full.json",
+    "wb-video-info.json",
+    "wb-final-public-eval.json",
+    "wb-final-public-eval2.json",
+    "wb-api-readback.json"
+  ]
+}
