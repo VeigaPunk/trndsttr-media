@@ -1,0 +1,295 @@
+{
+  "platform": "pornhub",
+  "wave": "lunar-spellcast-publish-verification",
+  "date": "2026-12-17",
+  "direct_url": null,
+  "public_url": null,
+  "status": "operator_required",
+  "ok": false,
+  "timestamps": {
+    "started_at": "2026-12-17T03:49:08Z",
+    "observed_at": "2026-12-17T03:49:38Z",
+    "finished_at": "2026-12-17T03:53:00Z"
+  },
+  "session": {
+    "daemon": "http://127.0.0.1:10086/status running=true extension_connected=true extension_version=2.0.42",
+    "webbridge_session": "lunar-verify-pornhub",
+    "group_title": "Lunar Spellcast verify — pornhub",
+    "tab_id": 494268102,
+    "tab_kept_open": true,
+    "no_gate_action_taken": true,
+    "no_upload_attempted": true
+  },
+  "logged_in_validation": {
+    "url_loaded": {
+      "observed": true,
+      "entry_url": "https://www.pornhub.com/upload",
+      "final_url_path": "/upload/videodata?redirect=<redacted>",
+      "ready_state": "complete",
+      "page_title": "",
+      "account_logged_in": true,
+      "username": "COVIDadoVIP",
+      "profile_href": "/users/covidadovip",
+      "username_readback": "COVIDadoVIP See Your Profile",
+      "login_links_count": 0,
+      "cookies_read_or_printed": false
+    },
+    "title_match": {
+      "observed": false,
+      "intended_title": "LUNAR SPELLCAST — 923 to 1510 (347s Edit)",
+      "posted_title": null,
+      "detail": "No upload form and no posted video exist; readback is the upload-eligibility gate notice, not a published title."
+    },
+    "visibility": {
+      "observed": false,
+      "value": null,
+      "detail": "No video was uploaded, so no Public/Everyone visibility setting exists to read back."
+    },
+    "player": {
+      "observed": false,
+      "detail": "No published video player/media for the deliverable; blocked uploader page has no upload form."
+    },
+    "media_duration": {
+      "observed": false,
+      "detail": "No uploaded/processed media; local deliverable duration is 347.000s (see deliverable_ready)."
+    },
+    "cover": {
+      "observed": false,
+      "detail": "No published thumbnail; local cover is ready (see deliverable_ready)."
+    },
+    "disclosure": {
+      "field": "AI-generated content self-declaration (upload form)",
+      "value": null,
+      "desired_value_if_form_reachable": "fully or partially AI-generated",
+      "ui_control": null,
+      "observed": false,
+      "readback": "Uploader blocked by age/legal modal and .disabledUploads eligibility gate; input[type=file] count 0, video/title/description fields 0, only form is /video/search, 0 elements matching /AI[- ]generated|self[- ]?declar|synthetic|artificial intelligence|AIGC/i. No upload form or AI self-declaration control was rendered, so nothing was set or submitted; existence of such a control for an eligible uploader is not claimed.",
+      "metadata_synthetic_media": null,
+      "metadata_note": "synthetic_media=null is not an AI declaration; description text discloses synthetic VFX/captions/SFX and states the cover is a frame from the final video."
+    },
+    "chapters": {
+      "observed": false,
+      "detail": "No upload form rendered; local metadata contains 7 chapters (00:00 lunar spell cast; 00:54 allience approval; 01:37 lunar spell cast; 01:51 chidori needs editing for spell compatibility; 03:33 lunar spell cast; 04:10 cockblock evidence; 05:43 blame lag)."
+    },
+    "account": {
+      "logged_in": true,
+      "username": "COVIDadoVIP",
+      "profile_href": "/users/covidadovip",
+      "login_links": 0,
+      "evidence": [
+        "verify-logs/02-probe-value.json",
+        "verify-logs/09-state-probe-value.json"
+      ]
+    },
+    "gates_observed": [
+      {
+        "type": "age/legal_self_declaration",
+        "selector": "#modalWrapMTubes.ageDisclaimer.isVisibleMTubes",
+        "class": "fadeInMTubes containerMTubes ageDisclaimer styleUpdated uiSwap elOpenMTubes isVisibleMTubes",
+        "visible": true,
+        "text": "This is an adult website — This website contains age-restricted materials including nudity and explicit depictions of sexual activity. By entering, you affirm that you are at least 18 years of age or the age of majority in the jurisdiction you are accessing the website from and you consent to viewing sexually explicit content.",
+        "buttons": [
+          "I am 18 or older - Enter",
+          "I am under 18 - Exit"
+        ],
+        "action_taken": "none (did not click Enter; did not accept age/legal disclaimer or Terms of Service)",
+        "evidence": [
+          "verify-logs/02-probe-value.json",
+          "verify-logs/04-snapshot-tree.txt",
+          "verify-shots/pornhub-01-upload-gate.png",
+          "verify-shots/pornhub-03-fullpage.png"
+        ]
+      },
+      {
+        "type": "verified_creator_model_or_cpp_eligibility",
+        "selector": ".disabledUploads",
+        "visible": true,
+        "text": "Video and Photo uploads are only available to members of our Model Program and Content Partner Program.",
+        "links": [
+          {"text": "Model Program", "href": "/partners/models"},
+          {"text": "Content Partner Program", "href": "/partners/cpp"}
+        ],
+        "action_taken": "none (did not apply, accept creator/2257/rights declarations, or attempt upload)",
+        "evidence": [
+          "verify-logs/02-probe-value.json",
+          "verify-logs/04-snapshot-tree.txt",
+          "verify-logs/09-state-probe-value.json"
+        ]
+      }
+    ],
+    "upload_form_probe": {
+      "input_type_file_count": 0,
+      "video_title_inputs": 0,
+      "textareas": 0,
+      "selects": 2,
+      "forms": [
+        {"action": "/video/search", "method": "get", "input_count": 1}
+      ],
+      "ai_self_declaration_controls": [],
+      "evidence": [
+        "verify-logs/02-probe-value.json",
+        "verify-logs/09-state-probe-value.json"
+      ]
+    },
+    "adjacent_logged_in_routes_read_only_fetch": {
+      "upload_photo": {
+        "status": 200,
+        "disabled_uploads": "Video and Photo uploads are only available to members of our Model Program and Content Partner Program.",
+        "file_inputs": 0,
+        "forms": 1,
+        "age_modal": false
+      },
+      "user_verification": {
+        "status": 200,
+        "url_path": "/partners/models",
+        "redirected": true
+      },
+      "partners_models": {"status": 200},
+      "partners_cpp": {"status": 200},
+      "evidence": [
+        "verify-logs/06-fetch-probe-value.json",
+        "verify-logs/07-partner-text-value.json"
+      ]
+    }
+  },
+  "anonymous_verification": {
+    "method": "curl (no cookies, desktop Chrome UA) to https://www.pornhub.com/upload: header probe and -L follow; saved under verify-logs/",
+    "http_status": 301,
+    "final_http_status": 200,
+    "detail": "Anonymous GET https://www.pornhub.com/upload -> HTTP/2 301 with ph-redirect: 1041 and location: /login?redirect=<redacted>; followed to https://www.pornhub.com/login?redirect=<redacted> HTTP/2 200 (login page, 1 redirect, title 'Login - Free Porn Videos & Sex Movies - Porno, XXX, Porn Tube and Pussy Porn'). No public video URL exists to verify; anonymous uploader access is not possible.",
+    "observed_at": "2026-12-17T03:49:09Z",
+    "evidence": [
+      "verify-logs/anon-upload-headers.txt",
+      "verify-logs/anon-upload-headers-summary.txt",
+      "verify-logs/anon-upload-follow-headers.txt",
+      "verify-logs/anon-upload-follow-summary.txt",
+      "verify-logs/anon-upload-follow-title.txt",
+      "verify-logs/anon-upload-follow-body.html"
+    ],
+    "independent_nested_recheck": {
+      "method": "anonymous curl without cookies (nested astra-high GateConfirm)",
+      "upload": "HTTP/2 301 -> /login?redirect=<redacted> -> HTTP/2 200 login page",
+      "upload_photo": "HTTP/2 302 -> /login?redirect=<redacted> -> HTTP/2 200 login page",
+      "partners_submit_model_application": "HTTP/2 302 -> /partners/models -> HTTP/2 200",
+      "user_verification": "HTTP/2 302 -> /partners/models -> HTTP/2 200",
+      "evidence": [
+        "verify-logs/nested-gate-upload-summary.txt",
+        "verify-logs/nested-gate-photo-summary.txt",
+        "verify-logs/nested-gate-partners-submit-model-summary.txt",
+        "verify-logs/nested-gate-user-verification-summary.txt"
+      ]
+    }
+  },
+  "deliverable_ready": {
+    "ready": true,
+    "not_uploaded": true,
+    "video": {
+      "path": "out/lunar-spellcast/deliverables/pornhub/video/lunar-spellcast-pornhub.mp4",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "duration_seconds": 347.0,
+      "size_bytes": 323024579,
+      "sha256": "bfae46c135c9e0b8b31a88b79f93d129082d9f85025e97f0e9e0897b448b68a6",
+      "codec": "h264 video yuv420p / aac audio 48000 Hz stereo",
+      "manifest": "out/lunar-spellcast/deliverables/pornhub/video/lunar-spellcast-pornhub.mp4.manifest.json"
+    },
+    "cover": {
+      "path": "out/lunar-spellcast/deliverables/pornhub/cover/pornhub-thumb-640x360.jpg",
+      "width": 640,
+      "height": 360,
+      "size_bytes": 39758,
+      "sha256": "ba4c5e4f4030dde5986888d64e1e2620afd67e185532d367a68758ed8323352d"
+    },
+    "metadata": {
+      "path": "out/lunar-spellcast/deliverables/pornhub/metadata/pornhub.metadata.json",
+      "title": "LUNAR SPELLCAST — 923 to 1510 (347s Edit)",
+      "title_chars": 41,
+      "description_chars": 1359,
+      "tags_count": 13,
+      "tags_chars": 169,
+      "chapters_count": 7,
+      "synthetic_media": null,
+      "checks_all_ok": true
+    }
+  },
+  "blockers": [
+    "Age/legal self-declaration modal is visible on https://www.pornhub.com/upload (#modalWrapMTubes.ageDisclaimer.isVisibleMTubes; buttons 'I am 18 or older - Enter' and 'I am under 18 - Exit'). It requires the operator to affirm 18+ and consent to viewing sexually explicit content; no button was clicked or accepted.",
+    "Logged-in account COVIDadoVIP is currently gated from uploads: visible .disabledUploads states 'Video and Photo uploads are only available to members of our Model Program and Content Partner Program.' with 0 input[type=file], no upload/title/description/tag/chapter form, and only the /video/search form present. Logged-in /upload/photo shows the same .disabledUploads notice with 0 file inputs; anonymous /upload and /upload/photo redirect to login.",
+    "Model Program / Content Partner Program onboarding and identity/consent verification have not been completed and require operator action: public Pornhub Help states only verified accounts may upload; Model Program verification requires applicant terms/acknowledgments, government ID and live face scan plus identification and consent evidence for every performer; Content Partner Program onboarding requires studio/paysite credentials, 18 U.S.C. § 2257 records and KYC review."
+  ],
+  "fixes_applied": [],
+  "nested_m_ast": [
+    {
+      "agent": "VerifyPornhubPub.GateConfirm (astra-high, advisory read-only)",
+      "findings": "Independently confirmed collected evidence (COVIDadoVIP logged in, age modal visible and untouched, .disabledUploads visible, 0 input[type=file], only /video/search form, no AI self-declaration control rendered). Fresh anonymous curl without cookies: /upload 301 -> /login -> 200; /upload/photo 302 -> /login -> 200; /partners/submit-model-application and /user/verification 302 -> /partners/models -> 200. Official Pornhub Help articles state 'Only verified accounts may upload videos/photos' and 'Only verified content creators may have content published to Pornhub'; Model Program requires 18+ account, legal name, government ID, live face scan, review; Model Agreement requires ID/releases/co-performer records; CPP requires paysite/studio credentials, 18 U.S.C. § 2257 records and KYC. No non-program self-serve video upload path documented or exposed. Caveat: screenshot shows age modal overlay; .disabledUploads visibility is DOM geometry plus accessibility tree and independently rendered without modal on /upload/photo. Did not drive WebBridge or click any gate.",
+      "outcome": "confirmed_gate_operator_required"
+    },
+    {
+      "agent": "VerifyPornhubPub.PathAdvisor (astra-high, advisory read-only)",
+      "findings": "Confirmed no compliant self-serve video publish path is currently available for COVIDadoVIP. /upload and /upload/photo show .disabledUploads with 0 file inputs; /user/verification redirects to /partners/models; /partners/submit-model-application redirects to /partners/models; partner pages are marketing/application pages, not open uploaders. Verified local deliverable: 1920x1080 347.000s h264/aac MP4 323024579 bytes sha256 bfae46c135c9e0b8b31a88b79f93d129082d9f85025e97f0e9e0897b448b68a6; cover 640x360 JPEG 39758 bytes; metadata valid with 41-char title, 1359-char description, 13 tags, 7 chapters, synthetic_media null. Warned not to claim permanent ineligibility, not to claim Pornhub has no AI declaration field, and not to equate synthetic_media=null with 'not AI-generated'. Recommended exact operator_required blocker/fixes/limitations/not_claimed wording.",
+      "outcome": "confirmed_no_compliant_self_serve_path"
+    }
+  ],
+  "evidence": {
+    "screenshots": [
+      "verify-shots/pornhub-01-upload-gate.png",
+      "verify-shots/pornhub-03-fullpage.png"
+    ],
+    "logs": [
+      "verify-logs/01-navigate-request.json",
+      "verify-logs/01-navigate-response.json",
+      "verify-logs/02-probe-request.json",
+      "verify-logs/02-probe-response.json",
+      "verify-logs/02-probe-value.json",
+      "verify-logs/03-screenshot-request.json",
+      "verify-logs/03-screenshot-response.json",
+      "verify-logs/04-snapshot-request.json",
+      "verify-logs/04-snapshot-response.json",
+      "verify-logs/04-snapshot-tree.txt",
+      "verify-logs/05-listtabs-request.json",
+      "verify-logs/05-listtabs-response.json",
+      "verify-logs/06-fetch-probe-request.json",
+      "verify-logs/06-fetch-probe-response.json",
+      "verify-logs/06-fetch-probe-value.json",
+      "verify-logs/06-fetch-probe.js",
+      "verify-logs/07-partner-text-request.json",
+      "verify-logs/07-partner-text-response.json",
+      "verify-logs/07-partner-text-value.json",
+      "verify-logs/07-partner-text.js",
+      "verify-logs/09-state-probe-request.json",
+      "verify-logs/09-state-probe-response.json",
+      "verify-logs/09-state-probe-value.json",
+      "verify-logs/09-state-probe.js",
+      "verify-logs/anon-upload-headers.txt",
+      "verify-logs/anon-upload-headers-summary.txt",
+      "verify-logs/anon-upload-follow-headers.txt",
+      "verify-logs/anon-upload-follow-headers-summary.txt",
+      "verify-logs/anon-upload-follow-summary.txt",
+      "verify-logs/anon-upload-follow-title.txt",
+      "verify-logs/anon-upload-follow-body.html",
+      "verify-logs/nested-gate-upload-summary.txt",
+      "verify-logs/nested-gate-photo-summary.txt",
+      "verify-logs/nested-gate-partners-submit-model-summary.txt",
+      "verify-logs/nested-gate-user-verification-summary.txt",
+      "verify-logs/nested-path-models-body.txt",
+      "verify-logs/nested-path-cpp-body.txt"
+    ]
+  },
+  "limitations": [
+    "No age/legal gate, Terms of Service, or program terms were accepted; page state behind the modal was read through DOM probes without dismissing it, and post-consent UI was not observed.",
+    "Account eligibility cannot be changed by the agent; no Model Program or Content Partner Program application, identity verification, or performer consent/release submission was attempted, and eligibility after any operator application is not guaranteed.",
+    "Because no upload form was rendered, Pornhub upload metadata fields, title/description/tag length limits, platform-side validation/transcoding, and any uploader AI self-declaration control could not be observed or tested; description/tag/max-duration limits remain null or unknown.",
+    "The age-gate screenshots show the modal overlay; the .disabledUploads notice and zero-file-input state are evidenced by DOM probes and the accessibility snapshot rather than a visible screenshot.",
+    "Performer consent/recordkeeping compliance, Pornhub policy compliance of the underlying footage, and cover-as-video-frame provenance were not independently verified; metadata states those details."
+  ],
+  "not_claimed": [
+    "No video was uploaded, transferred, processed, or published; no public URL was created or observed for this deliverable.",
+    "No age/legal consent, Terms of Service, program terms, identity verification, or performer/co-performer consent was accepted or submitted.",
+    "No AI-generated-content self-declaration control was observed, set, or submitted; synthetic_media=null is not claimed to be an AI declaration, and existence of such a control on an eligible uploader is not claimed.",
+    "No claim that COVIDadoVIP is permanently ineligible or that no future operator-led program path exists; only that no upload form is currently exposed and no compliant self-serve upload is available without operator gate acceptance and program/eligibility requirements.",
+    "No claim of platform policy compliance, legal/2257 compliance, or Pornhub acceptance beyond local deliverable checks.",
+    "No nested agent drove the WebBridge session or browser tabs and no gate was bypassed."
+  ],
+  "installs": []
+}
