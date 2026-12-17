@@ -9,7 +9,7 @@ An agent-operable media toolchain, not another video editor. Local CLIs shape an
 - A command that ran is not necessarily a successful upload. Every integration states what actually ran.
 - Generated media is an input, not a deliverable; a generated asset makes synthetic-media disclosure an operator step before any live upload.
 
-**Status (2026-12-12).** The local pipeline (probe, plan, render, verify, loudness, metadata) and the six platform profiles are tested. Generation: AMR image generation, AMR video generation at the Go-Pro unlimited caps (`magi-2` 1080p/5 s, `happywan` 480p/5 s) and offline cover composition are live-tested; two other video submissions were rejected by the account tier, and the remaining video models were not run. Live uploads run through Kimi WebBridge. **No generated asset has been uploaded.** Music packaging (`media release`) built five 21-track OST packages on 2026-12-12. The live OST run published all 21 tracks on Vimeo and X and 21 public TikTok posts (20 captions verified; track 16 retains a duplicated filename prefix). YouTube stopped at the channel's daily-upload/one-time-verification gate. Spotify removed all 21 Spotify-for-Creators episodes under its primarily-music policy; **there is no Spotify music-catalog release.** Details and URLs: [`evidence/ost-upload-2026-12-12.json`](evidence/ost-upload-2026-12-12.json) and [`docs/OST-RELEASE.md`](docs/OST-RELEASE.md). Pornhub has no live upload.
+**Status (2026-12-17).** 2026-12-17 lunar run: the local `media timeline`/`media edit` pipeline produced and independently verified a 5-platform package (youtube, vimeo, tiktok, x, pornhub) from a 563→910 s (347 s) trim with captions, flashes, overlays and synthesized SFX; two paid `gpt-image-2.6-flare` image calls, recursive self-improvement microbenchmarks and rosebutton parsing were verified, with no live upload in this run ([`evidence/lunar-spellcast-2026-12-17.json`](evidence/lunar-spellcast-2026-12-17.json)). The local pipeline (probe, plan, render, verify, loudness, metadata) and the six platform profiles are tested. Generation: AMR image generation, AMR video generation at the Go-Pro unlimited caps (`magi-2` 1080p/5 s, `happywan` 480p/5 s) and offline cover composition are live-tested; two other video submissions were rejected by the account tier, and the remaining video models were not run. Live uploads run through Kimi WebBridge. **No generated asset has been uploaded.** Music packaging (`media release`) built five 21-track OST packages on 2026-12-12. The live OST run published all 21 tracks on Vimeo and X and 21 public TikTok posts (20 captions verified; track 16 retains a duplicated filename prefix). YouTube stopped at the channel's daily-upload/one-time-verification gate. Spotify removed all 21 Spotify-for-Creators episodes under its primarily-music policy; **there is no Spotify music-catalog release.** Details and URLs: [`evidence/ost-upload-2026-12-12.json`](evidence/ost-upload-2026-12-12.json) and [`docs/OST-RELEASE.md`](docs/OST-RELEASE.md). Pornhub has no live upload.
 
 ## Prerequisites
 
@@ -56,6 +56,8 @@ Every invocation below was read from `PYTHONPATH=src python -m trndsttr_media <v
 | `media verify INPUT --platform ID [--json] [--ffprobe]` | — | Check a file against the profile; exit 0 pass, 1 fail |
 | `media loudness INPUT [--json] [--ffmpeg] [--ffprobe]` | — | EBU R128 measurement (`ebur128=peak=true`) |
 | `media metadata INPUT --platform ID --title T [--description D] [--chapters F.json] [--tags F.json] [--generated MANIFEST]… --out FILE [--overwrite] [--ffprobe]` | `--out` (JSON) | Validate title/description/tags/chapters against the profile; declare synthetic media from generation manifests |
+| `media timeline SCRIPT [--clip-end SECONDS] [--include-unlabeled-chapters] [--out FILE] [--overwrite] [--json]` | `--out` (JSON) | Parse a compact `[M]M:SS` / `HH:MM:SS` timestamp script into a deterministic `media-timeline` JSON document and optionally write it atomically |
+| `media edit INPUT --platform PLATFORM --out FILE [--timeline FILE] [--style FILE] [--sfx FILE] [--crop X:Y:W:H] [--frame {landscape,portrait,square}] [--fit {contain,cover,stretch}] [--clip START:DURATION] [--poster-at SECONDS] [--poster-out PNG] [--overwrite] [--ffmpeg FFMPEG] [--ffprobe FFPROBE]` | `--out`, `<out>.manifest.json`, optional `--poster-out` | Crop, fit, caption, flash, overlay and mix SFX in one FFmpeg pass and write the deliverable plus `<out>.manifest.json` |
 | `media compose cover --background PATH --title T [--subtitle S] [--template NAME\|PATH] --platform ID --out PATH [--chromium] [--json]` | `--out` + `<out>.generation.json` | Headless Chromium renders an HTML template over the background at the platform cover size |
 | `media release --source DIR --platform ID --out DIR [--artist NAME] [--background PATH\|auto] [--cover-dir DIR] [--normalize] [--recursive] [--overwrite] [--json] [--ffmpeg] [--ffprobe]` | `<out>/audio/NN - Title.flac` or `<out>/video/NN - Title.mp4`, `<out>/covers/<slug>.jpg` on the distributor route, plus `release.json`, `release.csv`, `SHA256SUMS` | Build a distributor FLAC package or one static-cover MP4 per track from a folder of audio files |
 | `media generate models [--kind image\|video] [--json]` | — | List enabled AMR models with image or video output |
@@ -110,6 +112,34 @@ What each artifact contains:
 - `plan` reports `reasons` for the chosen action, `warnings` (for example an input already over `max_bytes`) and `skipped` for constraints the profile leaves undocumented — an empty codec list or a `null` limit is *unknown*, not "unlimited", and is reported as skipped rather than silently passing.
 
 Transcoding profile: `libx264`, `yuv420p`, CRF 20, preset `medium`, AAC 192 kb/s at 48 kHz, `-movflags +faststart`. Passthrough/remux uses `-c copy`. Music audio uses `-map 0:a:0 -vn`, `pcm_s24le` for WAV or `flac` for FLAC at the profile's `music.sample_rate`, with `loudnorm` when `--normalize` is set. For `render`, `--out` must map to a container the profile accepts: `.mp4`, `.m4v` or `.mov` for video, `.wav` or `.flac` where a music profile lists them.
+
+## Timeline and edit workflow
+
+`media timeline` and `media edit` turn a compact timestamp script plus two JSON contracts into a caption/flash/overlay/SFX-driven edit in one FFmpeg pass.
+
+- **`media-timeline`** (`kind: "media-timeline"`, `schema_version: 1`): whitespace-tokenized script of compact 3–4 digit `[M]M:SS` tokens or explicit `MM:SS` / `HH:MM:SS` timestamps with label words. The first timestamp is the trim start; the terminal unlabeled timestamp (or `--clip-end SECONDS`) is the trim end. Labeled spans become `cues[]` (slug via `slugify`, with `relative_seconds` = source − trim start), interior unlabeled spans become `markers[]`, and `chapters[]` start at `00:00`, strictly increase and stay below the trim duration (`--include-unlabeled-chapters` adds `Untitled MM:SS` chapters for markers). The document carries `trim`, `timestamps`, `cues`, `markers`, `chapters` and `checks`; `--out` writes atomically and refuses to replace an existing file without `--overwrite`.
+- **`media-style`** (`kind: "media-style"`, `schema_version: 1`): required `font` (TTF path, relative to the style JSON or absolute) plus layout/color defaults `font_size`, `fg`, `bg`, `box_alpha`, `border`, `border_width`, `shadow`, `caption_y` (fraction of output height), `display_seconds` and `fade_seconds`. `captions` is an object keyed by a cue slug, marker slug or raw timestamp; each value is `{text, accent?, display_seconds?, flash?{color, alpha, seconds}}`. `overlays[]` entries are `{file (relative to the style JSON), at, duration, width, x ("center" or integer px), y, alpha?}`. Captions whose start is at or after the trim duration, and overlays/tracks outside the window, are skipped.
+- **`media-sfx`** (`kind: "media-sfx"`, `schema_version: 1`): `source_gain_db` (default `0`) and `tracks[]` entries `{file (relative to the sfx JSON), at, duration?, gain_db?, label?}`. Every track file must exist; the mix uses `amix normalize=0` with source gain, delay/trim and a limiter, encoded AAC 192 kb/s 48 kHz stereo. `media edit` writes `<out>.manifest.json` (kind `media-edit`) recording the input/output probes, filtergraph, caption/overlay/SFX decisions and checks.
+
+```sh
+RAW='923 lunar spell cast 1017 allience approval 1100 lunar spell cast 1114 chidori needs editing for spell compatibility 1124 1256 lunar spell cast 1301 1333 cockblock evidence 1506 blame lag 1510'
+media timeline "$RAW" --out out/lunar-timeline.json --overwrite
+media edit source.mp4 --platform tiktok --timeline out/lunar-timeline.json \
+  --style out/style.json --sfx out/sfx.json --frame portrait --fit contain \
+  --out out/tiktok.mp4 --poster-at 250 --poster-out out/poster.png --overwrite
+media edit out/tiktok.mp4 --platform youtube --frame landscape --fit cover \
+  --crop 0:180:1080:608 --out out/youtube.mp4 --overwrite
+```
+
+Palette extraction from cue frames uses the rosebuttonxxt PNG reader and color core:
+
+```sh
+node scripts/lunar_palette.mjs --frames DIR [--out FILE] [--max-frames N]
+```
+
+It decodes every `*.png` with `readPng`, samples a deterministic 17×11 grid in the top animation region (`x` 40..1000 step 60, `y` 120..620 step 50), validates each `hex6` / `rgb` / `oklch` / `nearest-name` value with `parseColor` plus a `hex6` round-trip, and emits a `lunar-palette` JSON with `frames`, `palette`, `accents`, `samples` and `checks`. It resolves rosebuttonxxt from `RB_XXT_DIR`, the sibling `../../rosebuttonxxt` checkout, or a host fallback; Node ≥ 24 ESM, no third-party dependencies.
+
+The 2026-12-17 lunar run built and independently verified a 5-platform package with this workflow; measured results, hashes and limitations are in [`evidence/lunar-spellcast-2026-12-17.json`](evidence/lunar-spellcast-2026-12-17.json).
 
 ## Generation workflow
 
@@ -293,7 +323,7 @@ python tests/fixtures/generate.py --out "$TMPDIR/fixtures" [--rgb24] [--overwrit
 
 ## Limitations
 
-- Caption burn-in and any platform's acceptance of a rendered file are not verified. [`docs/VERIFICATION.md`](docs/VERIFICATION.md) also still lists the reference-sample render by the CLI as pending; the parent-session render records for that sample are in [`evidence/sample-deliverables.json`](evidence/sample-deliverables.json).
+- Caption burn-in is verified only by frame inspection for the 2026-12-17 `media edit` run (captions, flashes and overlays in final portrait/landscape frames), not by OCR or human review; platform acceptance of a rendered file is not verified. [`docs/VERIFICATION.md`](docs/VERIFICATION.md) also still lists the reference-sample render by the CLI as pending; the parent-session render records for that sample are in [`evidence/sample-deliverables.json`](evidence/sample-deliverables.json).
 - No upload of a generated asset exists, and the disclosure gate is exercised offline only.
 - Music packaging is local: Spotify ingestion is distributor/label-only, and YouTube accepts no audio-only upload, so `media release` builds the package or the still-cover MP4 and every delivery, distributor review and processing step stays with the operator. **No music upload has been run.**
 - `release.csv` carries `isrc` and `upc` columns; the tool issues neither code, so the operator supplies them for a real delivery.

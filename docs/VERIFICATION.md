@@ -254,8 +254,8 @@ read-back and stay `operator_required` here.
 The music lanes add stdlib-only unit coverage for the `music` helpers, the audio and wrap plan
 decisions, render argv, package layout and per-track failure continuation, plus the YouTube client
 over an injected `connect` fake (no network, no token). Profile validation for the block extends
-`tests/test_platforms.py`. The integrated tree runs `464 passed, 2 skipped, 323 subtests passed`
-(2026-12-12); the audio-verify and YouTube disclosure-gate cases are included.
+`tests/test_platforms.py`. The integrated tree runs `593 passed, 2 skipped, 323 subtests passed`
+(2026-12-17); the audio-verify, YouTube disclosure-gate, timeline and edit cases are included.
 
 ### Commands the parent will run
 
@@ -427,13 +427,37 @@ The 21-track folder `/home/vgpnk/Music/ost` was packaged twice with the merged t
 - `media release … --platform youtube --out …/youtube --normalize` → exit 0, 21/21 tracks ok. Deliverables: 21 MP4 (H.264 `yuv420p` 1920x1080, AAC 48 kHz mono), durations preserved, `release.json`, `release.csv`, `SHA256SUMS`; `sha256sum -c` OK. Track 01 measured -15.7 LUFS / -0.9 dBTP after `--normalize` requested -14 / -1; the filter is single-pass, so the target is approximate.
 - Follow-up live WebBridge run: Vimeo 21/21 and X 21/21 public with exact manifest metadata under anonymous parent verification; TikTok 21/21 public, with 20/21 exact captions (track 16 retains a duplicated filename prefix). YouTube 0/21: both lanes observed `Daily upload limit reached` and a disabled Publish button. Spotify Creators 0/21 remains public: automated review removed all episodes because primarily-music content is not podcast content. No distributor/music-catalog delivery, appeal, verification bypass or deletion occurred. Full evidence: `evidence/ost-upload-2026-12-12.json`.
 
+## Lunar timeline/edit verification (2026-12-17)
+
+The merged `media timeline`/`media edit` stack was exercised end to end on a 563→910 s (347 s) trim of a 1060.347 s 1080x1920 portrait source, producing a local 5-platform package; slice L8 re-verified the artifacts read-only. Full record: [`evidence/lunar-spellcast-2026-12-17.json`](../evidence/lunar-spellcast-2026-12-17.json).
+
+| Check | Result | Label |
+| --- | --- | --- |
+| Worktree full suite (main venv, Python 3.15.0) `TMPDIR=work/lunar-p .venv/bin/python -m pytest -q` | 593 passed, 2 skipped, 323 subtests passed, 22.00 s, exit 0 | `empirically_tested` |
+| `media timeline` rerun from the raw script | exit 0; output byte-identical and JSON-equal to the stored `lunar-timeline.json` (7 cues, 2 markers, 7 chapters 00:00..05:43, trim 563→910 s) | `empirically_tested` |
+| `media probe` + `media verify --platform <p>` | exit 0, `ok: true`, 0 failed checks for youtube, vimeo, tiktok, x, pornhub and the x 720x1280 fallback; all h264 `yuv420p` + AAC 48 kHz stereo, 347.0 s | `empirically_tested` |
+| `sha256sum -c SHA256SUMS` and manifest cross-check | 50/50 OK; manifest.json, per-video edit manifests, cover sidecars and source sha256 match actual bytes | `empirically_tested` |
+| Cover targets and provenance | 5/5 covers match profile `generation.targets.cover` dimensions/format/bytes; sidecars `synthetic: true` and sha match for youtube/vimeo/tiktok/x; Pornhub 640x360 thumb has no sidecar and matches the final frame at output t=250 s (SSIM 0.9861) | `empirically_tested` |
+| Metadata | 5/5 valid JSON; titles/descriptions/tags within profile limits; 7 chapters each; `synthetic_media` field/value/surface match the profile for youtube/vimeo/tiktok/x and is `null` for pornhub | `empirically_tested` |
+| Upload dry-runs | 15 reports: 11 `dry_run` + 4 `unavailable`; every report `dry_run: true`, `executed: false`; 0 live uploads or publications | `empirically_tested` |
+| Audio / SFX / loudness | 11 local-synthesis WAVs (PCM s16le 48 kHz stereo) aligned with 7 cues, 2 markers and the end overlay; all 6 loudness reports and an independent tiktok rerun: -22.9 LUFS, LRA 22.4 LU, true peak -1.8 dBFS | `empirically_tested` |
+| Captions / VFX frames | final portrait + landscape frames at every cue/marker/end and clean tails; 5 frames visually reviewed; captions/overlays readable inside the landscape crop; 7 flash-peak frames differ (SSIM 0.43–0.67 vs cue holds, luma +2..+19) | `empirically_tested` |
+| Image generation | 2 paid `gpt-image-2.6-flare` calls via `media generate image` (tiktok 1080x1920 JPG 183,836 B task `mit_zvbcpargqp9tcy09iomqrh5d`; youtube 3840x2160 PNG 10,324,509 B task `mit_xyf7apnq9bvksslijk512d1x`), 4 locally composed covers, 1 final-frame Pornhub thumb; sidecar, target and pixel checks ok | `empirically_tested` |
+| Recursive SI | colour 134.54→21.94 µs/colour (6.13×, 83.69%) and decode 3.1474→1.0664 µs/report (2.95×, 66.12%), 2 iterations each; guard/audit/scope clean; eval image 5/5 with paid passes preserved and identical results JSONL sha256 | `empirically_tested` |
+| rosebutton parsing | color 43 registry / 37 parseable, font 70 rows, PNG 10 frames, palette 1870 samples 0 failures, agent tools 8/8, bridge health/clock/dictionary 200 + unauthenticated 401; independent `scripts/lunar_palette.mjs` run on an extracted final cue frame: 187 samples, 0 failures | `empirically_tested` |
+| SFX / VFX reports | SFX 25/25 checks; VFX 9/9 segments (20 frames) safe-rect/clean-tail/landscape ok, 3 CLI integration runs × 14 checks ok | `empirically_tested` |
+| CLI checks | `node --check scripts/lunar_palette.mjs`, `media timeline --help`, `media edit --help` exit 0 | `empirically_tested` |
+
+Limits recorded for this run: the end-sentinel caption key `1510` starts at 347.0 s and is skipped by the strict trim (realized by the lunar-sigil overlay at 345.4–347.0 s and `mark-1510-end` SFX); no human listening or aesthetic review; no live upload, platform transcode, playback or publication; the X 1080x1920 file (716,025,555 B) exceeds the common 512 MB default post limit so a 720x1280 fallback (315,201,712 B) is also provided; the Pornhub thumbnail is a frame from the final video with no generation sidecar and Pornhub metadata `synthetic_media` is `null`; `reports/image-gen.json` retains the earlier composed Pornhub cover entry (41,469 B) superseded by the final 39,758 B frame-derived thumb; youtube/vimeo/pornhub landscape outputs are byte-identical because their profiles share one plan; parent-session `opdomp_image` returned HTTP 404 `image_task_not_found` and `opdomp_audio` SFX returned HTTP 402 `insufficient_balance` (no asset produced); the recursive-SI results are host-local microbenchmarks, not a universal claim.
+
 ## Not verified
 
 - Playback and long-term availability of the public Vimeo, TikTok and X OST posts; Pornhub has no live upload.
+- Live upload, processing or publication of the 2026-12-17 lunar deliverables on any platform.
 - Any upload of a generated asset, and any AMR video generation outside the Go-Pro unlimited caps.
 - Any platform's long-term acceptance of a rendered file; only the live OST outcomes listed above were observed.
 - Rendering of the reference sample by the `media` CLI (pending the integrated run).
-- Caption burn-in. The SRT fixture is checked only for validity; the CLI v1 contract has no caption option.
+- Caption burn-in beyond the 2026-12-17 `media edit` frame inspection (no OCR or human review); the SRT fixture is checked only for validity and no caption option exists outside `media edit`.
 - Any Spotify music release: the Creators podcast episodes were removed by policy and no distributor
   transfer was run.
 - Any public wrapped-audio track on YouTube: the daily-upload gate prevented publication; no DDEX /

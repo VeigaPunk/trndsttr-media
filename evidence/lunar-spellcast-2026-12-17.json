@@ -1,0 +1,922 @@
+{
+  "schema": "trndsttr-media/evidence/v1",
+  "record": "lunar-spellcast",
+  "date": "2026-12-17",
+  "generated_at": "2026-12-17T03:35:00Z",
+  "title": "Lunar Spellcast 923-1510: 347s timeline/edit, 5-platform local package, AI covers, recursive SI microbenchmarks, rosebutton parsing, SFX/VFX, 15 upload dry-runs (0 live)",
+  "evidence": "empirically_tested",
+  "environment": {
+    "host_os": "Arch Linux x86_64 (Linux 7.2.11-arch1-1)",
+    "base_commit": "baec9dee7f1128715d9e033c96c7468741e360f3",
+    "branch": "tower/lunar/verify",
+    "tools": {
+      "ffmpeg": "n9.0.2",
+      "ffprobe": "n9.0.2",
+      "python": "3.15.0 (.venv, no runtime dependencies)",
+      "node": "v24.23.0 (fnm default)",
+      "bun": "1.4.4",
+      "chromium": "155.0.8059.84 Arch Linux",
+      "git": "2.56.0"
+    }
+  },
+  "source": {
+    "basename": "lunaticspellcasting.mp4",
+    "sha256": "2c5f4ff6a907dcfb7d835deda20df6eeadcb74a6a7323cb2829d8954c068f477",
+    "bytes": 3263256354,
+    "stored_in_repo": false,
+    "evidence": "MEASURED",
+    "probe": {
+      "container": "mp4",
+      "video_codec": "hevc",
+      "pix_fmt": "yuv420p",
+      "width": 1920,
+      "height": 1080,
+      "rotation_deg": -90,
+      "display": "1080x1920",
+      "fps": "30/1",
+      "duration_sec": 1060.346875,
+      "audio_codec": "aac",
+      "audio_profile": "LC",
+      "sample_rate": 48000,
+      "channels": 2
+    }
+  },
+  "script": {
+    "raw": "923 lunar spell cast 1017 allience approval 1100 lunar spell cast 1114 chidori needs editing for spell compatibility 1124 1256 lunar spell cast 1301 1333 cockblock evidence 1506 blame lag 1510",
+    "timestamps": [
+      "923", "1017", "1100", "1114", "1124", "1256", "1301", "1333", "1506", "1510"
+    ],
+    "timeline": {
+      "relative_path": "timeline/lunar-timeline.json",
+      "sha256": "17674d3423f52f9a5f6f880269cd6858d524deef2f57ff002b59d5989e96b071",
+      "kind": "media-timeline",
+      "schema_version": 1,
+      "cli_rerun_byte_identical": true,
+      "trim": {
+        "source_start_seconds": 563,
+        "source_end_seconds": 910,
+        "duration_seconds": 347,
+        "source_start_time": "09:23",
+        "source_end_time": "15:10",
+        "duration_time": "05:47"
+      },
+      "cues": [
+        {"raw_timestamp": "923", "source_time": "09:23", "source_seconds": 563, "relative_time": "00:00", "relative_seconds": 0, "slug": "lunar-spell-cast", "label": "lunar spell cast"},
+        {"raw_timestamp": "1017", "source_time": "10:17", "source_seconds": 617, "relative_time": "00:54", "relative_seconds": 54, "slug": "allience-approval", "label": "allience approval"},
+        {"raw_timestamp": "1100", "source_time": "11:00", "source_seconds": 660, "relative_time": "01:37", "relative_seconds": 97, "slug": "lunar-spell-cast-2", "label": "lunar spell cast"},
+        {"raw_timestamp": "1114", "source_time": "11:14", "source_seconds": 674, "relative_time": "01:51", "relative_seconds": 111, "slug": "chidori-needs-editing-for-spell-compatibility", "label": "chidori needs editing for spell compatibility"},
+        {"raw_timestamp": "1256", "source_time": "12:56", "source_seconds": 776, "relative_time": "03:33", "relative_seconds": 213, "slug": "lunar-spell-cast-3", "label": "lunar spell cast"},
+        {"raw_timestamp": "1333", "source_time": "13:33", "source_seconds": 813, "relative_time": "04:10", "relative_seconds": 250, "slug": "cockblock-evidence", "label": "cockblock evidence"},
+        {"raw_timestamp": "1506", "source_time": "15:06", "source_seconds": 906, "relative_time": "05:43", "relative_seconds": 343, "slug": "blame-lag", "label": "blame lag"}
+      ],
+      "markers": [
+        {"raw_timestamp": "1124", "source_time": "11:24", "source_seconds": 684, "relative_time": "02:01", "relative_seconds": 121, "slug": "unlabeled-1124", "reason": "unlabeled"},
+        {"raw_timestamp": "1301", "source_time": "13:01", "source_seconds": 781, "relative_time": "03:38", "relative_seconds": 218, "slug": "unlabeled-1301", "reason": "unlabeled"}
+      ],
+      "chapters": [
+        {"time": "00:00", "title": "lunar spell cast"},
+        {"time": "00:54", "title": "allience approval"},
+        {"time": "01:37", "title": "lunar spell cast"},
+        {"time": "01:51", "title": "chidori needs editing for spell compatibility"},
+        {"time": "03:33", "title": "lunar spell cast"},
+        {"time": "04:10", "title": "cockblock evidence"},
+        {"time": "05:43", "title": "blame lag"}
+      ],
+      "chapters_count": 7,
+      "checks": {
+        "trim_563_910_347s": true,
+        "cues_7_slugs_and_relative_seconds": true,
+        "markers_121_218": true,
+        "chapters_7_start_0000_strictly_increasing_below_347": true
+      }
+    },
+    "notes": "Raw spelling 'allience' and the terminal unlabeled 1510 are preserved. Compact 3-4 digit timestamps parse as [M]M:SS; 1510 is the terminal end sentinel at 15:10, not an hour value. Two interior unlabeled timestamps (1124, 1301) become markers, not chapters."
+  },
+  "deliverables": {
+    "workdir_relative": "out/lunar-spellcast/deliverables/",
+    "out_workdir_relative": "out/lunar-spellcast/",
+    "manifest_relative_path": "manifest.json",
+    "sha256sums_relative_path": "SHA256SUMS",
+    "sha256sums_entries": 50,
+    "sha256sums_verified": true,
+    "all_local_verified": true,
+    "production_report": "reports/production.json",
+    "verification_report": "reports/verification.json",
+    "platforms": {
+      "youtube": {
+        "verify_ok": true,
+        "video": {
+          "relative_path": "youtube/video/lunar-spellcast-youtube.mp4",
+          "workdir_relative": "out/lunar-spellcast/deliverables/",
+          "sha256": "bfae46c135c9e0b8b31a88b79f93d129082d9f85025e97f0e9e0897b448b68a6",
+          "bytes": 323024579,
+          "width": 1920,
+          "height": 1080,
+          "fps": 30.0,
+          "avg_frame_rate": "10400/347",
+          "r_frame_rate": "30/1",
+          "duration_sec": 347.0,
+          "video_codec": "h264",
+          "pix_fmt": "yuv420p",
+          "audio_codec": "aac",
+          "audio_rate": 48000,
+          "audio_channels": 2,
+          "edit_manifest": "youtube/video/lunar-spellcast-youtube.mp4.manifest.json",
+          "edit_note": "Landscape deliverable derived from the tiktok 1080x1920 master in one pass: crop=1080:608:0:180, cover fit to 1920x1080, libx264 crf20 medium, AAC 192k 48 kHz stereo."
+        },
+        "cover": {
+          "relative_path": "youtube/cover/youtube-cover.jpg",
+          "sha256": "36b03b376eccd44a28ff17b5511461ee55607b4dbd4ec8121dbcdba562c5d3b1",
+          "bytes": 384007,
+          "width": 3840,
+          "height": 2160,
+          "format": "jpeg",
+          "profile_target": {"width": 3840, "height": 2160, "formats": ["jpg", "png"], "max_bytes": 52428800},
+          "provenance": "Locally composed with Chromium title-band template over AI-generated background lunar-cover-youtube.png (gpt-image-2.6-flare, provider task mit_xyf7apnq9bvksslijk512d1x); synthetic:true.",
+          "sidecar": "youtube/cover/youtube-cover.jpg.generation.json",
+          "synthetic": true
+        },
+        "metadata": {
+          "relative_path": "youtube/metadata/youtube.metadata.json",
+          "sha256": "9becd36ca6f4537c39ca203d77f4dc58ddf46cf23c6196427b76fbece4645818",
+          "bytes": 3838,
+          "title": "LUNAR SPELLCAST — 923 to 1510 | 347s Arcane Edit",
+          "title_chars": 48,
+          "title_max_chars": 100,
+          "description_chars": 1474,
+          "description_max_chars": 5000,
+          "tags_count": 20,
+          "chapters": [
+            {"time": "00:00", "title": "lunar spell cast"},
+            {"time": "00:54", "title": "allience approval"},
+            {"time": "01:37", "title": "lunar spell cast"},
+            {"time": "01:51", "title": "chidori needs editing for spell compatibility"},
+            {"time": "03:33", "title": "lunar spell cast"},
+            {"time": "04:10", "title": "cockblock evidence"},
+            {"time": "05:43", "title": "blame lag"}
+          ],
+          "chapters_count": 7,
+          "synthetic_disclosure_field": "status.containsSyntheticMedia",
+          "synthetic_disclosure_value": true,
+          "synthetic_disclosure_surface": "api",
+          "declared": true
+        },
+        "reports": {
+          "ffprobe": "reports/youtube/ffprobe.json",
+          "verify": "reports/youtube/verify.json",
+          "loudness": "reports/youtube/loudness.json",
+          "upload_api_dryrun": "reports/youtube/upload-api-dryrun.json",
+          "upload_webbridge_attach_dryrun": "reports/youtube/upload-webbridge-attach-dryrun.json",
+          "upload_agent_browser_attach_dryrun": "reports/youtube/upload-agent-browser-attach-dryrun.json"
+        }
+      },
+      "vimeo": {
+        "verify_ok": true,
+        "video": {
+          "relative_path": "vimeo/video/lunar-spellcast-vimeo.mp4",
+          "workdir_relative": "out/lunar-spellcast/deliverables/",
+          "sha256": "bfae46c135c9e0b8b31a88b79f93d129082d9f85025e97f0e9e0897b448b68a6",
+          "bytes": 323024579,
+          "width": 1920,
+          "height": 1080,
+          "fps": 30.0,
+          "avg_frame_rate": "10400/347",
+          "r_frame_rate": "30/1",
+          "duration_sec": 347.0,
+          "video_codec": "h264",
+          "pix_fmt": "yuv420p",
+          "audio_codec": "aac",
+          "audio_rate": 48000,
+          "audio_channels": 2,
+          "edit_manifest": "vimeo/video/lunar-spellcast-vimeo.mp4.manifest.json",
+          "edit_note": "Byte-identical to the youtube landscape output because the platform profiles share the same crop/fit/filter/encoder plan; rendered by its own media edit invocation and verified against the vimeo profile."
+        },
+        "cover": {
+          "relative_path": "vimeo/cover/vimeo-cover.jpg",
+          "sha256": "42bd26f5020ed37873325fa4d215ee0c5517d302bb74896dcc16f2d7ab5a0ea4",
+          "bytes": 153556,
+          "width": 1920,
+          "height": 1080,
+          "format": "jpeg",
+          "profile_target": {"width": 1920, "height": 1080, "formats": ["jpg", "png"], "max_bytes": null},
+          "provenance": "Locally composed with Chromium title-band template over AI-generated background lunar-cover-youtube.png (gpt-image-2.6-flare, provider task mit_xyf7apnq9bvksslijk512d1x); synthetic:true.",
+          "sidecar": "vimeo/cover/vimeo-cover.jpg.generation.json",
+          "synthetic": true
+        },
+        "metadata": {
+          "relative_path": "vimeo/metadata/vimeo.metadata.json",
+          "sha256": "761ea0c7227196698a070312302cce95520a2151c5ef52df99535a949beea3ca",
+          "bytes": 3885,
+          "title": "LUNAR SPELLCAST — 923 to 1510 | 347s Arcane Edit (Synthetic VFX + SFX)",
+          "title_chars": 70,
+          "title_max_chars": 128,
+          "description_chars": 1541,
+          "description_max_chars": 5000,
+          "tags_count": 8,
+          "chapters": [
+            {"time": "00:00", "title": "lunar spell cast"},
+            {"time": "00:54", "title": "allience approval"},
+            {"time": "01:37", "title": "lunar spell cast"},
+            {"time": "01:51", "title": "chidori needs editing for spell compatibility"},
+            {"time": "03:33", "title": "lunar spell cast"},
+            {"time": "04:10", "title": "cockblock evidence"},
+            {"time": "05:43", "title": "blame lag"}
+          ],
+          "chapters_count": 7,
+          "synthetic_disclosure_field": "Includes AI-generated content that appears real",
+          "synthetic_disclosure_value": true,
+          "synthetic_disclosure_surface": "web",
+          "declared": true,
+          "operator_required": "Vimeo exposes this label only in its web/app UI; the operator must set it when publishing."
+        },
+        "reports": {
+          "ffprobe": "reports/vimeo/ffprobe.json",
+          "verify": "reports/vimeo/verify.json",
+          "loudness": "reports/vimeo/loudness.json",
+          "upload_api_dryrun": "reports/vimeo/upload-api-dryrun.json",
+          "upload_webbridge_attach_dryrun": "reports/vimeo/upload-webbridge-attach-dryrun.json",
+          "upload_agent_browser_attach_dryrun": "reports/vimeo/upload-agent-browser-attach-dryrun.json"
+        }
+      },
+      "tiktok": {
+        "verify_ok": true,
+        "video": {
+          "relative_path": "tiktok/video/lunar-spellcast-tiktok.mp4",
+          "workdir_relative": "out/lunar-spellcast/deliverables/",
+          "sha256": "ccca42f238abb6269eb69aa278e19c8b9e9adc4fb889b36959edb38399ead02d",
+          "bytes": 716025555,
+          "width": 1080,
+          "height": 1920,
+          "fps": 30.0,
+          "avg_frame_rate": "10400/347",
+          "r_frame_rate": "30/1",
+          "duration_sec": 347.0,
+          "video_codec": "h264",
+          "pix_fmt": "yuv420p",
+          "audio_codec": "aac",
+          "audio_rate": 48000,
+          "audio_channels": 2,
+          "edit_manifest": "tiktok/video/lunar-spellcast-tiktok.mp4.manifest.json",
+          "edit_note": "Portrait 1080x1920 master: trim 563 s + 347 s, captions/flashes from style.json, 5 overlays, SFX mix with source_gain_db -6.0, poster frame at output t=250 s (reports/tiktok/poster-1333.png)."
+        },
+        "cover": {
+          "relative_path": "tiktok/cover/tiktok-cover.jpg",
+          "sha256": "ab944c7f3036cc0aa4d3816b7cb6ec146cfcfaae63793298e06a912080e4f342",
+          "bytes": 147046,
+          "width": 1080,
+          "height": 1920,
+          "format": "jpeg",
+          "profile_target": {"width": 1080, "height": 1920, "formats": ["jpg"], "max_bytes": null},
+          "provenance": "Locally composed with Chromium title-band template over AI-generated background lunar-cover-tiktok.jpg (gpt-image-2.6-flare, provider task mit_zvbcpargqp9tcy09iomqrh5d); synthetic:true.",
+          "sidecar": "tiktok/cover/tiktok-cover.jpg.generation.json",
+          "synthetic": true
+        },
+        "metadata": {
+          "relative_path": "tiktok/metadata/tiktok.metadata.json",
+          "sha256": "9e1202a7a1b72dc0d0318987ab0a946369a065108d29e7c296431d476dca12c5",
+          "bytes": 3696,
+          "title": "LUNAR SPELLCAST — 923 to 1510 | 347s arcane edit with synthetic VFX + SFX #lunarspellcast #vfx #sounddesign #edit",
+          "title_chars": 113,
+          "title_max_chars": 2200,
+          "description_chars": 1495,
+          "description_max_chars": null,
+          "tags_count": 7,
+          "chapters": [
+            {"time": "00:00", "title": "lunar spell cast"},
+            {"time": "00:54", "title": "allience approval"},
+            {"time": "01:37", "title": "lunar spell cast"},
+            {"time": "01:51", "title": "chidori needs editing for spell compatibility"},
+            {"time": "03:33", "title": "lunar spell cast"},
+            {"time": "04:10", "title": "cockblock evidence"},
+            {"time": "05:43", "title": "blame lag"}
+          ],
+          "chapters_count": 7,
+          "synthetic_disclosure_field": "post_info.is_aigc",
+          "synthetic_disclosure_value": true,
+          "synthetic_disclosure_surface": "api",
+          "declared": true
+        },
+        "reports": {
+          "ffprobe": "reports/tiktok/ffprobe.json",
+          "verify": "reports/tiktok/verify.json",
+          "loudness": "reports/tiktok/loudness.json",
+          "poster": "reports/tiktok/poster-1333.png",
+          "upload_api_dryrun": "reports/tiktok/upload-api-dryrun.json",
+          "upload_webbridge_attach_dryrun": "reports/tiktok/upload-webbridge-attach-dryrun.json",
+          "upload_agent_browser_attach_dryrun": "reports/tiktok/upload-agent-browser-attach-dryrun.json"
+        }
+      },
+      "x": {
+        "verify_ok": true,
+        "video": {
+          "relative_path": "x/video/lunar-spellcast-x.mp4",
+          "workdir_relative": "out/lunar-spellcast/deliverables/",
+          "sha256": "ccca42f238abb6269eb69aa278e19c8b9e9adc4fb889b36959edb38399ead02d",
+          "bytes": 716025555,
+          "width": 1080,
+          "height": 1920,
+          "fps": 30.0,
+          "avg_frame_rate": "10400/347",
+          "r_frame_rate": "30/1",
+          "duration_sec": 347.0,
+          "video_codec": "h264",
+          "pix_fmt": "yuv420p",
+          "audio_codec": "aac",
+          "audio_rate": 48000,
+          "audio_channels": 2,
+          "edit_manifest": null,
+          "borrowed_edit_manifest": "tiktok/video/lunar-spellcast-tiktok.mp4.manifest.json",
+          "edit_note": "Byte-identical copy of the tiktok 1080x1920 master (same sha256). X max_bytes and max_duration are null in the profile, so media verify reports unknown limits; dimensions confirmed by ffprobe."
+        },
+        "fallback_720p": {
+          "relative_path": "x/video/lunar-spellcast-x-720x1280.mp4",
+          "workdir_relative": "out/lunar-spellcast/deliverables/",
+          "sha256": "9e28f81887d8e4339a10ed4ac4e20f22e4ff3b86bf38baedda036c25d863ccd4",
+          "bytes": 315201712,
+          "width": 720,
+          "height": 1280,
+          "fps": 30.0,
+          "avg_frame_rate": "10400/347",
+          "duration_sec": 347.0,
+          "video_codec": "h264",
+          "pix_fmt": "yuv420p",
+          "audio_codec": "aac",
+          "audio_rate": 48000,
+          "audio_channels": 2,
+          "verify_ok": true,
+          "reports": {
+            "ffprobe": "reports/x/ffprobe-720x1280.json",
+            "verify": "reports/x/verify-720x1280.json",
+            "loudness": "reports/x/loudness-720x1280.json"
+          },
+          "note": "720x1280 H.264/AAC fallback re-encoded from the 1080x1920 master (scale=720:1280 flags=lanczos, libx264 crf20 medium, AAC 192k) because the 1080x1920 file is 716,025,555 B and exceeds the common 512 MB default post limit. No edit manifest (derived copy)."
+        },
+        "cover": {
+          "relative_path": "x/cover/x-cover.jpg",
+          "sha256": "ab944c7f3036cc0aa4d3816b7cb6ec146cfcfaae63793298e06a912080e4f342",
+          "bytes": 147046,
+          "width": 1080,
+          "height": 1920,
+          "format": "jpeg",
+          "profile_target": {"width": 1080, "height": 1920, "formats": ["jpg", "png"], "max_bytes": 5000000},
+          "provenance": "Locally composed with Chromium title-band template over AI-generated background lunar-cover-tiktok.jpg (gpt-image-2.6-flare, provider task mit_zvbcpargqp9tcy09iomqrh5d); byte-identical to tiktok-cover.jpg; synthetic:true.",
+          "sidecar": "x/cover/x-cover.jpg.generation.json",
+          "synthetic": true
+        },
+        "metadata": {
+          "relative_path": "x/metadata/x.metadata.json",
+          "sha256": "148d6b88e52504e98d09a370467afd3b34235edea641a734fbff01a78c95deaa",
+          "bytes": 3592,
+          "title": "LUNAR SPELLCAST — 923 to 1510 | 347s arcane edit (09:23–15:10) with synthetic VFX + SFX + AI-generated cover. #LUNARSPELLCAST #VFX #SoundDesign",
+          "title_chars": 143,
+          "title_max_chars": 280,
+          "description_chars": 1452,
+          "description_max_chars": null,
+          "tags_count": 3,
+          "chapters": [
+            {"time": "00:00", "title": "lunar spell cast"},
+            {"time": "00:54", "title": "allience approval"},
+            {"time": "01:37", "title": "lunar spell cast"},
+            {"time": "01:51", "title": "chidori needs editing for spell compatibility"},
+            {"time": "03:33", "title": "lunar spell cast"},
+            {"time": "04:10", "title": "cockblock evidence"},
+            {"time": "05:43", "title": "blame lag"}
+          ],
+          "chapters_count": 7,
+          "synthetic_disclosure_field": "made_with_ai",
+          "synthetic_disclosure_value": true,
+          "synthetic_disclosure_surface": "api",
+          "declared": true
+        },
+        "reports": {
+          "ffprobe": "reports/x/ffprobe.json",
+          "verify": "reports/x/verify.json",
+          "loudness": "reports/x/loudness.json",
+          "fallback_ffprobe": "reports/x/ffprobe-720x1280.json",
+          "fallback_verify": "reports/x/verify-720x1280.json",
+          "fallback_loudness": "reports/x/loudness-720x1280.json",
+          "upload_api_dryrun": "reports/x/upload-api-dryrun.json",
+          "upload_webbridge_attach_dryrun": "reports/x/upload-webbridge-attach-dryrun.json",
+          "upload_agent_browser_attach_dryrun": "reports/x/upload-agent-browser-attach-dryrun.json"
+        }
+      },
+      "pornhub": {
+        "verify_ok": true,
+        "video": {
+          "relative_path": "pornhub/video/lunar-spellcast-pornhub.mp4",
+          "workdir_relative": "out/lunar-spellcast/deliverables/",
+          "sha256": "bfae46c135c9e0b8b31a88b79f93d129082d9f85025e97f0e9e0897b448b68a6",
+          "bytes": 323024579,
+          "width": 1920,
+          "height": 1080,
+          "fps": 30.0,
+          "avg_frame_rate": "10400/347",
+          "r_frame_rate": "30/1",
+          "duration_sec": 347.0,
+          "video_codec": "h264",
+          "pix_fmt": "yuv420p",
+          "audio_codec": "aac",
+          "audio_rate": 48000,
+          "audio_channels": 2,
+          "edit_manifest": "pornhub/video/lunar-spellcast-pornhub.mp4.manifest.json",
+          "edit_note": "Byte-identical to the youtube/vimeo landscape outputs (same plan); rendered by its own media edit invocation and verified against the pornhub profile."
+        },
+        "cover": {
+          "relative_path": "pornhub/cover/pornhub-thumb-640x360.jpg",
+          "sha256": "ba4c5e4f4030dde5986888d64e1e2620afd67e185532d367a68758ed8323352d",
+          "bytes": 39758,
+          "width": 640,
+          "height": 360,
+          "format": "jpeg",
+          "profile_target": {"width": 640, "height": 360, "formats": [], "max_bytes": null},
+          "provenance": "Frame from the final pornhub landscape video at output t=250 s (source 13:33), extracted with ffmpeg -ss 250 and scaled to 640x360 (lanczos). Independent SSIM matched this final frame (0.9861) better than the source 813 s crop (0.9589).",
+          "sidecar": null,
+          "synthetic": null
+        },
+        "metadata": {
+          "relative_path": "pornhub/metadata/pornhub.metadata.json",
+          "sha256": "da8bc4fddf073f9d6bbd0666ae54930492fe9338580a3e84c7ca59e1ac721c8b",
+          "bytes": 3170,
+          "title": "LUNAR SPELLCAST — 923 to 1510 (347s Edit)",
+          "title_chars": 41,
+          "title_max_chars": 65,
+          "description_chars": 1359,
+          "description_max_chars": null,
+          "tags_count": 13,
+          "chapters": [
+            {"time": "00:00", "title": "lunar spell cast"},
+            {"time": "00:54", "title": "allience approval"},
+            {"time": "01:37", "title": "lunar spell cast"},
+            {"time": "01:51", "title": "chidori needs editing for spell compatibility"},
+            {"time": "03:33", "title": "lunar spell cast"},
+            {"time": "04:10", "title": "cockblock evidence"},
+            {"time": "05:43", "title": "blame lag"}
+          ],
+          "chapters_count": 7,
+          "synthetic_disclosure_field": null,
+          "synthetic_disclosure_value": null,
+          "synthetic_disclosure_surface": null,
+          "declared": null,
+          "note": "synthetic_media is null in metadata by design (thumbnail is a frame from the final video); the live Pornhub upload form has an AI self-declaration the operator should answer for synthetic VFX/SFX."
+        },
+        "reports": {
+          "ffprobe": "reports/pornhub/ffprobe.json",
+          "verify": "reports/pornhub/verify.json",
+          "loudness": "reports/pornhub/loudness.json",
+          "upload_api_dryrun": "reports/pornhub/upload-api-dryrun.json",
+          "upload_webbridge_attach_dryrun": "reports/pornhub/upload-webbridge-attach-dryrun.json",
+          "upload_agent_browser_attach_dryrun": "reports/pornhub/upload-agent-browser-attach-dryrun.json"
+        }
+      }
+    }
+  },
+  "image_generation": {
+    "path": "media generate image (AMR provider via CLI) for 2 background images; media compose cover (local Chromium title-band) for 4 covers; pornhub thumbnail extracted from the final video",
+    "report": "reports/image-gen.json",
+    "model": "gpt-image-2.6-flare",
+    "models_listed": [
+      "gpt-image-2",
+      "gpt-image-2.6-flare",
+      "gpt-image-2.6-sunburst",
+      "nano-banana-2",
+      "nano-banana-2-lite",
+      "nano-banana-3",
+      "seedream-5.0",
+      "seedream-5.0-flash",
+      "seedream-5.0-pro",
+      "seedream-5.5"
+    ],
+    "paid_calls": 2,
+    "paid_call_limit": 2,
+    "generated_assets": [
+      {
+        "platform": "tiktok",
+        "path": "assets/images/lunar-cover-tiktok.jpg",
+        "provider": "amr",
+        "model": "gpt-image-2.6-flare",
+        "provider_task_id": "mit_zvbcpargqp9tcy09iomqrh5d",
+        "width": 1080,
+        "height": 1920,
+        "format": "jpeg",
+        "bytes": 183836,
+        "sha256": "dfdb672669b08f060acc784db3ac53d694f637ce67be6013c4bdee807b2bd4cf",
+        "sidecar": "assets/images/lunar-cover-tiktok.jpg.generation.json",
+        "synthetic": true,
+        "started_at": "2026-12-17T02:59:51Z",
+        "finished_at": "2026-12-17T03:00:27Z",
+        "wall_seconds_observed": 36.2,
+        "output_checks": {"sha256_matches_file": true, "bytes_matches_file": true, "dims_match_file": true, "target_checks_ok": true}
+      },
+      {
+        "platform": "youtube",
+        "path": "assets/images/lunar-cover-youtube.png",
+        "provider": "amr",
+        "model": "gpt-image-2.6-flare",
+        "provider_task_id": "mit_xyf7apnq9bvksslijk512d1x",
+        "width": 3840,
+        "height": 2160,
+        "format": "png",
+        "bytes": 10324509,
+        "sha256": "3558161c0f18cc16c1a868f966b400acc7a3b39c2283de0944a4a95c9fdbdcbe",
+        "sidecar": "assets/images/lunar-cover-youtube.png.generation.json",
+        "synthetic": true,
+        "started_at": "2026-12-17T03:00:31Z",
+        "finished_at": "2026-12-17T03:00:57Z",
+        "wall_seconds_observed": 26.13,
+        "output_checks": {"sha256_matches_file": true, "bytes_matches_file": true, "dims_match_file": true, "target_checks_ok": true},
+        "note": "Provider native 16:9 output was upscaled/reframed by the CLI ffmpeg scale+crop postprocess to 3840x2160 (recorded in the sidecar)."
+      }
+    ],
+    "covers": [
+      {"platform": "youtube", "relative_path": "deliverables/youtube/cover/youtube-cover.jpg", "width": 3840, "height": 2160, "bytes": 384007, "format": "jpeg", "sha256": "36b03b376eccd44a28ff17b5511461ee55607b4dbd4ec8121dbcdba562c5d3b1", "sidecar": "deliverables/youtube/cover/youtube-cover.jpg.generation.json", "sidecar_synthetic": true},
+      {"platform": "vimeo", "relative_path": "deliverables/vimeo/cover/vimeo-cover.jpg", "width": 1920, "height": 1080, "bytes": 153556, "format": "jpeg", "sha256": "42bd26f5020ed37873325fa4d215ee0c5517d302bb74896dcc16f2d7ab5a0ea4", "sidecar": "deliverables/vimeo/cover/vimeo-cover.jpg.generation.json", "sidecar_synthetic": true},
+      {"platform": "tiktok", "relative_path": "deliverables/tiktok/cover/tiktok-cover.jpg", "width": 1080, "height": 1920, "bytes": 147046, "format": "jpeg", "sha256": "ab944c7f3036cc0aa4d3816b7cb6ec146cfcfaae63793298e06a912080e4f342", "sidecar": "deliverables/tiktok/cover/tiktok-cover.jpg.generation.json", "sidecar_synthetic": true},
+      {"platform": "x", "relative_path": "deliverables/x/cover/x-cover.jpg", "width": 1080, "height": 1920, "bytes": 147046, "format": "jpeg", "sha256": "ab944c7f3036cc0aa4d3816b7cb6ec146cfcfaae63793298e06a912080e4f342", "sidecar": "deliverables/x/cover/x-cover.jpg.generation.json", "sidecar_synthetic": true, "note": "byte-identical to tiktok-cover.jpg"},
+      {"platform": "pornhub", "relative_path": "deliverables/pornhub/cover/pornhub-thumb-640x360.jpg", "width": 640, "height": 360, "bytes": 39758, "format": "jpeg", "sha256": "ba4c5e4f4030dde5986888d64e1e2620afd67e185532d367a68758ed8323352d", "sidecar": null, "sidecar_synthetic": null, "provenance": "frame from final video at output t=250 s; no generation sidecar"}
+    ],
+    "rosebuttonxxt_pixel_verification": {
+      "assets_checked": 7,
+      "samples_per_asset": 5,
+      "all_parse_checks_ok": true,
+      "report": "reports/image-gen.json",
+      "independent_check": {
+        "command": "node scripts/lunar_palette.mjs --frames <one-frame scratch dir> --out <scratch json>",
+        "frame": "final tiktok cue frame at t=111.5 s extracted to PNG (1080x1920)",
+        "exit_code": 0,
+        "samples": 187,
+        "parse_failures": 0,
+        "hex6_roundtrip_failures": 0,
+        "checks": ["frames_nonempty", "parse_failures_zero", "hex6_roundtrip", "png_reader_read_png", "color_core_parse_format"],
+        "all_ok": true
+      },
+      "report_staleness_note": "image-gen.json's pornhub cover entry records the earlier composed thumbnail (41469 B, sha256 c084c5a970dcc1413fe8b5b079a7cd9e4ee51b1e2d32bbc31f7bb4c81ad232a6) before production replaced it from the final video at t=250 s; the final cover is 39758 B, sha256 ba4c5e4f4030dde5986888d64e1e2620afd67e185532d367a68758ed8323352d."
+    },
+    "attempts": [
+      {"id": "generate-models-image", "exit_code": 0, "outcome": "ok", "paid_call": false, "models_listed": 10},
+      {"id": "generate-image-tiktok-png", "exit_code": 2, "outcome": "rejected_local_validation", "paid_call": false, "note": "tiktok cover target formats=[jpg] only; rejected before any provider request; no file created"},
+      {"id": "generate-image-tiktok-jpg", "exit_code": 0, "outcome": "ok", "paid_call": true, "provider_task_id": "mit_zvbcpargqp9tcy09iomqrh5d"},
+      {"id": "generate-image-youtube-png", "exit_code": 0, "outcome": "ok", "paid_call": true, "provider_task_id": "mit_xyf7apnq9bvksslijk512d1x"},
+      {"id": "compose-covers", "exit_code": 0, "outcome": "ok", "paid_call": false, "note": "media compose cover for youtube, vimeo, tiktok, x (local Chromium title-band template)"},
+      {"id": "pornhub-thumb-from-final", "exit_code": 0, "outcome": "ok", "paid_call": false, "note": "ffmpeg -ss 250 from final pornhub video; scale 640x360"},
+      {"id": "opdomp_image_attempt", "outcome": "failed_parent_reported", "paid_call": false, "http_status": 404, "error": "image_task_not_found", "note": "Parent session opdomp_image paid attempt returned HTTP 404 image_task_not_found; no file produced; not reproduced in this slice."},
+      {"id": "opdomp_audio_sfx_attempt", "outcome": "failed_parent_reported", "paid_call": false, "http_status": 402, "error": "insufficient_balance", "note": "Parent session opdomp_audio SFX attempt returned HTTP 402 insufficient_balance; no live paid SFX; all 11 SFX WAVs are locally synthesized."}
+    ]
+  },
+  "recursive_self_improvement": {
+    "report": "reports/recursive-si.json",
+    "scope_note": "Two host-local microbenchmark loops (colour, decode), each 2 iterations = baseline + one kept optimization; results do not establish general recursive self-improvement or broad code-quality gains. The colour loop was executed by the parent; its artifacts (summary, SQLite run DB, git history/diff, guard/audit/scope flags) were re-verified independently.",
+    "colour_loop": {
+      "metric": "colour_us_per_colour (lower is better)",
+      "baseline_metric": 134.54,
+      "best_metric": 21.94,
+      "speedup_ratio": 6.13,
+      "improvement_percent": 83.69,
+      "iterations_requested": 2,
+      "outcome": "capped",
+      "branch": "autoresearch/optimize-the-colour-benchmark-colour-us-per-colo-20261216",
+      "baseline_commit": "d7aaa9706704112e8714e2581ed50828ca289c3f",
+      "best_commit": "d489ec87d5ef0f1e19d76007db1989f0639f038a",
+      "best_commit_subject": "Cache per-colour conversions, share sRGB conversion intermediates, precompute named OKLab table, cache luminance",
+      "changed_paths": ["work/color/convert.js", "work/color/derived.js", "work/color/index.js", "work/color/numeric.js", "work/color/srgb.js"],
+      "changed_paths_outside_work": [],
+      "frozen_files_changed_vs_baseline": [],
+      "diff_stat": {"files_changed": 5, "insertions": 412, "deletions": 38},
+      "runs": [
+        {"id": 1, "status": "keep", "metric": 134.54, "guardFailed": false, "auditFailed": false},
+        {"id": 2, "status": "keep", "metric": 21.94, "guardFailed": false, "auditFailed": false}
+      ],
+      "guard_failed_ever": false,
+      "audit_failed_ever": false,
+      "sqlite_audit": "metric == parsed_primary == parsed_metrics_json primary for both runs; commit_hash matches; exit_code 0; timed_out 0; scope_deviations []"
+    },
+    "decode_loop": {
+      "metric": "decode_us_per_report (lower is better)",
+      "baseline_metric": 3.1474,
+      "best_metric": 1.0664,
+      "speedup_ratio": 2.95,
+      "improvement_percent": 66.12,
+      "iterations_requested": 2,
+      "outcome": "capped",
+      "branch": "autoresearch/optimize-the-decode-benchmark-decode-us-per-repo-20261216",
+      "baseline_commit": "c06483bdc16ef418fae256d0655ca0e7c16dfdfd",
+      "best_commit": "bb1f3bbede20b4ba16f13b642e132cb8e74f1e88",
+      "best_commit_subject": "Precompiled layout readers, precomputed field-key strings, hex lookup table, allocation-free CRC range, direct byte reads, fast no-calibration IMU path, inlined touch decoding",
+      "changed_paths": ["work/src/capture/hid/crc32.ts", "work/src/capture/hid/dualsense.ts"],
+      "changed_paths_outside_work": [],
+      "frozen_files_changed_vs_baseline": [],
+      "working_tree_clean": true,
+      "diff_stat": {"files_changed": 2, "insertions": 360, "deletions": 142},
+      "post_loop_substrate_check": {"metric": 1.0386, "exit_code": 0, "elapsed_seconds": 3.13},
+      "runs": [
+        {"id": 1, "status": "keep", "metric": 3.1474, "guardFailed": false, "auditFailed": false},
+        {"id": 2, "status": "keep", "metric": 1.0664, "guardFailed": false, "auditFailed": false}
+      ],
+      "guard_failed_ever": false,
+      "audit_failed_ever": false,
+      "sqlite_audit": "metric == parsed_primary == parsed_metrics_json primary for both runs; commit_hash matches; exit_code 0; timed_out 0; scope_deviations []"
+    },
+    "guard_audit": {
+      "guard": "PASS for both loops (substrate guard passed; per-run guardFailed false; guardFailedEver false; SQLite exit_code 0; timed_out 0).",
+      "audit": "PASS for both loops (auditFailedEver false; empty auditFailures; metric/parsed/commit/branch consistency; scope clean; frozen files unchanged).",
+      "independent_audit": "PASS on colour loop, decode loop and eval image; no discrepancies."
+    },
+    "eval_image": {
+      "command": "bun eval/run.ts --model @m_flash --filter image",
+      "force": false,
+      "paid_flag": false,
+      "exit_code": 0,
+      "pass_counts": {"image": {"passed": 5, "total": 5, "skipped": 0, "median_seconds": 4.6}},
+      "paid_call_made": false,
+      "paid_evidence": {
+        "results_jsonl_sha256_before": "2dccdd333b5b68d107b1cf9aba59c8babab70232423cc94b7f704579f7bcdc5d",
+        "results_jsonl_sha256_after": "2dccdd333b5b68d107b1cf9aba59c8babab70232423cc94b7f704579f7bcdc5d",
+        "results_jsonl_identical": true,
+        "log_actions": "KEEP recorded paid pass preserved for both paid cases; DONE (recorded) for all three free cases; no new model call"
+      }
+    }
+  },
+  "parsing": {
+    "report": "reports/parsing.json",
+    "palette_report": "reports/palette.json",
+    "palette_script": "scripts/lunar_palette.mjs",
+    "color_core": {
+      "module": "rosebuttonxxt/src/color/index.js",
+      "registry_count": 43,
+      "parseable_count": 37,
+      "format_only_count": 6,
+      "family_count": 6,
+      "reach_mismatches": 0,
+      "invalid_inputs_rejected": 9,
+      "summary": "43 registry rows, 37 parseable notations all reachable with 0 mismatches; 6 format-only rows rejected by parseColor."
+    },
+    "png_reader": {
+      "module": "rosebuttonxxt/tools/png.mjs",
+      "frames_decoded": 10,
+      "dimensions": "1080x1920",
+      "rgba_bytes_each": 8294400,
+      "pixel_matches": true,
+      "error_probes": "interlaced PNG rejects ERR_PNG_INTERLACE; empty/non-PNG reject ERR_PNG_SIGNATURE"
+    },
+    "font_core": {
+      "module": "rosebuttonxxt/src/font/index.js",
+      "registry_count": 70,
+      "row_count": 70,
+      "family_count": 17,
+      "non_empty_rows": 66,
+      "empty_rows": ["line-height-normal", "letter-spacing-normal", "preload-link", "derived-note"]
+    },
+    "palette": {
+      "frames": 10,
+      "samples": 1870,
+      "samples_per_frame": 187,
+      "parse_failures": 0,
+      "hex6_roundtrip_failures": 0,
+      "checks_ok": true,
+      "checks": ["frames_nonempty", "parse_failures_zero", "hex6_roundtrip", "png_reader_read_png", "color_core_parse_format"],
+      "independent_final_frame_run": "ran on one extracted final cue frame PNG: 1 frame, 187 samples, 0 failures, 5/5 checks ok"
+    },
+    "agent_tools": {
+      "passed": 8,
+      "total": 8,
+      "methods": ["rb_color (text + image pixel)", "rb_keys (3 queries)", "rb_pad (rest)", "rb_spatial (2 fixtures)"],
+      "all_ok": true
+    },
+    "bridge": {
+      "health": 200,
+      "clock": 200,
+      "tmux_dictionary": 200,
+      "unauthenticated_health": 401,
+      "read_only": true,
+      "summary": "GET /health 200, /clock 200, /tmux/dictionary 200 (tmux 3.8; listKeys 44662 chars/350 lines; listCommands 7165 chars/93 lines); WebBridge 10086 observed running with extension connected, status read only, daemon not started/stopped."
+    },
+    "test_subsets": {
+      "color_differential": "2/2 passed",
+      "tools_png": "22/22 passed",
+      "combined": "24/24 passed"
+    }
+  },
+  "sfx_vfx": {
+    "sfx": {
+      "report": "reports/sfx.json",
+      "assets_count": 11,
+      "total_bytes": 69274084,
+      "format": "PCM s16le, 48000 Hz, stereo WAV",
+      "synthesis": "Locally synthesized (Python + numpy, no network, no external samples); 0 opdomp-generated audio files present.",
+      "no_human_listening_test": true,
+      "manifest": {
+        "relative_path": "assets/sfx/sfx.json",
+        "sha256": "133b060d06200b09d73154d0ed125514aebc52b011b181719937c185f0f48ef9",
+        "bytes": 1752,
+        "source_gain_db": -6.0,
+        "tracks": 11
+      },
+      "tracks": [
+        {"label": "lunar-drone-bed", "file": "assets/sfx/bed-lunar-drone.wav", "at_seconds": 0.0, "duration_seconds": 347.0, "gain_db": 0.0, "bytes": 66624044, "sha256": "d5f9e4e55f748104c2280869e24d593605c8e1c72d03dde396e4721ff8fe1f49", "design": "subtle evolving lunar ambient drone bed, peak -30 dBFS"},
+        {"label": "lunar-spell-cast", "file": "assets/sfx/cue-0923-lunar-spell-cast.wav", "at_seconds": 0.0, "duration_seconds": 2.0, "gain_db": 0.0, "sha256": "efb90160de640338dd4abb4ff5cd3366671d89bcf80e46025bcc158dea16c020"},
+        {"label": "allience-approval", "file": "assets/sfx/cue-1017-allience-approval.wav", "at_seconds": 54.0, "duration_seconds": 1.4, "gain_db": 0.0, "sha256": "46d41961ef6a9125c4f834861d6761a3953ad3a6e32ff18024f9c87d4cd2d06c"},
+        {"label": "lunar-spell-cast-2", "file": "assets/sfx/cue-1100-lunar-spell-cast-2.wav", "at_seconds": 97.0, "duration_seconds": 2.0, "gain_db": 0.0, "sha256": "91accb8f50c9fe03bbe82cb02cc4fd75fdc216d34b2b45c01ef03e8311dc6afa"},
+        {"label": "chidori-edit", "file": "assets/sfx/cue-1114-chidori-edit.wav", "at_seconds": 111.0, "duration_seconds": 1.6, "gain_db": 0.0, "sha256": "66309713226e9c61ba8362badf143fd4ec3e16c5ed3084ce94b04dec47c3de0d"},
+        {"label": "mark-1124", "file": "assets/sfx/mark-1124.wav", "at_seconds": 121.0, "duration_seconds": 0.5, "gain_db": -10.0, "sha256": "60353ae6099d651fb8ca8ca935e8c9a9c9620dde3d70633ba5c182803c5a7875"},
+        {"label": "lunar-spell-cast-3", "file": "assets/sfx/cue-1256-lunar-spell-cast-3.wav", "at_seconds": 213.0, "duration_seconds": 1.8, "gain_db": 0.0, "sha256": "5c1f75794e47274eadd31d5f0d1cd83b4ba3057bff51e12d20b5241c10e18aab"},
+        {"label": "mark-1301", "file": "assets/sfx/mark-1301.wav", "at_seconds": 218.0, "duration_seconds": 0.4, "gain_db": -10.0, "sha256": "93cb7fb14fa5d88f751e00f5aea0795e0e5351922d7b0f4084520599372271fe"},
+        {"label": "cockblock-evidence", "file": "assets/sfx/cue-1333-cockblock-evidence.wav", "at_seconds": 250.0, "duration_seconds": 1.2, "gain_db": 0.0, "sha256": "212f91e975d48955a62b23d6b82b9c428ed96c339b0155e0bf5a7d9b370d842d"},
+        {"label": "blame-lag", "file": "assets/sfx/cue-1506-blame-lag.wav", "at_seconds": 343.0, "duration_seconds": 1.3, "gain_db": 0.0, "sha256": "60d93a28a48e2b0ef62f896bca01524abe929ff103f9c7c64772bdc6a7c8290f"},
+        {"label": "mark-1510-end", "file": "assets/sfx/mark-1510-end.wav", "at_seconds": 345.4, "duration_seconds": 1.6, "gain_db": -4.0, "sha256": "b585521b9f172a34411c5cea7cb1acc51d39859ae77a44c55f7b6c1837c3cff6"}
+      ],
+      "checks": "25/25 passed (pcm_s16le 48k stereo, peaks <= -2 dBFS except bed -30 dBFS, zero full-scale samples, silent boundaries, cue/mark windows disjoint, all tracks within 0-347 s, deterministic rerun identical sha256, mix tests)",
+      "mix_metrics": {
+        "integrated_lufs": -22.9,
+        "loudness_range_lu": 22.4,
+        "true_peak_dbtp_aac": -1.8,
+        "true_peak_dbtp_wav": -1.6,
+        "wav_sample_peak_dbfs": -1.97,
+        "ten_second_test_peak_dbtp": -2.0,
+        "cue_active_rms_over_source_db": 33.05
+      },
+      "timeline_alignment": "7 cue stems and 2 marker stems at [0,54,97,111,121,213,218,250,343] match the 7 cues and 2 markers; end stem at 345.4 s aligns with the end sigil overlay window 345.4-347.0 s."
+    },
+    "style": {
+      "relative_path": "assets/style.json",
+      "sha256": "c8ee7025c9e22bf45c5c9737ed101a7982fe18e75ee5dff9c4b42d0539bbd537",
+      "bytes": 3140,
+      "contract": "media-style v1",
+      "font": "JetBrainsMonoNLNerdFontMono-Bold.ttf",
+      "font_size": 48,
+      "fg": "#ffffff",
+      "bg": "#070506",
+      "box_alpha": 0.8,
+      "border": "#f07dec",
+      "border_width": 3,
+      "shadow": "#000000",
+      "caption_y": 0.3,
+      "display_seconds_default": 1.8,
+      "fade_seconds": 0.18,
+      "caption_keys": [
+        "lunar-spell-cast",
+        "allience-approval",
+        "lunar-spell-cast-2",
+        "chidori-needs-editing-for-spell-compatibility",
+        "1124",
+        "lunar-spell-cast-3",
+        "1301",
+        "cockblock-evidence",
+        "blame-lag",
+        "1510"
+      ],
+      "captions_total": 10,
+      "captions_active_in_strict_trim": 9,
+      "captions_skipped": ["1510"],
+      "active_caption_times": [
+        {"key": "lunar-spell-cast", "start": 0.0, "end": 1.5, "text": "LUNAR SPELL CAST", "flash": true},
+        {"key": "allience-approval", "start": 54.0, "end": 55.8, "text": "ALLIENCE APPROVAL", "flash": true},
+        {"key": "lunar-spell-cast-2", "start": 97.0, "end": 98.5, "text": "LUNAR SPELL CAST", "flash": true},
+        {"key": "chidori-needs-editing-for-spell-compatibility", "start": 111.0, "end": 113.0, "text": "CHIDORI NEEDS EDITING\nFOR SPELL COMPATIBILITY", "flash": true},
+        {"key": "1124", "start": 121.0, "end": 122.2, "text": "11:24", "flash": false},
+        {"key": "lunar-spell-cast-3", "start": 213.0, "end": 215.0, "text": "LUNAR SPELL CAST", "flash": true},
+        {"key": "1301", "start": 218.0, "end": 219.2, "text": "13:01", "flash": false},
+        {"key": "cockblock-evidence", "start": 250.0, "end": 251.8, "text": "COCKBLOCK EVIDENCE", "flash": true},
+        {"key": "blame-lag", "start": 343.0, "end": 345.4, "text": "BLAME LAG", "flash": true}
+      ],
+      "overlays": [
+        {"file": "vfx/lunar-sigil.png", "at": 0.0, "duration": 1.5, "width": 320, "x": "center", "y": 260, "alpha": 0.72},
+        {"file": "vfx/lunar-sigil.png", "at": 97.0, "duration": 1.5, "width": 300, "x": "center", "y": 260, "alpha": 0.65},
+        {"file": "vfx/chidori-bolt.png", "at": 111.0, "duration": 0.9, "width": 440, "x": "center", "y": 320, "alpha": 0.75},
+        {"file": "vfx/lunar-sigil.png", "at": 213.0, "duration": 2.4, "width": 330, "x": "center", "y": 250, "alpha": 0.78},
+        {"file": "vfx/lunar-sigil.png", "at": 345.4, "duration": 1.6, "width": 320, "x": "center", "y": 260, "alpha": 0.72}
+      ]
+    },
+    "vfx": {
+      "report": "reports/vfx.json",
+      "overlay_assets": {
+        "assets/vfx/lunar-sigil.png": {"sha256": "9fec012219706c72799c31c86ee984552a4635823aa5ef777215be434a30e8c6", "bytes": 1076691, "width": 1024, "height": 1024, "format": "PNG RGBA 8-bit"},
+        "assets/vfx/chidori-bolt.png": {"sha256": "e66964eeb51e7a043349a995e54b4b1bcf07ed9cb1822846b209992fa41f3e86", "bytes": 335358}
+      },
+      "asset_generator": "assets/vfx/generate_assets.py",
+      "segments": {"rendered": 9, "total": 9, "frames_checked": 20, "all_safe_rect_ok": true, "all_clean_tail_no_change": true, "all_expected_landscape_visible": true},
+      "cli_integration": {"runs": 3, "checks_per_run": 14, "all_ok": true},
+      "glyph_check": "ASCII-only captions; U+263E and U+25D0 render as tofu and are avoided; U+25CF, U+26A1, U+00B7, U+2014 present in the font.",
+      "crop_visibility": {
+        "portrait_safe_rect": {"x0": 40, "x1": 1040, "y0": 220, "y1": 760},
+        "union_bbox_portrait": {"x0": 190, "y0": 264, "x1": 889, "y1": 719},
+        "union_bbox_landscape": {"x0": 336, "y0": 148, "x1": 1581, "y1": 960},
+        "portrait_within_safe_rect": true,
+        "landscape_within_mapped_safe_rect": true
+      },
+      "independent_frame_review": {
+        "method": "extracted final frames at 0.5 s after each cue/marker/end and clean tails from tiktok portrait and youtube landscape; visually inspected 5 frames; computed SSIM/luma against source frames",
+        "visual_frames": ["youtube t=111.5", "youtube t=250.5", "youtube t=343.5", "youtube t=345.8", "tiktok t=97.5"],
+        "captions_and_overlays_visible": true,
+        "flash_frames_differ": true,
+        "flash_detail": "7 flash-peak frames (cue + 0.05 s) show mean luma +2 to +19 over source and SSIM 0.43-0.67 against their cue-hold frames; clean interior frames return to SSIM ~0.97 vs source.",
+        "boundary_content": "portrait final t=0 vs source 563 s SSIM 0.9735; t=346 vs source 909 s SSIM 0.9689; landscape crop-scaled equivalents 0.9613 / 0.9515."
+      }
+    },
+    "production": {
+      "report": "reports/production.json",
+      "steps": 21,
+      "checks": "10/10 true (all platform verify ok, all edit manifests ok, all metadata ok, 7 chapters, durations 347.0, dimensions ok, h264 yuv420p + aac 48k stereo, cue frames no missing/black, no live uploads, no tracked repo edits)"
+    }
+  },
+  "uploads": {
+    "performed": false,
+    "live_uploads_executed": 0,
+    "publications": 0,
+    "executed_flag_used": false,
+    "summary_report": "reports/uploads-dry-run.json",
+    "dry_run_entries": 15,
+    "status_counts": {"dry_run": 11, "unavailable": 4},
+    "surfaces": {
+      "api": {
+        "vimeo": {"code": "dry_run", "exit_code": 0, "note": "plan only; no request sent"},
+        "youtube": {"code": "unavailable", "exit_code": 3, "note": "credential environment variable unavailable; nothing sent"},
+        "tiktok": {"code": "unavailable", "exit_code": 3, "note": "API upload not implemented by this tool"},
+        "x": {"code": "unavailable", "exit_code": 3, "note": "API upload not implemented by this tool"},
+        "pornhub": {"code": "unavailable", "exit_code": 3, "note": "API upload not implemented by this tool"}
+      },
+      "webbridge_attach": "dry_run (exit 0) for youtube, vimeo, tiktok, x, pornhub; nothing sent; operator reviews/attaches/publishes",
+      "agent_browser_attach": "dry_run (exit 0) for youtube, vimeo, tiktok, x, pornhub; nothing launched; operator reviews/attaches/publishes"
+    },
+    "disclosure": {
+      "operator_required_platforms": ["youtube", "vimeo", "tiktok", "x"],
+      "null_platforms": ["pornhub"],
+      "notes": "youtube: Studio Attributes AI use=Yes; vimeo: web Content label; tiktok: app More options > AI-generated content (post_info.is_aigc reference only); x: disclose AI use in post text (made_with_ai reference only); pornhub metadata synthetic_media null but live upload form has an AI self-declaration."
+    },
+    "operator_handoff_entries": 14,
+    "no_live_publication": true,
+    "evidence_basis": "15 per-platform upload-*.json all dry_run=true, executed=false; uploads-dry-run.json live_uploads_executed=0, executed_flag_used=false; no command carries --execute/--yes."
+  },
+  "verification": {
+    "report": "out/lunar-spellcast/reports/verification.json",
+    "overall_ok": true,
+    "checks_total": 21,
+    "checks_passed": 21,
+    "checks_failed": 0,
+    "failures": [],
+    "warnings": 3,
+    "timeline_rerun": "CLI re-run exit 0, byte-identical and JSON-equal to stored timeline",
+    "media_verify": "independent CLI probe+verify exit 0 ok=true for youtube, vimeo, tiktok, x, pornhub and x 720x1280 fallback",
+    "hashes": "sha256sum -c SHA256SUMS: 50/50 OK; manifest, per-video edit manifests, cover sidecars and source sha match actual files",
+    "covers": "5/5 dimensions/format/bytes match profile targets; sidecars synthetic=true and sha match for youtube/vimeo/tiktok/x; pornhub thumb has no sidecar and matches final frame at t=250 s (SSIM 0.9861 vs source crop 0.9589)",
+    "metadata": "5/5 JSON valid; titles within limits; 7 chapters each; synthetic_media matches platform profile for 4 platforms and is null for pornhub",
+    "loudness_independent": {"integrated_lufs": -22.9, "loudness_range_lu": 22.4, "true_peak_dbfs": -1.8},
+    "rosebuttonxxt_final_frame": "node scripts/lunar_palette.mjs on one extracted final cue frame PNG: 1 frame, 187 samples, 0 parse failures, 5/5 checks ok",
+    "frames": "independent extraction + visual review of 5 frames; boundary SSIM 0.9735/0.9689 portrait and 0.9613/0.9515 landscape; 7 flash peaks measured; captions/overlays inside landscape crop",
+    "reports_crosschecked": ["reports/image-gen.json", "reports/recursive-si.json", "reports/parsing.json", "reports/palette.json", "reports/sfx.json", "reports/vfx.json", "reports/production.json", "reports/uploads-dry-run.json"],
+    "tests": {
+      "command": "cd worktrees/lunar-verify && TMPDIR=work/lunar-p .venv/bin/python -m pytest -q (main checkout Python 3.15.0 venv)",
+      "exit_code": 0,
+      "passed": 593,
+      "skipped": 2,
+      "subtests_passed": 323,
+      "duration_sec": 22.0
+    },
+    "cli_checks": {
+      "node_check_lunar_palette": "exit 0",
+      "media_timeline_help": "exit 0",
+      "media_edit_help": "exit 0"
+    },
+    "evidence_sanitization": "host-path and credential-pattern grep returned no matches in this file and the verification report; main checkout working tree clean."
+  },
+  "limitations": [
+    "The end-sentinel caption key '1510' starts at relative 347.0 s, equal to the strict 347.0 s trim duration, so the edit engine skips it (9 of 10 captions active). The 1510 mark is realized by the lunar-sigil overlay at 345.4-347.0 s and the mark-1510-end SFX at 345.4 s; verified visually at t=345.8 s. Recorded as a limitation, not a failure.",
+    "No human listening test: audio quality and mix balance are verified only by objective metrics (ffprobe, astats, volumedetect, ebur128, sample-domain checks). Loudness is measured at -22.9 LUFS / LRA 22.4 LU / true peak -1.8 dBFS; no platform loudness target is asserted.",
+    "SFX assets (11 WAVs) were synthesized locally (Python + numpy); VFX overlays (lunar-sigil.png, chidori-bolt.png) were generated locally; only the two cover background images were AI-generated (2 paid gpt-image-2.6-flare calls via media generate image). No live paid SFX or VFX generation was performed.",
+    "Parent-session opdomp_image paid attempt returned HTTP 404 image_task_not_found and parent-session opdomp_audio SFX returned HTTP 402 insufficient_balance; no asset was produced by either attempt. Both are parent-reported and were not reproduced in this verification slice.",
+    "X main video is 1080x1920 at 716,025,555 B, above the common 512 MB default post limit; a 720x1280 fallback at 315,201,712 B is also provided. Both pass media verify --platform x, whose profile leaves max_bytes and max_duration_seconds null, so dimensions came from ffprobe rather than verify.",
+    "No live uploads, platform transcodes, processing-status readbacks, playback checks or publication occurred: all 15 upload invocations are dry-runs or unavailable. Platform-side acceptance and any public visibility remain unverified and operator_required.",
+    "The Pornhub thumbnail is a frame from the final landscape video at output t=250 s (640x360 JPEG, no generation sidecar) because the profile requires a frame from the video or set; Pornhub metadata synthetic_media is null by design, and the live upload form's AI self-declaration is left to the operator.",
+    "Image generation used the media generate image CLI path; the youtube 3840x2160 PNG is an upscaled/reframed postprocess of the provider's smaller native 16:9 output (recorded in the sidecar). The first tiktok .png attempt failed local validation (exit 2) before any provider request; generation succeeded as .jpg.",
+    "Recursive self-improvement evidence is two host-local microbenchmark loops (colour: 134.54 -> 21.94 us/colour; decode: 3.1474 -> 1.0664 us/report), each 2 iterations = baseline + one kept optimization. These do not establish general recursive self-improvement or broad code-quality gains; the colour loop was executed by the parent and its artifacts were re-verified.",
+    "reports/image-gen.json retains the earlier composed Pornhub cover (41,469 B, sha256 c084c5a9...) recorded before production replaced it from the final video; the final cover is 39,758 B, sha256 ba4c5e4f... and matches manifest.json/SHA256SUMS/production.json. Only the earlier report entry is stale.",
+    "youtube, vimeo and pornhub landscape deliverables are byte-identical (sha256 bfae46c1...) because the profiles share the same crop/fit/filter/encoder plan; each was rendered by its own media edit invocation and passed its own platform verify.",
+    "Media frame rates report r_frame_rate 30/1 and avg_frame_rate 10400/347 (29.971) with duration 347.0 s; the trim boundary content SSIM values are measured on single extracted frames (portrait 0.9735/0.9689; landscape 0.9613/0.9515 vs source).",
+    "Source camera audio is intentionally kept low (source_gain_db -6.0) because the source window is quiet (-40.5 LUFS integrated, no reliable speech); the resulting mix is dominated by the synthesized cue/mark SFX and drone bed.",
+    "Independent frame observation is limited to single extracted frames per event plus 5 visually reviewed images; no full 347 s frame-by-frame motion review or human aesthetic review was performed."
+  ],
+  "not_claimed": [
+    "No live upload, publication, processing or playback on any of youtube, vimeo, tiktok, x or pornhub; no platform-side acceptance.",
+    "No general or universal recursive self-improvement claim; only the two recorded host-local microbenchmark improvements.",
+    "No human aesthetic, audio-listening or editorial quality review.",
+    "No live paid SFX/VFX generation; no recovery of the failed opdomp_image 404 or opdomp_audio 402 attempts.",
+    "No TikTok/X/Pornhub API upload capability, no YouTube API credential presence, and no claim that dry-run plans equal transferred or processed media.",
+    "No claim that generated covers, local synthetic-media declarations or dry-run plans imply platform approval; rights and disclosure attestations remain with the operator."
+  ],
+  "artifacts": [
+    "evidence/lunar-spellcast-2026-12-17.json",
+    "README.md",
+    "docs/VERIFICATION.md",
+    "scripts/lunar_palette.mjs",
+    "src/trndsttr_media/timeline.py",
+    "src/trndsttr_media/edit.py",
+    "src/trndsttr_media/cli.py",
+    "src/trndsttr_media/media.py",
+    "platforms/youtube.json",
+    "platforms/vimeo.json",
+    "platforms/tiktok.json",
+    "platforms/x.json",
+    "platforms/pornhub.json",
+    "tests/test_timeline.py",
+    "tests/test_edit.py"
+  ],
+  "tool_installs": []
+}
