@@ -180,7 +180,8 @@ def _disclosure_step(platform: str, surface: str, field: str | None, value: Any)
     rendered = json.dumps(value, ensure_ascii=False)
     if platform == "youtube":
         return ("In YouTube Studio, open Attributes and set 'AI use' to 'Yes' (Altered or synthetic content) "
-                f"before publishing. This tool does not send {field}={rendered}. See "
+                f"before publishing. The Data API upload sends {field} when --synthetic-media is passed; "
+                "browser handoffs leave the Studio control to the operator. See "
                 "https://support.google.com/youtube/answer/14328491")
     if platform == "vimeo":
         return (f"In Vimeo video settings open Content and tick '{field}', then choose Audio and/or Visuals; "

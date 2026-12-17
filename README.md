@@ -165,7 +165,7 @@ How provenance flows:
 
 | Platform | Disclosure field | Value | Surface | What the operator does |
 | --- | --- | --- | --- | --- |
-| YouTube | `status.containsSyntheticMedia` | `true` | api | Studio → Attributes → "AI use" = Yes. Shown as `planned_api_payload`; not sent, and not readable back via `videos.list`. |
+| YouTube | `status.containsSyntheticMedia` | `true` | api | Studio → Attributes → "AI use" = Yes. The Data API upload sends it when `--synthetic-media true` is passed; browser handoffs leave the Studio control to the operator. Not readable back via `videos.list`. |
 | Vimeo | Includes AI-generated content that appears real | `true` | web | Video settings → Content: tick it, then Audio and/or Visuals. The API exposes `metadata.ai_content` read-only. |
 | TikTok | `post_info.is_aigc` | `true` | api | App: More options → AI-generated content. Upload-to-inbox has no `post_info`; reference only. |
 | X | `made_with_ai` | `true` | api | Per post in `POST /2/tweets`; no documented UI toggle, so disclose in the post text. Reference only. |

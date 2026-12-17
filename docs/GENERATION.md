@@ -130,7 +130,7 @@ From `generation.disclosure` in each profile (all `documented`). The upload gate
 
 | Platform | Field | Value | Surface | Operator step reported by `media upload` |
 | --- | --- | --- | --- | --- |
-| YouTube | `status.containsSyntheticMedia` | `true` | api | Studio → Attributes → "AI use" = Yes. The field is shown as `planned_api_payload` but is not sent (no YouTube API upload in this CLI). It cannot be read back via `videos.list`. |
+| YouTube | `status.containsSyntheticMedia` | `true` | api | Studio → Attributes → "AI use" = Yes. The Data API upload sends it when `--synthetic-media true` is passed; browser handoffs leave the Studio control to the operator. It cannot be read back via `videos.list`. |
 | Vimeo | "Includes AI-generated content that appears real" | `true` | web | Video settings → Content: tick it, then Audio and/or Visuals. The API exposes `metadata.ai_content` read-only; no documented write. |
 | TikTok | `post_info.is_aigc` | `true` | api | App: More options → AI-generated content. Upload-to-inbox has no `post_info`; the field is reference only. |
 | X | `made_with_ai` | `true` | api | Per post, in `POST /2/tweets`; no documented UI toggle, so disclose in the post text. Reference only. |
