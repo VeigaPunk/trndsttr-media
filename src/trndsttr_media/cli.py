@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 from typing import Any, Sequence
 
-from . import __version__, compose, generate, media, release
+from . import __version__, compose, edit, generate, media, release, timeline
 from .clients.amr import AMRClient
 from .platforms import FRAMES, PlatformError, load_platform
 
@@ -124,6 +124,44 @@ def _add_release_parser(sub: argparse._SubParsersAction) -> None:
     _add_tools(parser)
 
 
+def _add_timeline_parser(sub: argparse._SubParsersAction) -> None:
+    parser = sub.add_parser(
+        "timeline", help="parse a timestamp script into a media-timeline manifest",
+        description="Parse a compact [M]M:SS / HH:MM:SS timestamp script into a deterministic "
+                    "media-timeline JSON document and optionally write it atomically.")
+    parser.add_argument("script", metavar="SCRIPT", help="timestamp script text")
+    parser.add_argument("--clip-end", type=int, metavar="SECONDS",
+                        help="source end second for a script without a terminal sentinel timestamp")
+    parser.add_argument("--include-unlabeled-chapters", action="store_true",
+                        help="emit 'Untitled MM:SS' chapters for unlabeled marker spans")
+    parser.add_argument("--out", metavar="FILE", help="write the timeline JSON atomically to FILE")
+    parser.add_argument("--overwrite", action="store_true", help="replace an existing --out file")
+    parser.add_argument("--json", action="store_true", help="JSON output (always JSON)")
+
+
+def _add_edit_parser(sub: argparse._SubParsersAction) -> None:
+    parser = sub.add_parser(
+        "edit", help="render a timeline/style/SFX-driven edit of a video for a platform",
+        description="Crop, fit, caption, flash, overlay and mix SFX in one FFmpeg pass and "
+                    "write the deliverable plus <out>.manifest.json.")
+    parser.add_argument("input", metavar="INPUT")
+    parser.add_argument("--platform", required=True, help="platform id (platforms/<id>.json)")
+    parser.add_argument("--out", required=True, metavar="FILE", help="output file (.mp4 or .mov)")
+    parser.add_argument("--timeline", metavar="FILE", help="media-timeline JSON file")
+    parser.add_argument("--style", metavar="FILE", help="media-style JSON file (requires --timeline)")
+    parser.add_argument("--sfx", metavar="FILE", help="media-sfx JSON file")
+    parser.add_argument("--crop", metavar="X:Y:W:H",
+                        help="crop rectangle in displayed source coordinates")
+    parser.add_argument("--frame", choices=FRAMES, help="output frame (default: the platform's default_frame)")
+    parser.add_argument("--fit", choices=media.FITS, default="contain", help="geometry fit (default: contain)")
+    parser.add_argument("--clip", metavar="START:DURATION", help="clip window in seconds; overrides timeline trim")
+    parser.add_argument("--poster-at", type=_seconds, metavar="SECONDS",
+                        help="poster frame time on the output timeline")
+    parser.add_argument("--poster-out", metavar="PNG", help="also extract one poster frame (requires --poster-at)")
+    parser.add_argument("--overwrite", action="store_true", help="replace existing output files")
+    _add_tools(parser)
+
+
 def _add_plan_options(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--platform", required=True, help="platform id (platforms/<id>.json)")
     parser.add_argument("--cover", type=Path, metavar="IMAGE",
@@ -188,6 +226,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--overwrite", action="store_true", help="replace an existing output file")
     _add_tools(p, ffmpeg=False)
 
+    _add_timeline_parser(sub)
+    _add_edit_parser(sub)
     _add_compose_parser(sub)
     _add_generate_parser(sub)
     _add_release_parser(sub)
@@ -257,6 +297,40 @@ def cmd_plan(args: argparse.Namespace) -> int:
     for note in plan["skipped"]:
         print(f"  ? {note}")
     return 0
+
+
+def cmd_timeline(args: argparse.Namespace) -> int:
+    doc = timeline.parse_script(
+        args.script,
+        clip_end=args.clip_end,
+        include_unlabeled_chapters=args.include_unlabeled_chapters,
+    )
+    if args.out:
+        out = Path(args.out)
+        if out.exists() and not args.overwrite:
+            raise media.MediaError(f"refusing to overwrite existing {out}; pass --overwrite")
+        media.write_json_atomic(out, doc)
+    _emit(doc)
+    return 0
+
+
+def cmd_edit(args: argparse.Namespace) -> int:
+    platform = load_platform(args.platform)
+    clip = media.parse_clip(args.clip) if args.clip is not None else None
+    code, report = edit.edit_media(
+        Path(args.input), Path(args.out), platform,
+        frame=args.frame, fit=args.fit, crop=args.crop, clip=clip,
+        timeline=Path(args.timeline) if args.timeline else None,
+        style=Path(args.style) if args.style else None,
+        sfx=Path(args.sfx) if args.sfx else None,
+        poster_at=args.poster_at,
+        poster_out=Path(args.poster_out) if args.poster_out else None,
+        overwrite=args.overwrite, ffmpeg=args.ffmpeg, ffprobe=args.ffprobe,
+    )
+    _emit(report)
+    if code != 0:
+        print("media: error: edited output failed verification; no manifest written", file=sys.stderr)
+    return code
 
 
 def cmd_render(args: argparse.Namespace) -> int:
@@ -411,6 +485,8 @@ COMMANDS = {
     "probe": cmd_probe,
     "plan": cmd_plan,
     "render": cmd_render,
+    "timeline": cmd_timeline,
+    "edit": cmd_edit,
     "verify": cmd_verify,
     "loudness": cmd_loudness,
     "metadata": cmd_metadata,
