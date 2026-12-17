@@ -1,0 +1,200 @@
+{
+  "platform": "x",
+  "ok": true,
+  "status": "published",
+  "url": "https://x.com/veigapunk/status/2133406922275700815",
+  "visibility": "Everyone (public)",
+  "account": {
+    "logged_in": true,
+    "handle": "@veigapunk",
+    "display_name": "JP Veiga",
+    "evidence": "Composer dialog image label @veigapunk; status page snapshot/aria + screenshot show JP Veiga @veigapunk; no cookies/tokens read or printed."
+  },
+  "title_text": {
+    "posted_text": "LUNAR SPELLCAST — 923 to 1510 | 347s arcane edit (09:23–15:10) with synthetic VFX + SFX + AI-generated cover. #LUNARSPELLCAST #VFX #SoundDesign",
+    "metadata_title": "LUNAR SPELLCAST — 923 to 1510 | 347s arcane edit (09:23–15:10) with synthetic VFX + SFX + AI-generated cover. #LUNARSPELLCAST #VFX #SoundDesign",
+    "exact_match": true,
+    "length_chars": 143,
+    "evidence": [
+      "out/lunar-spellcast/publish/x/logs/expected-title.txt",
+      "out/lunar-spellcast/publish/x/logs/posted-text-readback.txt",
+      "out/lunar-spellcast/publish/x/logs/final-before-post.json (DOM textarea value, textLen=143)",
+      "out/lunar-spellcast/publish/x/logs/text-compare.txt (COMPOSER_TEXT_EXACT_MATCH len=143; STATUS_OG_DESCRIPTION_EXACT_MATCH len=143; SYND_TEXT_EXACT_MATCH after stripping trailing t.co link)",
+      "out/lunar-spellcast/publish/x/logs/status-aria.json",
+      "out/lunar-spellcast/publish/x/logs/anon-oembed.json",
+      "out/lunar-spellcast/publish/x/logs/anon-syndication.json",
+      "out/lunar-spellcast/publish/x/logs/anon-status.html"
+    ]
+  },
+  "deliverable": {
+    "file": "deliverables/x/video/lunar-spellcast-x-720x1280.mp4",
+    "bytes": 315201712,
+    "sha256": "9e28f81887d8e4339a10ed4ac4e20f22e4ff3b86bf38baedda036c25d863ccd4",
+    "resolution": "720x1280",
+    "codec": "h264",
+    "duration_seconds": 347.0,
+    "fallback_used": true,
+    "fallback_note": "Used 720x1280 fallback per brief because 1080x1920 file deliverables/x/video/lunar-spellcast-x.mp4 is 716025555 B (exceeds common 512MB default X upload limit). The 315201712 B 720p file was accepted, processed, and published by X (720x1280 MP4 variant in syndication).",
+    "source_1080p": {
+      "file": "deliverables/x/video/lunar-spellcast-x.mp4",
+      "bytes": 716025555,
+      "used": false
+    },
+    "cover": {
+      "file": "deliverables/x/cover/x-cover.jpg",
+      "bytes": 147046,
+      "sha256": "ab944c7f3036cc0aa4d3816b7cb6ec146cfcfaae63793298e06a912080e4f342",
+      "uploaded": false,
+      "note": "X web composer v2 observed no separate cover/thumbnail upload control (toolbar/labels only Add media, Add GIF, Add emoji, Add poll, Schedule post, Content Disclosures, Add location; media tile actions Edit/Remove/Tag people/Upload caption file (.srt)); cover_uploaded=false/N/A. X auto-generated poster https://pbs.twimg.com/amplify_video_thumb/2133406685825753088/img/ptcyDUGdwSsS22NV.jpg (720x1280)."
+    }
+  },
+  "disclosure": {
+    "field": "X web composer Content Disclosures → Made with AI (metadata reference field made_with_ai=true)",
+    "value": true,
+    "ui_control": "Composer toolbar button aria-label \"Content Disclosures\" → role=menu with menuitemcheckbox \"Paid Partnership\" (aria-checked=false, unchanged) and menuitemcheckbox \"Made with AI\" (aria-checked false → true after click); composer then displayed \"Made with AI\" chip with button \"Remove Made with AI\"",
+    "observed": true,
+    "evidence": [
+      "out/lunar-spellcast/publish/x/logs/disclosure-menu.json (Made with AI aria-checked=false before)",
+      "out/lunar-spellcast/publish/x/logs/disclosure-probe.json (Made with AI aria-checked=true; Remove Made with AI button; chip visible)",
+      "out/lunar-spellcast/publish/x/logs/final-before-post.json (removeAI=Remove Made with AI; chipVisible=true; textLen=143; video ready=4 720x1280 dur=347; postDisabled=false)",
+      "out/lunar-spellcast/publish/x/shots/x-02-content-disclosures-menu.png",
+      "out/lunar-spellcast/publish/x/shots/x-03-made-with-ai-checked.png",
+      "out/lunar-spellcast/publish/x/shots/x-04-ready-to-post.png",
+      "out/lunar-spellcast/publish/x/logs/status-aria.json and status-probe.json (status page after reload shows \"Made with AI\")",
+      "out/lunar-spellcast/publish/x/shots/x-07-status-disclosure.png",
+      "out/lunar-spellcast/publish/x/logs/anon-status.html (cookieless): embedded \"content_disclosure\":{\"__typename\":\"ContentDisclosure\",\"ai_generated_disclosure\":{\"ai_generated_detection_source\":\"UserDeclared\",\"can_edit\":true,\"has_ai_generated_media\":true}}; meta digitalsourcetype=http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia; rendered \"Made with AI\" present",
+      "out/lunar-spellcast/publish/x/logs/anon-disclosure-excerpt.txt"
+    ]
+  },
+  "method": {
+    "surface": "webbridge",
+    "session": "lunar-publish-x",
+    "entry_url": "https://x.com/compose/post",
+    "new_tab": true,
+    "group_title": "Lunar Spellcast publish — x",
+    "tab_id": 494268095,
+    "transport": "WebBridge upload action on [role=\"dialog\"] input[type=file] with the 720p deliverable; WebBridge fill on composer textarea ref @e59000054; WebBridge click on Content Disclosures button, Made with AI menuitemcheckbox (#base-ui-_r_rg_), and Post button ref @e59000064; WebBridge navigate to status page; WebBridge evaluate/screenshot for readback; CDP Emulation.setFocusEmulationEnabled(true) via WebBridge cdp so the background tab could decode/process the media preview.",
+    "upload_action": {
+      "selector": "[role=\"dialog\"] input[type=file]",
+      "file_count": 1,
+      "note": "Page had two input[type=file] elements (underlying page composer + dialog composer); dialog-scoped selector targeted only the dialog input.",
+      "evidence": "out/lunar-spellcast/publish/x/logs/upload-video-resp.json"
+    },
+    "disclosure_acknowledged": true,
+    "fallback_used": true
+  },
+  "tiers": {
+    "transferred": {
+      "observed": true,
+      "detail": "WebBridge upload returned success=true fileCount=1 for deliverables/x/video/lunar-spellcast-x-720x1280.mp4; composer showed [data-media-tile] with video labeled \"Preview of lunar-spellcast-x-720x1280.mp4\" (blob src) and X progress label \"lunar-spellcast-x-720x1280.mp4: Processing media\" while Post button was disabled.",
+      "evidence": [
+        "out/lunar-spellcast/publish/x/logs/upload-video-resp.json",
+        "out/lunar-spellcast/publish/x/logs/probe4.json",
+        "out/lunar-spellcast/publish/x/logs/probe9.json",
+        "out/lunar-spellcast/publish/x/shots/x-01-attached-text.png"
+      ],
+      "observed_at": "2026-12-17T03:39:12Z"
+    },
+    "processed": {
+      "observed": true,
+      "detail": "X media processing finished (Processing media progress gone, Post button disabled=false); composer preview video became readyState=4, videoWidth=720, videoHeight=1280, duration=347s, opacity=1; post published as id 2133406922275700815 (syndication created_at 2026-12-17T03:40:21.000Z); status page video readyState=4 720x1280 dur=347; syndication videoInfo duration_millis=347000, aspect_ratio [9,16], original_info 720x1280, MP4 variants 320x568/480x852/720x1280 + HLS.",
+      "evidence": [
+        "out/lunar-spellcast/publish/x/logs/probe10.json",
+        "out/lunar-spellcast/publish/x/logs/final-before-post.json",
+        "out/lunar-spellcast/publish/x/logs/after-post1.json",
+        "out/lunar-spellcast/publish/x/logs/status-probe.json",
+        "out/lunar-spellcast/publish/x/logs/anon-syndication.json",
+        "out/lunar-spellcast/publish/x/shots/x-04-ready-to-post.png",
+        "out/lunar-spellcast/publish/x/shots/x-05-posted-home.png",
+        "out/lunar-spellcast/publish/x/shots/x-06-status-page.png"
+      ],
+      "observed_at": "2026-12-17T03:39:57Z"
+    },
+    "public": {
+      "observed": true,
+      "detail": "Cookieless anonymous HTTP GET of https://x.com/veigapunk/status/2133406922275700815?s=20 returned HTTP 200 (99264 bytes) with og:description exact post text, og:image 720x1280, embedded content_disclosure ai_generated_disclosure {ai_generated_detection_source: UserDeclared, can_edit: true, has_ai_generated_media: true}, meta digitalsourcetype trainedAlgorithmicMedia, and rendered \"Made with AI\"; publish.x.com/oembed returned HTTP 200 with author_name JP Veiga and exact text/hashtags; cdn.syndication.twimg.com/tweet-result returned HTTP 200 with id_str 2133406922275700815, created_at 2026-12-17T03:40:21.000Z, display_text_range [0,143], exact text after trailing t.co link, mediaDetails type video 720x1280, duration_millis=347000, aspect_ratio [9,16], MP4 variants; 720x1280 MP4 variant CDN HEAD HTTP/2 200 content-type video/mp4; poster image HEAD HTTP/2 200.",
+      "evidence": [
+        "out/lunar-spellcast/publish/x/logs/anon-status.html",
+        "out/lunar-spellcast/publish/x/logs/anon-status-s20-headers.txt",
+        "out/lunar-spellcast/publish/x/logs/anon-oembed.json",
+        "out/lunar-spellcast/publish/x/logs/anon-syndication.json",
+        "out/lunar-spellcast/publish/x/logs/anon-disclosure-excerpt.txt",
+        "out/lunar-spellcast/publish/x/logs/anon-video-head.txt",
+        "out/lunar-spellcast/publish/x/logs/anon-poster-head.txt",
+        "out/lunar-spellcast/publish/x/shots/x-07-status-disclosure.png"
+      ],
+      "observed_at": "2026-12-17T03:41:04Z"
+    }
+  },
+  "started_at": "2026-12-17T03:38:57Z",
+  "finished_at": "2026-12-17T03:41:30Z",
+  "screenshots": [
+    "shots/x-01-attached-text.png",
+    "shots/x-02-content-disclosures-menu.png",
+    "shots/x-03-made-with-ai-checked.png",
+    "shots/x-04-ready-to-post.png",
+    "shots/x-05-posted-home.png",
+    "shots/x-06-status-page.png",
+    "shots/x-07-status-disclosure.png"
+  ],
+  "anonymous_verification": {
+    "method": "Unauthenticated curl without cookies (User-Agent Mozilla/5.0): GET status page https://x.com/veigapunk/status/2133406922275700815?s=20; GET https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Fveigapunk%2Fstatus%2F2133406922275700815&omit_script=1; GET https://cdn.syndication.twimg.com/tweet-result?id=2133406922275700815&lang=en&token=566amzi9xpj; HEAD 720x1280 MP4 variant on video.twimg.com; HEAD poster image on pbs.twimg.com. Raw outputs and headers saved under out/lunar-spellcast/publish/x/logs/.",
+    "result": "verified_public",
+    "detail": "status_page_http=200 bytes=99264 (og:description exact 143-char post text; og:image 720x1280; embedded content_disclosure ai_generated_disclosure UserDeclared has_ai_generated_media=true; meta digitalsourcetype trainedAlgorithmicMedia; \"Made with AI\" present); oembed_http=200 bytes=1120 (author_name JP Veiga, author_url https://x.com/veigapunk, html contains exact text + hashtags + pic.twitter.com/VoDqJQ4dxr); synd_http=200 bytes=3279 (id_str 2133406922275700815, created_at 2026-12-17T03:40:21.000Z, display_text_range [0,143], text exact after stripping trailing t.co link, mediaDetails[0].type=video, original_info 720x1280, duration_millis=347000, aspect_ratio [9,16], MP4 variants 320x568/480x852/720x1280 + HLS); video CDN HEAD HTTP/2 200 content-type video/mp4; poster HEAD HTTP/2 200.",
+    "evidence": [
+      "out/lunar-spellcast/publish/x/logs/anon-status.html",
+      "out/lunar-spellcast/publish/x/logs/anon-status-s20-headers.txt",
+      "out/lunar-spellcast/publish/x/logs/anon-oembed.json",
+      "out/lunar-spellcast/publish/x/logs/anon-syndication.json",
+      "out/lunar-spellcast/publish/x/logs/anon-syndication-headers.txt",
+      "out/lunar-spellcast/publish/x/logs/anon-disclosure-excerpt.txt",
+      "out/lunar-spellcast/publish/x/logs/anon-video-head.txt",
+      "out/lunar-spellcast/publish/x/logs/anon-poster-head.txt"
+    ]
+  },
+  "checks": [
+    {
+      "name": "deliverable_integrity",
+      "command": "stat -c '%n %s' deliverables/x/video/lunar-spellcast-x-720x1280.mp4 deliverables/x/cover/x-cover.jpg; sha256sum <same>; ffprobe -v error -select_streams v:0 -show_entries stream=width,height,codec_name,duration -of json deliverables/x/video/lunar-spellcast-x-720x1280.mp4",
+      "exit_code": 0,
+      "detail": "video bytes=315201712 sha256=9e28f818...ccd4 720x1280 h264 347.0s; cover bytes=147046 sha256=ab944c7f...f342",
+      "evidence": [
+        "out/lunar-spellcast/publish/x/logs/deliverable-sha256.txt",
+        "out/lunar-spellcast/publish/x/logs/deliverable-ffprobe.json"
+      ]
+    },
+    {
+      "name": "text_exact_match",
+      "command": "compare metadata title vs composer readback and anonymous og:description/syndication text",
+      "exit_code": 0,
+      "detail": "COMPOSER_TEXT_EXACT_MATCH len=143; STATUS_OG_DESCRIPTION_EXACT_MATCH len=143; SYND_TEXT_EXACT_MATCH after stripping trailing t.co link",
+      "evidence": [
+        "out/lunar-spellcast/publish/x/logs/text-compare.txt",
+        "out/lunar-spellcast/publish/x/logs/expected-title.txt",
+        "out/lunar-spellcast/publish/x/logs/posted-text-readback.txt"
+      ]
+    },
+    {
+      "name": "anonymous_public_checks",
+      "command": "curl -sS -L -A <browser UA> <status ?s=20>; curl publish.x.com/oembed; curl cdn.syndication.twimg.com/tweet-result; curl -I video.twimg.com 720x1280 variant; curl -I pbs.twimg.com poster",
+      "exit_code": 0,
+      "detail": "all HTTP 200, no cookies sent; raw artifacts under out/lunar-spellcast/publish/x/logs/anon-*"
+    }
+  ],
+  "limitations": [
+    "Bare anonymous GET of https://x.com/veigapunk/status/2133406922275700815 returned a 13164-byte JS shell (title \"X\", no embedded tweet data); adding ?s=20 returned 99264 bytes of HTML with embedded tweet JSON, og:description, content_disclosure, and rendered \"Made with AI\". Both responses saved; ?s=20 used for the disclosure/text readback.",
+    "Background tab had document.visibilityState=hidden and composer video stayed readyState=0/opacity=0; WebBridge cdp Emulation.setFocusEmulationEnabled(true) made the tab visible so the video decoded (readyState=4) and X finished processing. No DOM state was fabricated or forced to fake completion.",
+    "X web composer v2 has no separate cover/thumbnail upload control, so x-cover.jpg was not uploaded; X derived the poster from the uploaded video frame.",
+    "X syndication tweet-result JSON has no content_disclosure key (same as prior demo); AI disclosure was verified via anonymous status HTML embedded content_disclosure + meta digitalsourcetype + rendered \"Made with AI\" and logged-in status page reload.",
+    "The 1080x1920 deliverable (716025555 B) was not attached because it exceeds the common 512MB default X limit; the 720x1280 fallback was used and X published 720x1280 MP4/HLS variants with duration_millis=347000.",
+    "Post text is the metadata title (143 chars); metadata description/chapters were not posted because X post text is the title field per metadata and 143 <= 280.",
+    "Account page/screenshot shows JP Veiga @veigapunk; syndication user.verified=false field was observed but not relied upon.",
+    "Anonymous verification used cookieless curl against public HTML/oEmbed/syndication/CDN, not a separate logged-out GUI browser profile."
+  ],
+  "not_claimed": [
+    "No direct X API CreateTweet call was made; publication happened through the X web composer UI in the user's real Chromium via WebBridge session lunar-publish-x.",
+    "No separate cover upload, caption/SRT upload, alt text, paid partnership, or location was set.",
+    "No claims about impressions, reach, or retention beyond the status page displaying \"1 View\" at check time.",
+    "No other user tabs (e.g. Google Drive) were touched, navigated, or closed; the lunar-publish-x tab/group was kept open."
+  ]
+}
