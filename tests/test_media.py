@@ -403,6 +403,10 @@ def test_music_render_args_normalize_and_codecs(music_assets, fixtures):
     assert wrap_args[wrap_args.index("-af") + 1] == "loudnorm=I=-14:TP=-1:LRA=11"
     assert wrap_args[wrap_args.index("-t") + 1] == f"{wrap_plan['expected']['duration']:g}"
     assert "-shortest" in wrap_args and "-map_metadata" in wrap_args
+    plain_wrap = media.build_render_args(wrap_plan, "in.mp3", "out.mp4", "mp4",
+                                         cover_path="cover.png")
+    assert plain_wrap[plain_wrap.index("-t") + 1] == f"{wrap_plan['expected']['duration']:g}"
+    assert "-af" not in plain_wrap
 
     video_plan = media.plan_media(media.probe(fixtures["mp4"]), {**BASE_PLATFORM, "id": "video-fixture"},
                                   input_name="land.mp4")

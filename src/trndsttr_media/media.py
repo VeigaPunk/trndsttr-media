@@ -750,10 +750,11 @@ def build_render_args(plan: dict[str, Any], input_path: str, output_path: str, m
         ]
         if normalize:
             args += ["-af", _loudnorm_filter(decisions)]
-            # loudnorm buffers frames, so -shortest alone lets the looped still image run on.
-            duration = plan.get("expected", {}).get("duration")
-            if duration is not None:
-                args += ["-t", f"{duration:g}"]
+        # Cap the looped still at the audio duration on every path: -shortest alone lets the
+        # looped cover overrun the audio on ffmpeg 9 (and loudnorm buffering makes it worse).
+        duration = plan.get("expected", {}).get("duration")
+        if duration is not None:
+            args += ["-t", f"{duration:g}"]
         args += ["-c:a", "aac", "-b:a", AUDIO_BITRATE, "-ar", AUDIO_RATE, "-shortest",
                  "-map_metadata", "1"]
         args += ["-movflags", "+faststart", "-f", muxer, output_path]
