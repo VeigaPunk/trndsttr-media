@@ -1,0 +1,59 @@
+{
+  "kind": "dawn-wave",
+  "wave": "wave2_production",
+  "schema_version": 1,
+  "date": "2026-12-18",
+  "lanes": [
+    {
+      "lane": "p-plates",
+      "paid": true,
+      "spend_usd": "0.265 confirmed (<=0.431 worst case)",
+      "result": "5 v3 plates 3840x2160 (monolith1, dawn-head, dawn-body, engineer-jonah, dawn-young); stopped by HTTP 402 balance; 12 image calls ready-to-run (est. $1.68) listed in reports/v3-lanes/p-plates-report.md",
+      "report": "reports/v3-lanes/p-plates-report.md"
+    },
+    {
+      "lane": "p-video-a",
+      "paid": true,
+      "spend_usd": "~9.04 est. (kling $2.198 catalog-confirmed + seedance ~$6.84 INFERENCE)",
+      "result": "v3-04-halcyon-kling 10.04 s, v3-07-stargate-seedance 12 s, 1920x1080 24 fps",
+      "report": "reports/v3-lanes/p-video-a-report.md"
+    },
+    {
+      "lane": "p-audio",
+      "paid": true,
+      "spend_usd": "~4.23 (worst case ~6.78 if failed music jobs billed)",
+      "result": "5 v3 VO, 2 trailer music cues, 4 OST 300 s tracks, 7 SFX, 19 stems",
+      "report": "reports/v3-lanes/p-audio-report.md"
+    },
+    {
+      "lane": "p-fx",
+      "paid": false,
+      "spend_usd": "0",
+      "result": "touchgate slit-scan + white room, local numpy+ffmpeg, 1080p24; Hald CLUT dawn grade",
+      "report": "reports/v3-lanes/p-fx-report.md"
+    },
+    {
+      "lane": "p-cards",
+      "paid": false,
+      "spend_usd": "0",
+      "result": "5 title cards + end slate, poster v3 (6656x9984 print surrogate + 2000x3000 web), 4 platform covers; JetBrains Mono NL only",
+      "report": "reports/v3-lanes/p-cards-report.md"
+    },
+    {
+      "lane": "p-ost",
+      "paid": false,
+      "spend_usd": "0",
+      "result": "4 OST tracks mastered -14.0 LUFS; Spotify FLAC + YouTube MP4 packages",
+      "report": "reports/v3-lanes/p-ost-report.md"
+    },
+    {
+      "lane": "p-edit",
+      "paid": false,
+      "spend_usd": "0",
+      "result": "trailer v3 master 104.2 s 1920x1080 30 fps, vertical 51.0 s 1080x1920; -14.0 LUFS; 1.55 s digital silence before 'No.'",
+      "report": "reports/v3-lanes/p-edit-report.md"
+    }
+  ],
+  "spend_usd_estimate": "≈14-20",
+  "stop_reason": "HTTP 402 balance wall in p-plates; KORVUS, star-child, two-hander and bridge plates not produced"
+}

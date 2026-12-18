@@ -1,0 +1,62 @@
+{
+  "fg": {
+    "hex": "#ffffff",
+    "ok": true,
+    "notation": "hex6",
+    "error": null
+  },
+  "fg_alt": {
+    "hex": "#f6f6f1",
+    "ok": true,
+    "notation": "hex6",
+    "error": null
+  },
+  "bg": {
+    "hex": "#070506",
+    "ok": true,
+    "notation": "hex6",
+    "error": null
+  },
+  "border": {
+    "hex": "#f07dec",
+    "ok": true,
+    "notation": "hex6",
+    "error": null
+  },
+  "shadow": {
+    "hex": "#000000",
+    "ok": true,
+    "notation": "hex6",
+    "error": null
+  },
+  "accent_lunar": {
+    "hex": "#f07dec",
+    "ok": true,
+    "notation": "hex6",
+    "error": null
+  },
+  "accent_cyan": {
+    "hex": "#a3f9fd",
+    "ok": true,
+    "notation": "hex6",
+    "error": null
+  },
+  "accent_amber": {
+    "hex": "#eeac79",
+    "ok": true,
+    "notation": "hex6",
+    "error": null
+  },
+  "accent_red": {
+    "hex": "#de566a",
+    "ok": true,
+    "notation": "hex6",
+    "error": null
+  },
+  "accent_blue": {
+    "hex": "#6e89e5",
+    "ok": true,
+    "notation": "hex6",
+    "error": null
+  }
+}

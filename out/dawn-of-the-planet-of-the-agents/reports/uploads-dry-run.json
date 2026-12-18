@@ -1,0 +1,119 @@
+{
+  "kind": "dawn-uploads-dry-run",
+  "schema_version": 2,
+  "date": "2026-12-18",
+  "live_uploads": 0,
+  "execute_passed": false,
+  "summary": {
+    "tiktok_webbridge": 0,
+    "vimeo_webbridge": 0,
+    "x_webbridge": 0,
+    "youtube_api": 3,
+    "youtube_webbridge": 0
+  },
+  "expected": {
+    "youtube_api": "exit 3 unavailable (YOUTUBE_ACCESS_TOKEN not set; nothing sent)",
+    "webbridge": "exit 0 dry_run (daemon not contacted)"
+  },
+  "rows": [
+    {
+      "platform": "tiktok",
+      "surface": "webbridge",
+      "report": "upload-tiktok-webbridge-dryrun.json",
+      "exit_code": 0,
+      "code": "dry_run",
+      "message": "nothing sent; rerun with --execute --yes to attach the file",
+      "entry_url": "https://www.tiktok.com/tiktokstudio/upload",
+      "file": {
+        "name": "dawn-trailer-v3-1080x1920.mp4",
+        "bytes": 57288720
+      },
+      "disclosure_field": "post_info.is_aigc",
+      "declared": true,
+      "acknowledged": true,
+      "operator_step": "In the TikTok app, turn on More options > AI-generated content before publishing; the API field post_info.is_aigc=true is reference only and is not sent.",
+      "handoff_required": "operator reviews the attached file, sets title/privacy/audience in the platform UI and publishes; this tool never clicks publish and does not assert publication",
+      "token_env_present": null
+    },
+    {
+      "platform": "vimeo",
+      "surface": "webbridge",
+      "report": "upload-vimeo-webbridge-dryrun.json",
+      "exit_code": 0,
+      "code": "dry_run",
+      "message": "nothing sent; rerun with --execute --yes to attach the file",
+      "entry_url": "https://vimeo.com/upload",
+      "file": {
+        "name": "dawn-trailer-v3-vimeo.mp4",
+        "bytes": 191812834
+      },
+      "disclosure_field": "Includes AI-generated content that appears real",
+      "declared": true,
+      "acknowledged": true,
+      "operator_step": "In Vimeo video settings open Content and tick 'Includes AI-generated content that appears real', then choose Audio and/or Visuals; the API cannot set it, so confirm before publishing.",
+      "handoff_required": "operator reviews the attached file, sets title/privacy/audience in the platform UI and publishes; this tool never clicks publish and does not assert publication",
+      "token_env_present": null
+    },
+    {
+      "platform": "x",
+      "surface": "webbridge",
+      "report": "upload-x-webbridge-dryrun.json",
+      "exit_code": 0,
+      "code": "dry_run",
+      "message": "nothing sent; rerun with --execute --yes to attach the file",
+      "entry_url": "https://x.com/compose/post",
+      "file": {
+        "name": "dawn-trailer-v3-1080x1920.mp4",
+        "bytes": 57288720
+      },
+      "disclosure_field": "made_with_ai",
+      "declared": true,
+      "acknowledged": true,
+      "operator_step": "No documented UI toggle; disclose AI use in the post text and verify it before publishing; the API field made_with_ai=true is reference only and is not sent.",
+      "handoff_required": "operator reviews the attached file, sets title/privacy/audience in the platform UI and publishes; this tool never clicks publish and does not assert publication",
+      "token_env_present": null
+    },
+    {
+      "platform": "youtube",
+      "surface": "api",
+      "report": "upload-youtube-api-dryrun.json",
+      "exit_code": 3,
+      "code": "unavailable",
+      "message": "environment variable YOUTUBE_ACCESS_TOKEN is not set; nothing was sent",
+      "entry_url": null,
+      "file": null,
+      "disclosure_field": "status.containsSyntheticMedia",
+      "declared": true,
+      "acknowledged": true,
+      "operator_step": "In YouTube Studio, open Attributes and set 'AI use' to 'Yes' (Altered or synthetic content) before publishing. The Data API upload sends status.containsSyntheticMedia when --synthetic-media is passed; browser handoffs leave the Studio control to the operator. See https://support.google.com/youtube/answer/14328491",
+      "handoff_required": null,
+      "token_env_present": false
+    },
+    {
+      "platform": "youtube",
+      "surface": "webbridge",
+      "report": "upload-youtube-webbridge-dryrun.json",
+      "exit_code": 0,
+      "code": "dry_run",
+      "message": "nothing sent; rerun with --execute --yes to attach the file",
+      "entry_url": "https://studio.youtube.com/",
+      "file": {
+        "name": "dawn-trailer-v3-1080p.mp4",
+        "bytes": 191812834
+      },
+      "disclosure_field": "status.containsSyntheticMedia",
+      "declared": true,
+      "acknowledged": true,
+      "operator_step": "In YouTube Studio, open Attributes and set 'AI use' to 'Yes' (Altered or synthetic content) before publishing. The Data API upload sends status.containsSyntheticMedia when --synthetic-media is passed; browser handoffs leave the Studio control to the operator. See https://support.google.com/youtube/answer/14328491",
+      "handoff_required": "operator reviews the attached file, sets title/privacy/audience in the platform UI and publishes; this tool never clicks publish and does not assert publication",
+      "token_env_present": null
+    }
+  ],
+  "observed_ui_locations_recon31": {
+    "youtube": "YouTube Studio: Details → Show more → Altered content / AI use = Yes",
+    "vimeo": "Vimeo video settings → Content: tick 'Includes AI-generated content that appears real', then Audio and Visuals",
+    "tiktok": "TikTok Studio web: AI-generated content switch ([data-e2e=\"aigc_container\"]) or app More options → AI-generated content",
+    "x": "X composer: Content Disclosures → Made with AI; keep the AI text in the post"
+  },
+  "operator_gate": "Live publication is operator-gated: start kimi-webbridge, log in, rerun attach with --execute --yes --ack-disclosure, set the disclosure control in the platform UI, publish, then read the disclosure back."
+}

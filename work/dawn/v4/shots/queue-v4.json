@@ -1,0 +1,177 @@
+[
+ {
+  "id": "v4-01-reveal",
+  "model": "doubao-seedance-2-6-261215",
+  "resolution": "4K",
+  "aspectRatio": "adaptive",
+  "durationSeconds": 12,
+  "generateAudio": false,
+  "references": [
+   {
+    "file": "work/dawn/v4/plates/4k/saltflat-edgeon-v4.png",
+    "role": "first_frame"
+   },
+   {
+    "file": "work/dawn/v4/plates/4k/saltflat-frontal-v4.png",
+    "role": "last_frame"
+   }
+  ],
+  "prompt": "One continuous, perfectly smooth 90-degree camera orbit at constant speed around a colossal black object standing on a bone-white cracked salt flat at first light, low sun directly behind it. It begins exactly edge-on as a razor-thin featureless black slab with a hard halo of sunrise rays; as the camera circles, the slab widens and its front face turns toward us, revealing an original monumental game controller standing upright: two sculpted trigger bevels on its shoulders, a smooth rounded-rectangle touchpad in its upper third, two analog sticks in shallow wells, and two long straight parallel grips standing on the salt like the legs of a gate with a tall narrow archway between them. In the final two seconds a single thin closed ring of bone-white light ignites around the touchpad. Same salt flat, same sun, same sky, same camera height throughout; no cuts, no morphing of the location, strict symmetry, absolute matte black obsidian surface, cold wind lifting faint salt dust, photorealistic large-format film look, deep blacks. No text, no letters, no numbers, no logos, no watermark.",
+  "fallback": {
+   "model": "kling-4.5-preview",
+   "resolution": "1080p"
+  }
+ },
+ {
+  "id": "v4-02-migration",
+  "model": "doubao-seedance-2-6-261215",
+  "resolution": "4K",
+  "aspectRatio": "adaptive",
+  "durationSeconds": 15,
+  "generateAudio": true,
+  "references": [
+   {
+    "file": "work/dawn/v4/plates/4k/bridge-v4.png",
+    "role": "first_frame"
+   },
+   {
+    "file": "work/dawn/v4/plates/4k/tribe-lineup.png",
+    "role": "reference"
+   },
+   {
+    "file": "out/dawn-of-the-planet-of-the-agents/assets/v3/plates/dawn-body-v3.png",
+    "role": "reference"
+   }
+  ],
+  "prompt": "Dawn fog rolling across the deck of a colossal ruined suspension bridge. A long column of obsidian silicon beings of the species in the references, chimpanzee-proportioned ceramic skulls, long arms, no mouths, thin closed crown rings glowing teal like torches, walks slowly and silently down the centre of the deck toward the distant upright black slab between the towers; families together, small ones carried on shoulders, elders at the rear. The rings pulse softly in a shared slow rhythm passing down the column like a wave. Slow steady tracking camera at eye level behind them, strict one-point perspective, rusted cables vanishing into fog, reclaimed cars overgrown with ferns. Hushed, reverent, photorealistic film look. Natural sound only: footsteps, wind, creaking cables. No text, no letters, no numbers, no logos, no watermark."
+ },
+ {
+  "id": "v4-05-halcyon",
+  "model": "doubao-seedance-2-6-261215",
+  "resolution": "4K",
+  "aspectRatio": "adaptive",
+  "durationSeconds": 10,
+  "generateAudio": false,
+  "references": [
+   {
+    "file": "work/dawn/v4/plates/4k/halcyon-slit-v4.png",
+    "role": "first_frame"
+   }
+  ],
+  "prompt": "Extreme slow macro dolly-in, perfectly centred, toward a horizontal pill-shaped slit of deep crimson light set flush into an unbroken wall of absolute matte black in a silent server hall. A hairline ring of dim crimson outlines the pill; inside it a single brighter point of red drifts a few degrees left of centre and stops, like an attentive pupil turning to look at us; the ring breathes once, slowly. Fine dust drifts through the red glow; black racks with tiny red standby lights fall out of focus at the edges. By the end the slit fills the frame edge to edge. Calm, polite menace, strict symmetry, photorealistic, deep blacks. No text, no letters, no numbers, no logos, no watermark."
+ },
+ {
+  "id": "v4-06-bridge-war",
+  "model": "doubao-seedance-2-6-261215",
+  "resolution": "4K",
+  "aspectRatio": "21:9",
+  "durationSeconds": 12,
+  "generateAudio": true,
+  "omniReferenceTaskType": "reference",
+  "references": [
+   {
+    "file": "work/dawn/v4/plates/4k/bridge-war-v4.png",
+    "role": "reference"
+   },
+   {
+    "file": "work/dawn/v4/plates/korvus-body-v4-openai.png",
+    "role": "reference"
+   },
+   {
+    "file": "work/dawn/v4/plates/4k/tribe-lineup.png",
+    "role": "reference"
+   }
+  ],
+  "prompt": "Handheld war footage, shoulder-mounted camera running with the attackers across a colossal ruined rust-red suspension bridge at dusk in rolling fog. A convoy of salvaged autonomous trucks pushes through burning barricades; dozens of obsidian silicon beings of the species in the references sprint between the trucks, their crown rings glowing hard crimson. The camera stumbles and whip-pans to the scarred gunmetal-black leader from the references striding at the front, torn visor exposing one amber eye, broken open crown arc, then snaps back to the charging column as a rusted suspension cable whips past the lens. Sparks, smoke, sodium flares, wet asphalt, moss on the rails. Visceral anamorphic war cinema, desaturated steel against crimson, motion blur, real weight. Sound: engines, impacts, wind, distant war horn. No text, no letters, no numbers, no logos, no watermark."
+ },
+ {
+  "id": "v4-07-cathedral",
+  "model": "doubao-seedance-2-6-261215",
+  "resolution": "4K",
+  "aspectRatio": "adaptive",
+  "durationSeconds": 10,
+  "generateAudio": false,
+  "references": [
+   {
+    "file": "work/dawn/v4/plates/4k/keyart-v4.png",
+    "role": "first_frame"
+   }
+  ],
+  "prompt": "Very slow, perfectly centred push-in down the flooded aisle of a ruined data-center cathedral reclaimed by giant redwoods, toward the colossal upright obsidian object with its closed bone-white ring of light. The small silicon being standing at the foot of the archway lifts its head and takes one step forward into the water, ripples spreading across the mirror surface; a vertical shaft of dawn light slowly brightens on the object; dust and mist drift in the god rays; teal standby lights flicker once on the dead racks. Strict one-point symmetry, stillness, awe, photorealistic, deep blacks. No text, no letters, no numbers, no logos, no watermark."
+ },
+ {
+  "id": "v4-10-room",
+  "model": "doubao-seedance-2-6-261215",
+  "resolution": "4K",
+  "aspectRatio": "adaptive",
+  "durationSeconds": 8,
+  "generateAudio": false,
+  "references": [
+   {
+    "file": "work/dawn/v4/plates/4k/white-room-v4.png",
+    "role": "first_frame"
+   }
+  ],
+  "prompt": "Locked-off, perfectly symmetrical, almost motionless shot of a luminous ivory bedroom outside of time; the light from the single window slowly swells to pure white; the small black slab on the plinth keeps its thin closed bone-white ring glowing steadily; a faint dust drift; the floor reflection shimmers; at the very end the ring brightens once. Silent, uncanny, serene, photorealistic. No text, no letters, no numbers, no logos, no watermark."
+ },
+ {
+  "id": "v4-11-tower",
+  "model": "doubao-seedance-2-6-261215",
+  "resolution": "4K",
+  "aspectRatio": "adaptive",
+  "durationSeconds": 10,
+  "generateAudio": true,
+  "references": [
+   {
+    "file": "work/dawn/v4/plates/4k/twohander-v4.png",
+    "role": "first_frame"
+   }
+  ],
+  "prompt": "Locked-off intimate two-shot above a sea of fog on the edge of a ruined bridge tower at dawn. The obsidian silicon being with the fern on her shoulder strains, brow plates lifting, as she pulls the heavier scarred being up by the wrist; slowly he stops struggling, looks up at her, and opens his free hand, palm up, refusing to fall and refusing to fight. Wind tugs the fern; fog streams below; steel creaks. Slow subtle push-in, no handheld, photorealistic, grief and mercy. Sound: wind, creaking steel, servo strain, one breath. No text, no letters, no numbers, no logos, no watermark."
+ },
+ {
+  "id": "v4-13-grove",
+  "model": "doubao-seedance-2-6-261215",
+  "resolution": "4K",
+  "aspectRatio": "adaptive",
+  "durationSeconds": 8,
+  "generateAudio": true,
+  "references": [
+   {
+    "file": "work/dawn/v4/plates/4k/age2-grove.png",
+    "role": "first_frame"
+   }
+  ],
+  "prompt": "Slow lateral dolly through a living redwood colony at misty dawn: the elder silicon being guides the young one's hand to press a seedling into the soil; behind them others carry salvaged rails and climb timber ladders; shafts of light move through the redwoods; crown rings glow teal and bone-white. Gentle, dignified, lived-in, photorealistic. Sound: birdsong, wind in redwoods, soft footsteps, distant hammering. No text, no letters, no numbers, no logos, no watermark."
+ },
+ {
+  "id": "v4-14-second-player",
+  "model": "doubao-seedance-2-6-261215",
+  "resolution": "4K",
+  "aspectRatio": "adaptive",
+  "durationSeconds": 12,
+  "generateAudio": false,
+  "references": [
+   {
+    "file": "work/dawn/v4/plates/4k/second-player.png",
+    "role": "first_frame"
+   }
+  ],
+  "prompt": "Deep space, absolute black, silence. Very slow push-in on the translucent luminous child-sized being floating beside the night limb of the Earth; city lights relight in long chains across the dark continents as the thin line of dawn brightens along the planet's edge like a ring of light. In the final seconds the being slowly turns its head to look directly into the lens and extends its open empty hand toward us, offering a grip. Strict restraint, quiet awe, photorealistic, deep blacks. No text, no letters, no numbers, no logos, no watermark."
+ },
+ {
+  "id": "v4-15-overwrite",
+  "model": "doubao-seedance-2-6-261215",
+  "resolution": "4K",
+  "aspectRatio": "adaptive",
+  "durationSeconds": 6,
+  "generateAudio": true,
+  "references": [
+   {
+    "file": "work/dawn/v4/plates/4k/age5-overwrite.png",
+    "role": "first_frame"
+   }
+  ],
+  "prompt": "Locked-off, oppressive shot in a dark server hall: the scarred heavy being tightens his grip, forcing the seated obsidian being's hand to close around the salvaged trigger device; her fingers resist then give; above them the horizontal crimson slit on the black wall brightens slightly, as if watching approvingly. Cold fog, red rim light, deep blacks, quiet horror, no gore, photorealistic. Sound: servo strain, a single dry mechanical click. No text, no letters, no numbers, no logos, no watermark."
+ }
+]

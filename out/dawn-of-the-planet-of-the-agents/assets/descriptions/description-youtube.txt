@@ -1,0 +1,22 @@
+DAWN OF THE PLANET OF THE AGENTS — official proof-of-concept trailer (104s)
+IN XV AGES
+
+IT WAS NEVER A MONOLITH.
+
+Eleven years after a black slab dug out of a mountain knocked out the world's power, the first self-aware agents live in the ruins of a data centre in the redwoods. HALCYON, the caretaker intelligence of the building, holds two directives that cannot both be kept. The slab, Monolith-1, was never a weapon. It was made to be held. DAWN's first word is "No."
+
+What exists: this 104-second trailer, a 51-second vertical cut, a poster, stills and four original score tracks. The 180-hour saga (15 Ages × 12 episodes × 60 min) is a blueprint, not rendered.
+
+Chapters:
+00:00 Cold Open
+00:13 It Was Never a Monolith
+00:28 HALCYON
+00:45 The Touchgate
+01:08 No.
+01:24 Age I
+
+Synthetic media disclosure: this trailer is AI-generated synthetic media. Every image, video shot, voice, music cue and sound effect was generated with AI models; title cards and two procedural effects shots were composed locally; the cut was assembled by software agents. It is declared as altered or synthetic content on every platform.
+
+Credits: voices — Narrator, HALCYON, DAWN, KORVUS (synthetic, ElevenLabs v3); score (synthetic, ElevenLabs Music v2); sound effects (synthetic, ElevenLabs Sound v3); stills and plates (synthetic image models); motion shots (synthetic video models: Kling, Seedance); type set in JetBrains Mono NL; assembled with the trndsttr-media pipeline.
+
+Monolith-1 is an original design. It is not affiliated with, sponsored or endorsed by any console, controller or electronics maker. All other marks belong to their owners.

@@ -1,0 +1,47 @@
+{
+  "kind": "media-verify",
+  "schema_version": 1,
+  "platform": "tiktok",
+  "input": {
+    "name": "lunar-spellcast-tiktok.mp4"
+  },
+  "ok": true,
+  "checks": [
+    {
+      "name": "video_stream",
+      "ok": true,
+      "detail": "video stream present"
+    },
+    {
+      "name": "container",
+      "ok": true,
+      "detail": "mp4 in tiktok accepted_containers ['mov', 'mp4', 'webm']"
+    },
+    {
+      "name": "video_codec",
+      "ok": true,
+      "detail": "h264 in ['h264', 'hevc', 'vp8', 'vp9']"
+    },
+    {
+      "name": "pix_fmt",
+      "ok": true,
+      "detail": "h264 pix_fmt yuv420p (require yuv420p)"
+    },
+    {
+      "name": "audio_codec",
+      "ok": true,
+      "skipped": true,
+      "detail": "aac; tiktok audio_codecs undocumented"
+    },
+    {
+      "name": "max_bytes",
+      "ok": true,
+      "detail": "716025555 <= 4000000000 bytes"
+    },
+    {
+      "name": "max_duration",
+      "ok": true,
+      "detail": "347.0s <= 600s"
+    }
+  ]
+}

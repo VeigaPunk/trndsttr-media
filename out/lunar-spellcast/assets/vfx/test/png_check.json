@@ -1,0 +1,110 @@
+[
+  {
+    "name": "lunar-sigil.png",
+    "sha256": "9fec012219706c72799c31c86ee984552a4635823aa5ef777215be434a30e8c6",
+    "bytes": 1076691,
+    "width": 1024,
+    "height": 1024,
+    "mode": "RGBA8",
+    "alphaNonZeroPixels": 719668,
+    "alphaBBox": {
+      "minX": 28,
+      "minY": 28,
+      "maxX": 995,
+      "maxY": 995
+    },
+    "maxAlpha": 255,
+    "samples": [
+      {
+        "x": 512,
+        "y": 512,
+        "width": 1024,
+        "height": 1024,
+        "rgba": [
+          77,
+          95,
+          159,
+          59
+        ]
+      },
+      {
+        "x": 153,
+        "y": 512,
+        "width": 1024,
+        "height": 1024,
+        "rgba": [
+          122,
+          81,
+          142,
+          75
+        ]
+      },
+      {
+        "x": 10,
+        "y": 10,
+        "width": 1024,
+        "height": 1024,
+        "rgba": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "chidori-bolt.png",
+    "sha256": "e66964eeb51e7a043349a995e54b4b1bcf07ed9cb1822846b209992fa41f3e86",
+    "bytes": 335358,
+    "width": 1024,
+    "height": 384,
+    "mode": "RGBA8",
+    "alphaNonZeroPixels": 203282,
+    "alphaBBox": {
+      "minX": 0,
+      "minY": 25,
+      "maxX": 1019,
+      "maxY": 330
+    },
+    "maxAlpha": 255,
+    "samples": [
+      {
+        "x": 512,
+        "y": 192,
+        "width": 1024,
+        "height": 384,
+        "rgba": [
+          75,
+          90,
+          150,
+          51
+        ]
+      },
+      {
+        "x": 153,
+        "y": 192,
+        "width": 1024,
+        "height": 384,
+        "rgba": [
+          83,
+          107,
+          165,
+          140
+        ]
+      },
+      {
+        "x": 10,
+        "y": 10,
+        "width": 1024,
+        "height": 384,
+        "rgba": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  }
+]

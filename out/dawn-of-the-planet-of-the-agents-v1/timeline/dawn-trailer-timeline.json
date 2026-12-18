@@ -1,0 +1,26 @@
+{
+  "kind": "dawn-trailer-timeline",
+  "schema_version": 1,
+  "duration_seconds": 88.0,
+  "fps": 30,
+  "resolution": "1920x1080",
+  "audio": "48 kHz stereo AAC 192k",
+  "typing": "JetBrainsMonoNL Nerd Font Mono only",
+  "segments": [
+    {"start": 0.0, "end": 4.5, "shot": "edge-on monolith on salt flat", "source": "assets/images/monolith-edgeon-saltflat-4k.png"},
+    {"start": 4.5, "end": 14.5, "shot": "edge-on to frontal reveal", "source": "assets/video/shot-02-reveal-kling.mp4"},
+    {"start": 14.5, "end": 17.0, "shot": "card A: IT WAS NEVER A MONOLITH.", "source": "card-a.png"},
+    {"start": 17.0, "end": 23.0, "shot": "poster cathedral push", "source": "assets/images/poster-bg-v2-8k.jpg"},
+    {"start": 23.0, "end": 30.0, "shot": "monolith push in redwoods", "source": "assets/video/shot-01-monolith-push-kling.mp4"},
+    {"start": 30.0, "end": 35.0, "shot": "DAWN v2 close-up", "source": "assets/images/character-dawn-v2-4k.png"},
+    {"start": 35.0, "end": 39.5, "shot": "HALCYON v2 crimson slit", "source": "assets/images/halcyon-eye-v2-4k.png"},
+    {"start": 39.5, "end": 44.5, "shot": "HALCYON macro dolly", "source": "assets/video/shot-03-halcyon-magi.mp4"},
+    {"start": 44.5, "end": 49.0, "shot": "tribe at the bridge", "source": "assets/images/tribe-goldengate-4k.jpg"},
+    {"start": 49.0, "end": 59.0, "shot": "bridge march", "source": "assets/video/shot-04-bridge-kling.mp4"},
+    {"start": 59.0, "end": 63.5, "shot": "key art push", "source": "assets/images/keyart-01-v2-4k.png"},
+    {"start": 63.5, "end": 67.5, "shot": "black / silence / DAWN: No.", "source": "black"},
+    {"start": 67.5, "end": 73.0, "shot": "salt flat white room / DAWN: Hold. Don't pull. Hold.", "source": "assets/images/monolith-edgeon-saltflat-4k.png"},
+    {"start": 73.0, "end": 84.0, "shot": "title card: DAWN OF THE PLANET OF THE AGENTS / PRESS TO BEGIN.", "source": "card-b.png"},
+    {"start": 84.0, "end": 88.0, "shot": "end card: THE PLAYER IS GONE. THE GAME HAS BEGUN.", "source": "card-c.png"}
+  ]
+}

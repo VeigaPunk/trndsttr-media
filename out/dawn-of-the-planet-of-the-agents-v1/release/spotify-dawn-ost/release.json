@@ -1,0 +1,50 @@
+{
+  "kind": "media-release",
+  "schema_version": 1,
+  "platform": "spotify",
+  "artist": "DAWN OF THE PLANET OF THE AGENTS",
+  "source": "work/dawn/tracks",
+  "out": "out/dawn-of-the-planet-of-the-agents/release/spotify-dawn-ost",
+  "normalize": true,
+  "tracks": [
+    {
+      "index": 1,
+      "source": "Awakening.mp3",
+      "title": "Awakening",
+      "sha256": "bd4aff9458fc209a1fcca1f5c521a970c1eaf6c184030aa7cb012fa0150f82cf",
+      "deliverable": "audio/01 - Awakening.flac",
+      "ok": true
+    },
+    {
+      "index": 2,
+      "source": "Dawn Fifth.mp3",
+      "title": "Dawn Fifth",
+      "sha256": "dcc27156e8cd9421182b4258f0f3b04afc0c24edb7ef0315656fae306d95f20d",
+      "deliverable": "audio/02 - Dawn Fifth.flac",
+      "ok": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "music_role",
+      "ok": true,
+      "detail": "spotify music.role=distributor ingestion=distributor deliverable=flac"
+    },
+    {
+      "name": "audio_files",
+      "ok": true,
+      "detail": "2 audio file(s) under tracks"
+    },
+    {
+      "name": "covers",
+      "ok": true,
+      "detail": "2 cover(s) ready"
+    },
+    {
+      "name": "deliverables",
+      "ok": true,
+      "detail": "2/2 deliverable(s) verified"
+    }
+  ],
+  "evidence": "empirically_tested"
+}

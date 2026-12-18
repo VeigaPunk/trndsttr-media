@@ -1,0 +1,149 @@
+{
+  "kind": "media-style",
+  "schema_version": 1,
+  "font": "/usr/share/fonts/TTF/JetBrainsMonoNLNerdFontMono-Bold.ttf",
+  "font_size": 48,
+  "fg": "#ffffff",
+  "bg": "#070506",
+  "box_alpha": 0.8,
+  "border": "#f07dec",
+  "border_width": 3,
+  "shadow": "#000000",
+  "caption_y": 0.3,
+  "display_seconds": 1.8,
+  "fade_seconds": 0.18,
+  "captions": {
+    "lunar-spell-cast": {
+      "text": "LUNAR SPELL CAST",
+      "accent": "#a3f9fd",
+      "display_seconds": 1.5,
+      "flash": {
+        "color": "#a3f9fd",
+        "alpha": 0.32,
+        "seconds": 0.3
+      }
+    },
+    "allience-approval": {
+      "text": "ALLIENCE APPROVAL",
+      "accent": "#eeac79",
+      "display_seconds": 1.8,
+      "flash": {
+        "color": "#eeac79",
+        "alpha": 0.26,
+        "seconds": 0.26
+      }
+    },
+    "lunar-spell-cast-2": {
+      "text": "LUNAR SPELL CAST",
+      "accent": "#a3f9fd",
+      "display_seconds": 1.5,
+      "flash": {
+        "color": "#a3f9fd",
+        "alpha": 0.28,
+        "seconds": 0.28
+      }
+    },
+    "chidori-needs-editing-for-spell-compatibility": {
+      "text": "CHIDORI NEEDS EDITING\nFOR SPELL COMPATIBILITY",
+      "accent": "#a3f9fd",
+      "display_seconds": 2.0,
+      "flash": {
+        "color": "#a3f9fd",
+        "alpha": 0.3,
+        "seconds": 0.24
+      }
+    },
+    "1124": {
+      "text": "11:24",
+      "accent": "#eeac79",
+      "display_seconds": 1.2
+    },
+    "lunar-spell-cast-3": {
+      "text": "LUNAR SPELL CAST",
+      "accent": "#f07dec",
+      "display_seconds": 2.0,
+      "flash": {
+        "color": "#a3f9fd",
+        "alpha": 0.34,
+        "seconds": 0.3
+      }
+    },
+    "1301": {
+      "text": "13:01",
+      "accent": "#a3f9fd",
+      "display_seconds": 1.2
+    },
+    "cockblock-evidence": {
+      "text": "COCKBLOCK EVIDENCE",
+      "accent": "#de566a",
+      "display_seconds": 1.8,
+      "flash": {
+        "color": "#de566a",
+        "alpha": 0.26,
+        "seconds": 0.22
+      }
+    },
+    "blame-lag": {
+      "text": "BLAME LAG",
+      "accent": "#6e89e5",
+      "display_seconds": 2.4,
+      "flash": {
+        "color": "#6e89e5",
+        "alpha": 0.24,
+        "seconds": 0.2
+      }
+    },
+    "1510": {
+      "text": "15:10",
+      "accent": "#f07dec",
+      "display_seconds": 0.133
+    }
+  },
+  "overlays": [
+    {
+      "file": "vfx/lunar-sigil.png",
+      "at": 0.0,
+      "duration": 1.5,
+      "width": 320,
+      "x": "center",
+      "y": 260,
+      "alpha": 0.72
+    },
+    {
+      "file": "vfx/lunar-sigil.png",
+      "at": 97.0,
+      "duration": 1.5,
+      "width": 300,
+      "x": "center",
+      "y": 260,
+      "alpha": 0.65
+    },
+    {
+      "file": "vfx/chidori-bolt.png",
+      "at": 111.0,
+      "duration": 0.9,
+      "width": 440,
+      "x": "center",
+      "y": 320,
+      "alpha": 0.75
+    },
+    {
+      "file": "vfx/lunar-sigil.png",
+      "at": 213.0,
+      "duration": 2.4,
+      "width": 330,
+      "x": "center",
+      "y": 250,
+      "alpha": 0.78
+    },
+    {
+      "file": "vfx/lunar-sigil.png",
+      "at": 345.4,
+      "duration": 1.6,
+      "width": 320,
+      "x": "center",
+      "y": 260,
+      "alpha": 0.72
+    }
+  ]
+}

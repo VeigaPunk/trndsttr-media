@@ -1,0 +1,290 @@
+{
+ "kind": "dawn-v1-file-snapshot",
+ "schema_version": 1,
+ "assets": {
+  "assets/audio/music-01-awakening-90s.mp3": {
+   "sha256": "bd4aff9458fc209a1fcca1f5c521a970c1eaf6c184030aa7cb012fa0150f82cf",
+   "bytes": 2160620
+  },
+  "assets/audio/mx-01-trailer-cue-88s.mp3": {
+   "sha256": "dcc27156e8cd9421182b4258f0f3b04afc0c24edb7ef0315656fae306d95f20d",
+   "bytes": 2112812
+  },
+  "assets/audio/sfx-01-controller-awaken.mp3": {
+   "sha256": "f5283b6fe6c2e7c0a3f3483ccf1af851ea4f1b88ad2f3e69062ff27323c6ce19",
+   "bytes": 97009
+  },
+  "assets/audio/sfx-02-trigger-snap.mp3": {
+   "sha256": "d508d905f2d4cf273d6f7117cfbc97a1f977a35eb30fc407d28e366f7e611a85",
+   "bytes": 24702
+  },
+  "assets/audio/sfx-04-monolith-drone-loop.mp3": {
+   "sha256": "6ad3320efe5b03f4ed33b2ceef50d12f998e6060f485654927cef76efe9dc803",
+   "bytes": 241205
+  },
+  "assets/audio/sfx-05-warhorn-stinger.mp3": {
+   "sha256": "582264075d858a40a5af96d31eb131ebe3faf8d9acd06e72f123cdba45b727c4",
+   "bytes": 56885
+  },
+  "assets/audio/sfx-06-haptic-braam.mp3": {
+   "sha256": "5988dee5afe69a967a3882a191304842f91c3c598b8b1450089eb490c9550d71",
+   "bytes": 97009
+  },
+  "assets/audio/sfx-07-forest-server-amb.mp3": {
+   "sha256": "ccc8c20d1092d0145e7d4275ce1c358bb9cde1cd80c11a6eac12680713aba176",
+   "bytes": 241205
+  },
+  "assets/audio/vo-d1.mp3": {
+   "sha256": "27c79a104a51d54c6bd5549171d79edea5f33213c0c7330ea220f9fcf05d3d2d",
+   "bytes": 97009
+  },
+  "assets/audio/vo-d2.mp3": {
+   "sha256": "d397887cf1482806704e8712de13a70f67dd607d428603c260b2df072de790f4",
+   "bytes": 39331
+  },
+  "assets/audio/vo-d3.mp3": {
+   "sha256": "ffc8632aa7887506811798e68e37d6359ec32a44a6cfcb5d255ab09fe0cd15d9",
+   "bytes": 51034
+  },
+  "assets/audio/vo-dawn-no.mp3": {
+   "sha256": "0a799eba95436e49744a5552c2563c9982624a5ac48076b99229f53bd42cd82d",
+   "bytes": 12581
+  },
+  "assets/audio/vo-h1.mp3": {
+   "sha256": "8ad627af87a3e56100f7bfd9433f292170511057792447d3ef910e8d588d93a7",
+   "bytes": 94501
+  },
+  "assets/audio/vo-h2.mp3": {
+   "sha256": "8631df0eaffb3a7fedc0da193920ed040c50e833e1c01f581d1d0a16c257d85c",
+   "bytes": 69006
+  },
+  "assets/audio/vo-halcyon-01.mp3": {
+   "sha256": "8c86018792698b851ae03fbf5ae2708327e37b40ab87468a5a477d46f7c31496",
+   "bytes": 312258
+  },
+  "assets/audio/vo-k1.mp3": {
+   "sha256": "989ee6fa34e03585c11c101a75578505a73712e22fa5a923f8edb2bdc912a5d8",
+   "bytes": 57303
+  },
+  "assets/audio/vo-k2.mp3": {
+   "sha256": "5f08db15f92411fe1187fdc6749e876d9945c94819ace7d12823ee216c39834b",
+   "bytes": 47272
+  },
+  "assets/audio/vo-k3.mp3": {
+   "sha256": "76e792a544c079917971c9954f98d88c58e7ebf10c338c9991c5622954e6348a",
+   "bytes": 43510
+  },
+  "assets/audio/vo-n1-v2.mp3": {
+   "sha256": "ec58cbaf2ff22a048128945dcb74513146dc4f4aaf14c38270186ac6e46016ae",
+   "bytes": 188124
+  },
+  "assets/audio/vo-n2.mp3": {
+   "sha256": "f32ff8bf21d7b922a68b5e46baab591f899b54bf3d80d19a98450cdac4bfc90c",
+   "bytes": 117489
+  },
+  "assets/audio/vo-n3.mp3": {
+   "sha256": "b7045efcb9577df702f8d3813ac2d2735b271c9ce114e7b14aad2e3a8fecacbf",
+   "bytes": 81545
+  },
+  "assets/audio/vo-narrator-01.mp3": {
+   "sha256": "518ad85f948b2043b0076761bf01fde9c941f11aed92c40e48fe8d36182f253b",
+   "bytes": 163465
+  },
+  "assets/covers/cover-tiktok-1080x1920.jpg": {
+   "sha256": "99498238e583a62f149786da0304fa32e50aea2c9970297e0eb7d4753af97d1a",
+   "bytes": 126977
+  },
+  "assets/covers/cover-vimeo-1920-v2.jpg": {
+   "sha256": "8e7dbec621fd0b5531b9f530eeb4e9844b720f81f976396b4142f26bd7e582ac",
+   "bytes": 194822
+  },
+  "assets/covers/cover-x-1080x1920.jpg": {
+   "sha256": "99498238e583a62f149786da0304fa32e50aea2c9970297e0eb7d4753af97d1a",
+   "bytes": 126977
+  },
+  "assets/covers/cover-youtube-3840-v2.jpg": {
+   "sha256": "536851f8011a77a693c6dd0138a9ea9b4d8e654f875fb27a90c4d07f0a9c55f2",
+   "bytes": 557279
+  },
+  "assets/covers-ost/awakening.jpg": {
+   "sha256": "b752024ede93447afe5f149c8af8cdcd40e8ec2e2525aba43d1bcafabe123ae3",
+   "bytes": 383662
+  },
+  "assets/covers-ost/dawn-fifth.jpg": {
+   "sha256": "961c2fc29bd6e9ad4267da17a73616de17789c9c27419f71e458c9584ef351bd",
+   "bytes": 334214
+  },
+  "assets/images/character-dawn-4k.png": {
+   "sha256": "a65db0128914eb89ab2389aa0867bf0d7cba58550bd18cf7d829dee7b5ce0a26",
+   "bytes": 11604971
+  },
+  "assets/images/character-dawn-v2-4k.png": {
+   "sha256": "500c284f1df6e9cb56c03cb65c2f4c78a47ff1463317ccd4ec564b3285350d7f",
+   "bytes": 10204319
+  },
+  "assets/images/halcyon-eye-4k.png": {
+   "sha256": "127f520b17d6e5b453f9787f3e41ff20fd3e60f445b441427e8539e69b1550e7",
+   "bytes": 10526596
+  },
+  "assets/images/halcyon-eye-v2-4k.png": {
+   "sha256": "fb5c4adef421fede63ac6d2a67edcdf10033230a70d1ebb8cdc0d0cbff5b19f2",
+   "bytes": 8199310
+  },
+  "assets/images/keyart-01-4k.png": {
+   "sha256": "64f962663403b87e1cb90a0c28b759823fa16091deff859f4efbe9b94fd5435a",
+   "bytes": 15000569
+  },
+  "assets/images/keyart-01-v2-4k.png": {
+   "sha256": "b7a0a2edbeb057eb40873217dd3fce7d6b7e91009dec0d85ca10e97c9cec79b7",
+   "bytes": 13926649
+  },
+  "assets/images/monolith-edgeon-saltflat-4k.png": {
+   "sha256": "bfde7a344fb2a666e16721bc9ebfc7d2c7b4b9c3e0e8e3dc8827f6f1ad0484cc",
+   "bytes": 11406739
+  },
+  "assets/images/monolith1-plate-v2-4k.png": {
+   "sha256": "1b938ceb3f7b42d27e82a2951815c6681f7f38f753bcb5970fb9609babeab51a",
+   "bytes": 6085490
+  },
+  "assets/images/poster-bg-8k.jpg": {
+   "sha256": "601341292a72f36fd6fcbcc911b5aa1548ef630eb0fffb72f2f7fa7278a5a974",
+   "bytes": 37161629
+  },
+  "assets/images/poster-bg-v2-8k.jpg": {
+   "sha256": "57ccabda78d74ac769751541946161458ae34189cde040f12c3ce2d0c9a13b03",
+   "bytes": 33715313
+  },
+  "assets/images/tribe-goldengate-4k.jpg": {
+   "sha256": "3f3b798b69d3df10f91719838b9ab4bb48644160c5eccea2190a4ea2e3a820f1",
+   "bytes": 11486540
+  },
+  "assets/poster/dawn-poster-8k-v2.jpg": {
+   "sha256": "8865ff6aa107a9d51e9749b7a26ac33a85f0e7b43e34204c3fbc8290a2805a54",
+   "bytes": 7287834
+  },
+  "assets/poster/dawn-poster-8k-v2.png": {
+   "sha256": "f53c452b8600011b9879552e4264b3640669ff92a5a2428b31f9905e36d41b59",
+   "bytes": 68077268
+  },
+  "assets/vfx/titlecard-a-never-a-monolith.png": {
+   "sha256": "d573869f3669303e288894f3463b233ecb279f5c022f1bdd0d85700d9261708a",
+   "bytes": 1612475
+  },
+  "assets/vfx/titlecard-b-title-press-to-begin.png": {
+   "sha256": "35a9a1f40bf80e8144983aa6f4a2eb57b636b19e0d4134a95fb35f170df9e9ed",
+   "bytes": 1801562
+  },
+  "assets/vfx/titlecard-c-player-is-gone.png": {
+   "sha256": "6bd09c4e1f6f2f68224a10c9a4b6dba6d1fef4804314d717bab4edabba056eaa",
+   "bytes": 1662092
+  },
+  "assets/video/shot-01-monolith-push-kling.mp4": {
+   "sha256": "4a107268e575df6bd33733948d7aa2f0e5e0574da3701d5f16f8fc72b9c193a6",
+   "bytes": 39203095
+  },
+  "assets/video/shot-02-reveal-kling.mp4": {
+   "sha256": "b04db4b55b5a21701603268a14800e8a389a1b7a0d00cd524317cc636529f12f",
+   "bytes": 17233372
+  },
+  "assets/video/shot-03-halcyon-magi.mp4": {
+   "sha256": "9a7959e68d7aa1114a6cfa448ccade71d12453322e9f745adc78ca33cfa8422f",
+   "bytes": 4039342
+  },
+  "assets/video/shot-04-bridge-kling.mp4": {
+   "sha256": "a6f59d1642ce3f06a0b0dab883ce2b597db4e5010811fb6fff287924bd55638c",
+   "bytes": 30844067
+  },
+  "deliverables/poster/dawn-poster-8k.jpg": {
+   "sha256": "8865ff6aa107a9d51e9749b7a26ac33a85f0e7b43e34204c3fbc8290a2805a54",
+   "bytes": 7287834
+  },
+  "deliverables/poster/dawn-poster-8k.png": {
+   "sha256": "f53c452b8600011b9879552e4264b3640669ff92a5a2428b31f9905e36d41b59",
+   "bytes": 68077268
+  },
+  "deliverables/stills/character-dawn-v2-4k.png": {
+   "sha256": "500c284f1df6e9cb56c03cb65c2f4c78a47ff1463317ccd4ec564b3285350d7f",
+   "bytes": 10204319
+  },
+  "deliverables/stills/halcyon-eye-v2-4k.png": {
+   "sha256": "fb5c4adef421fede63ac6d2a67edcdf10033230a70d1ebb8cdc0d0cbff5b19f2",
+   "bytes": 8199310
+  },
+  "deliverables/stills/keyart-01-v2-4k.png": {
+   "sha256": "b7a0a2edbeb057eb40873217dd3fce7d6b7e91009dec0d85ca10e97c9cec79b7",
+   "bytes": 13926649
+  },
+  "deliverables/stills/monolith-edgeon-saltflat-4k.png": {
+   "sha256": "bfde7a344fb2a666e16721bc9ebfc7d2c7b4b9c3e0e8e3dc8827f6f1ad0484cc",
+   "bytes": 11406739
+  },
+  "deliverables/stills/monolith1-plate-v2-4k.png": {
+   "sha256": "1b938ceb3f7b42d27e82a2951815c6681f7f38f753bcb5970fb9609babeab51a",
+   "bytes": 6085490
+  },
+  "deliverables/stills/poster-bg-v2-8k.jpg": {
+   "sha256": "57ccabda78d74ac769751541946161458ae34189cde040f12c3ce2d0c9a13b03",
+   "bytes": 33715313
+  },
+  "deliverables/stills/tribe-goldengate-4k.jpg": {
+   "sha256": "3f3b798b69d3df10f91719838b9ab4bb48644160c5eccea2190a4ea2e3a820f1",
+   "bytes": 11486540
+  },
+  "deliverables/tiktok/cover/tiktok-cover-1080x1920.jpg": {
+   "sha256": "99498238e583a62f149786da0304fa32e50aea2c9970297e0eb7d4753af97d1a",
+   "bytes": 126977
+  },
+  "deliverables/tiktok/video/dawn-trailer-1080x1920.mp4": {
+   "sha256": "474ada7366c22467edd515de01f3d45999331e03022dcb779a19fd4415a5233a",
+   "bytes": 39411359
+  },
+  "deliverables/vimeo/cover/vimeo-cover.jpg": {
+   "sha256": "8e7dbec621fd0b5531b9f530eeb4e9844b720f81f976396b4142f26bd7e582ac",
+   "bytes": 194822
+  },
+  "deliverables/vimeo/video/dawn-trailer-vimeo.mp4": {
+   "sha256": "50dd3a1ee36e69ffcd755caf7ead9faefcfb27e7ecba2cca0443f67b38cd2184",
+   "bytes": 91958008
+  },
+  "deliverables/x/cover/x-cover-1080x1920.jpg": {
+   "sha256": "99498238e583a62f149786da0304fa32e50aea2c9970297e0eb7d4753af97d1a",
+   "bytes": 126977
+  },
+  "deliverables/x/video/dawn-trailer-1080x1920.mp4": {
+   "sha256": "474ada7366c22467edd515de01f3d45999331e03022dcb779a19fd4415a5233a",
+   "bytes": 39411359
+  },
+  "deliverables/youtube/cover/youtube-cover.jpg": {
+   "sha256": "536851f8011a77a693c6dd0138a9ea9b4d8e654f875fb27a90c4d07f0a9c55f2",
+   "bytes": 557279
+  },
+  "deliverables/youtube/video/dawn-trailer-1080p.mp4": {
+   "sha256": "50dd3a1ee36e69ffcd755caf7ead9faefcfb27e7ecba2cca0443f67b38cd2184",
+   "bytes": 91958008
+  },
+  "deliverables/youtube/video/dawn-trailer-poster-1920x1080.png": {
+   "sha256": "f6532434422e1381f565e39a863b13da9c7dd4e0356f99e8674174282858a052",
+   "bytes": 1418503
+  },
+  "opentv/dawn-trailer.opentv.zip": {
+   "sha256": "5fd4bd6338db95916c45bc70382514f34727a30e6521a40f79568bf0339d392c",
+   "bytes": 183723819
+  },
+  "release/spotify-dawn-ost/audio/01 - Awakening.flac": {
+   "sha256": "b0d45db5b2cd295a23e6cb7de497097a53fbcce854d0b32fffaa7f973cd9c55c",
+   "bytes": 16916392
+  },
+  "release/spotify-dawn-ost/audio/02 - Dawn Fifth.flac": {
+   "sha256": "a6c8e1e1f6e5b86b7ffbd56e25fbc4555384cad29d6c62bf68503d1f79dc1af5",
+   "bytes": 15400051
+  },
+  "release/spotify-dawn-ost/covers/awakening.jpg": {
+   "sha256": "b752024ede93447afe5f149c8af8cdcd40e8ec2e2525aba43d1bcafabe123ae3",
+   "bytes": 383662
+  },
+  "release/spotify-dawn-ost/covers/dawn-fifth.jpg": {
+   "sha256": "961c2fc29bd6e9ad4267da17a73616de17789c9c27419f71e458c9584ef351bd",
+   "bytes": 334214
+  }
+ }
+}

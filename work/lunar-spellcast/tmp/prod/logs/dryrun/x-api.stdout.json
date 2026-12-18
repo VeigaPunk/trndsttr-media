@@ -1,0 +1,26 @@
+{
+  "success": false,
+  "code": "unavailable",
+  "message": "x API upload is not implemented by this tool",
+  "platform": "x",
+  "evidence": "unavailable",
+  "reason": "X API v2 chunked media upload plus POST /2/tweets needs a user-context token with media.write and tweet.write; not implemented locally (official CLI: xurl media upload)",
+  "upstream_docs": [
+    "https://docs.x.com/x-api/media/quickstart/media-upload-chunked",
+    "https://github.com/xdevplatform/xurl"
+  ],
+  "see": "docs/FALLBACKS.md",
+  "synthetic_media": {
+    "declared": true,
+    "platform": "x",
+    "surface": "api",
+    "field": "made_with_ai",
+    "value": true,
+    "operator_step": "No documented UI toggle; disclose AI use in the post text and verify it before publishing; the API field made_with_ai=true is reference only and is not sent.",
+    "acknowledged": true,
+    "evidence": "operator_required",
+    "planned_api_payload": {
+      "made_with_ai": true
+    }
+  }
+}

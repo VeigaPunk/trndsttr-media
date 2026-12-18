@@ -1,0 +1,71 @@
+{
+  "token_file_present": true,
+  "token_length": 43,
+  "no_auth_health": {
+    "status": 401
+  },
+  "health": {
+    "status": 200,
+    "body": {
+      "ok": true,
+      "service": "rosebutton-bridge",
+      "version": 1,
+      "cdpUrl": "http://127.0.0.1:9222",
+      "evdev": {
+        "enabled": true,
+        "discoveryError": null,
+        "devices": []
+      },
+      "sessions": 0
+    }
+  },
+  "clock": {
+    "status": 200,
+    "body": {
+      "monoUs": 1708035562,
+      "realtimeUs": 1797476514013000,
+      "evdevClock": "realtime",
+      "monotonicSource": "process.hrtime.bigint (CLOCK_MONOTONIC on Linux)",
+      "realtimeSource": "Date.now (CLOCK_REALTIME, millisecond resolution)"
+    }
+  },
+  "tmux_dictionary": {
+    "status": 200,
+    "errors": [],
+    "usedProbe": true,
+    "probeSocketPresent": true,
+    "version": "tmux 3.8",
+    "prefix": "prefix C-Space",
+    "prefix2": "prefix2 C-b",
+    "listKeys_chars": 44662,
+    "listKeys_lines": 350,
+    "listCommands_chars": 7165,
+    "listCommands_lines": 93,
+    "section_keys": [
+      "listCommands",
+      "listKeys",
+      "prefix",
+      "prefix2",
+      "version"
+    ]
+  },
+  "webbridge_10086": {
+    "recon17_observed": "down",
+    "observed_now": {
+      "extension_connected": true,
+      "extension_id": "fldmhceldgbpfpkbgopacenieobmligc",
+      "extension_version": "2.0.42",
+      "port": 10086,
+      "running": true,
+      "tab_id_arg": true,
+      "update_available": {
+        "current": "v2.0.36",
+        "latest": "v2.0.42",
+        "command": "kimi-webbridge upgrade"
+      },
+      "uptime_seconds": 349,
+      "version": "v2.0.36"
+    },
+    "action_taken": "none (status read only; daemon not started or stopped by this slice)"
+  }
+}

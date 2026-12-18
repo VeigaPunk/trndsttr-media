@@ -1,0 +1,179 @@
+{
+  "kind": "dawn-iterations",
+  "schema_version": 2,
+  "package_version": "2.0",
+  "date": "2026-12-18",
+  "iterations": [
+    {
+      "n": 1,
+      "name": "v1 package (archived)",
+      "where": "out/dawn-of-the-planet-of-the-agents-v1 + work/dawn/drive (zip sha 525a171f…)",
+      "result": "88 s trailer, 45 s vertical; superseded"
+    },
+    {
+      "n": 2,
+      "name": "v2 recon wave (32 lanes)",
+      "paid_calls": 0,
+      "lanes": 32,
+      "reports": "docs/recon-v2 / /fast/scratch/dawn-v2/recon/01-32",
+      "result": "catalogs, dry-runs, critique of the 88 s trailer, story/sound/grade/typography v2, disclosure + delivery audits, verification harness design"
+    },
+    {
+      "n": 3,
+      "name": "v2 production wave (paid)",
+      "lanes": [
+        "p-plates",
+        "p-video-a",
+        "p-audio"
+      ],
+      "spend_usd_estimate": "≈14-20 total (audio ~4.23-6.78 + video-a ~9.04 + plates 0.265-0.431)",
+      "stop": "HTTP 402 insufficient balance during the plates lane; the remaining 12 image calls were not made (ready-to-run list in reports/v3-lanes/p-plates-report.md)"
+    },
+    {
+      "n": 4,
+      "name": "free-tooling lane",
+      "lanes": [
+        "p-fx",
+        "p-cards",
+        "p-ost",
+        "p-edit",
+        "3d free re-download (opdomp MIME fix)"
+      ],
+      "paid_calls": 0,
+      "result": "FX renders, cards/poster/covers, OST packages, trailer v3 cut, GLB recovered (non-canon)"
+    },
+    {
+      "n": 5,
+      "name": "verification + packaging",
+      "lanes": [
+        "p-stage",
+        "p-final"
+      ],
+      "paid_calls": 0,
+      "result": "verify_dawn_v2.py --finalize",
+      "checks": [
+        {
+          "id": "sidecars_sha256_bytes_synthetic",
+          "ok": true
+        },
+        {
+          "id": "ffprobe_all_media",
+          "ok": true
+        },
+        {
+          "id": "final_trailer_media_cli",
+          "ok": true
+        },
+        {
+          "id": "cover_probe_and_platform_target",
+          "ok": true
+        },
+        {
+          "id": "trailer_mix_loudness",
+          "ok": true
+        },
+        {
+          "id": "jetbrains_only_typography",
+          "ok": true
+        },
+        {
+          "id": "public_text_clean",
+          "ok": true
+        },
+        {
+          "id": "core_deliverables_present",
+          "ok": true
+        },
+        {
+          "id": "poster_2x3_aspect",
+          "ok": true
+        },
+        {
+          "id": "v3_assets_present_probed",
+          "ok": true
+        },
+        {
+          "id": "spatial_artifacts",
+          "ok": true
+        },
+        {
+          "id": "digital_silence_beat",
+          "ok": true
+        },
+        {
+          "id": "title_card_ocr",
+          "ok": true
+        },
+        {
+          "id": "new_file_sidecar_coverage",
+          "ok": true
+        }
+      ]
+    }
+  ],
+  "production_lanes": [
+    {
+      "lane": "p-plates",
+      "paid": true,
+      "spend_usd": "0.265 confirmed (<=0.431 worst case)",
+      "result": "5 v3 plates 3840x2160 (monolith1, dawn-head, dawn-body, engineer-jonah, dawn-young); stopped by HTTP 402 balance; 12 image calls ready-to-run (est. $1.68) listed in reports/v3-lanes/p-plates-report.md",
+      "report": "reports/v3-lanes/p-plates-report.md"
+    },
+    {
+      "lane": "p-video-a",
+      "paid": true,
+      "spend_usd": "~9.04 est. (kling $2.198 catalog-confirmed + seedance ~$6.84 INFERENCE)",
+      "result": "v3-04-halcyon-kling 10.04 s, v3-07-stargate-seedance 12 s, 1920x1080 24 fps",
+      "report": "reports/v3-lanes/p-video-a-report.md"
+    },
+    {
+      "lane": "p-audio",
+      "paid": true,
+      "spend_usd": "~4.23 (worst case ~6.78 if failed music jobs billed)",
+      "result": "5 v3 VO, 2 trailer music cues, 4 OST 300 s tracks, 7 SFX, 19 stems",
+      "report": "reports/v3-lanes/p-audio-report.md"
+    },
+    {
+      "lane": "p-fx",
+      "paid": false,
+      "spend_usd": "0",
+      "result": "touchgate slit-scan + white room, local numpy+ffmpeg, 1080p24; Hald CLUT dawn grade",
+      "report": "reports/v3-lanes/p-fx-report.md"
+    },
+    {
+      "lane": "p-cards",
+      "paid": false,
+      "spend_usd": "0",
+      "result": "5 title cards + end slate, poster v3 (6656x9984 print surrogate + 2000x3000 web), 4 platform covers; JetBrains Mono NL only",
+      "report": "reports/v3-lanes/p-cards-report.md"
+    },
+    {
+      "lane": "p-ost",
+      "paid": false,
+      "spend_usd": "0",
+      "result": "4 OST tracks mastered -14.0 LUFS; Spotify FLAC + YouTube MP4 packages",
+      "report": "reports/v3-lanes/p-ost-report.md"
+    },
+    {
+      "lane": "p-edit",
+      "paid": false,
+      "spend_usd": "0",
+      "result": "trailer v3 master 104.2 s 1920x1080 30 fps, vertical 51.0 s 1080x1920; -14.0 LUFS; 1.55 s digital silence before 'No.'",
+      "report": "reports/v3-lanes/p-edit-report.md"
+    },
+    {
+      "lane": "p-stage",
+      "paid": false,
+      "spend_usd": "0",
+      "result": "package restaged (v1 frozen as sibling -v1), verify_dawn_v2.py 14 checks, derived lineage",
+      "report": "(parent recon p-stage-report.md)"
+    },
+    {
+      "lane": "p-final",
+      "paid": false,
+      "spend_usd": "0",
+      "result": "deliverables, metadata x4, 5 upload dry-runs, OpenTV export, lineage, --finalize 14/14, zip",
+      "report": "reports/p-final-report.md"
+    }
+  ]
+}

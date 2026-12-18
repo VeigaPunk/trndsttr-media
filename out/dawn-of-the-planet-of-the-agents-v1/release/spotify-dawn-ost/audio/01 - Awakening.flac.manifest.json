@@ -1,0 +1,185 @@
+{
+  "kind": "media-render",
+  "schema_version": 1,
+  "command": {
+    "program": "ffmpeg",
+    "args": [
+      "-hide_banner",
+      "-nostdin",
+      "-nostats",
+      "-v",
+      "error",
+      "-y",
+      "-i",
+      "Awakening.mp3",
+      "-map",
+      "0:a:0",
+      "-vn",
+      "-af",
+      "loudnorm=I=-14:TP=-1:LRA=11",
+      "-c:a",
+      "flac",
+      "-ar",
+      "44100",
+      "-ac",
+      "2",
+      "-sample_fmt",
+      "s32",
+      "-f",
+      "flac",
+      "01 - Awakening.flac"
+    ]
+  },
+  "input": {
+    "name": "Awakening.mp3",
+    "sha256": "bd4aff9458fc209a1fcca1f5c521a970c1eaf6c184030aa7cb012fa0150f82cf",
+    "probe": {
+      "streams": [
+        {
+          "index": 0,
+          "codec_name": "mp3",
+          "codec_type": "audio",
+          "r_frame_rate": "0/0",
+          "avg_frame_rate": "0/0",
+          "sample_rate": 48000,
+          "sample_fmt": "fltp",
+          "bits_per_sample": 0,
+          "channels": 2,
+          "channel_layout": "stereo",
+          "duration": 90.024,
+          "bit_rate": 192000
+        }
+      ],
+      "format": {
+        "format_name": "mp3",
+        "duration": 90.024,
+        "size": 2160620,
+        "bit_rate": 192003,
+        "container": "mp3"
+      }
+    }
+  },
+  "output": {
+    "name": "01 - Awakening.flac",
+    "sha256": "b0d45db5b2cd295a23e6cb7de497097a53fbcce854d0b32fffaa7f973cd9c55c",
+    "probe": {
+      "streams": [
+        {
+          "index": 0,
+          "codec_name": "flac",
+          "codec_type": "audio",
+          "r_frame_rate": "0/0",
+          "avg_frame_rate": "0/0",
+          "sample_rate": 44100,
+          "sample_fmt": "s32",
+          "bits_per_sample": 0,
+          "bits_per_raw_sample": 24,
+          "channels": 2,
+          "channel_layout": "stereo",
+          "duration": 90.024014
+        }
+      ],
+      "format": {
+        "format_name": "flac",
+        "duration": 90.024014,
+        "size": 16916392,
+        "bit_rate": 1503278,
+        "container": "flac"
+      }
+    }
+  },
+  "platform": "spotify",
+  "action": "audio_transcode",
+  "reasons": [
+    "audio codec mp3 not in spotify music.audio_codecs",
+    "container mp3 not in spotify music.accepted_containers",
+    "sample rate 48000 != spotify music.sample_rate 44100",
+    "bit depth 32 != spotify music.bit_depth 24"
+  ],
+  "decisions": {
+    "kind": "audio",
+    "wrap": false,
+    "cover": {
+      "width": 3000,
+      "height": 3000
+    },
+    "frame": null,
+    "fit": "contain",
+    "clip": null,
+    "poster_at": null,
+    "target": {
+      "width": 3000,
+      "height": 3000
+    },
+    "scale": false,
+    "sample_rate": 44100,
+    "bit_depth": 24,
+    "channels": 2,
+    "loudness": {
+      "lufs": -14.0,
+      "true_peak": -1.0,
+      "lra": 11.0
+    }
+  },
+  "checks": [
+    {
+      "name": "duration",
+      "ok": true,
+      "detail": "90.024014s within 0.1s of planned 90.024s"
+    },
+    {
+      "name": "deliverable_audio_codec",
+      "ok": true,
+      "detail": "flac == flac"
+    },
+    {
+      "name": "deliverable_sample_rate",
+      "ok": true,
+      "detail": "44100 == 44100 Hz"
+    },
+    {
+      "name": "audio_stream",
+      "ok": true,
+      "detail": "audio stream present"
+    },
+    {
+      "name": "container",
+      "ok": true,
+      "detail": "flac in spotify music.accepted_containers ['flac', 'wav']"
+    },
+    {
+      "name": "audio_codec",
+      "ok": true,
+      "detail": "flac in spotify music.audio_codecs ['flac', 'pcm_s16le', 'pcm_s24le']"
+    },
+    {
+      "name": "channels",
+      "ok": true,
+      "detail": "2 channels == spotify music.channels 2"
+    },
+    {
+      "name": "max_bytes",
+      "ok": true,
+      "skipped": true,
+      "detail": "16916392 bytes; spotify max_bytes unknown (null)"
+    },
+    {
+      "name": "max_duration",
+      "ok": true,
+      "skipped": true,
+      "detail": "90.024014s; spotify max_duration_seconds unknown (null)"
+    }
+  ],
+  "ffmpeg_version": "ffmpeg version n9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+  "evidence": "empirically_tested",
+  "cover": {
+    "name": "awakening.jpg",
+    "width": 3000,
+    "height": 3000,
+    "sha256": "b752024ede93447afe5f149c8af8cdcd40e8ec2e2525aba43d1bcafabe123ae3"
+  },
+  "normalize": {
+    "lufs": -14.0,
+    "true_peak": -1.0
+  }
+}

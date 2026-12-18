@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src file: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'none'; connect-src 'none'">
+<meta name="media-compose" content='{"title_width":0.90,"title_size":0.0778,"min_title_size":0.045,"max_lines":2,"subtitle_size":0.033}'>
+<style>
+:root{color-scheme:dark;--void:#030509;--obsidian:#181f28;--bone:#f0ebdf;--crimson:#d61c26;--teal:#27d9c9;--gold:#ebc669;--fog:#b6c7cf;--mono:"JetBrainsMonoNL Nerd Font Mono"}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#030509}
+body{position:relative;font-family:var(--mono);font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0;font-kerning:none;font-synthesis:none;-webkit-font-smoothing:antialiased}
+/* one centring convention (r16 §5.2): trailing letter-spacing cancelled by an equal padding-left */
+.trk{letter-spacing:var(--ls);padding-left:var(--ls)}
+.bg{position:absolute;inset:0;background:#030509 url("file:///home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/images/keyart-01-v2-4k.png") center/cover no-repeat}
+.grain{position:absolute;inset:0;opacity:.07;mix-blend-mode:overlay;background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='512' height='512'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='512' height='512' filter='url(%23g)'/%3E%3C/svg%3E") 0 0/24vmin 24vmin repeat}
+.bar{position:relative;height:.3vmin;background:linear-gradient(90deg,rgba(240,235,223,0),rgba(240,235,223,.85) 22%,rgba(240,235,223,.85) 78%,rgba(240,235,223,0));box-shadow:0 0 1.2vmin rgba(39,217,201,.35)}
+.bar::after{content:"";position:absolute;left:50%;top:50%;width:1.4vmin;height:1.4vmin;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,#fff 0 12%,var(--crimson) 38%,rgba(214,28,38,0) 72%);box-shadow:0 0 2.4vmin rgba(214,28,38,.75)}
+.block{position:absolute;left:5vw;right:5vw;display:flex;flex-direction:column;align-items:center;text-align:center}
+.title,.subtitle,.kicker{text-wrap:balance}
+.title{color:var(--bone);font-size:84.02px;font-weight:800;text-shadow:0 0 .08em rgba(3,5,9,.95),0 .04em .22em rgba(3,5,9,.85)}
+.subtitle{display:block;color:var(--gold);font-size:35.64px;font-weight:500;text-shadow:0 0 .2em rgba(3,5,9,.95)}
+.kicker{color:var(--fog);font-weight:400;opacity:.9;text-shadow:0 0 .3em rgba(3,5,9,.95)}
+
+.grade{position:absolute;inset:0;background:radial-gradient(ellipse 78% 70% at 50% 42%,rgba(3,5,9,0) 55%,rgba(3,5,9,.55) 100%),linear-gradient(180deg,rgba(3,5,9,0) 0%,rgba(3,5,9,0) 64%,rgba(3,5,9,.84) 80%,rgba(3,5,9,.97) 100%)}
+.block{bottom:3.6vh}
+.title{max-width:90vw;line-height:1.04;--ls:.02em}
+.bar{width:34vw;margin-top:2.3vh}
+.subtitle{margin-top:2.1vh;line-height:1.2;--ls:.24em}
+.kicker{margin-top:1.7vh;font-size:2.0vmin;line-height:1.2;--ls:.42em}
+</style>
+</head>
+<body data-card="cover-vimeo-v3">
+<div class="bg"></div>
+<div class="grade"></div>
+<div class="grain"></div>
+<div class="block">
+<div class="title trk" data-t="title" data-c>DAWN OF THE PLANET OF THE AGENTS</div>
+<div class="bar"></div>
+<div class="subtitle trk" data-t="subtitle" data-c>THE PLAYER IS GONE. THE GAME HAS BEGUN.</div>
+<div class="kicker trk" data-t="kicker" data-c>MONOLITH-1 // A SILICON-NATIVE EPIC IN XV AGES</div>
+</div>
+
+<script>
+(async()=>{
+const FAM="JetBrainsMonoNL Nerd Font Mono";
+const W=1920,H=1080,SX=96.0,SY=32.4;
+const ALLOWED=/^[\x20-\x7E\u00B7\u2014\u2013\u00D7\u2026\u2500\u25A0\u25A1\n]*$/;
+await document.fonts.ready;
+const weights=new Set();
+const cv=document.createElement('canvas').getContext('2d');
+const items=[],elements=[];
+document.querySelectorAll('[data-t]').forEach(el=>{
+  const cs=getComputedStyle(el);weights.add(cs.fontWeight);
+  const chars=[];const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;
+  while(n=tw.nextNode()){for(let i=0;i<n.data.length;i++){const ch=n.data[i];if(ch==='\n')continue;
+    const r=document.createRange();r.setStart(n,i);r.setEnd(n,i+1);const b=r.getBoundingClientRect();
+    if(!b.width&&!b.height)continue;chars.push({c:ch,l:b.left,t:b.top,r:b.right,b:b.bottom});}}
+  const lines=[];for(const c of chars){const L=lines[lines.length-1];
+    if(L&&Math.abs(c.t-L.t)<(L.b-L.t)*0.5){L.cs.push(c);L.r=Math.max(L.r,c.r);L.b=Math.max(L.b,c.b);}
+    else lines.push({t:c.t,b:c.b,cs:[c]});}
+  const txt=el.textContent;
+  const fs=parseFloat(cs.fontSize);cv.font=cs.fontWeight+' '+cs.fontSize+' "'+FAM+'"';
+  let probeOk=true,probeDev=0;txt.split('\n').forEach(s=>{if(!s)return;const w=cv.measureText(s).width;const e=[...s].length*0.6*fs;const d=Math.abs(w-e)/e;probeDev=Math.max(probeDev,d);if(Math.abs(w-e)>Math.max(0.5,e*2e-4))probeOk=false;});
+  const er=el.getBoundingClientRect();
+  elements.push({role:el.dataset.t,text:txt,expected:el.dataset.x??txt,copyExact:txt===(el.dataset.x??txt),
+    fontFamily:cs.fontFamily,fontFamilyExact:cs.fontFamily.replace(/^["']|["']$/g,'')===FAM,fontWeight:cs.fontWeight,
+    fontSize:cs.fontSize,letterSpacing:cs.letterSpacing,paddingLeft:cs.paddingLeft,textWrap:cs.textWrap||cs.textWrapStyle||'',color:cs.color,
+    rect:{x:+er.x.toFixed(2),y:+er.y.toFixed(2),w:+er.width.toFixed(2),h:+er.height.toFixed(2)},
+    nLines:lines.length,allowedChars:ALLOWED.test(txt),noPua:!/[\uE000-\uF8FF]/.test(txt),noCJK:!/[\u2E80-\u9FFF\uAC00-\uD7AF\uF900-\uFAFF\uFF00-\uFFEF]/.test(txt),
+    advanceProbe06em:probeOk,advanceProbeRelDev:+probeDev.toExponential(2),overflowClip:el.scrollWidth>el.clientWidth+1});
+  lines.forEach((L,i)=>{let cs2=L.cs;while(cs2.length&&cs2[cs2.length-1].c===' ')cs2=cs2.slice(0,-1);
+    const t=L.cs.map(c=>c.c).join('').trim();if(!t)return;
+    const l=Math.min(...cs2.map(c=>c.l)),r=Math.max(...cs2.map(c=>c.r));
+    // ink centre: last glyph's advance includes trailing letter-spacing -> subtract it
+    const ls=parseFloat(cs.letterSpacing)||0;const inkR=r-ls;
+    items.push({role:el.dataset.t+(lines.length>1?'#'+(i+1):''),text:t,
+      // rect = caps ink band (cap top - overshoot .. baseline + .12em) so OCR crops of tightly-led lines don't bleed
+      // into the neighbour line; lineBox = full content-area box (ascent 1.02em + descent .30em)
+      rect:{x:+l.toFixed(2),y:+(L.t+0.25*fs).toFixed(2),w:+(r-l).toFixed(2),h:+(0.89*fs).toFixed(2)},
+      lineBox:{x:+l.toFixed(2),y:+L.t.toFixed(2),w:+(r-l).toFixed(2),h:+(L.b-L.t).toFixed(2)},
+      advCentreOffsetPx:+(((l+inkR)/2)-W/2).toFixed(2),centred:el.dataset.c!==undefined,
+      inFrame:l>=0&&r<=W&&L.t>=0&&L.b<=H,inSafe:l>=SX&&inkR<=W-SX&&L.t+0.25*fs>=SY&&L.t+1.14*fs<=H-SY});});
+});
+const fontChecks={};weights.forEach(w=>fontChecks[w]=document.fonts.check(w+' 40px "'+FAM+'"'));
+const m={card:document.body.dataset.card,viewport:{w:innerWidth,h:innerHeight},layout:{stageW:W,stageH:H,safe:[SX,SY,W-SX,H-SY]},
+  documentSize:{scrollW:document.documentElement.scrollWidth,scrollH:document.documentElement.scrollHeight},
+  fontFamily:FAM,fontChecks,
+  allFontFamiliesExact:elements.every(e=>e.fontFamilyExact),allCopyExact:elements.every(e=>e.copyExact),
+  allAllowedChars:elements.every(e=>e.allowedChars),noPua:elements.every(e=>e.noPua),noCJK:elements.every(e=>e.noCJK),
+  allAdvanceProbe:elements.every(e=>e.advanceProbe06em),noOverflowClip:elements.every(e=>!e.overflowClip),
+  allInFrame:items.every(i=>i.inFrame),allInSafe:items.every(i=>i.inSafe),
+  maxAbsCentreOffsetPx:Math.max(0,...items.filter(i=>i.centred).map(i=>Math.abs(i.advCentreOffsetPx))),
+  items,elements};
+document.body.dataset.metrics=JSON.stringify(m);
+})();
+</script></body>
+</html>

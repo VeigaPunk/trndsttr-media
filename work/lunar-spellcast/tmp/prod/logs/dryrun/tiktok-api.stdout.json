@@ -1,0 +1,28 @@
+{
+  "success": false,
+  "code": "unavailable",
+  "message": "tiktok API upload is not implemented by this tool",
+  "platform": "tiktok",
+  "evidence": "unavailable",
+  "reason": "TikTok Content Posting API needs an approved app with the video.publish scope; content from unaudited clients is restricted to private viewing; not implemented locally",
+  "upstream_docs": [
+    "https://developers.tiktok.com/doc/content-posting-api-get-started",
+    "https://developers.tiktok.com/doc/content-posting-api-reference-direct-post"
+  ],
+  "see": "docs/FALLBACKS.md",
+  "synthetic_media": {
+    "declared": true,
+    "platform": "tiktok",
+    "surface": "api",
+    "field": "post_info.is_aigc",
+    "value": true,
+    "operator_step": "In the TikTok app, turn on More options > AI-generated content before publishing; the API field post_info.is_aigc=true is reference only and is not sent.",
+    "acknowledged": true,
+    "evidence": "operator_required",
+    "planned_api_payload": {
+      "post_info": {
+        "is_aigc": true
+      }
+    }
+  }
+}

@@ -1,0 +1,1260 @@
+{
+  "timeline": {
+    "kind": "media-timeline",
+    "trim": {
+      "source_start_seconds": 563,
+      "source_end_seconds": 910,
+      "duration_seconds": 347,
+      "source_start_time": "09:23",
+      "source_end_time": "15:10",
+      "duration_time": "05:47"
+    },
+    "cue_slugs": [
+      "lunar-spell-cast",
+      "allience-approval",
+      "lunar-spell-cast-2",
+      "chidori-needs-editing-for-spell-compatibility",
+      "lunar-spell-cast-3",
+      "cockblock-evidence",
+      "blame-lag"
+    ],
+    "cue_rel": [
+      0,
+      54,
+      97,
+      111,
+      213,
+      250,
+      343
+    ],
+    "marker_rel": [
+      121,
+      218
+    ],
+    "chapters": [
+      {
+        "time": "00:00",
+        "title": "lunar spell cast"
+      },
+      {
+        "time": "00:54",
+        "title": "allience approval"
+      },
+      {
+        "time": "01:37",
+        "title": "lunar spell cast"
+      },
+      {
+        "time": "01:51",
+        "title": "chidori needs editing for spell compatibility"
+      },
+      {
+        "time": "03:33",
+        "title": "lunar spell cast"
+      },
+      {
+        "time": "04:10",
+        "title": "cockblock evidence"
+      },
+      {
+        "time": "05:43",
+        "title": "blame lag"
+      }
+    ],
+    "chapter_count": 7,
+    "chapter_times_sec": [
+      0,
+      54,
+      97,
+      111,
+      213,
+      250,
+      343
+    ],
+    "chapters_ok": true,
+    "cues_match": true
+  },
+  "metadata": {
+    "youtube": {
+      "valid_json": true,
+      "platform": "youtube",
+      "title": "LUNAR SPELLCAST \u2014 923 to 1510 | 347s Arcane Edit",
+      "title_len": 48,
+      "title_max": 100,
+      "title_ok": true,
+      "desc_len": 1474,
+      "desc_max": 5000,
+      "desc_ok": true,
+      "tags_len": 253,
+      "tags_max": 500,
+      "tags_ok": true,
+      "chapters_count": 7,
+      "chapter_times": [
+        0,
+        54,
+        97,
+        111,
+        213,
+        250,
+        343
+      ],
+      "chapters_ok": true,
+      "synthetic_media_ok": true,
+      "synthetic_media": {
+        "declared": true,
+        "field": "status.containsSyntheticMedia",
+        "value": true,
+        "surface": "api",
+        "assets": [
+          {
+            "role": "cover",
+            "model": "title-band",
+            "sha256": "36b03b376eccd44a28ff17b5511461ee55607b4dbd4ec8121dbcdba562c5d3b1"
+          }
+        ],
+        "operator_required": null
+      },
+      "disclosure_match": {
+        "declared": true,
+        "field": "status.containsSyntheticMedia",
+        "value": true,
+        "surface": "api",
+        "profile_field": "status.containsSyntheticMedia",
+        "profile_value": true,
+        "profile_surface": "api"
+      },
+      "sha256": "9becd36ca6f4537c39ca203d77f4dc58ddf46cf23c6196427b76fbece4645818",
+      "bytes": 3838
+    },
+    "vimeo": {
+      "valid_json": true,
+      "platform": "vimeo",
+      "title": "LUNAR SPELLCAST \u2014 923 to 1510 | 347s Arcane Edit (Synthetic VFX + SFX)",
+      "title_len": 70,
+      "title_max": 128,
+      "title_ok": true,
+      "desc_len": 1541,
+      "desc_max": 5000,
+      "desc_ok": true,
+      "tags_len": 102,
+      "tags_max": null,
+      "tags_ok": true,
+      "chapters_count": 7,
+      "chapter_times": [
+        0,
+        54,
+        97,
+        111,
+        213,
+        250,
+        343
+      ],
+      "chapters_ok": true,
+      "synthetic_media_ok": true,
+      "synthetic_media": {
+        "declared": true,
+        "field": "Includes AI-generated content that appears real",
+        "value": true,
+        "surface": "web",
+        "assets": [
+          {
+            "role": "cover",
+            "model": "title-band",
+            "sha256": "42bd26f5020ed37873325fa4d215ee0c5517d302bb74896dcc16f2d7ab5a0ea4"
+          }
+        ],
+        "operator_required": "vimeo exposes 'Includes AI-generated content that appears real' only in its web/app UI; the operator must set it to true when publishing"
+      },
+      "disclosure_match": {
+        "declared": true,
+        "field": "Includes AI-generated content that appears real",
+        "value": true,
+        "surface": "web",
+        "profile_field": "Includes AI-generated content that appears real",
+        "profile_value": true,
+        "profile_surface": "web"
+      },
+      "sha256": "761ea0c7227196698a070312302cce95520a2151c5ef52df99535a949beea3ca",
+      "bytes": 3885
+    },
+    "tiktok": {
+      "valid_json": true,
+      "platform": "tiktok",
+      "title": "LUNAR SPELLCAST \u2014 923 to 1510 | 347s arcane edit with synthetic VFX + SFX #lunarspellcast #vfx #sounddesign #edit",
+      "title_len": 113,
+      "title_max": 2200,
+      "title_ok": true,
+      "desc_len": 1495,
+      "desc_max": null,
+      "desc_ok": true,
+      "tags_len": 70,
+      "tags_max": null,
+      "tags_ok": true,
+      "chapters_count": 7,
+      "chapter_times": [
+        0,
+        54,
+        97,
+        111,
+        213,
+        250,
+        343
+      ],
+      "chapters_ok": true,
+      "synthetic_media_ok": true,
+      "synthetic_media": {
+        "declared": true,
+        "field": "post_info.is_aigc",
+        "value": true,
+        "surface": "api",
+        "assets": [
+          {
+            "role": "cover",
+            "model": "title-band",
+            "sha256": "ab944c7f3036cc0aa4d3816b7cb6ec146cfcfaae63793298e06a912080e4f342"
+          }
+        ],
+        "operator_required": null
+      },
+      "disclosure_match": {
+        "declared": true,
+        "field": "post_info.is_aigc",
+        "value": true,
+        "surface": "api",
+        "profile_field": "post_info.is_aigc",
+        "profile_value": true,
+        "profile_surface": "api"
+      },
+      "sha256": "9e1202a7a1b72dc0d0318987ab0a946369a065108d29e7c296431d476dca12c5",
+      "bytes": 3696
+    },
+    "x": {
+      "valid_json": true,
+      "platform": "x",
+      "title": "LUNAR SPELLCAST \u2014 923 to 1510 | 347s arcane edit (09:23\u201315:10) with synthetic VFX + SFX + AI-generated cover. #LUNARSPELLCAST #VFX #SoundDesign",
+      "title_len": 143,
+      "title_max": 280,
+      "title_ok": true,
+      "desc_len": 1452,
+      "desc_max": null,
+      "desc_ok": true,
+      "tags_len": 31,
+      "tags_max": null,
+      "tags_ok": true,
+      "chapters_count": 7,
+      "chapter_times": [
+        0,
+        54,
+        97,
+        111,
+        213,
+        250,
+        343
+      ],
+      "chapters_ok": true,
+      "synthetic_media_ok": true,
+      "synthetic_media": {
+        "declared": true,
+        "field": "made_with_ai",
+        "value": true,
+        "surface": "api",
+        "assets": [
+          {
+            "role": "cover",
+            "model": "title-band",
+            "sha256": "ab944c7f3036cc0aa4d3816b7cb6ec146cfcfaae63793298e06a912080e4f342"
+          }
+        ],
+        "operator_required": null
+      },
+      "disclosure_match": {
+        "declared": true,
+        "field": "made_with_ai",
+        "value": true,
+        "surface": "api",
+        "profile_field": "made_with_ai",
+        "profile_value": true,
+        "profile_surface": "api"
+      },
+      "sha256": "148d6b88e52504e98d09a370467afd3b34235edea641a734fbff01a78c95deaa",
+      "bytes": 3592
+    },
+    "pornhub": {
+      "valid_json": true,
+      "platform": "pornhub",
+      "title": "LUNAR SPELLCAST \u2014 923 to 1510 (347s Edit)",
+      "title_len": 41,
+      "title_max": 65,
+      "title_ok": true,
+      "desc_len": 1359,
+      "desc_max": null,
+      "desc_ok": true,
+      "tags_len": 157,
+      "tags_max": null,
+      "tags_ok": true,
+      "chapters_count": 7,
+      "chapter_times": [
+        0,
+        54,
+        97,
+        111,
+        213,
+        250,
+        343
+      ],
+      "chapters_ok": true,
+      "synthetic_media_ok": true,
+      "synthetic_media": null,
+      "disclosure_match": {
+        "declared": null,
+        "expected": "null"
+      },
+      "sha256": "da8bc4fddf073f9d6bbd0666ae54930492fe9338580a3e84c7ca59e1ac721c8b",
+      "bytes": 3170
+    }
+  },
+  "covers": {
+    "youtube": {
+      "path": "deliverables/youtube/cover/youtube-cover.jpg",
+      "width": 3840,
+      "height": 2160,
+      "codec": "mjpeg",
+      "format": "image2",
+      "bytes": 384007,
+      "sha256": "36b03b376eccd44a28ff17b5511461ee55607b4dbd4ec8121dbcdba562c5d3b1",
+      "target": {
+        "width": 3840,
+        "height": 2160,
+        "formats": [
+          "jpg",
+          "png"
+        ],
+        "max_bytes": 52428800,
+        "api_field": "thumbnails.set",
+        "evidence": "documented",
+        "source": "https://support.google.com/youtube/answer/72431?hl=en",
+        "notes": "Help (2026-12-11): 'resolution of 3840 x 2160 pixels for videos and 2160 x 3840 for Shorts', minimum width 640, JPG or PNG, 16:9. thumbnails.set: image/jpeg|image/png, max 50 MiB (2 MiB for Movies category)."
+      },
+      "dims_ok": true,
+      "format_ok": false,
+      "max_bytes_ok": true,
+      "sidecar": "deliverables/youtube/cover/youtube-cover.jpg.generation.json",
+      "sidecar_synthetic": true,
+      "sidecar_sha_matches": true,
+      "sidecar_platform": "youtube",
+      "sidecar_checks_ok": null
+    },
+    "vimeo": {
+      "path": "deliverables/vimeo/cover/vimeo-cover.jpg",
+      "width": 1920,
+      "height": 1080,
+      "codec": "mjpeg",
+      "format": "image2",
+      "bytes": 153556,
+      "sha256": "42bd26f5020ed37873325fa4d215ee0c5517d302bb74896dcc16f2d7ab5a0ea4",
+      "target": {
+        "width": 1920,
+        "height": 1080,
+        "formats": [
+          "jpg",
+          "png"
+        ],
+        "max_bytes": null,
+        "api_field": "POST /videos/{video_id}/pictures -> PUT {link} -> PATCH active=true",
+        "evidence": "documented",
+        "source": "https://help.vimeo.com/hc/en-us/articles/12426471350289-How-do-I-change-the-thumbnail-image-for-my-video",
+        "notes": "Help: 'we recommend uploading an image with the exact dimensions of your video', so the cover matches the 1920x1080 landscape clip. API upload (https://developer.vimeo.com/api/upload/thumbnails) takes Content-Type image/jpeg or image/png. No maximum thumbnail size is documented (null)."
+      },
+      "dims_ok": true,
+      "format_ok": false,
+      "max_bytes_ok": true,
+      "sidecar": "deliverables/vimeo/cover/vimeo-cover.jpg.generation.json",
+      "sidecar_synthetic": true,
+      "sidecar_sha_matches": true,
+      "sidecar_platform": "vimeo",
+      "sidecar_checks_ok": null
+    },
+    "tiktok": {
+      "path": "deliverables/tiktok/cover/tiktok-cover.jpg",
+      "width": 1080,
+      "height": 1920,
+      "codec": "mjpeg",
+      "format": "image2",
+      "bytes": 147046,
+      "sha256": "ab944c7f3036cc0aa4d3816b7cb6ec146cfcfaae63793298e06a912080e4f342",
+      "target": {
+        "width": 1080,
+        "height": 1920,
+        "formats": [
+          "jpg"
+        ],
+        "max_bytes": null,
+        "api_field": null,
+        "evidence": "documented",
+        "source": "https://www.tiktok.com/creator-academy/article/video-covers-thumbnails",
+        "notes": "Creator Academy: 'Use a 9x16 aspect ratio and a 1080x1920 pixel resolution'. Custom cover upload is web/app only (TikTok Studio 'Upload your own cover', https://www.tiktok.com/creator-academy/article/tool-web-creation-intro); the Content Posting API only takes video_cover_timestamp_ms, hence api_field null. Cover file formats and size are undocumented: jpg is [INFERENCE] from the photo-post image rule (WebP/JPEG); max_bytes unknown (null)."
+      },
+      "dims_ok": true,
+      "format_ok": false,
+      "max_bytes_ok": true,
+      "sidecar": "deliverables/tiktok/cover/tiktok-cover.jpg.generation.json",
+      "sidecar_synthetic": true,
+      "sidecar_sha_matches": true,
+      "sidecar_platform": "tiktok",
+      "sidecar_checks_ok": null
+    },
+    "x": {
+      "path": "deliverables/x/cover/x-cover.jpg",
+      "width": 1080,
+      "height": 1920,
+      "codec": "mjpeg",
+      "format": "image2",
+      "bytes": 147046,
+      "sha256": "ab944c7f3036cc0aa4d3816b7cb6ec146cfcfaae63793298e06a912080e4f342",
+      "target": {
+        "width": 1080,
+        "height": 1920,
+        "formats": [
+          "jpg",
+          "png"
+        ],
+        "max_bytes": 5000000,
+        "api_field": "POST /2/media/metadata metadata.preview_image.media_key",
+        "evidence": "documented",
+        "source": "https://docs.x.com/x-api/media/introduction",
+        "notes": "Formats/bytes: tweet_image 5 MB, decimal assumed as the conservative bound (JPG, PNG, GIF, WEBP; jpg/png kept). preview_image exists only as a schema stub (required media_key, no documented payload) in https://docs.x.com/x-api/media/create-media-metadata; usability untested. Dimensions are not documented for posters: [INFERENCE] matched to the clip target because Media Studio asks for the same aspect ratio as the video."
+      },
+      "dims_ok": true,
+      "format_ok": false,
+      "max_bytes_ok": true,
+      "sidecar": "deliverables/x/cover/x-cover.jpg.generation.json",
+      "sidecar_synthetic": true,
+      "sidecar_sha_matches": true,
+      "sidecar_platform": "x",
+      "sidecar_checks_ok": null
+    },
+    "pornhub": {
+      "path": "deliverables/pornhub/cover/pornhub-thumb-640x360.jpg",
+      "width": 640,
+      "height": 360,
+      "codec": "mjpeg",
+      "format": "image2",
+      "bytes": 39758,
+      "sha256": "ba4c5e4f4030dde5986888d64e1e2620afd67e185532d367a68758ed8323352d",
+      "target": {
+        "width": 640,
+        "height": 360,
+        "formats": [],
+        "max_bytes": null,
+        "api_field": null,
+        "evidence": "documented",
+        "source": "https://help.pornhub.com/hc/en-us/articles/4419860087955-How-to-Add-a-Custom-Thumbnail",
+        "notes": "'The image size must be 640x360px.' Formats and byte limit are undocumented (empty list / null: not enforced). How To Upload Videos (https://help.pornhub.com/hc/en-us/articles/4419870696083-How-To-Upload-Videos) requires the custom thumbnail to be 'a frame from the video or a photo taken from the set during production', so a cover generated independently of the clip is at review risk; take it from a frame of the generated clip. Thumbnails are reviewed separately (24-48 h)."
+      },
+      "dims_ok": true,
+      "format_ok": true,
+      "max_bytes_ok": true,
+      "sidecar": null,
+      "sidecar_synthetic": null,
+      "sidecar_sha_matches": null,
+      "sidecar_platform": null,
+      "sidecar_checks_ok": null
+    }
+  },
+  "uploads": {
+    "summary": {
+      "entries": 15,
+      "status_dry_run": 11,
+      "status_unavailable": 4,
+      "status_other": 0,
+      "entries_with_operator_required_step": 14,
+      "api_dry_run_platforms": [
+        "vimeo"
+      ],
+      "api_unavailable_platforms": [
+        "youtube",
+        "tiktok",
+        "x",
+        "pornhub"
+      ],
+      "browser_attach_dry_run_platforms": [
+        "pornhub",
+        "tiktok",
+        "vimeo",
+        "x",
+        "youtube"
+      ],
+      "disclosure_operator_required_platforms": [
+        "youtube",
+        "vimeo",
+        "tiktok",
+        "x"
+      ],
+      "disclosure_null_platforms": [
+        "pornhub"
+      ]
+    },
+    "live_uploads_executed": 0,
+    "executed_flag_used": false,
+    "entries": 15,
+    "all_dry_or_unavailable": true,
+    "per_platform": [
+      {
+        "platform": "youtube",
+        "surface": "api",
+        "success": null,
+        "code": null,
+        "status": null,
+        "executed": false,
+        "live_upload": null,
+        "exit_code": 3,
+        "keys": [
+          "dry_run",
+          "executed",
+          "exit_code",
+          "kind",
+          "platform",
+          "result",
+          "schema_version",
+          "surface"
+        ]
+      },
+      {
+        "platform": "youtube",
+        "surface": "webbridge",
+        "success": null,
+        "code": null,
+        "status": null,
+        "executed": false,
+        "live_upload": null,
+        "exit_code": 0,
+        "keys": [
+          "dry_run",
+          "executed",
+          "exit_code",
+          "kind",
+          "platform",
+          "result",
+          "schema_version",
+          "surface"
+        ]
+      },
+      {
+        "platform": "youtube",
+        "surface": "agent-browser",
+        "success": null,
+        "code": null,
+        "status": null,
+        "executed": false,
+        "live_upload": null,
+        "exit_code": 0,
+        "keys": [
+          "dry_run",
+          "executed",
+          "exit_code",
+          "kind",
+          "platform",
+          "result",
+          "schema_version",
+          "surface"
+        ]
+      },
+      {
+        "platform": "vimeo",
+        "surface": "api",
+        "success": null,
+        "code": null,
+        "status": null,
+        "executed": false,
+        "live_upload": null,
+        "exit_code": 0,
+        "keys": [
+          "dry_run",
+          "executed",
+          "exit_code",
+          "kind",
+          "platform",
+          "result",
+          "schema_version",
+          "surface"
+        ]
+      },
+      {
+        "platform": "vimeo",
+        "surface": "webbridge",
+        "success": null,
+        "code": null,
+        "status": null,
+        "executed": false,
+        "live_upload": null,
+        "exit_code": 0,
+        "keys": [
+          "dry_run",
+          "executed",
+          "exit_code",
+          "kind",
+          "platform",
+          "result",
+          "schema_version",
+          "surface"
+        ]
+      },
+      {
+        "platform": "vimeo",
+        "surface": "agent-browser",
+        "success": null,
+        "code": null,
+        "status": null,
+        "executed": false,
+        "live_upload": null,
+        "exit_code": 0,
+        "keys": [
+          "dry_run",
+          "executed",
+          "exit_code",
+          "kind",
+          "platform",
+          "result",
+          "schema_version",
+          "surface"
+        ]
+      },
+      {
+        "platform": "tiktok",
+        "surface": "api",
+        "success": null,
+        "code": null,
+        "status": null,
+        "executed": false,
+        "live_upload": null,
+        "exit_code": 3,
+        "keys": [
+          "dry_run",
+          "executed",
+          "exit_code",
+          "kind",
+          "platform",
+          "result",
+          "schema_version",
+          "surface"
+        ]
+      },
+      {
+        "platform": "tiktok",
+        "surface": "webbridge",
+        "success": null,
+        "code": null,
+        "status": null,
+        "executed": false,
+        "live_upload": null,
+        "exit_code": 0,
+        "keys": [
+          "dry_run",
+          "executed",
+          "exit_code",
+          "kind",
+          "platform",
+          "result",
+          "schema_version",
+          "surface"
+        ]
+      },
+      {
+        "platform": "tiktok",
+        "surface": "agent-browser",
+        "success": null,
+        "code": null,
+        "status": null,
+        "executed": false,
+        "live_upload": null,
+        "exit_code": 0,
+        "keys": [
+          "dry_run",
+          "executed",
+          "exit_code",
+          "kind",
+          "platform",
+          "result",
+          "schema_version",
+          "surface"
+        ]
+      },
+      {
+        "platform": "x",
+        "surface": "api",
+        "success": null,
+        "code": null,
+        "status": null,
+        "executed": false,
+        "live_upload": null,
+        "exit_code": 3,
+        "keys": [
+          "dry_run",
+          "executed",
+          "exit_code",
+          "kind",
+          "platform",
+          "result",
+          "schema_version",
+          "surface"
+        ]
+      },
+      {
+        "platform": "x",
+        "surface": "webbridge",
+        "success": null,
+        "code": null,
+        "status": null,
+        "executed": false,
+        "live_upload": null,
+        "exit_code": 0,
+        "keys": [
+          "dry_run",
+          "executed",
+          "exit_code",
+          "kind",
+          "platform",
+          "result",
+          "schema_version",
+          "surface"
+        ]
+      },
+      {
+        "platform": "x",
+        "surface": "agent-browser",
+        "success": null,
+        "code": null,
+        "status": null,
+        "executed": false,
+        "live_upload": null,
+        "exit_code": 0,
+        "keys": [
+          "dry_run",
+          "executed",
+          "exit_code",
+          "kind",
+          "platform",
+          "result",
+          "schema_version",
+          "surface"
+        ]
+      },
+      {
+        "platform": "pornhub",
+        "surface": "api",
+        "success": null,
+        "code": null,
+        "status": null,
+        "executed": false,
+        "live_upload": null,
+        "exit_code": 3,
+        "keys": [
+          "dry_run",
+          "executed",
+          "exit_code",
+          "kind",
+          "platform",
+          "result",
+          "schema_version",
+          "surface"
+        ]
+      },
+      {
+        "platform": "pornhub",
+        "surface": "webbridge",
+        "success": null,
+        "code": null,
+        "status": null,
+        "executed": false,
+        "live_upload": null,
+        "exit_code": 0,
+        "keys": [
+          "dry_run",
+          "executed",
+          "exit_code",
+          "kind",
+          "platform",
+          "result",
+          "schema_version",
+          "surface"
+        ]
+      },
+      {
+        "platform": "pornhub",
+        "surface": "agent-browser",
+        "success": null,
+        "code": null,
+        "status": null,
+        "executed": false,
+        "live_upload": null,
+        "exit_code": 0,
+        "keys": [
+          "dry_run",
+          "executed",
+          "exit_code",
+          "kind",
+          "platform",
+          "result",
+          "schema_version",
+          "surface"
+        ]
+      }
+    ],
+    "per_platform_all_dry_or_unavailable": false
+  },
+  "tokens": {
+    "timeline_tokens": [
+      "923",
+      "1017",
+      "1100",
+      "1114",
+      "1124",
+      "1256",
+      "1301",
+      "1333",
+      "1506",
+      "1510"
+    ],
+    "style_caption_keys": [
+      "1124",
+      "1301",
+      "1510",
+      "allience-approval",
+      "blame-lag",
+      "chidori-needs-editing-for-spell-compatibility",
+      "cockblock-evidence",
+      "lunar-spell-cast",
+      "lunar-spell-cast-2",
+      "lunar-spell-cast-3"
+    ],
+    "style_caption_count": 10,
+    "sfx_track_labels": [
+      "lunar-drone-bed",
+      "lunar-spell-cast",
+      "allience-approval",
+      "lunar-spell-cast-2",
+      "chidori-edit",
+      "mark-1124",
+      "lunar-spell-cast-3",
+      "mark-1301",
+      "cockblock-evidence",
+      "blame-lag",
+      "mark-1510-end"
+    ],
+    "sfx_track_times": [
+      0.0,
+      0.0,
+      54.0,
+      97.0,
+      111.0,
+      121.0,
+      213.0,
+      218.0,
+      250.0,
+      343.0,
+      345.4
+    ],
+    "caption_schedule": [
+      {
+        "key": "lunar-spell-cast",
+        "kind": "cue",
+        "slug": "lunar-spell-cast",
+        "raw_timestamp": "923",
+        "start": 0.0,
+        "end": 1.5,
+        "text": "LUNAR SPELL CAST",
+        "flash": true
+      },
+      {
+        "key": "allience-approval",
+        "kind": "cue",
+        "slug": "allience-approval",
+        "raw_timestamp": "1017",
+        "start": 54.0,
+        "end": 55.8,
+        "text": "ALLIENCE APPROVAL",
+        "flash": true
+      },
+      {
+        "key": "lunar-spell-cast-2",
+        "kind": "cue",
+        "slug": "lunar-spell-cast-2",
+        "raw_timestamp": "1100",
+        "start": 97.0,
+        "end": 98.5,
+        "text": "LUNAR SPELL CAST",
+        "flash": true
+      },
+      {
+        "key": "chidori-needs-editing-for-spell-compatibility",
+        "kind": "cue",
+        "slug": "chidori-needs-editing-for-spell-compatibility",
+        "raw_timestamp": "1114",
+        "start": 111.0,
+        "end": 113.0,
+        "text": "CHIDORI NEEDS EDITING\nFOR SPELL COMPATIBILITY",
+        "flash": true
+      },
+      {
+        "key": "1124",
+        "kind": "marker",
+        "slug": "unlabeled-1124",
+        "raw_timestamp": "1124",
+        "start": 121.0,
+        "end": 122.2,
+        "text": "11:24",
+        "flash": false
+      },
+      {
+        "key": "lunar-spell-cast-3",
+        "kind": "cue",
+        "slug": "lunar-spell-cast-3",
+        "raw_timestamp": "1256",
+        "start": 213.0,
+        "end": 215.0,
+        "text": "LUNAR SPELL CAST",
+        "flash": true
+      },
+      {
+        "key": "1301",
+        "kind": "marker",
+        "slug": "unlabeled-1301",
+        "raw_timestamp": "1301",
+        "start": 218.0,
+        "end": 219.2,
+        "text": "13:01",
+        "flash": false
+      },
+      {
+        "key": "cockblock-evidence",
+        "kind": "cue",
+        "slug": "cockblock-evidence",
+        "raw_timestamp": "1333",
+        "start": 250.0,
+        "end": 251.8,
+        "text": "COCKBLOCK EVIDENCE",
+        "flash": true
+      },
+      {
+        "key": "blame-lag",
+        "kind": "cue",
+        "slug": "blame-lag",
+        "raw_timestamp": "1506",
+        "start": 343.0,
+        "end": 345.4,
+        "text": "BLAME LAG",
+        "flash": true
+      }
+    ],
+    "overlays": [
+      {
+        "file": "vfx/lunar-sigil.png",
+        "at": 0.0,
+        "duration": 1.5,
+        "width": 320,
+        "x": "center",
+        "y": 260,
+        "alpha": 0.72
+      },
+      {
+        "file": "vfx/lunar-sigil.png",
+        "at": 97.0,
+        "duration": 1.5,
+        "width": 300,
+        "x": "center",
+        "y": 260,
+        "alpha": 0.65
+      },
+      {
+        "file": "vfx/chidori-bolt.png",
+        "at": 111.0,
+        "duration": 0.9,
+        "width": 440,
+        "x": "center",
+        "y": 320,
+        "alpha": 0.75
+      },
+      {
+        "file": "vfx/lunar-sigil.png",
+        "at": 213.0,
+        "duration": 2.4,
+        "width": 330,
+        "x": "center",
+        "y": 250,
+        "alpha": 0.78
+      },
+      {
+        "file": "vfx/lunar-sigil.png",
+        "at": 345.4,
+        "duration": 1.6,
+        "width": 320,
+        "x": "center",
+        "y": 260,
+        "alpha": 0.72
+      }
+    ],
+    "sfx_decisions": {
+      "file": "sfx.json",
+      "source_gain_db": -6.0,
+      "tracks": [
+        {
+          "file": "bed-lunar-drone.wav",
+          "at": 0.0,
+          "duration": 347.0,
+          "gain_db": 0.0,
+          "label": "lunar-drone-bed"
+        },
+        {
+          "file": "cue-0923-lunar-spell-cast.wav",
+          "at": 0.0,
+          "duration": 2.0,
+          "gain_db": 0.0,
+          "label": "lunar-spell-cast"
+        },
+        {
+          "file": "cue-1017-allience-approval.wav",
+          "at": 54.0,
+          "duration": 1.4,
+          "gain_db": 0.0,
+          "label": "allience-approval"
+        },
+        {
+          "file": "cue-1100-lunar-spell-cast-2.wav",
+          "at": 97.0,
+          "duration": 2.0,
+          "gain_db": 0.0,
+          "label": "lunar-spell-cast-2"
+        },
+        {
+          "file": "cue-1114-chidori-edit.wav",
+          "at": 111.0,
+          "duration": 1.6,
+          "gain_db": 0.0,
+          "label": "chidori-edit"
+        },
+        {
+          "file": "mark-1124.wav",
+          "at": 121.0,
+          "duration": 0.5,
+          "gain_db": -10.0,
+          "label": "mark-1124"
+        },
+        {
+          "file": "cue-1256-lunar-spell-cast-3.wav",
+          "at": 213.0,
+          "duration": 1.8,
+          "gain_db": 0.0,
+          "label": "lunar-spell-cast-3"
+        },
+        {
+          "file": "mark-1301.wav",
+          "at": 218.0,
+          "duration": 0.4,
+          "gain_db": -10.0,
+          "label": "mark-1301"
+        },
+        {
+          "file": "cue-1333-cockblock-evidence.wav",
+          "at": 250.0,
+          "duration": 1.2,
+          "gain_db": 0.0,
+          "label": "cockblock-evidence"
+        },
+        {
+          "file": "cue-1506-blame-lag.wav",
+          "at": 343.0,
+          "duration": 1.3,
+          "gain_db": 0.0,
+          "label": "blame-lag"
+        },
+        {
+          "file": "mark-1510-end.wav",
+          "at": 345.4,
+          "duration": 1.6,
+          "gain_db": -4.0,
+          "label": "mark-1510-end"
+        }
+      ],
+      "skipped_tracks": []
+    },
+    "timeline_decisions": {
+      "file": "lunar-timeline.json",
+      "source_start_seconds": 563,
+      "source_end_seconds": 910,
+      "duration_seconds": 347,
+      "cues": 7,
+      "markers": 2,
+      "chapters": 7
+    },
+    "style_sha256": "c8ee7025c9e22bf45c5c9737ed101a7982fe18e75ee5dff9c4b42d0539bbd537",
+    "sfx_sha256": "133b060d06200b09d73154d0ed125514aebc52b011b181719937c185f0f48ef9"
+  },
+  "sfx_assets": {
+    "bed-lunar-drone.wav": {
+      "exists": true,
+      "bytes": 66624044,
+      "sha256": "d5f9e4e55f748104c2280869e24d593605c8e1c72d03dde396e4721ff8fe1f49",
+      "codec": "pcm_s16le",
+      "sample_fmt": "s16",
+      "rate": 48000,
+      "channels": 2,
+      "duration": 347.0,
+      "manifest_duration": 347.0,
+      "manifest_at": 0.0
+    },
+    "cue-0923-lunar-spell-cast.wav": {
+      "exists": true,
+      "bytes": 384044,
+      "sha256": "efb90160de640338dd4abb4ff5cd3366671d89bcf80e46025bcc158dea16c020",
+      "codec": "pcm_s16le",
+      "sample_fmt": "s16",
+      "rate": 48000,
+      "channels": 2,
+      "duration": 2.0,
+      "manifest_duration": 2.0,
+      "manifest_at": 0.0
+    },
+    "cue-1017-allience-approval.wav": {
+      "exists": true,
+      "bytes": 268844,
+      "sha256": "46d41961ef6a9125c4f834861d6761a3953ad3a6e32ff18024f9c87d4cd2d06c",
+      "codec": "pcm_s16le",
+      "sample_fmt": "s16",
+      "rate": 48000,
+      "channels": 2,
+      "duration": 1.4,
+      "manifest_duration": 1.4,
+      "manifest_at": 54.0
+    },
+    "cue-1100-lunar-spell-cast-2.wav": {
+      "exists": true,
+      "bytes": 384044,
+      "sha256": "91accb8f50c9fe03bbe82cb02cc4fd75fdc216d34b2b45c01ef03e8311dc6afa",
+      "codec": "pcm_s16le",
+      "sample_fmt": "s16",
+      "rate": 48000,
+      "channels": 2,
+      "duration": 2.0,
+      "manifest_duration": 2.0,
+      "manifest_at": 97.0
+    },
+    "cue-1114-chidori-edit.wav": {
+      "exists": true,
+      "bytes": 307244,
+      "sha256": "66309713226e9c61ba8362badf143fd4ec3e16c5ed3084ce94b04dec47c3de0d",
+      "codec": "pcm_s16le",
+      "sample_fmt": "s16",
+      "rate": 48000,
+      "channels": 2,
+      "duration": 1.6,
+      "manifest_duration": 1.6,
+      "manifest_at": 111.0
+    },
+    "mark-1124.wav": {
+      "exists": true,
+      "bytes": 96044,
+      "sha256": "60353ae6099d651fb8ca8ca935e8c9a9c9620dde3d70633ba5c182803c5a7875",
+      "codec": "pcm_s16le",
+      "sample_fmt": "s16",
+      "rate": 48000,
+      "channels": 2,
+      "duration": 0.5,
+      "manifest_duration": 0.5,
+      "manifest_at": 121.0
+    },
+    "cue-1256-lunar-spell-cast-3.wav": {
+      "exists": true,
+      "bytes": 345644,
+      "sha256": "5c1f75794e47274eadd31d5f0d1cd83b4ba3057bff51e12d20b5241c10e18aab",
+      "codec": "pcm_s16le",
+      "sample_fmt": "s16",
+      "rate": 48000,
+      "channels": 2,
+      "duration": 1.8,
+      "manifest_duration": 1.8,
+      "manifest_at": 213.0
+    },
+    "mark-1301.wav": {
+      "exists": true,
+      "bytes": 76844,
+      "sha256": "93cb7fb14fa5d88f751e00f5aea0795e0e5351922d7b0f4084520599372271fe",
+      "codec": "pcm_s16le",
+      "sample_fmt": "s16",
+      "rate": 48000,
+      "channels": 2,
+      "duration": 0.4,
+      "manifest_duration": 0.4,
+      "manifest_at": 218.0
+    },
+    "cue-1333-cockblock-evidence.wav": {
+      "exists": true,
+      "bytes": 230444,
+      "sha256": "212f91e975d48955a62b23d6b82b9c428ed96c339b0155e0bf5a7d9b370d842d",
+      "codec": "pcm_s16le",
+      "sample_fmt": "s16",
+      "rate": 48000,
+      "channels": 2,
+      "duration": 1.2,
+      "manifest_duration": 1.2,
+      "manifest_at": 250.0
+    },
+    "cue-1506-blame-lag.wav": {
+      "exists": true,
+      "bytes": 249644,
+      "sha256": "60d93a28a48e2b0ef62f896bca01524abe929ff103f9c7c64772bdc6a7c8290f",
+      "codec": "pcm_s16le",
+      "sample_fmt": "s16",
+      "rate": 48000,
+      "channels": 2,
+      "duration": 1.3,
+      "manifest_duration": 1.3,
+      "manifest_at": 343.0
+    },
+    "mark-1510-end.wav": {
+      "exists": true,
+      "bytes": 307244,
+      "sha256": "b585521b9f172a34411c5cea7cb1acc51d39859ae77a44c55f7b6c1837c3cff6",
+      "codec": "pcm_s16le",
+      "sample_fmt": "s16",
+      "rate": 48000,
+      "channels": 2,
+      "duration": 1.6,
+      "manifest_duration": 1.6,
+      "manifest_at": 345.4
+    }
+  },
+  "sfx_all_ok": true,
+  "loudness_reports": {
+    "youtube": {
+      "integrated_lufs": -22.9,
+      "loudness_range_lu": 22.4,
+      "true_peak_dbfs": -1.8
+    },
+    "vimeo": {
+      "integrated_lufs": -22.9,
+      "loudness_range_lu": 22.4,
+      "true_peak_dbfs": -1.8
+    },
+    "tiktok": {
+      "integrated_lufs": -22.9,
+      "loudness_range_lu": 22.4,
+      "true_peak_dbfs": -1.8
+    },
+    "x": {
+      "integrated_lufs": -22.9,
+      "loudness_range_lu": 22.4,
+      "true_peak_dbfs": -1.8
+    },
+    "pornhub": {
+      "integrated_lufs": -22.9,
+      "loudness_range_lu": 22.4,
+      "true_peak_dbfs": -1.8
+    },
+    "x720": {
+      "integrated_lufs": -22.9,
+      "loudness_range_lu": 22.4,
+      "true_peak_dbfs": -1.8
+    }
+  },
+  "loudness_reports_ok": true
+}

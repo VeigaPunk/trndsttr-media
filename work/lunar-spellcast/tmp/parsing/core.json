@@ -1,0 +1,1103 @@
+{
+  "color": {
+    "registry_count": 43,
+    "parseable_count": 37,
+    "format_only_count": 6,
+    "format_only_ids": [
+      "xterm-256",
+      "android-argb",
+      "luminance",
+      "contrast-black",
+      "contrast-white",
+      "nearest-name"
+    ],
+    "family_ids": [
+      "css-srgb",
+      "css-wide",
+      "numeric",
+      "terminal",
+      "platform",
+      "derived"
+    ],
+    "family_count": 6,
+    "reachable_notation_count": 37,
+    "reach_mismatches": [],
+    "unreachable": [],
+    "format_only_parse_rejection": {
+      "xterm-256": "unrecognized",
+      "android-argb": "unrecognized",
+      "luminance": "unrecognized",
+      "contrast-black": "unrecognized",
+      "contrast-white": "unrecognized",
+      "nearest-name": "unrecognized"
+    },
+    "sample_roundtrips": [
+      {
+        "input": "#1e90ff",
+        "ok": true,
+        "notation": "hex6",
+        "space": "rgb",
+        "coordinates": [
+          0.11764705882352941,
+          0.5647058823529412,
+          1
+        ],
+        "alpha": 1,
+        "row_count": 43,
+        "hex6": "#1e90ff",
+        "rgb": "rgb(30 144 255)",
+        "oklch": "oklch(0.65201 0.19012 253.20541)",
+        "nearest_name": "dodgerblue",
+        "named": "dodgerblue",
+        "xterm_256": "33",
+        "contrast_black": "6.48:1",
+        "contrast_white": "3.23:1",
+        "hex6_roundtrip": true
+      },
+      {
+        "input": "rgb(74.455 146 246)",
+        "ok": true,
+        "notation": "rgb",
+        "space": "rgb",
+        "coordinates": [
+          0.2919803921568627,
+          0.5725490196078431,
+          0.9647058823529412
+        ],
+        "alpha": 1,
+        "row_count": 43,
+        "hex6": "#4a92f6",
+        "rgb": "rgb(74 146 246)",
+        "oklch": "oklch(0.66214 0.1656 257.28404)",
+        "nearest_name": "cornflowerblue",
+        "named": "",
+        "xterm_256": "69",
+        "contrast_black": "6.73:1",
+        "contrast_white": "3.11:1",
+        "hex6_roundtrip": true
+      },
+      {
+        "input": "oklch(0.65 0.19 253)",
+        "ok": true,
+        "notation": "oklch",
+        "space": "oklch",
+        "coordinates": [
+          0.65,
+          0.19,
+          253
+        ],
+        "alpha": 1,
+        "row_count": 43,
+        "hex6": "#1b90fe",
+        "rgb": "rgb(27 144 254)",
+        "oklch": "oklch(0.65 0.19 253)",
+        "nearest_name": "dodgerblue",
+        "named": "",
+        "xterm_256": "33",
+        "contrast_black": "6.43:1",
+        "contrast_white": "3.26:1",
+        "hex6_roundtrip": true
+      },
+      {
+        "input": "#ffffff",
+        "ok": true,
+        "notation": "hex6",
+        "space": "rgb",
+        "coordinates": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 1,
+        "row_count": 43,
+        "hex6": "#ffffff",
+        "rgb": "rgb(255 255 255)",
+        "oklch": "oklch(1 0 none)",
+        "nearest_name": "white",
+        "named": "white",
+        "xterm_256": "231",
+        "contrast_black": "21:1",
+        "contrast_white": "1:1",
+        "hex6_roundtrip": true
+      },
+      {
+        "input": "#000000",
+        "ok": true,
+        "notation": "hex6",
+        "space": "rgb",
+        "coordinates": [
+          0,
+          0,
+          0
+        ],
+        "alpha": 1,
+        "row_count": 43,
+        "hex6": "#000000",
+        "rgb": "rgb(0 0 0)",
+        "oklch": "oklch(0 0 none)",
+        "nearest_name": "black",
+        "named": "black",
+        "xterm_256": "16",
+        "contrast_black": "1:1",
+        "contrast_white": "21:1",
+        "hex6_roundtrip": true
+      },
+      {
+        "input": "#f07dec",
+        "ok": true,
+        "notation": "hex6",
+        "space": "rgb",
+        "coordinates": [
+          0.9411764705882353,
+          0.49019607843137253,
+          0.9254901960784314
+        ],
+        "alpha": 1,
+        "row_count": 43,
+        "hex6": "#f07dec",
+        "rgb": "rgb(240 125 236)",
+        "oklch": "oklch(0.75649 0.19356 328.57631)",
+        "nearest_name": "violet",
+        "named": "",
+        "xterm_256": "213",
+        "contrast_black": "8.84:1",
+        "contrast_white": "2.37:1",
+        "hex6_roundtrip": true
+      },
+      {
+        "input": "#a3f9fd",
+        "ok": true,
+        "notation": "hex6",
+        "space": "rgb",
+        "coordinates": [
+          0.6392156862745098,
+          0.9764705882352941,
+          0.9921568627450981
+        ],
+        "alpha": 1,
+        "row_count": 43,
+        "hex6": "#a3f9fd",
+        "rgb": "rgb(163 249 253)",
+        "oklch": "oklch(0.92896 0.08306 199.56475)",
+        "nearest_name": "paleturquoise",
+        "named": "",
+        "xterm_256": "159",
+        "contrast_black": "17.52:1",
+        "contrast_white": "1.19:1",
+        "hex6_roundtrip": true
+      },
+      {
+        "input": "#6e89e5",
+        "ok": true,
+        "notation": "hex6",
+        "space": "rgb",
+        "coordinates": [
+          0.43137254901960786,
+          0.5372549019607843,
+          0.8980392156862745
+        ],
+        "alpha": 1,
+        "row_count": 43,
+        "hex6": "#6e89e5",
+        "rgb": "rgb(110 137 229)",
+        "oklch": "oklch(0.65094 0.14088 269.82574)",
+        "nearest_name": "cornflowerblue",
+        "named": "",
+        "xterm_256": "68",
+        "contrast_black": "6.37:1",
+        "contrast_white": "3.29:1",
+        "hex6_roundtrip": true
+      },
+      {
+        "input": "#eeac79",
+        "ok": true,
+        "notation": "hex6",
+        "space": "rgb",
+        "coordinates": [
+          0.9333333333333333,
+          0.6745098039215687,
+          0.4745098039215686
+        ],
+        "alpha": 1,
+        "row_count": 43,
+        "hex6": "#eeac79",
+        "rgb": "rgb(238 172 121)",
+        "oklch": "oklch(0.79557 0.10228 58.31229)",
+        "nearest_name": "sandybrown",
+        "named": "",
+        "xterm_256": "216",
+        "contrast_black": "10.81:1",
+        "contrast_white": "1.94:1",
+        "hex6_roundtrip": true
+      },
+      {
+        "input": "#de566a",
+        "ok": true,
+        "notation": "hex6",
+        "space": "rgb",
+        "coordinates": [
+          0.8705882352941177,
+          0.33725490196078434,
+          0.41568627450980394
+        ],
+        "alpha": 1,
+        "row_count": 43,
+        "hex6": "#de566a",
+        "rgb": "rgb(222 86 106)",
+        "oklch": "oklch(0.63597 0.1699 14.52896)",
+        "nearest_name": "indianred",
+        "named": "",
+        "xterm_256": "167",
+        "contrast_black": "5.64:1",
+        "contrast_white": "3.72:1",
+        "hex6_roundtrip": true
+      },
+      {
+        "input": "#f6f6f1",
+        "ok": true,
+        "notation": "hex6",
+        "space": "rgb",
+        "coordinates": [
+          0.9647058823529412,
+          0.9647058823529412,
+          0.9450980392156862
+        ],
+        "alpha": 1,
+        "row_count": 43,
+        "hex6": "#f6f6f1",
+        "rgb": "rgb(246 246 241)",
+        "oklch": "oklch(0.97176 0.00661 106.52191)",
+        "nearest_name": "whitesmoke",
+        "named": "",
+        "xterm_256": "255",
+        "contrast_black": "19.37:1",
+        "contrast_white": "1.08:1",
+        "hex6_roundtrip": true
+      },
+      {
+        "input": "#070506",
+        "ok": true,
+        "notation": "hex6",
+        "space": "rgb",
+        "coordinates": [
+          0.027450980392156862,
+          0.0196078431372549,
+          0.023529411764705882
+        ],
+        "alpha": 1,
+        "row_count": 43,
+        "hex6": "#070506",
+        "rgb": "rgb(7 5 6)",
+        "oklch": "oklch(0.11935 0.00586 345.09341)",
+        "nearest_name": "black",
+        "named": "",
+        "xterm_256": "232",
+        "contrast_black": "1.03:1",
+        "contrast_white": "20.32:1",
+        "hex6_roundtrip": true
+      }
+    ],
+    "invalid_inputs": [
+      {
+        "input": "\"\"",
+        "ok": false,
+        "error_kind": "empty",
+        "error_message": "Enter a color."
+      },
+      {
+        "input": "\"   \"",
+        "ok": false,
+        "error_kind": "empty",
+        "error_message": "Enter a color."
+      },
+      {
+        "input": "\"\\t\\n\"",
+        "ok": false,
+        "error_kind": "empty",
+        "error_message": "Enter a color."
+      },
+      {
+        "input": "\"garbage\"",
+        "ok": false,
+        "error_kind": "unrecognized",
+        "error_message": "No registered notation matches \"garbage\"."
+      },
+      {
+        "input": "\"not a color\"",
+        "ok": false,
+        "error_kind": "unrecognized",
+        "error_message": "No registered notation matches \"not a color\"."
+      },
+      {
+        "input": "\"#zzzzzz\"",
+        "ok": false,
+        "error_kind": "invalid",
+        "error_message": "\"#zzzzzz\" looks like a color but its values are malformed or out of range."
+      },
+      {
+        "input": "\"#12345\"",
+        "ok": false,
+        "error_kind": "invalid",
+        "error_message": "\"#12345\" looks like a color but its values are malformed or out of range."
+      },
+      {
+        "input": "\"rgb(1 2)\"",
+        "ok": false,
+        "error_kind": "invalid",
+        "error_message": "\"rgb(1 2)\" looks like a color but its values are malformed or out of range."
+      },
+      {
+        "input": "\"rgb(1px 2 3)\"",
+        "ok": false,
+        "error_kind": "invalid",
+        "error_message": "\"rgb(1px 2 3)\" looks like a color but its values are malformed or out of range."
+      }
+    ],
+    "from_rgba8": [
+      {
+        "input": [
+          30,
+          144,
+          255,
+          255
+        ],
+        "output": {
+          "space": "rgb",
+          "coordinates": [
+            0.11764705882352941,
+            0.5647058823529412,
+            1
+          ],
+          "alpha": 1
+        },
+        "hex6": "#1e90ff"
+      },
+      {
+        "input": [
+          30,
+          144,
+          255,
+          128
+        ],
+        "output": {
+          "space": "rgb",
+          "coordinates": [
+            0.11764705882352941,
+            0.5647058823529412,
+            1
+          ],
+          "alpha": 0.5019607843137255
+        },
+        "hex6": "#1e90ff"
+      },
+      {
+        "input": [
+          -5,
+          300,
+          null,
+          999
+        ],
+        "output": {
+          "space": "rgb",
+          "coordinates": [
+            0,
+            1,
+            0
+          ],
+          "alpha": 1
+        },
+        "hex6": "#00ff00"
+      },
+      {
+        "input": [
+          240,
+          125,
+          236,
+          255
+        ],
+        "output": {
+          "space": "rgb",
+          "coordinates": [
+            0.9411764705882353,
+            0.49019607843137253,
+            0.9254901960784314
+          ],
+          "alpha": 1
+        },
+        "hex6": "#f07dec"
+      },
+      {
+        "input": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "output": {
+          "space": "rgb",
+          "coordinates": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 1
+        },
+        "hex6": "#000000"
+      }
+    ]
+  },
+  "png": {
+    "frames": [
+      {
+        "file": "cue_923_t563s.png",
+        "cue": 923,
+        "t_seconds": 563,
+        "png_size": {
+          "width": 1080,
+          "height": 1920
+        },
+        "read_png": {
+          "width": 1080,
+          "height": 1920,
+          "rgba_bytes": 8294400
+        },
+        "expected_rgba_bytes": 8294400,
+        "decode_ms": 33.33,
+        "pixel_matches": true,
+        "pixels": {
+          "40,120": {
+            "rgba": [
+              83,
+              71,
+              92,
+              255
+            ],
+            "matches_readPngPixel": true
+          },
+          "540,400": {
+            "rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "matches_readPngPixel": true
+          },
+          "1000,620": {
+            "rgba": [
+              253,
+              253,
+              253,
+              255
+            ],
+            "matches_readPngPixel": true
+          }
+        }
+      },
+      {
+        "file": "cue_1017_t617s.png",
+        "cue": 1017,
+        "t_seconds": 617,
+        "png_size": {
+          "width": 1080,
+          "height": 1920
+        },
+        "read_png": {
+          "width": 1080,
+          "height": 1920,
+          "rgba_bytes": 8294400
+        },
+        "expected_rgba_bytes": 8294400,
+        "decode_ms": 26.22,
+        "pixel_matches": true,
+        "pixels": {
+          "40,120": {
+            "rgba": [
+              67,
+              84,
+              101,
+              255
+            ],
+            "matches_readPngPixel": true
+          },
+          "540,400": {
+            "rgba": [
+              175,
+              180,
+              191,
+              255
+            ],
+            "matches_readPngPixel": true
+          },
+          "1000,620": {
+            "rgba": [
+              147,
+              150,
+              170,
+              255
+            ],
+            "matches_readPngPixel": true
+          }
+        }
+      },
+      {
+        "file": "cue_1100_t660s.png",
+        "cue": 1100,
+        "t_seconds": 660,
+        "png_size": {
+          "width": 1080,
+          "height": 1920
+        },
+        "read_png": {
+          "width": 1080,
+          "height": 1920,
+          "rgba_bytes": 8294400
+        },
+        "expected_rgba_bytes": 8294400,
+        "decode_ms": 24.68,
+        "pixel_matches": true,
+        "pixels": {
+          "40,120": {
+            "rgba": [
+              69,
+              74,
+              87,
+              255
+            ],
+            "matches_readPngPixel": true
+          },
+          "540,400": {
+            "rgba": [
+              248,
+              253,
+              247,
+              255
+            ],
+            "matches_readPngPixel": true
+          },
+          "1000,620": {
+            "rgba": [
+              92,
+              95,
+              106,
+              255
+            ],
+            "matches_readPngPixel": true
+          }
+        }
+      },
+      {
+        "file": "cue_1114_t674s.png",
+        "cue": 1114,
+        "t_seconds": 674,
+        "png_size": {
+          "width": 1080,
+          "height": 1920
+        },
+        "read_png": {
+          "width": 1080,
+          "height": 1920,
+          "rgba_bytes": 8294400
+        },
+        "expected_rgba_bytes": 8294400,
+        "decode_ms": 23.49,
+        "pixel_matches": true,
+        "pixels": {
+          "40,120": {
+            "rgba": [
+              65,
+              60,
+              105,
+              255
+            ],
+            "matches_readPngPixel": true
+          },
+          "540,400": {
+            "rgba": [
+              138,
+              154,
+              182,
+              255
+            ],
+            "matches_readPngPixel": true
+          },
+          "1000,620": {
+            "rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "matches_readPngPixel": true
+          }
+        }
+      },
+      {
+        "file": "cue_1124_t684s.png",
+        "cue": 1124,
+        "t_seconds": 684,
+        "png_size": {
+          "width": 1080,
+          "height": 1920
+        },
+        "read_png": {
+          "width": 1080,
+          "height": 1920,
+          "rgba_bytes": 8294400
+        },
+        "expected_rgba_bytes": 8294400,
+        "decode_ms": 24.04,
+        "pixel_matches": true,
+        "pixels": {
+          "40,120": {
+            "rgba": [
+              179,
+              177,
+              175,
+              255
+            ],
+            "matches_readPngPixel": true
+          },
+          "540,400": {
+            "rgba": [
+              246,
+              250,
+              252,
+              255
+            ],
+            "matches_readPngPixel": true
+          },
+          "1000,620": {
+            "rgba": [
+              70,
+              88,
+              116,
+              255
+            ],
+            "matches_readPngPixel": true
+          }
+        }
+      },
+      {
+        "file": "cue_1256_t776s.png",
+        "cue": 1256,
+        "t_seconds": 776,
+        "png_size": {
+          "width": 1080,
+          "height": 1920
+        },
+        "read_png": {
+          "width": 1080,
+          "height": 1920,
+          "rgba_bytes": 8294400
+        },
+        "expected_rgba_bytes": 8294400,
+        "decode_ms": 23.75,
+        "pixel_matches": true,
+        "pixels": {
+          "40,120": {
+            "rgba": [
+              3,
+              1,
+              2,
+              255
+            ],
+            "matches_readPngPixel": true
+          },
+          "540,400": {
+            "rgba": [
+              5,
+              3,
+              4,
+              255
+            ],
+            "matches_readPngPixel": true
+          },
+          "1000,620": {
+            "rgba": [
+              6,
+              6,
+              6,
+              255
+            ],
+            "matches_readPngPixel": true
+          }
+        }
+      },
+      {
+        "file": "cue_1301_t781s.png",
+        "cue": 1301,
+        "t_seconds": 781,
+        "png_size": {
+          "width": 1080,
+          "height": 1920
+        },
+        "read_png": {
+          "width": 1080,
+          "height": 1920,
+          "rgba_bytes": 8294400
+        },
+        "expected_rgba_bytes": 8294400,
+        "decode_ms": 24.17,
+        "pixel_matches": true,
+        "pixels": {
+          "40,120": {
+            "rgba": [
+              65,
+              83,
+              105,
+              255
+            ],
+            "matches_readPngPixel": true
+          },
+          "540,400": {
+            "rgba": [
+              150,
+              154,
+              177,
+              255
+            ],
+            "matches_readPngPixel": true
+          },
+          "1000,620": {
+            "rgba": [
+              151,
+              149,
+              163,
+              255
+            ],
+            "matches_readPngPixel": true
+          }
+        }
+      },
+      {
+        "file": "cue_1333_t813s.png",
+        "cue": 1333,
+        "t_seconds": 813,
+        "png_size": {
+          "width": 1080,
+          "height": 1920
+        },
+        "read_png": {
+          "width": 1080,
+          "height": 1920,
+          "rgba_bytes": 8294400
+        },
+        "expected_rgba_bytes": 8294400,
+        "decode_ms": 24.96,
+        "pixel_matches": true,
+        "pixels": {
+          "40,120": {
+            "rgba": [
+              15,
+              14,
+              19,
+              255
+            ],
+            "matches_readPngPixel": true
+          },
+          "540,400": {
+            "rgba": [
+              50,
+              58,
+              80,
+              255
+            ],
+            "matches_readPngPixel": true
+          },
+          "1000,620": {
+            "rgba": [
+              42,
+              49,
+              71,
+              255
+            ],
+            "matches_readPngPixel": true
+          }
+        }
+      },
+      {
+        "file": "cue_1506_t906s.png",
+        "cue": 1506,
+        "t_seconds": 906,
+        "png_size": {
+          "width": 1080,
+          "height": 1920
+        },
+        "read_png": {
+          "width": 1080,
+          "height": 1920,
+          "rgba_bytes": 8294400
+        },
+        "expected_rgba_bytes": 8294400,
+        "decode_ms": 24.09,
+        "pixel_matches": true,
+        "pixels": {
+          "40,120": {
+            "rgba": [
+              11,
+              10,
+              15,
+              255
+            ],
+            "matches_readPngPixel": true
+          },
+          "540,400": {
+            "rgba": [
+              53,
+              57,
+              86,
+              255
+            ],
+            "matches_readPngPixel": true
+          },
+          "1000,620": {
+            "rgba": [
+              72,
+              60,
+              84,
+              255
+            ],
+            "matches_readPngPixel": true
+          }
+        }
+      },
+      {
+        "file": "cue_1510_t910s.png",
+        "cue": 1510,
+        "t_seconds": 910,
+        "png_size": {
+          "width": 1080,
+          "height": 1920
+        },
+        "read_png": {
+          "width": 1080,
+          "height": 1920,
+          "rgba_bytes": 8294400
+        },
+        "expected_rgba_bytes": 8294400,
+        "decode_ms": 24.8,
+        "pixel_matches": true,
+        "pixels": {
+          "40,120": {
+            "rgba": [
+              55,
+              55,
+              69,
+              255
+            ],
+            "matches_readPngPixel": true
+          },
+          "540,400": {
+            "rgba": [
+              252,
+              251,
+              254,
+              255
+            ],
+            "matches_readPngPixel": true
+          },
+          "1000,620": {
+            "rgba": [
+              37,
+              42,
+              62,
+              255
+            ],
+            "matches_readPngPixel": true
+          }
+        }
+      }
+    ],
+    "fixtures": [
+      {
+        "file": "apple.png",
+        "png_size": {
+          "width": 1024,
+          "height": 1024
+        },
+        "read_png": {
+          "width": 1024,
+          "height": 1024,
+          "rgba_bytes": 4194304,
+          "first_pixel": [
+            247,
+            247,
+            249,
+            255
+          ]
+        },
+        "center": {
+          "x": 512,
+          "y": 512,
+          "rgba": [
+            199,
+            9,
+            4,
+            255
+          ],
+          "matches_readPng": true
+        }
+      },
+      {
+        "file": "small-palette-trns.png",
+        "png_size": {
+          "width": 2,
+          "height": 2
+        },
+        "read_png": {
+          "width": 2,
+          "height": 2,
+          "rgba_bytes": 16,
+          "first_pixel": [
+            255,
+            0,
+            0,
+            255
+          ]
+        },
+        "center": {
+          "x": 1,
+          "y": 1,
+          "rgba": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "matches_readPng": true
+        }
+      },
+      {
+        "file": "small-rgb16.png",
+        "png_size": {
+          "width": 2,
+          "height": 2
+        },
+        "read_png": {
+          "width": 2,
+          "height": 2,
+          "rgba_bytes": 16,
+          "first_pixel": [
+            18,
+            52,
+            86,
+            255
+          ]
+        },
+        "center": {
+          "x": 1,
+          "y": 1,
+          "rgba": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "matches_readPng": true
+        }
+      },
+      {
+        "file": "small-rgba.png",
+        "png_size": {
+          "width": 2,
+          "height": 2
+        },
+        "read_png": {
+          "width": 2,
+          "height": 2,
+          "rgba_bytes": 16,
+          "first_pixel": [
+            17,
+            34,
+            51,
+            255
+          ]
+        },
+        "center": {
+          "x": 1,
+          "y": 1,
+          "rgba": [
+            170,
+            187,
+            204,
+            221
+          ],
+          "matches_readPng": true
+        }
+      },
+      {
+        "file": "interlaced.png",
+        "png_size": {
+          "width": 1,
+          "height": 1
+        },
+        "error": {
+          "name": "PngError",
+          "code": "ERR_PNG_INTERLACE",
+          "message": "interlaced PNGs are not supported"
+        }
+      }
+    ],
+    "error_probes": [
+      {
+        "label": "empty_buffer",
+        "threw": true,
+        "code": "ERR_PNG_SIGNATURE",
+        "message": "not a PNG file"
+      },
+      {
+        "label": "non_png_text",
+        "threw": true,
+        "code": "ERR_PNG_SIGNATURE",
+        "message": "not a PNG file"
+      }
+    ]
+  },
+  "font": {
+    "registry_count": 70,
+    "row_count": 70,
+    "family_count": 17,
+    "families": [
+      "css-longhands",
+      "css-shorthand",
+      "css-size",
+      "css-weight",
+      "css-line-height",
+      "css-letter-spacing",
+      "css-block",
+      "css-inline",
+      "css-custom",
+      "font-face",
+      "font-preload",
+      "cssom",
+      "font-face-api",
+      "canvas",
+      "svg",
+      "legacy",
+      "derived"
+    ],
+    "non_empty_rows": 66,
+    "empty_rows": [
+      "line-height-normal",
+      "letter-spacing-normal",
+      "preload-link",
+      "derived-note"
+    ],
+    "sample_rows": {
+      "font-shorthand": "font: 700 48px / 60px \"JetBrainsMonoNL Nerd Font Mono\", \"Noto Sans\", sans-serif;",
+      "size-px": "font-size: 48px;",
+      "weight-number": "font-weight: 700;",
+      "line-height-px": "line-height: 60px;",
+      "declaration-block": "div.caption-line {\n  font-family: \"JetBrainsMonoNL Nerd Font Mono\", \"Noto Sans\", sans-serif;\n  font-size: 48px;\n  font-weight: 700;\n  font-style: normal;\n  font"
+    },
+    "first_row_ids": [
+      "longhand-font-family",
+      "longhand-font-size",
+      "longhand-font-weight",
+      "longhand-font-style",
+      "longhand-font-stretch",
+      "longhand-font-variant-caps"
+    ]
+  }
+}

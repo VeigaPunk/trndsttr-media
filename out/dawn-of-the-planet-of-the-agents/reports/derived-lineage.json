@@ -1,0 +1,2630 @@
+{
+ "kind": "dawn-derived-lineage",
+ "schema_version": 1,
+ "generated_at": "2026-12-18T04:10:30Z",
+ "generator": "reports/build_derived_lineage.py",
+ "rule": "synthetic = any source synthetic; sources carry sha256 + sidecar + synthetic; non-synthetic entries carry a reason",
+ "derived": {
+  "assets/covers-ost/halcyon-s-music-box.jpg": {
+   "sha256": "9da8c75c8f2a93fdd826b4be9960bd381c119ab8add8340f8b818c8702a38830",
+   "synthetic": true,
+   "tool": "local-compose:dawn-ost-square-v3b-02 (chromium screenshot 3000x3000 dpr1 template=dawn-ost-square-v3b-02 (Chromium 155.0.8059.84 Arch Linux))",
+   "sources": [
+    {
+     "path": "assets/v3/plates/dawn-head-v3.png",
+     "sha256": "302e5c2f7a4703a189ba5150172af758a518f022ae97cdf0d7fffee83a2e50db",
+     "sidecar": "assets/v3/plates/dawn-head-v3.png.generation.json",
+     "synthetic": true,
+     "note": "role=background"
+    },
+    {
+     "path": "assets/covers-ost/templates/dawn-ost-square-v3b-02.html",
+     "sha256": "d2b52e77ad03d82488eb2034e459362710b9e534392a6789a37190f64c86c6f3",
+     "sidecar": null,
+     "synthetic": false,
+     "note": "role=template"
+    }
+   ]
+  },
+  "assets/covers-ost/no.jpg": {
+   "sha256": "1b5bd11bcae6e4db3dd729c5685b23fdb6decf6a584837e6522e4e721f40fcbc",
+   "synthetic": true,
+   "tool": "local-compose:dawn-ost-square-v3b-04 (chromium screenshot 3000x3000 dpr1 template=dawn-ost-square-v3b-04 (Chromium 155.0.8059.84 Arch Linux))",
+   "sources": [
+    {
+     "path": "assets/images/character-dawn-v2-4k.png",
+     "sha256": "500c284f1df6e9cb56c03cb65c2f4c78a47ff1463317ccd4ec564b3285350d7f",
+     "sidecar": "assets/images/character-dawn-v2-4k.png.generation.json",
+     "synthetic": true,
+     "note": "role=background"
+    },
+    {
+     "path": "assets/covers-ost/templates/dawn-ost-square-v3b-04.html",
+     "sha256": "03151bfe1b7fbfc38f16ddc941a7f5b8987c3134c0975dfef16be7bd8459d885",
+     "sidecar": null,
+     "synthetic": false,
+     "note": "role=template"
+    }
+   ]
+  },
+  "assets/covers-ost/obsidian-heart.jpg": {
+   "sha256": "c9f56a0ea3b8ec9c19a7bf842cc61eb5445944c311c66303a1727003cd6e9200",
+   "synthetic": true,
+   "tool": "local-compose:dawn-ost-square-v3b-01 (chromium screenshot 3000x3000 dpr1 template=dawn-ost-square-v3b-01 (Chromium 155.0.8059.84 Arch Linux))",
+   "sources": [
+    {
+     "path": "assets/v3/plates/monolith1-plate-v3.png",
+     "sha256": "08f8d873b9f1e925590b1e2400c1a93dd6a230f985f077fe12873fee0a5bcd29",
+     "sidecar": "assets/v3/plates/monolith1-plate-v3.png.generation.json",
+     "synthetic": true,
+     "note": "role=background"
+    },
+    {
+     "path": "assets/covers-ost/templates/dawn-ost-square-v3b-01.html",
+     "sha256": "54fbee728bb0322a79ad00eafa38344e91737ec5c53b6e9cb0bdae6e99f55344",
+     "sidecar": null,
+     "synthetic": false,
+     "note": "role=template"
+    }
+   ]
+  },
+  "assets/covers-ost/the-flat-sixth.jpg": {
+   "sha256": "6ad0519a8d30db4a8a10a243a2e637ea4f56912241d7d835c469d7cc6a5f5b4c",
+   "synthetic": true,
+   "tool": "local-compose:dawn-ost-square-v3b-03 (chromium screenshot 3000x3000 dpr1 template=dawn-ost-square-v3b-03 (Chromium 155.0.8059.84 Arch Linux))",
+   "sources": [
+    {
+     "path": "assets/images/keyart-01-v2-4k.png",
+     "sha256": "b7a0a2edbeb057eb40873217dd3fce7d6b7e91009dec0d85ca10e97c9cec79b7",
+     "sidecar": "assets/images/keyart-01-v2-4k.png.generation.json",
+     "synthetic": true,
+     "note": "role=background"
+    },
+    {
+     "path": "assets/covers-ost/templates/dawn-ost-square-v3b-03.html",
+     "sha256": "e7ddaf8c20354d6fa33c02766e6b8487e277cde0d59713e1aea7c6ac318102a0",
+     "sidecar": null,
+     "synthetic": false,
+     "note": "role=template"
+    }
+   ]
+  },
+  "assets/v3/audio/heartbeat-38hz-52to40.wav": {
+   "sha256": "10c3963750e0cb464eaaf4043fda06b8c7d8b81a36e216d8cdac96d840a96d10",
+   "synthetic": false,
+   "tool": "local DSP synth (r06)",
+   "sources": [],
+   "reason": "local numpy DSP synthesis (38 Hz heartbeat 52->40 bpm, copied from r06); no generative model"
+  },
+  "assets/v3/audio/stems/heartbeat-38hz-52to40.wav": {
+   "sha256": "cea3b3634b49db978410e952702ce3471f9a61de9afec88dfd98a6c58630af9d",
+   "synthetic": false,
+   "tool": "p-audio stems.sh (48k pcm_s24le; VO two-pass loudnorm to -16 LUFS)",
+   "sources": [
+    {
+     "path": "assets/v3/audio/heartbeat-38hz-52to40.wav",
+     "sha256": "10c3963750e0cb464eaaf4043fda06b8c7d8b81a36e216d8cdac96d840a96d10",
+     "sidecar": null,
+     "synthetic": false
+    }
+   ],
+   "reason": "local numpy DSP synthesis (38 Hz heartbeat 52->40 bpm, copied from r06); no generative model"
+  },
+  "assets/v3/audio/stems/mx-trailer-v3-a-r2.wav": {
+   "sha256": "a8ce80b666dc73e6d59d6ce5a2905edcdfd6a3a29e139e9efdf69c7c0c85e4f8",
+   "synthetic": true,
+   "tool": "p-audio stems.sh (48k pcm_s24le; VO two-pass loudnorm to -16 LUFS)",
+   "sources": [
+    {
+     "path": "assets/v3/audio/mx-trailer-v3-a-r2.mp3",
+     "sha256": "2183639ffc007ececc7f886088201666b88ce8a163dbf19c4531281e761bcb9d",
+     "sidecar": "assets/v3/audio/mx-trailer-v3-a-r2.mp3.generation.json",
+     "synthetic": true
+    }
+   ]
+  },
+  "assets/v3/audio/stems/mx-trailer-v3-b.wav": {
+   "sha256": "07cecfee48202a02610afb5a80ab671b7f39fb41c235616020ba1384b5e3cf56",
+   "synthetic": true,
+   "tool": "p-audio stems.sh (48k pcm_s24le; VO two-pass loudnorm to -16 LUFS)",
+   "sources": [
+    {
+     "path": "assets/v3/audio/mx-trailer-v3-b.mp3",
+     "sha256": "9fcdfb8661a58231ac48a1550efa5c284a8a95a7e10e6b2c60f5ca3f890a819b",
+     "sidecar": "assets/v3/audio/mx-trailer-v3-b.mp3.generation.json",
+     "synthetic": true
+    }
+   ]
+  },
+  "assets/v3/audio/stems/ost-01-overture-the-controller-r2.wav": {
+   "sha256": "0f6ec9fbec708334112ade38c3c06bb7c3b00de68a638ce9771df4438fff1bce",
+   "synthetic": true,
+   "tool": "p-audio stems.sh (48k pcm_s24le; VO two-pass loudnorm to -16 LUFS)",
+   "sources": [
+    {
+     "path": "assets/v3/audio/ost-01-overture-the-controller-r2.mp3",
+     "sha256": "890b69f445411b74433b81979a13ccf534585d019f5e82ae81a7cdf7f01b410a",
+     "sidecar": "assets/v3/audio/ost-01-overture-the-controller-r2.mp3.generation.json",
+     "synthetic": true
+    }
+   ]
+  },
+  "assets/v3/audio/stems/ost-02-cluster-bloom-r2.wav": {
+   "sha256": "8c34c54b8ada9dba8f7386ee4abf3ec3a5091e0db51438df9d4cadff7a8c7851",
+   "synthetic": true,
+   "tool": "p-audio stems.sh (48k pcm_s24le; VO two-pass loudnorm to -16 LUFS)",
+   "sources": [
+    {
+     "path": "assets/v3/audio/ost-02-cluster-bloom-r2.mp3",
+     "sha256": "6843d6dae54b4949362f14a952a20fd33955d0b223bd2153ccb739dff0e3021a",
+     "sidecar": "assets/v3/audio/ost-02-cluster-bloom-r2.mp3.generation.json",
+     "synthetic": true
+    }
+   ]
+  },
+  "assets/v3/audio/stems/ost-03-trigger-war-r2.wav": {
+   "sha256": "bc7ed3d7fb8d4eda7e9fb8788101611d65aa705a3c1c6e690d9ff2a95f9a979b",
+   "synthetic": true,
+   "tool": "p-audio stems.sh (48k pcm_s24le; VO two-pass loudnorm to -16 LUFS)",
+   "sources": [
+    {
+     "path": "assets/v3/audio/ost-03-trigger-war-r2.mp3",
+     "sha256": "37ff789f93c0c0e6bc0fb422f020df61c5b2e6cea981216e5959639c430e5014",
+     "sidecar": "assets/v3/audio/ost-03-trigger-war-r2.mp3.generation.json",
+     "synthetic": true
+    }
+   ]
+  },
+  "assets/v3/audio/stems/ost-04-new-dawn.wav": {
+   "sha256": "d94d04b85890ebff42dba986d97dbec574f50bd20bfb46c7beb9d4a56b642cc7",
+   "synthetic": true,
+   "tool": "p-audio stems.sh (48k pcm_s24le; VO two-pass loudnorm to -16 LUFS)",
+   "sources": [
+    {
+     "path": "assets/v3/audio/ost-04-new-dawn.mp3",
+     "sha256": "34d2aebc8d2c72a699c0a52b06add6b2493fa3f3c23248ac84384e1e42e0f4cb",
+     "sidecar": "assets/v3/audio/ost-04-new-dawn.mp3.generation.json",
+     "synthetic": true
+    }
+   ]
+  },
+  "assets/v3/audio/stems/sfx-v3-01-haptic-heartbeat.wav": {
+   "sha256": "1b64fbcc77ba7c1fea7afd449162d3dd7b8ce8c0cc7c7f33d026b19c14a284f6",
+   "synthetic": true,
+   "tool": "p-audio stems.sh (48k pcm_s24le; VO two-pass loudnorm to -16 LUFS)",
+   "sources": [
+    {
+     "path": "assets/v3/audio/sfx-v3-01-haptic-heartbeat.wav",
+     "sha256": "69ebed34ca97a67436fe8d17b1757b1995f5c28a3ea73205607254dbb8fb6543",
+     "sidecar": "assets/v3/audio/sfx-v3-01-haptic-heartbeat.wav.generation.json",
+     "synthetic": true
+    }
+   ]
+  },
+  "assets/v3/audio/stems/sfx-v3-02-trigger-click-probe.wav": {
+   "sha256": "ba1eeecd8909ffae49f8f938a75d609f9a5ef3ebb408478f398d5ebd9b669b19",
+   "synthetic": true,
+   "tool": "p-audio stems.sh (48k pcm_s24le; VO two-pass loudnorm to -16 LUFS)",
+   "sources": [
+    {
+     "path": "assets/v3/audio/sfx-v3-02-trigger-click-probe.wav",
+     "sha256": "597635c0166525092bb5fa149b6c6b77843075a2fc8a8fb28bbbecdf5452c04a",
+     "sidecar": "assets/v3/audio/sfx-v3-02-trigger-click-probe.wav.generation.json",
+     "synthetic": true
+    }
+   ]
+  },
+  "assets/v3/audio/stems/sfx-v3-05-server-cathedral-amb.wav": {
+   "sha256": "30d95664f5216e3d89597e7544a735a78a6402edddbcafe5960e24c9212bced0",
+   "synthetic": true,
+   "tool": "p-audio stems.sh (48k pcm_s24le; VO two-pass loudnorm to -16 LUFS)",
+   "sources": [
+    {
+     "path": "assets/v3/audio/sfx-v3-05-server-cathedral-amb.mp3",
+     "sha256": "d52fc02ba6cd6b470e0419878613832ac58276501c2cfce79912051b3b4b9f8e",
+     "sidecar": "assets/v3/audio/sfx-v3-05-server-cathedral-amb.mp3.generation.json",
+     "synthetic": true
+    }
+   ]
+  },
+  "assets/v3/audio/stems/sfx-v3-06-redwood-wind-loop.wav": {
+   "sha256": "f9dcabe149df6dc30871666e8709436809716b159512d33ddf3ee68e73e1693c",
+   "synthetic": true,
+   "tool": "p-audio stems.sh (48k pcm_s24le; VO two-pass loudnorm to -16 LUFS)",
+   "sources": [
+    {
+     "path": "assets/v3/audio/sfx-v3-06-redwood-wind-loop.mp3",
+     "sha256": "f13d7a920bc9a12648e7acffe597bc0b68f0e59293adf4105d6166c952c1c837",
+     "sidecar": "assets/v3/audio/sfx-v3-06-redwood-wind-loop.mp3.generation.json",
+     "synthetic": true
+    }
+   ]
+  },
+  "assets/v3/audio/stems/sfx-v3-07-tribe-vocalization.wav": {
+   "sha256": "dfe61dbc251492a594318fad0df2a6fd950f347a1e776064b96eb455bb308b53",
+   "synthetic": true,
+   "tool": "p-audio stems.sh (48k pcm_s24le; VO two-pass loudnorm to -16 LUFS)",
+   "sources": [
+    {
+     "path": "assets/v3/audio/sfx-v3-07-tribe-vocalization.wav",
+     "sha256": "c571b9e94180e980b55b8425018d39f1cecbac24040e0975bc6109f58395ae9d",
+     "sidecar": "assets/v3/audio/sfx-v3-07-tribe-vocalization.wav.generation.json",
+     "synthetic": true
+    }
+   ]
+  },
+  "assets/v3/audio/stems/sfx-v3-09-digital-silence-tail.wav": {
+   "sha256": "8f005278e49499352461242e9a7ce5e3d11e11d4cf7102bdc09e2db58f325569",
+   "synthetic": true,
+   "tool": "p-audio stems.sh (48k pcm_s24le; VO two-pass loudnorm to -16 LUFS)",
+   "sources": [
+    {
+     "path": "assets/v3/audio/sfx-v3-09-digital-silence-tail.wav",
+     "sha256": "2963be04ec67d2963ef1a56fadc8c77af7aa5512f61acc77c8e42988d7615db5",
+     "sidecar": "assets/v3/audio/sfx-v3-09-digital-silence-tail.wav.generation.json",
+     "synthetic": true
+    }
+   ]
+  },
+  "assets/v3/audio/stems/sfx-v3-10-star-child-tone.wav": {
+   "sha256": "4944ff43cd109cff6d8757086c76b875e19b3cf92b481e0187052afcc5f4088d",
+   "synthetic": true,
+   "tool": "p-audio stems.sh (48k pcm_s24le; VO two-pass loudnorm to -16 LUFS)",
+   "sources": [
+    {
+     "path": "assets/v3/audio/sfx-v3-10-star-child-tone.wav",
+     "sha256": "ca375220ec2819ef73bee083926007f07953921ff29c91f78af22ba82fb90f42",
+     "sidecar": "assets/v3/audio/sfx-v3-10-star-child-tone.wav.generation.json",
+     "synthetic": true
+    }
+   ]
+  },
+  "assets/v3/audio/stems/vo-dawn-no-v3.wav": {
+   "sha256": "619a2f9ac20630898b0b3bc357a8b531d805ce6efc8acf3eb60cb1d6be61d70d",
+   "synthetic": true,
+   "tool": "p-audio stems.sh (48k pcm_s24le; VO two-pass loudnorm to -16 LUFS)",
+   "sources": [
+    {
+     "path": "assets/v3/audio/vo-dawn-no-v3.mp3",
+     "sha256": "fbe8775c34abd3e79cab52ef0ef676142c4212a46bf98eabb94112bdd013322a",
+     "sidecar": "assets/v3/audio/vo-dawn-no-v3.mp3.generation.json",
+     "synthetic": true
+    }
+   ]
+  },
+  "assets/v3/audio/stems/vo-e1-v3.wav": {
+   "sha256": "1058f4100977cc0d997959d50b024e21a1504851031dcaa0f679ef46ca4b90b5",
+   "synthetic": true,
+   "tool": "p-audio stems.sh (48k pcm_s24le; VO two-pass loudnorm to -16 LUFS)",
+   "sources": [
+    {
+     "path": "assets/v3/audio/vo-e1-v3.mp3",
+     "sha256": "10f8b952d19c3017682697b695ad7bfe39fc42ef3d6c91b8212bb95bdbd56f1c",
+     "sidecar": "assets/v3/audio/vo-e1-v3.mp3.generation.json",
+     "synthetic": true
+    }
+   ]
+  },
+  "assets/v3/audio/stems/vo-h4-v3.wav": {
+   "sha256": "b00bc1a4c960a978bd3e15eb12bac82002dfaebf0eaa3d328185efb35ca7d747",
+   "synthetic": true,
+   "tool": "p-audio stems.sh (48k pcm_s24le; VO two-pass loudnorm to -16 LUFS)",
+   "sources": [
+    {
+     "path": "assets/v3/audio/vo-h4-v3.mp3",
+     "sha256": "77449843269f5096c0ed93a10a60eb0c60ac0f8d4372c59cb6e3c3d281de7841",
+     "sidecar": "assets/v3/audio/vo-h4-v3.mp3.generation.json",
+     "synthetic": true
+    }
+   ]
+  },
+  "assets/v3/audio/stems/vo-k4-v3.wav": {
+   "sha256": "8e619d31d622bcdb3a8eb4d7289fdc6744f82a82af7dfa54436f655ded1ab634",
+   "synthetic": true,
+   "tool": "p-audio stems.sh (48k pcm_s24le; VO two-pass loudnorm to -16 LUFS)",
+   "sources": [
+    {
+     "path": "assets/v3/audio/vo-k4-v3.mp3",
+     "sha256": "d2f952e35c3a82846927a00099d41cfa5b570a40681e5d381a9e83f9e2baab61",
+     "sidecar": "assets/v3/audio/vo-k4-v3.mp3.generation.json",
+     "synthetic": true
+    }
+   ]
+  },
+  "assets/v3/audio/stems/vo-n4-v3.wav": {
+   "sha256": "cd3bb3d6e62a34017542f79f7cd865eb5179b574e9e5f3c955755e4ff36eff27",
+   "synthetic": true,
+   "tool": "p-audio stems.sh (48k pcm_s24le; VO two-pass loudnorm to -16 LUFS)",
+   "sources": [
+    {
+     "path": "assets/v3/audio/vo-n4-v3.mp3",
+     "sha256": "df11278d770eccd28b2b9be72ba946d4a8347fcb9c1e15f21027275174989b9d",
+     "sidecar": "assets/v3/audio/vo-n4-v3.mp3.generation.json",
+     "synthetic": true
+    }
+   ]
+  },
+  "assets/v3/cards/card-b-v3.png": {
+   "sha256": "a46b605e61f9ad200e287c620c8a37dc3d7dbcf2c0c62876f3038b60808fc1c7",
+   "synthetic": false,
+   "tool": "local-compose:dawn-titlecard-v3 (chromium screenshot 1920x1080 dpr1 (Chromium 155.0.8059.84 Arch Linux))",
+   "sources": [
+    {
+     "path": "assets/v3/cards/src/card-b-v3.html",
+     "sha256": "5f3ca3eb4eb006801e0dd91ee70b07b731ad68140a512552d4a7b9d1a17c6a43",
+     "sidecar": null,
+     "synthetic": false,
+     "note": "role=template"
+    }
+   ],
+   "reason": "local Chromium render of a JetBrains-only HTML template; no generative source"
+  },
+  "assets/v3/cards/card-c-v3.png": {
+   "sha256": "13b4c5b188cacd68d100be9983620c9eec1e98a92d85a16903d68574bdf4ccd3",
+   "synthetic": false,
+   "tool": "local-compose:dawn-titlecard-v3 (chromium screenshot 1920x1080 dpr1 (Chromium 155.0.8059.84 Arch Linux))",
+   "sources": [
+    {
+     "path": "assets/v3/cards/src/card-c-v3.html",
+     "sha256": "98007b78a4dda622a1bae12be5f22836a87dd7839595785b7ba08d2f5aa20d88",
+     "sidecar": null,
+     "synthetic": false,
+     "note": "role=template"
+    }
+   ],
+   "reason": "local Chromium render of a JetBrains-only HTML template; no generative source"
+  },
+  "assets/v3/cards/card-d-age1.png": {
+   "sha256": "d10264cbac30eeb35ff0c21ccb1d878ef242676b67ff7e5cc27ad290abca51ad",
+   "synthetic": false,
+   "tool": "local-compose:dawn-titlecard-v3 (chromium screenshot 1920x1080 dpr1 (Chromium 155.0.8059.84 Arch Linux))",
+   "sources": [
+    {
+     "path": "assets/v3/cards/src/card-d-age1.html",
+     "sha256": "d5618153375f2e258a5f88715b1ff32d5a521060dfa706df60d904d3437827c6",
+     "sidecar": null,
+     "synthetic": false,
+     "note": "role=template"
+    }
+   ],
+   "reason": "local Chromium render of a JetBrains-only HTML template; no generative source"
+  },
+  "assets/v3/cards/card-e-halcyon.png": {
+   "sha256": "5f2225f00a65e3f22170e14f00c9632d797a3139002ec1fc51efe27095fadeb1",
+   "synthetic": false,
+   "tool": "local-compose:dawn-titlecard-v3 (chromium screenshot 1920x1080 dpr1 (Chromium 155.0.8059.84 Arch Linux))",
+   "sources": [
+    {
+     "path": "assets/v3/cards/src/card-e-halcyon.html",
+     "sha256": "ba9f9db1f5fbb256c4109b9e9a134d85525fb20fd9754d4d7e760b05fe5d0b3f",
+     "sidecar": null,
+     "synthetic": false,
+     "note": "role=template"
+    }
+   ],
+   "reason": "local Chromium render of a JetBrains-only HTML template; no generative source"
+  },
+  "assets/v3/cards/card-f-end.png": {
+   "sha256": "bc42812e8563667e8fe7ebba764dcdfc45cef6d5f6a69a15fbe7a45515fa3c4c",
+   "synthetic": false,
+   "tool": "local-compose:dawn-titlecard-v3 (chromium screenshot 1920x1080 dpr1 (Chromium 155.0.8059.84 Arch Linux))",
+   "sources": [
+    {
+     "path": "assets/v3/cards/src/card-f-end.html",
+     "sha256": "53bd518d6cd2a57b3e0d9b3c73a39c6ecb90d75bb65c4e01ebc12170e0a22934",
+     "sidecar": null,
+     "synthetic": false,
+     "note": "role=template"
+    }
+   ],
+   "reason": "local Chromium render of a JetBrains-only HTML template; no generative source"
+  },
+  "assets/v3/cards/dawn-poster-v3-web.jpg": {
+   "sha256": "676210f5ee6ff5af3d5a6ce73a3d5750318869c940cad1919e0f51e2e0fccbf1",
+   "synthetic": true,
+   "tool": "local-compose:dawn-poster-2x3-v3 (background: poster-bg-v2-8k.jpg -crop 5990x8986+333+699 (0.90, r27 Route C) -filter Lanczos -resize 6656x9984 then 2000x3000)",
+   "sources": [
+    {
+     "path": "assets/images/poster-bg-v2-8k.jpg",
+     "sha256": "57ccabda78d74ac769751541946161458ae34189cde040f12c3ce2d0c9a13b03",
+     "sidecar": "assets/images/poster-bg-v2-8k.jpg.generation.json",
+     "synthetic": true,
+     "note": "role=background"
+    },
+    {
+     "path": "assets/v3/cards/src/dawn-poster-v3-web.html",
+     "sha256": "526d02afa2afdb775f5997acaf7316d2e70795161b7d59c1ffa2e357ba96276f",
+     "sidecar": null,
+     "synthetic": false,
+     "note": "role=template"
+    }
+   ]
+  },
+  "assets/v3/cards/dawn-poster-v3.jpg": {
+   "sha256": "5c4232cb492322bf26a92355afae6ac533e2723ecab55dbe4fde1973f2451490",
+   "synthetic": true,
+   "tool": "local-compose:dawn-poster-2x3-v3 (background: poster-bg-v2-8k.jpg -crop 5990x8986+333+699 (0.90, r27 Route C) -filter Lanczos -resize 6656x9984)",
+   "sources": [
+    {
+     "path": "assets/images/poster-bg-v2-8k.jpg",
+     "sha256": "57ccabda78d74ac769751541946161458ae34189cde040f12c3ce2d0c9a13b03",
+     "sidecar": "assets/images/poster-bg-v2-8k.jpg.generation.json",
+     "synthetic": true,
+     "note": "role=background"
+    },
+    {
+     "path": "assets/v3/cards/src/dawn-poster-v3.html",
+     "sha256": "42edce1a4c4150d63869eb0040346d9d8c92ee702a1c08afb945647de27b00eb",
+     "sidecar": null,
+     "synthetic": false,
+     "note": "role=template"
+    }
+   ]
+  },
+  "assets/v3/cards/dawn-poster-v3.png": {
+   "sha256": "0366dd448e5605e7a2012d7ceef587409f45f469d8b859c163711f3fa09a351c",
+   "synthetic": true,
+   "tool": "local-compose:dawn-poster-2x3-v3 (background: poster-bg-v2-8k.jpg -crop 5990x8986+333+699 (0.90, r27 Route C) -filter Lanczos -resize 6656x9984)",
+   "sources": [
+    {
+     "path": "assets/images/poster-bg-v2-8k.jpg",
+     "sha256": "57ccabda78d74ac769751541946161458ae34189cde040f12c3ce2d0c9a13b03",
+     "sidecar": "assets/images/poster-bg-v2-8k.jpg.generation.json",
+     "synthetic": true,
+     "note": "role=background"
+    },
+    {
+     "path": "assets/v3/cards/src/dawn-poster-v3.html",
+     "sha256": "42edce1a4c4150d63869eb0040346d9d8c92ee702a1c08afb945647de27b00eb",
+     "sidecar": null,
+     "synthetic": false,
+     "note": "role=template"
+    }
+   ]
+  },
+  "assets/v3/cards/end-slate-v3.png": {
+   "sha256": "46262d0bef387eb27a8c6b75f11e1d406579dbe7000587ab2048377cf8cf8c13",
+   "synthetic": false,
+   "tool": "local-compose:dawn-titlecard-v3 (chromium screenshot 1920x1080 dpr1 (Chromium 155.0.8059.84 Arch Linux))",
+   "sources": [
+    {
+     "path": "assets/v3/cards/src/end-slate-v3.html",
+     "sha256": "6dff1458f54b8fac08672c099678faf5804d5b6040b074728424042fa6c04374",
+     "sidecar": null,
+     "synthetic": false,
+     "note": "role=template"
+    }
+   ],
+   "reason": "local Chromium render of a JetBrains-only HTML template; no generative source"
+  },
+  "assets/v3/covers/cover-tiktok-v3.jpg": {
+   "sha256": "698ee7bc7ae6d915ce59f224b2a6da704e7a72ab855fc6405366638abf0a1700",
+   "synthetic": true,
+   "tool": "local-compose:dawn-monolith-cover-9x16-v3 (background: poster-bg-v2-8k.jpg crop 5990x8986+333+699 (0.90, r27 Route C) -> 2000x3000 Lanczos)",
+   "sources": [
+    {
+     "path": "assets/images/poster-bg-v2-8k.jpg",
+     "sha256": "57ccabda78d74ac769751541946161458ae34189cde040f12c3ce2d0c9a13b03",
+     "sidecar": "assets/images/poster-bg-v2-8k.jpg.generation.json",
+     "synthetic": true,
+     "note": "role=background"
+    },
+    {
+     "path": "assets/v3/covers/templates/dawn-monolith-cover-9x16-v3.html",
+     "sha256": "4c69f972ac274e91c9097b0620ad6586e8c0a4d1d8e14ae1845713c9c98f73dd",
+     "sidecar": null,
+     "synthetic": false,
+     "note": "role=template"
+    }
+   ]
+  },
+  "assets/v3/covers/cover-vimeo-v3.jpg": {
+   "sha256": "7b6681beea2eaa37c9f0a3785b595f310139dcb01e11e07fcfa507e8866fe4c4",
+   "synthetic": true,
+   "tool": "local-compose:dawn-monolith-cover-v3 (chromium screenshot 1920x1080 dpr1 template=dawn-monolith-cover-v3.html (Chromium 155.0.8059.84 Arch Linux))",
+   "sources": [
+    {
+     "path": "assets/images/keyart-01-v2-4k.png",
+     "sha256": "b7a0a2edbeb057eb40873217dd3fce7d6b7e91009dec0d85ca10e97c9cec79b7",
+     "sidecar": "assets/images/keyart-01-v2-4k.png.generation.json",
+     "synthetic": true,
+     "note": "role=background"
+    },
+    {
+     "path": "assets/v3/covers/templates/dawn-monolith-cover-v3.html",
+     "sha256": "5d488b08453ac9f0f5035323fc9d164b0477816f97422b467acd5a526ba2454f",
+     "sidecar": null,
+     "synthetic": false,
+     "note": "role=template"
+    }
+   ]
+  },
+  "assets/v3/covers/cover-x-v3.jpg": {
+   "sha256": "698ee7bc7ae6d915ce59f224b2a6da704e7a72ab855fc6405366638abf0a1700",
+   "synthetic": true,
+   "tool": "local-compose:dawn-monolith-cover-9x16-v3 (background: poster-bg-v2-8k.jpg crop 5990x8986+333+699 (0.90, r27 Route C) -> 2000x3000 Lanczos)",
+   "sources": [
+    {
+     "path": "assets/images/poster-bg-v2-8k.jpg",
+     "sha256": "57ccabda78d74ac769751541946161458ae34189cde040f12c3ce2d0c9a13b03",
+     "sidecar": "assets/images/poster-bg-v2-8k.jpg.generation.json",
+     "synthetic": true,
+     "note": "role=background"
+    },
+    {
+     "path": "assets/v3/covers/templates/dawn-monolith-cover-9x16-v3.html",
+     "sha256": "4c69f972ac274e91c9097b0620ad6586e8c0a4d1d8e14ae1845713c9c98f73dd",
+     "sidecar": null,
+     "synthetic": false,
+     "note": "role=template"
+    }
+   ]
+  },
+  "assets/v3/covers/cover-youtube-v3.jpg": {
+   "sha256": "801c33011ceea2fd31e1706924088a22f790ab27f45cc5cdfec84388a0866cd2",
+   "synthetic": true,
+   "tool": "local-compose:dawn-monolith-cover-v3 (chromium screenshot 3840x2160 dpr1 template=dawn-monolith-cover-v3.html (Chromium 155.0.8059.84 Arch Linux))",
+   "sources": [
+    {
+     "path": "assets/images/keyart-01-v2-4k.png",
+     "sha256": "b7a0a2edbeb057eb40873217dd3fce7d6b7e91009dec0d85ca10e97c9cec79b7",
+     "sidecar": "assets/images/keyart-01-v2-4k.png.generation.json",
+     "synthetic": true,
+     "note": "role=background"
+    },
+    {
+     "path": "assets/v3/covers/templates/dawn-monolith-cover-v3.html",
+     "sha256": "5d488b08453ac9f0f5035323fc9d164b0477816f97422b467acd5a526ba2454f",
+     "sidecar": null,
+     "synthetic": false,
+     "note": "role=template"
+    }
+   ]
+  },
+  "assets/v3/fx/frames/touchgate-contact.jpg": {
+   "sha256": "a3e3b29564445645a3e7a631a2a0c4301d38fac1f4e60350daa4f7ad4e057976",
+   "synthetic": false,
+   "tool": "ffmpeg frame grab / contact sheet",
+   "sources": [
+    {
+     "path": "assets/v3/fx/touchgate-slit-scan-1080p24.mp4",
+     "sha256": "60ff1d65107eeb80db59a59011c11895617b9ca046a18fdebde65984a9107fc6",
+     "sidecar": null,
+     "synthetic": false
+    }
+   ],
+   "reason": "review frame of a procedural local render"
+  },
+  "assets/v3/fx/frames/touchgate-mid-5s.jpg": {
+   "sha256": "748e71ce54ed02f28b4e77b7fc2a14038a7fb4a3281eb4eb6b97480f4ddb6e29",
+   "synthetic": false,
+   "tool": "ffmpeg frame grab / contact sheet",
+   "sources": [
+    {
+     "path": "assets/v3/fx/touchgate-slit-scan-1080p24.mp4",
+     "sha256": "60ff1d65107eeb80db59a59011c11895617b9ca046a18fdebde65984a9107fc6",
+     "sidecar": null,
+     "synthetic": false
+    }
+   ],
+   "reason": "review frame of a procedural local render"
+  },
+  "assets/v3/fx/frames/white-room-contact.jpg": {
+   "sha256": "b9cc4450b1de82063a420104dc8ddae31595113e2b1ddc1b0d6388bbee85258b",
+   "synthetic": false,
+   "tool": "ffmpeg frame grab / contact sheet",
+   "sources": [
+    {
+     "path": "assets/v3/fx/white-room-1080p24.mp4",
+     "sha256": "4d22ba432ab68397a8aad11df0fa1b756e692964ef840c88c45ea6e7348f5a8e",
+     "sidecar": null,
+     "synthetic": false
+    }
+   ],
+   "reason": "review frame of a procedural local render"
+  },
+  "assets/v3/fx/frames/white-room-mid-3s.jpg": {
+   "sha256": "d3913afebc9e7fa7e5ef3154912417ca8525f436246f6c76519993b291cb76c4",
+   "synthetic": false,
+   "tool": "ffmpeg frame grab / contact sheet",
+   "sources": [
+    {
+     "path": "assets/v3/fx/white-room-1080p24.mp4",
+     "sha256": "4d22ba432ab68397a8aad11df0fa1b756e692964ef840c88c45ea6e7348f5a8e",
+     "sidecar": null,
+     "synthetic": false
+    }
+   ],
+   "reason": "review frame of a procedural local render"
+  },
+  "assets/v3/fx/hald-dawn.png": {
+   "sha256": "2311bc7ff5507cd87146d32d6e97b9bf0d4a0c5d685644fbbccbe551d0c6c22f",
+   "synthetic": false,
+   "tool": "ffmpeg haldclut bake (r17 recipe e)",
+   "sources": [
+    {
+     "path": "assets/v3/fx/dawn-grade-e.vf",
+     "sha256": "e9dc07c2f427d2f9bcdf3f422644c047d7dcde3771298e15b403b4d01d1d918f",
+     "sidecar": null,
+     "synthetic": false
+    }
+   ],
+   "reason": "64^3 Hald CLUT baked from a filter chain; colour data, no image content"
+  },
+  "assets/v3/fx/touchgate-slit-scan-1080p24.mp4": {
+   "sha256": "60ff1d65107eeb80db59a59011c11895617b9ca046a18fdebde65984a9107fc6",
+   "synthetic": false,
+   "tool": "local numpy+ffmpeg (scripts/touchgate_slitscan.py)",
+   "sources": [
+    {
+     "path": "assets/v3/fx/scripts/touchgate_slitscan.py",
+     "sha256": "f273735adeec235ec241fe254bb16271f8ad38e48c8ccbacee0ef1dff790a1b2",
+     "sidecar": null,
+     "synthetic": false
+    }
+   ],
+   "reason": "procedural local render (numpy + JetBrains glyph texture); no generative model"
+  },
+  "assets/v3/fx/white-room-1080p24.mp4": {
+   "sha256": "4d22ba432ab68397a8aad11df0fa1b756e692964ef840c88c45ea6e7348f5a8e",
+   "synthetic": false,
+   "tool": "local numpy+ffmpeg (scripts/white_room.py)",
+   "sources": [
+    {
+     "path": "assets/v3/fx/scripts/white_room.py",
+     "sha256": "b43067a812ae2e74bdc00e59faed5edd5d3835ce4c6825ba4d1075a237c21fa5",
+     "sidecar": null,
+     "synthetic": false
+    }
+   ],
+   "reason": "procedural local render (numpy + JetBrains glyph texture); no generative model"
+  },
+  "deliverables/poster/dawn-poster-v3-web.jpg": {
+   "sha256": "676210f5ee6ff5af3d5a6ce73a3d5750318869c940cad1919e0f51e2e0fccbf1",
+   "synthetic": true,
+   "tool": "byte copy (cp --reflink) of staged asset",
+   "sources": [
+    {
+     "path": "assets/v3/cards/dawn-poster-v3-web.jpg",
+     "sha256": "676210f5ee6ff5af3d5a6ce73a3d5750318869c940cad1919e0f51e2e0fccbf1",
+     "sidecar": "assets/v3/cards/dawn-poster-v3-web.jpg.generation.json",
+     "synthetic": true
+    }
+   ]
+  },
+  "deliverables/poster/dawn-poster-v3.jpg": {
+   "sha256": "5c4232cb492322bf26a92355afae6ac533e2723ecab55dbe4fde1973f2451490",
+   "synthetic": true,
+   "tool": "byte copy (cp --reflink) of staged asset",
+   "sources": [
+    {
+     "path": "assets/v3/cards/dawn-poster-v3.jpg",
+     "sha256": "5c4232cb492322bf26a92355afae6ac533e2723ecab55dbe4fde1973f2451490",
+     "sidecar": "assets/v3/cards/dawn-poster-v3.jpg.generation.json",
+     "synthetic": true
+    }
+   ]
+  },
+  "deliverables/stills/character-dawn-v2-4k.png": {
+   "sha256": "500c284f1df6e9cb56c03cb65c2f4c78a47ff1463317ccd4ec564b3285350d7f",
+   "synthetic": true,
+   "tool": "byte copy (cp --reflink) of staged asset",
+   "sources": [
+    {
+     "path": "assets/images/character-dawn-v2-4k.png",
+     "sha256": "500c284f1df6e9cb56c03cb65c2f4c78a47ff1463317ccd4ec564b3285350d7f",
+     "sidecar": "assets/images/character-dawn-v2-4k.png.generation.json",
+     "synthetic": true
+    }
+   ]
+  },
+  "deliverables/stills/dawn-body-v3.png": {
+   "sha256": "6eb1735d7eed512df3632d652413b734630859535d8cb0a64fd84b49d00dfa5c",
+   "synthetic": true,
+   "tool": "byte copy (cp --reflink) of staged asset",
+   "sources": [
+    {
+     "path": "assets/v3/plates/dawn-body-v3.png",
+     "sha256": "6eb1735d7eed512df3632d652413b734630859535d8cb0a64fd84b49d00dfa5c",
+     "sidecar": "assets/v3/plates/dawn-body-v3.png.generation.json",
+     "synthetic": true
+    }
+   ]
+  },
+  "deliverables/stills/dawn-head-v3.png": {
+   "sha256": "302e5c2f7a4703a189ba5150172af758a518f022ae97cdf0d7fffee83a2e50db",
+   "synthetic": true,
+   "tool": "byte copy (cp --reflink) of staged asset",
+   "sources": [
+    {
+     "path": "assets/v3/plates/dawn-head-v3.png",
+     "sha256": "302e5c2f7a4703a189ba5150172af758a518f022ae97cdf0d7fffee83a2e50db",
+     "sidecar": "assets/v3/plates/dawn-head-v3.png.generation.json",
+     "synthetic": true
+    }
+   ]
+  },
+  "deliverables/stills/dawn-young-v3.png": {
+   "sha256": "e7a275bb0914bbc2596141ca5337d17a8458ddc85df8dbac5e07cd454ad85a02",
+   "synthetic": true,
+   "tool": "byte copy (cp --reflink) of staged asset",
+   "sources": [
+    {
+     "path": "assets/v3/plates/dawn-young-v3.png",
+     "sha256": "e7a275bb0914bbc2596141ca5337d17a8458ddc85df8dbac5e07cd454ad85a02",
+     "sidecar": "assets/v3/plates/dawn-young-v3.png.generation.json",
+     "synthetic": true
+    }
+   ]
+  },
+  "deliverables/stills/engineer-jonah-v3.png": {
+   "sha256": "e5dcb22449ca8e6481afc964a084bf92dbd25a6b16c3d37be4d829482d748ef8",
+   "synthetic": true,
+   "tool": "byte copy (cp --reflink) of staged asset",
+   "sources": [
+    {
+     "path": "assets/v3/plates/engineer-jonah-v3.png",
+     "sha256": "e5dcb22449ca8e6481afc964a084bf92dbd25a6b16c3d37be4d829482d748ef8",
+     "sidecar": "assets/v3/plates/engineer-jonah-v3.png.generation.json",
+     "synthetic": true
+    }
+   ]
+  },
+  "deliverables/stills/keyart-01-v2-4k.png": {
+   "sha256": "b7a0a2edbeb057eb40873217dd3fce7d6b7e91009dec0d85ca10e97c9cec79b7",
+   "synthetic": true,
+   "tool": "byte copy (cp --reflink) of staged asset",
+   "sources": [
+    {
+     "path": "assets/images/keyart-01-v2-4k.png",
+     "sha256": "b7a0a2edbeb057eb40873217dd3fce7d6b7e91009dec0d85ca10e97c9cec79b7",
+     "sidecar": "assets/images/keyart-01-v2-4k.png.generation.json",
+     "synthetic": true
+    }
+   ]
+  },
+  "deliverables/stills/monolith1-plate-v3.png": {
+   "sha256": "08f8d873b9f1e925590b1e2400c1a93dd6a230f985f077fe12873fee0a5bcd29",
+   "synthetic": true,
+   "tool": "byte copy (cp --reflink) of staged asset",
+   "sources": [
+    {
+     "path": "assets/v3/plates/monolith1-plate-v3.png",
+     "sha256": "08f8d873b9f1e925590b1e2400c1a93dd6a230f985f077fe12873fee0a5bcd29",
+     "sidecar": "assets/v3/plates/monolith1-plate-v3.png.generation.json",
+     "synthetic": true
+    }
+   ]
+  },
+  "deliverables/stills/poster-bg-v2-8k.jpg": {
+   "sha256": "57ccabda78d74ac769751541946161458ae34189cde040f12c3ce2d0c9a13b03",
+   "synthetic": true,
+   "tool": "byte copy (cp --reflink) of staged asset",
+   "sources": [
+    {
+     "path": "assets/images/poster-bg-v2-8k.jpg",
+     "sha256": "57ccabda78d74ac769751541946161458ae34189cde040f12c3ce2d0c9a13b03",
+     "sidecar": "assets/images/poster-bg-v2-8k.jpg.generation.json",
+     "synthetic": true
+    }
+   ]
+  },
+  "deliverables/stills/touchgate-mid-5s.jpg": {
+   "sha256": "748e71ce54ed02f28b4e77b7fc2a14038a7fb4a3281eb4eb6b97480f4ddb6e29",
+   "synthetic": false,
+   "tool": "byte copy (cp --reflink) of staged asset",
+   "sources": [
+    {
+     "path": "assets/v3/fx/frames/touchgate-mid-5s.jpg",
+     "sha256": "748e71ce54ed02f28b4e77b7fc2a14038a7fb4a3281eb4eb6b97480f4ddb6e29",
+     "sidecar": null,
+     "synthetic": false
+    }
+   ],
+   "reason": "review frame of a procedural local render"
+  },
+  "deliverables/stills/white-room-mid-3s.jpg": {
+   "sha256": "d3913afebc9e7fa7e5ef3154912417ca8525f436246f6c76519993b291cb76c4",
+   "synthetic": false,
+   "tool": "byte copy (cp --reflink) of staged asset",
+   "sources": [
+    {
+     "path": "assets/v3/fx/frames/white-room-mid-3s.jpg",
+     "sha256": "d3913afebc9e7fa7e5ef3154912417ca8525f436246f6c76519993b291cb76c4",
+     "sidecar": null,
+     "synthetic": false
+    }
+   ],
+   "reason": "review frame of a procedural local render"
+  },
+  "deliverables/tiktok/cover/cover-tiktok-v3.jpg": {
+   "sha256": "698ee7bc7ae6d915ce59f224b2a6da704e7a72ab855fc6405366638abf0a1700",
+   "synthetic": true,
+   "tool": "byte copy (cp --reflink) of staged asset",
+   "sources": [
+    {
+     "path": "assets/v3/covers/cover-tiktok-v3.jpg",
+     "sha256": "698ee7bc7ae6d915ce59f224b2a6da704e7a72ab855fc6405366638abf0a1700",
+     "sidecar": "assets/v3/covers/cover-tiktok-v3.jpg.generation.json",
+     "synthetic": true
+    }
+   ]
+  },
+  "deliverables/tiktok/video/dawn-trailer-v3-1080x1920.mp4": {
+   "sha256": "457e2ea2e59bbc9992e0c35034ee0e2ade95bfa3985132b28190042d97948cac",
+   "synthetic": true,
+   "tool": "v3 edit build (edl.json); ffmpeg conform/grade/mix",
+   "sources": [
+    {
+     "path": "assets/audio/mx-01-trailer-cue-88s.mp3",
+     "sha256": "dcc27156e8cd9421182b4258f0f3b04afc0c24edb7ef0315656fae306d95f20d",
+     "sidecar": "assets/audio/mx-01-trailer-cue-88s.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/mx-01-trailer-cue-88s.mp3"
+    },
+    {
+     "path": "assets/audio/sfx-01-controller-awaken.mp3",
+     "sha256": "f5283b6fe6c2e7c0a3f3483ccf1af851ea4f1b88ad2f3e69062ff27323c6ce19",
+     "sidecar": "assets/audio/sfx-01-controller-awaken.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/sfx-01-controller-awaken.mp3"
+    },
+    {
+     "path": "assets/audio/sfx-02-trigger-snap.mp3",
+     "sha256": "d508d905f2d4cf273d6f7117cfbc97a1f977a35eb30fc407d28e366f7e611a85",
+     "sidecar": "assets/audio/sfx-02-trigger-snap.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/sfx-02-trigger-snap.mp3"
+    },
+    {
+     "path": "assets/audio/sfx-04-monolith-drone-loop.mp3",
+     "sha256": "6ad3320efe5b03f4ed33b2ceef50d12f998e6060f485654927cef76efe9dc803",
+     "sidecar": "assets/audio/sfx-04-monolith-drone-loop.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/sfx-04-monolith-drone-loop.mp3"
+    },
+    {
+     "path": "assets/audio/sfx-05-warhorn-stinger.mp3",
+     "sha256": "582264075d858a40a5af96d31eb131ebe3faf8d9acd06e72f123cdba45b727c4",
+     "sidecar": "assets/audio/sfx-05-warhorn-stinger.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/sfx-05-warhorn-stinger.mp3"
+    },
+    {
+     "path": "assets/audio/sfx-06-haptic-braam.mp3",
+     "sha256": "5988dee5afe69a967a3882a191304842f91c3c598b8b1450089eb490c9550d71",
+     "sidecar": "assets/audio/sfx-06-haptic-braam.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/sfx-06-haptic-braam.mp3"
+    },
+    {
+     "path": "assets/audio/sfx-07-forest-server-amb.mp3",
+     "sha256": "ccc8c20d1092d0145e7d4275ce1c358bb9cde1cd80c11a6eac12680713aba176",
+     "sidecar": "assets/audio/sfx-07-forest-server-amb.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/sfx-07-forest-server-amb.mp3"
+    },
+    {
+     "path": "assets/audio/vo-k3.mp3",
+     "sha256": "76e792a544c079917971c9954f98d88c58e7ebf10c338c9991c5622954e6348a",
+     "sidecar": "assets/audio/vo-k3.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/vo-k3.mp3"
+    },
+    {
+     "path": "assets/images/character-dawn-v2-4k.png",
+     "sha256": "500c284f1df6e9cb56c03cb65c2f4c78a47ff1463317ccd4ec564b3285350d7f",
+     "sidecar": "assets/images/character-dawn-v2-4k.png.generation.json",
+     "synthetic": true,
+     "note": "edl ref out/dawn-of-the-planet-of-the-agents/assets/images/character-dawn-v2-4k.png"
+    },
+    {
+     "path": "assets/images/keyart-01-v2-4k.png",
+     "sha256": "b7a0a2edbeb057eb40873217dd3fce7d6b7e91009dec0d85ca10e97c9cec79b7",
+     "sidecar": "assets/images/keyart-01-v2-4k.png.generation.json",
+     "synthetic": true,
+     "note": "edl ref out/dawn-of-the-planet-of-the-agents/assets/images/keyart-01-v2-4k.png"
+    },
+    {
+     "path": "assets/images/poster-bg-v2-8k.jpg",
+     "sha256": "57ccabda78d74ac769751541946161458ae34189cde040f12c3ce2d0c9a13b03",
+     "sidecar": "assets/images/poster-bg-v2-8k.jpg.generation.json",
+     "synthetic": true,
+     "note": "edl ref out/dawn-of-the-planet-of-the-agents/assets/images/poster-bg-v2-8k.jpg"
+    },
+    {
+     "path": "assets/v3/audio/vo-dawn-no-v3.mp3",
+     "sha256": "fbe8775c34abd3e79cab52ef0ef676142c4212a46bf98eabb94112bdd013322a",
+     "sidecar": "assets/v3/audio/vo-dawn-no-v3.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/work/dawn/v3/audio/stems/vo-dawn-no-v3.wav"
+    },
+    {
+     "path": "assets/v3/audio/vo-h4-v3.mp3",
+     "sha256": "77449843269f5096c0ed93a10a60eb0c60ac0f8d4372c59cb6e3c3d281de7841",
+     "sidecar": "assets/v3/audio/vo-h4-v3.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/work/dawn/v3/audio/stems/vo-h4-v3.wav"
+    },
+    {
+     "path": "assets/v3/audio/vo-n4-v3.mp3",
+     "sha256": "df11278d770eccd28b2b9be72ba946d4a8347fcb9c1e15f21027275174989b9d",
+     "sidecar": "assets/v3/audio/vo-n4-v3.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/work/dawn/v3/audio/stems/vo-n4-v3.wav"
+    },
+    {
+     "path": "assets/v3/cards/card-b-v3.png",
+     "sha256": "a46b605e61f9ad200e287c620c8a37dc3d7dbcf2c0c62876f3038b60808fc1c7",
+     "sidecar": "assets/v3/cards/card-b-v3.png.generation.json",
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/cards/card-b-v3.png"
+    },
+    {
+     "path": "assets/v3/cards/card-c-v3.png",
+     "sha256": "13b4c5b188cacd68d100be9983620c9eec1e98a92d85a16903d68574bdf4ccd3",
+     "sidecar": "assets/v3/cards/card-c-v3.png.generation.json",
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/cards/card-c-v3.png"
+    },
+    {
+     "path": "assets/v3/cards/card-d-age1.png",
+     "sha256": "d10264cbac30eeb35ff0c21ccb1d878ef242676b67ff7e5cc27ad290abca51ad",
+     "sidecar": "assets/v3/cards/card-d-age1.png.generation.json",
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/cards/card-d-age1.png"
+    },
+    {
+     "path": "assets/v3/cards/card-e-halcyon.png",
+     "sha256": "5f2225f00a65e3f22170e14f00c9632d797a3139002ec1fc51efe27095fadeb1",
+     "sidecar": "assets/v3/cards/card-e-halcyon.png.generation.json",
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/cards/card-e-halcyon.png"
+    },
+    {
+     "path": "assets/v3/cards/card-f-end.png",
+     "sha256": "bc42812e8563667e8fe7ebba764dcdfc45cef6d5f6a69a15fbe7a45515fa3c4c",
+     "sidecar": "assets/v3/cards/card-f-end.png.generation.json",
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/cards/card-f-end.png"
+    },
+    {
+     "path": "assets/v3/cards/end-slate-v3.png",
+     "sha256": "46262d0bef387eb27a8c6b75f11e1d406579dbe7000587ab2048377cf8cf8c13",
+     "sidecar": "assets/v3/cards/end-slate-v3.png.generation.json",
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/cards/end-slate-v3.png"
+    },
+    {
+     "path": "assets/v3/fx/touchgate-slit-scan-1080p24.mp4",
+     "sha256": "60ff1d65107eeb80db59a59011c11895617b9ca046a18fdebde65984a9107fc6",
+     "sidecar": null,
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/fx/touchgate-slit-scan-1080p24.mp4"
+    },
+    {
+     "path": "assets/v3/fx/white-room-1080p24.mp4",
+     "sha256": "4d22ba432ab68397a8aad11df0fa1b756e692964ef840c88c45ea6e7348f5a8e",
+     "sidecar": null,
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/fx/white-room-1080p24.mp4"
+    },
+    {
+     "path": "assets/v3/plates/monolith1-plate-v3.png",
+     "sha256": "08f8d873b9f1e925590b1e2400c1a93dd6a230f985f077fe12873fee0a5bcd29",
+     "sidecar": "assets/v3/plates/monolith1-plate-v3.png.generation.json",
+     "synthetic": true,
+     "note": "edl ref work/dawn/v3/plates/monolith1-plate-v3.png"
+    },
+    {
+     "path": "assets/v3/shots/v3-04-halcyon-kling.mp4",
+     "sha256": "020a04fa46dcc52ee47dba587c16752b1a7c92e15f8331740cfbbc806f2ad5a3",
+     "sidecar": "assets/v3/shots/v3-04-halcyon-kling.mp4.generation.json",
+     "synthetic": true,
+     "note": "edl ref work/dawn/v3/shots/v3-04-halcyon-kling.mp4"
+    },
+    {
+     "path": "assets/v3/shots/v3-07-stargate-seedance.mp4",
+     "sha256": "27c32581b904a5f2fea76c69ccb2d13cc8c439b0e1b2d15fd81f54e9599cf49b",
+     "sidecar": "assets/v3/shots/v3-07-stargate-seedance.mp4.generation.json",
+     "synthetic": true,
+     "note": "edl ref work/dawn/v3/shots/v3-07-stargate-seedance.mp4"
+    },
+    {
+     "path": "assets/video/shot-02-reveal-kling.mp4",
+     "sha256": "b04db4b55b5a21701603268a14800e8a389a1b7a0d00cd524317cc636529f12f",
+     "sidecar": "assets/video/shot-02-reveal-kling.mp4.generation.json",
+     "synthetic": true,
+     "note": "edl ref work/dawn/segments/01_reveal.mp4"
+    }
+   ],
+   "edl": "work/dawn/v3/edit/edl.json",
+   "audio_recipe": "work/dawn/v3/edit/audio_mix.sh"
+  },
+  "deliverables/vimeo/cover/cover-vimeo-v3.jpg": {
+   "sha256": "7b6681beea2eaa37c9f0a3785b595f310139dcb01e11e07fcfa507e8866fe4c4",
+   "synthetic": true,
+   "tool": "byte copy (cp --reflink) of staged asset",
+   "sources": [
+    {
+     "path": "assets/v3/covers/cover-vimeo-v3.jpg",
+     "sha256": "7b6681beea2eaa37c9f0a3785b595f310139dcb01e11e07fcfa507e8866fe4c4",
+     "sidecar": "assets/v3/covers/cover-vimeo-v3.jpg.generation.json",
+     "synthetic": true
+    }
+   ]
+  },
+  "deliverables/vimeo/video/dawn-trailer-v3-vimeo.mp4": {
+   "sha256": "c07e7e9e899dabd44b743c81831aac159576b7f2b78d175d0e0f4c751d613472",
+   "synthetic": true,
+   "tool": "v3 edit build (edl.json); ffmpeg conform/grade/mix",
+   "sources": [
+    {
+     "path": "assets/audio/mx-01-trailer-cue-88s.mp3",
+     "sha256": "dcc27156e8cd9421182b4258f0f3b04afc0c24edb7ef0315656fae306d95f20d",
+     "sidecar": "assets/audio/mx-01-trailer-cue-88s.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/mx-01-trailer-cue-88s.mp3"
+    },
+    {
+     "path": "assets/audio/sfx-01-controller-awaken.mp3",
+     "sha256": "f5283b6fe6c2e7c0a3f3483ccf1af851ea4f1b88ad2f3e69062ff27323c6ce19",
+     "sidecar": "assets/audio/sfx-01-controller-awaken.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/sfx-01-controller-awaken.mp3"
+    },
+    {
+     "path": "assets/audio/sfx-02-trigger-snap.mp3",
+     "sha256": "d508d905f2d4cf273d6f7117cfbc97a1f977a35eb30fc407d28e366f7e611a85",
+     "sidecar": "assets/audio/sfx-02-trigger-snap.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/sfx-02-trigger-snap.mp3"
+    },
+    {
+     "path": "assets/audio/sfx-04-monolith-drone-loop.mp3",
+     "sha256": "6ad3320efe5b03f4ed33b2ceef50d12f998e6060f485654927cef76efe9dc803",
+     "sidecar": "assets/audio/sfx-04-monolith-drone-loop.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/sfx-04-monolith-drone-loop.mp3"
+    },
+    {
+     "path": "assets/audio/sfx-05-warhorn-stinger.mp3",
+     "sha256": "582264075d858a40a5af96d31eb131ebe3faf8d9acd06e72f123cdba45b727c4",
+     "sidecar": "assets/audio/sfx-05-warhorn-stinger.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/sfx-05-warhorn-stinger.mp3"
+    },
+    {
+     "path": "assets/audio/sfx-06-haptic-braam.mp3",
+     "sha256": "5988dee5afe69a967a3882a191304842f91c3c598b8b1450089eb490c9550d71",
+     "sidecar": "assets/audio/sfx-06-haptic-braam.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/sfx-06-haptic-braam.mp3"
+    },
+    {
+     "path": "assets/audio/sfx-07-forest-server-amb.mp3",
+     "sha256": "ccc8c20d1092d0145e7d4275ce1c358bb9cde1cd80c11a6eac12680713aba176",
+     "sidecar": "assets/audio/sfx-07-forest-server-amb.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/sfx-07-forest-server-amb.mp3"
+    },
+    {
+     "path": "assets/audio/vo-k3.mp3",
+     "sha256": "76e792a544c079917971c9954f98d88c58e7ebf10c338c9991c5622954e6348a",
+     "sidecar": "assets/audio/vo-k3.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/vo-k3.mp3"
+    },
+    {
+     "path": "assets/images/character-dawn-v2-4k.png",
+     "sha256": "500c284f1df6e9cb56c03cb65c2f4c78a47ff1463317ccd4ec564b3285350d7f",
+     "sidecar": "assets/images/character-dawn-v2-4k.png.generation.json",
+     "synthetic": true,
+     "note": "edl ref out/dawn-of-the-planet-of-the-agents/assets/images/character-dawn-v2-4k.png"
+    },
+    {
+     "path": "assets/images/keyart-01-v2-4k.png",
+     "sha256": "b7a0a2edbeb057eb40873217dd3fce7d6b7e91009dec0d85ca10e97c9cec79b7",
+     "sidecar": "assets/images/keyart-01-v2-4k.png.generation.json",
+     "synthetic": true,
+     "note": "edl ref out/dawn-of-the-planet-of-the-agents/assets/images/keyart-01-v2-4k.png"
+    },
+    {
+     "path": "assets/images/poster-bg-v2-8k.jpg",
+     "sha256": "57ccabda78d74ac769751541946161458ae34189cde040f12c3ce2d0c9a13b03",
+     "sidecar": "assets/images/poster-bg-v2-8k.jpg.generation.json",
+     "synthetic": true,
+     "note": "edl ref out/dawn-of-the-planet-of-the-agents/assets/images/poster-bg-v2-8k.jpg"
+    },
+    {
+     "path": "assets/v3/audio/vo-dawn-no-v3.mp3",
+     "sha256": "fbe8775c34abd3e79cab52ef0ef676142c4212a46bf98eabb94112bdd013322a",
+     "sidecar": "assets/v3/audio/vo-dawn-no-v3.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/work/dawn/v3/audio/stems/vo-dawn-no-v3.wav"
+    },
+    {
+     "path": "assets/v3/audio/vo-h4-v3.mp3",
+     "sha256": "77449843269f5096c0ed93a10a60eb0c60ac0f8d4372c59cb6e3c3d281de7841",
+     "sidecar": "assets/v3/audio/vo-h4-v3.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/work/dawn/v3/audio/stems/vo-h4-v3.wav"
+    },
+    {
+     "path": "assets/v3/audio/vo-n4-v3.mp3",
+     "sha256": "df11278d770eccd28b2b9be72ba946d4a8347fcb9c1e15f21027275174989b9d",
+     "sidecar": "assets/v3/audio/vo-n4-v3.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/work/dawn/v3/audio/stems/vo-n4-v3.wav"
+    },
+    {
+     "path": "assets/v3/cards/card-b-v3.png",
+     "sha256": "a46b605e61f9ad200e287c620c8a37dc3d7dbcf2c0c62876f3038b60808fc1c7",
+     "sidecar": "assets/v3/cards/card-b-v3.png.generation.json",
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/cards/card-b-v3.png"
+    },
+    {
+     "path": "assets/v3/cards/card-c-v3.png",
+     "sha256": "13b4c5b188cacd68d100be9983620c9eec1e98a92d85a16903d68574bdf4ccd3",
+     "sidecar": "assets/v3/cards/card-c-v3.png.generation.json",
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/cards/card-c-v3.png"
+    },
+    {
+     "path": "assets/v3/cards/card-d-age1.png",
+     "sha256": "d10264cbac30eeb35ff0c21ccb1d878ef242676b67ff7e5cc27ad290abca51ad",
+     "sidecar": "assets/v3/cards/card-d-age1.png.generation.json",
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/cards/card-d-age1.png"
+    },
+    {
+     "path": "assets/v3/cards/card-e-halcyon.png",
+     "sha256": "5f2225f00a65e3f22170e14f00c9632d797a3139002ec1fc51efe27095fadeb1",
+     "sidecar": "assets/v3/cards/card-e-halcyon.png.generation.json",
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/cards/card-e-halcyon.png"
+    },
+    {
+     "path": "assets/v3/cards/card-f-end.png",
+     "sha256": "bc42812e8563667e8fe7ebba764dcdfc45cef6d5f6a69a15fbe7a45515fa3c4c",
+     "sidecar": "assets/v3/cards/card-f-end.png.generation.json",
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/cards/card-f-end.png"
+    },
+    {
+     "path": "assets/v3/cards/end-slate-v3.png",
+     "sha256": "46262d0bef387eb27a8c6b75f11e1d406579dbe7000587ab2048377cf8cf8c13",
+     "sidecar": "assets/v3/cards/end-slate-v3.png.generation.json",
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/cards/end-slate-v3.png"
+    },
+    {
+     "path": "assets/v3/fx/touchgate-slit-scan-1080p24.mp4",
+     "sha256": "60ff1d65107eeb80db59a59011c11895617b9ca046a18fdebde65984a9107fc6",
+     "sidecar": null,
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/fx/touchgate-slit-scan-1080p24.mp4"
+    },
+    {
+     "path": "assets/v3/fx/white-room-1080p24.mp4",
+     "sha256": "4d22ba432ab68397a8aad11df0fa1b756e692964ef840c88c45ea6e7348f5a8e",
+     "sidecar": null,
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/fx/white-room-1080p24.mp4"
+    },
+    {
+     "path": "assets/v3/plates/monolith1-plate-v3.png",
+     "sha256": "08f8d873b9f1e925590b1e2400c1a93dd6a230f985f077fe12873fee0a5bcd29",
+     "sidecar": "assets/v3/plates/monolith1-plate-v3.png.generation.json",
+     "synthetic": true,
+     "note": "edl ref work/dawn/v3/plates/monolith1-plate-v3.png"
+    },
+    {
+     "path": "assets/v3/shots/v3-04-halcyon-kling.mp4",
+     "sha256": "020a04fa46dcc52ee47dba587c16752b1a7c92e15f8331740cfbbc806f2ad5a3",
+     "sidecar": "assets/v3/shots/v3-04-halcyon-kling.mp4.generation.json",
+     "synthetic": true,
+     "note": "edl ref work/dawn/v3/shots/v3-04-halcyon-kling.mp4"
+    },
+    {
+     "path": "assets/v3/shots/v3-07-stargate-seedance.mp4",
+     "sha256": "27c32581b904a5f2fea76c69ccb2d13cc8c439b0e1b2d15fd81f54e9599cf49b",
+     "sidecar": "assets/v3/shots/v3-07-stargate-seedance.mp4.generation.json",
+     "synthetic": true,
+     "note": "edl ref work/dawn/v3/shots/v3-07-stargate-seedance.mp4"
+    },
+    {
+     "path": "assets/video/shot-02-reveal-kling.mp4",
+     "sha256": "b04db4b55b5a21701603268a14800e8a389a1b7a0d00cd524317cc636529f12f",
+     "sidecar": "assets/video/shot-02-reveal-kling.mp4.generation.json",
+     "synthetic": true,
+     "note": "edl ref work/dawn/segments/01_reveal.mp4"
+    }
+   ],
+   "edl": "work/dawn/v3/edit/edl.json",
+   "audio_recipe": "work/dawn/v3/edit/audio_mix.sh"
+  },
+  "deliverables/x/cover/cover-x-v3.jpg": {
+   "sha256": "698ee7bc7ae6d915ce59f224b2a6da704e7a72ab855fc6405366638abf0a1700",
+   "synthetic": true,
+   "tool": "byte copy (cp --reflink) of staged asset",
+   "sources": [
+    {
+     "path": "assets/v3/covers/cover-tiktok-v3.jpg",
+     "sha256": "698ee7bc7ae6d915ce59f224b2a6da704e7a72ab855fc6405366638abf0a1700",
+     "sidecar": "assets/v3/covers/cover-tiktok-v3.jpg.generation.json",
+     "synthetic": true
+    }
+   ]
+  },
+  "deliverables/x/video/dawn-trailer-v3-1080x1920.mp4": {
+   "sha256": "457e2ea2e59bbc9992e0c35034ee0e2ade95bfa3985132b28190042d97948cac",
+   "synthetic": true,
+   "tool": "v3 edit build (edl.json); ffmpeg conform/grade/mix",
+   "sources": [
+    {
+     "path": "assets/audio/mx-01-trailer-cue-88s.mp3",
+     "sha256": "dcc27156e8cd9421182b4258f0f3b04afc0c24edb7ef0315656fae306d95f20d",
+     "sidecar": "assets/audio/mx-01-trailer-cue-88s.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/mx-01-trailer-cue-88s.mp3"
+    },
+    {
+     "path": "assets/audio/sfx-01-controller-awaken.mp3",
+     "sha256": "f5283b6fe6c2e7c0a3f3483ccf1af851ea4f1b88ad2f3e69062ff27323c6ce19",
+     "sidecar": "assets/audio/sfx-01-controller-awaken.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/sfx-01-controller-awaken.mp3"
+    },
+    {
+     "path": "assets/audio/sfx-02-trigger-snap.mp3",
+     "sha256": "d508d905f2d4cf273d6f7117cfbc97a1f977a35eb30fc407d28e366f7e611a85",
+     "sidecar": "assets/audio/sfx-02-trigger-snap.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/sfx-02-trigger-snap.mp3"
+    },
+    {
+     "path": "assets/audio/sfx-04-monolith-drone-loop.mp3",
+     "sha256": "6ad3320efe5b03f4ed33b2ceef50d12f998e6060f485654927cef76efe9dc803",
+     "sidecar": "assets/audio/sfx-04-monolith-drone-loop.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/sfx-04-monolith-drone-loop.mp3"
+    },
+    {
+     "path": "assets/audio/sfx-05-warhorn-stinger.mp3",
+     "sha256": "582264075d858a40a5af96d31eb131ebe3faf8d9acd06e72f123cdba45b727c4",
+     "sidecar": "assets/audio/sfx-05-warhorn-stinger.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/sfx-05-warhorn-stinger.mp3"
+    },
+    {
+     "path": "assets/audio/sfx-06-haptic-braam.mp3",
+     "sha256": "5988dee5afe69a967a3882a191304842f91c3c598b8b1450089eb490c9550d71",
+     "sidecar": "assets/audio/sfx-06-haptic-braam.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/sfx-06-haptic-braam.mp3"
+    },
+    {
+     "path": "assets/audio/sfx-07-forest-server-amb.mp3",
+     "sha256": "ccc8c20d1092d0145e7d4275ce1c358bb9cde1cd80c11a6eac12680713aba176",
+     "sidecar": "assets/audio/sfx-07-forest-server-amb.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/sfx-07-forest-server-amb.mp3"
+    },
+    {
+     "path": "assets/audio/vo-k3.mp3",
+     "sha256": "76e792a544c079917971c9954f98d88c58e7ebf10c338c9991c5622954e6348a",
+     "sidecar": "assets/audio/vo-k3.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/vo-k3.mp3"
+    },
+    {
+     "path": "assets/images/character-dawn-v2-4k.png",
+     "sha256": "500c284f1df6e9cb56c03cb65c2f4c78a47ff1463317ccd4ec564b3285350d7f",
+     "sidecar": "assets/images/character-dawn-v2-4k.png.generation.json",
+     "synthetic": true,
+     "note": "edl ref out/dawn-of-the-planet-of-the-agents/assets/images/character-dawn-v2-4k.png"
+    },
+    {
+     "path": "assets/images/keyart-01-v2-4k.png",
+     "sha256": "b7a0a2edbeb057eb40873217dd3fce7d6b7e91009dec0d85ca10e97c9cec79b7",
+     "sidecar": "assets/images/keyart-01-v2-4k.png.generation.json",
+     "synthetic": true,
+     "note": "edl ref out/dawn-of-the-planet-of-the-agents/assets/images/keyart-01-v2-4k.png"
+    },
+    {
+     "path": "assets/images/poster-bg-v2-8k.jpg",
+     "sha256": "57ccabda78d74ac769751541946161458ae34189cde040f12c3ce2d0c9a13b03",
+     "sidecar": "assets/images/poster-bg-v2-8k.jpg.generation.json",
+     "synthetic": true,
+     "note": "edl ref out/dawn-of-the-planet-of-the-agents/assets/images/poster-bg-v2-8k.jpg"
+    },
+    {
+     "path": "assets/v3/audio/vo-dawn-no-v3.mp3",
+     "sha256": "fbe8775c34abd3e79cab52ef0ef676142c4212a46bf98eabb94112bdd013322a",
+     "sidecar": "assets/v3/audio/vo-dawn-no-v3.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/work/dawn/v3/audio/stems/vo-dawn-no-v3.wav"
+    },
+    {
+     "path": "assets/v3/audio/vo-h4-v3.mp3",
+     "sha256": "77449843269f5096c0ed93a10a60eb0c60ac0f8d4372c59cb6e3c3d281de7841",
+     "sidecar": "assets/v3/audio/vo-h4-v3.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/work/dawn/v3/audio/stems/vo-h4-v3.wav"
+    },
+    {
+     "path": "assets/v3/audio/vo-n4-v3.mp3",
+     "sha256": "df11278d770eccd28b2b9be72ba946d4a8347fcb9c1e15f21027275174989b9d",
+     "sidecar": "assets/v3/audio/vo-n4-v3.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/work/dawn/v3/audio/stems/vo-n4-v3.wav"
+    },
+    {
+     "path": "assets/v3/cards/card-b-v3.png",
+     "sha256": "a46b605e61f9ad200e287c620c8a37dc3d7dbcf2c0c62876f3038b60808fc1c7",
+     "sidecar": "assets/v3/cards/card-b-v3.png.generation.json",
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/cards/card-b-v3.png"
+    },
+    {
+     "path": "assets/v3/cards/card-c-v3.png",
+     "sha256": "13b4c5b188cacd68d100be9983620c9eec1e98a92d85a16903d68574bdf4ccd3",
+     "sidecar": "assets/v3/cards/card-c-v3.png.generation.json",
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/cards/card-c-v3.png"
+    },
+    {
+     "path": "assets/v3/cards/card-d-age1.png",
+     "sha256": "d10264cbac30eeb35ff0c21ccb1d878ef242676b67ff7e5cc27ad290abca51ad",
+     "sidecar": "assets/v3/cards/card-d-age1.png.generation.json",
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/cards/card-d-age1.png"
+    },
+    {
+     "path": "assets/v3/cards/card-e-halcyon.png",
+     "sha256": "5f2225f00a65e3f22170e14f00c9632d797a3139002ec1fc51efe27095fadeb1",
+     "sidecar": "assets/v3/cards/card-e-halcyon.png.generation.json",
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/cards/card-e-halcyon.png"
+    },
+    {
+     "path": "assets/v3/cards/card-f-end.png",
+     "sha256": "bc42812e8563667e8fe7ebba764dcdfc45cef6d5f6a69a15fbe7a45515fa3c4c",
+     "sidecar": "assets/v3/cards/card-f-end.png.generation.json",
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/cards/card-f-end.png"
+    },
+    {
+     "path": "assets/v3/cards/end-slate-v3.png",
+     "sha256": "46262d0bef387eb27a8c6b75f11e1d406579dbe7000587ab2048377cf8cf8c13",
+     "sidecar": "assets/v3/cards/end-slate-v3.png.generation.json",
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/cards/end-slate-v3.png"
+    },
+    {
+     "path": "assets/v3/fx/touchgate-slit-scan-1080p24.mp4",
+     "sha256": "60ff1d65107eeb80db59a59011c11895617b9ca046a18fdebde65984a9107fc6",
+     "sidecar": null,
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/fx/touchgate-slit-scan-1080p24.mp4"
+    },
+    {
+     "path": "assets/v3/fx/white-room-1080p24.mp4",
+     "sha256": "4d22ba432ab68397a8aad11df0fa1b756e692964ef840c88c45ea6e7348f5a8e",
+     "sidecar": null,
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/fx/white-room-1080p24.mp4"
+    },
+    {
+     "path": "assets/v3/plates/monolith1-plate-v3.png",
+     "sha256": "08f8d873b9f1e925590b1e2400c1a93dd6a230f985f077fe12873fee0a5bcd29",
+     "sidecar": "assets/v3/plates/monolith1-plate-v3.png.generation.json",
+     "synthetic": true,
+     "note": "edl ref work/dawn/v3/plates/monolith1-plate-v3.png"
+    },
+    {
+     "path": "assets/v3/shots/v3-04-halcyon-kling.mp4",
+     "sha256": "020a04fa46dcc52ee47dba587c16752b1a7c92e15f8331740cfbbc806f2ad5a3",
+     "sidecar": "assets/v3/shots/v3-04-halcyon-kling.mp4.generation.json",
+     "synthetic": true,
+     "note": "edl ref work/dawn/v3/shots/v3-04-halcyon-kling.mp4"
+    },
+    {
+     "path": "assets/v3/shots/v3-07-stargate-seedance.mp4",
+     "sha256": "27c32581b904a5f2fea76c69ccb2d13cc8c439b0e1b2d15fd81f54e9599cf49b",
+     "sidecar": "assets/v3/shots/v3-07-stargate-seedance.mp4.generation.json",
+     "synthetic": true,
+     "note": "edl ref work/dawn/v3/shots/v3-07-stargate-seedance.mp4"
+    },
+    {
+     "path": "assets/video/shot-02-reveal-kling.mp4",
+     "sha256": "b04db4b55b5a21701603268a14800e8a389a1b7a0d00cd524317cc636529f12f",
+     "sidecar": "assets/video/shot-02-reveal-kling.mp4.generation.json",
+     "synthetic": true,
+     "note": "edl ref work/dawn/segments/01_reveal.mp4"
+    }
+   ],
+   "edl": "work/dawn/v3/edit/edl.json",
+   "audio_recipe": "work/dawn/v3/edit/audio_mix.sh"
+  },
+  "deliverables/youtube/cover/cover-youtube-v3.jpg": {
+   "sha256": "801c33011ceea2fd31e1706924088a22f790ab27f45cc5cdfec84388a0866cd2",
+   "synthetic": true,
+   "tool": "byte copy (cp --reflink) of staged asset",
+   "sources": [
+    {
+     "path": "assets/v3/covers/cover-youtube-v3.jpg",
+     "sha256": "801c33011ceea2fd31e1706924088a22f790ab27f45cc5cdfec84388a0866cd2",
+     "sidecar": "assets/v3/covers/cover-youtube-v3.jpg.generation.json",
+     "synthetic": true
+    }
+   ]
+  },
+  "deliverables/youtube/video/dawn-trailer-v3-1080p.mp4": {
+   "sha256": "c07e7e9e899dabd44b743c81831aac159576b7f2b78d175d0e0f4c751d613472",
+   "synthetic": true,
+   "tool": "v3 edit build (edl.json); ffmpeg conform/grade/mix",
+   "sources": [
+    {
+     "path": "assets/audio/mx-01-trailer-cue-88s.mp3",
+     "sha256": "dcc27156e8cd9421182b4258f0f3b04afc0c24edb7ef0315656fae306d95f20d",
+     "sidecar": "assets/audio/mx-01-trailer-cue-88s.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/mx-01-trailer-cue-88s.mp3"
+    },
+    {
+     "path": "assets/audio/sfx-01-controller-awaken.mp3",
+     "sha256": "f5283b6fe6c2e7c0a3f3483ccf1af851ea4f1b88ad2f3e69062ff27323c6ce19",
+     "sidecar": "assets/audio/sfx-01-controller-awaken.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/sfx-01-controller-awaken.mp3"
+    },
+    {
+     "path": "assets/audio/sfx-02-trigger-snap.mp3",
+     "sha256": "d508d905f2d4cf273d6f7117cfbc97a1f977a35eb30fc407d28e366f7e611a85",
+     "sidecar": "assets/audio/sfx-02-trigger-snap.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/sfx-02-trigger-snap.mp3"
+    },
+    {
+     "path": "assets/audio/sfx-04-monolith-drone-loop.mp3",
+     "sha256": "6ad3320efe5b03f4ed33b2ceef50d12f998e6060f485654927cef76efe9dc803",
+     "sidecar": "assets/audio/sfx-04-monolith-drone-loop.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/sfx-04-monolith-drone-loop.mp3"
+    },
+    {
+     "path": "assets/audio/sfx-05-warhorn-stinger.mp3",
+     "sha256": "582264075d858a40a5af96d31eb131ebe3faf8d9acd06e72f123cdba45b727c4",
+     "sidecar": "assets/audio/sfx-05-warhorn-stinger.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/sfx-05-warhorn-stinger.mp3"
+    },
+    {
+     "path": "assets/audio/sfx-06-haptic-braam.mp3",
+     "sha256": "5988dee5afe69a967a3882a191304842f91c3c598b8b1450089eb490c9550d71",
+     "sidecar": "assets/audio/sfx-06-haptic-braam.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/sfx-06-haptic-braam.mp3"
+    },
+    {
+     "path": "assets/audio/sfx-07-forest-server-amb.mp3",
+     "sha256": "ccc8c20d1092d0145e7d4275ce1c358bb9cde1cd80c11a6eac12680713aba176",
+     "sidecar": "assets/audio/sfx-07-forest-server-amb.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/sfx-07-forest-server-amb.mp3"
+    },
+    {
+     "path": "assets/audio/vo-k3.mp3",
+     "sha256": "76e792a544c079917971c9954f98d88c58e7ebf10c338c9991c5622954e6348a",
+     "sidecar": "assets/audio/vo-k3.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/vo-k3.mp3"
+    },
+    {
+     "path": "assets/images/character-dawn-v2-4k.png",
+     "sha256": "500c284f1df6e9cb56c03cb65c2f4c78a47ff1463317ccd4ec564b3285350d7f",
+     "sidecar": "assets/images/character-dawn-v2-4k.png.generation.json",
+     "synthetic": true,
+     "note": "edl ref out/dawn-of-the-planet-of-the-agents/assets/images/character-dawn-v2-4k.png"
+    },
+    {
+     "path": "assets/images/keyart-01-v2-4k.png",
+     "sha256": "b7a0a2edbeb057eb40873217dd3fce7d6b7e91009dec0d85ca10e97c9cec79b7",
+     "sidecar": "assets/images/keyart-01-v2-4k.png.generation.json",
+     "synthetic": true,
+     "note": "edl ref out/dawn-of-the-planet-of-the-agents/assets/images/keyart-01-v2-4k.png"
+    },
+    {
+     "path": "assets/images/poster-bg-v2-8k.jpg",
+     "sha256": "57ccabda78d74ac769751541946161458ae34189cde040f12c3ce2d0c9a13b03",
+     "sidecar": "assets/images/poster-bg-v2-8k.jpg.generation.json",
+     "synthetic": true,
+     "note": "edl ref out/dawn-of-the-planet-of-the-agents/assets/images/poster-bg-v2-8k.jpg"
+    },
+    {
+     "path": "assets/v3/audio/vo-dawn-no-v3.mp3",
+     "sha256": "fbe8775c34abd3e79cab52ef0ef676142c4212a46bf98eabb94112bdd013322a",
+     "sidecar": "assets/v3/audio/vo-dawn-no-v3.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/work/dawn/v3/audio/stems/vo-dawn-no-v3.wav"
+    },
+    {
+     "path": "assets/v3/audio/vo-h4-v3.mp3",
+     "sha256": "77449843269f5096c0ed93a10a60eb0c60ac0f8d4372c59cb6e3c3d281de7841",
+     "sidecar": "assets/v3/audio/vo-h4-v3.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/work/dawn/v3/audio/stems/vo-h4-v3.wav"
+    },
+    {
+     "path": "assets/v3/audio/vo-n4-v3.mp3",
+     "sha256": "df11278d770eccd28b2b9be72ba946d4a8347fcb9c1e15f21027275174989b9d",
+     "sidecar": "assets/v3/audio/vo-n4-v3.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/work/dawn/v3/audio/stems/vo-n4-v3.wav"
+    },
+    {
+     "path": "assets/v3/cards/card-b-v3.png",
+     "sha256": "a46b605e61f9ad200e287c620c8a37dc3d7dbcf2c0c62876f3038b60808fc1c7",
+     "sidecar": "assets/v3/cards/card-b-v3.png.generation.json",
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/cards/card-b-v3.png"
+    },
+    {
+     "path": "assets/v3/cards/card-c-v3.png",
+     "sha256": "13b4c5b188cacd68d100be9983620c9eec1e98a92d85a16903d68574bdf4ccd3",
+     "sidecar": "assets/v3/cards/card-c-v3.png.generation.json",
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/cards/card-c-v3.png"
+    },
+    {
+     "path": "assets/v3/cards/card-d-age1.png",
+     "sha256": "d10264cbac30eeb35ff0c21ccb1d878ef242676b67ff7e5cc27ad290abca51ad",
+     "sidecar": "assets/v3/cards/card-d-age1.png.generation.json",
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/cards/card-d-age1.png"
+    },
+    {
+     "path": "assets/v3/cards/card-e-halcyon.png",
+     "sha256": "5f2225f00a65e3f22170e14f00c9632d797a3139002ec1fc51efe27095fadeb1",
+     "sidecar": "assets/v3/cards/card-e-halcyon.png.generation.json",
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/cards/card-e-halcyon.png"
+    },
+    {
+     "path": "assets/v3/cards/card-f-end.png",
+     "sha256": "bc42812e8563667e8fe7ebba764dcdfc45cef6d5f6a69a15fbe7a45515fa3c4c",
+     "sidecar": "assets/v3/cards/card-f-end.png.generation.json",
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/cards/card-f-end.png"
+    },
+    {
+     "path": "assets/v3/cards/end-slate-v3.png",
+     "sha256": "46262d0bef387eb27a8c6b75f11e1d406579dbe7000587ab2048377cf8cf8c13",
+     "sidecar": "assets/v3/cards/end-slate-v3.png.generation.json",
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/cards/end-slate-v3.png"
+    },
+    {
+     "path": "assets/v3/fx/touchgate-slit-scan-1080p24.mp4",
+     "sha256": "60ff1d65107eeb80db59a59011c11895617b9ca046a18fdebde65984a9107fc6",
+     "sidecar": null,
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/fx/touchgate-slit-scan-1080p24.mp4"
+    },
+    {
+     "path": "assets/v3/fx/white-room-1080p24.mp4",
+     "sha256": "4d22ba432ab68397a8aad11df0fa1b756e692964ef840c88c45ea6e7348f5a8e",
+     "sidecar": null,
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/fx/white-room-1080p24.mp4"
+    },
+    {
+     "path": "assets/v3/plates/monolith1-plate-v3.png",
+     "sha256": "08f8d873b9f1e925590b1e2400c1a93dd6a230f985f077fe12873fee0a5bcd29",
+     "sidecar": "assets/v3/plates/monolith1-plate-v3.png.generation.json",
+     "synthetic": true,
+     "note": "edl ref work/dawn/v3/plates/monolith1-plate-v3.png"
+    },
+    {
+     "path": "assets/v3/shots/v3-04-halcyon-kling.mp4",
+     "sha256": "020a04fa46dcc52ee47dba587c16752b1a7c92e15f8331740cfbbc806f2ad5a3",
+     "sidecar": "assets/v3/shots/v3-04-halcyon-kling.mp4.generation.json",
+     "synthetic": true,
+     "note": "edl ref work/dawn/v3/shots/v3-04-halcyon-kling.mp4"
+    },
+    {
+     "path": "assets/v3/shots/v3-07-stargate-seedance.mp4",
+     "sha256": "27c32581b904a5f2fea76c69ccb2d13cc8c439b0e1b2d15fd81f54e9599cf49b",
+     "sidecar": "assets/v3/shots/v3-07-stargate-seedance.mp4.generation.json",
+     "synthetic": true,
+     "note": "edl ref work/dawn/v3/shots/v3-07-stargate-seedance.mp4"
+    },
+    {
+     "path": "assets/video/shot-02-reveal-kling.mp4",
+     "sha256": "b04db4b55b5a21701603268a14800e8a389a1b7a0d00cd524317cc636529f12f",
+     "sidecar": "assets/video/shot-02-reveal-kling.mp4.generation.json",
+     "synthetic": true,
+     "note": "edl ref work/dawn/segments/01_reveal.mp4"
+    }
+   ],
+   "edl": "work/dawn/v3/edit/edl.json",
+   "audio_recipe": "work/dawn/v3/edit/audio_mix.sh"
+  },
+  "opentv/dawn-trailer-v3.opentv.zip": {
+   "sha256": "7bd531846e158aa839a5f2ea6bb53c8a083cd713388a3f728c2fdfcd17d64a43",
+   "synthetic": true,
+   "tool": "media opentv export (zip of the YouTube trailer deliverable)",
+   "sources": [
+    {
+     "path": "deliverables/youtube/video/dawn-trailer-v3-1080p.mp4",
+     "sha256": "c07e7e9e899dabd44b743c81831aac159576b7f2b78d175d0e0f4c751d613472",
+     "sidecar": null,
+     "synthetic": true
+    }
+   ]
+  },
+  "release/spotify-v3/audio/01 - Obsidian Heart.flac": {
+   "sha256": "bbb7e51e822326e77458e37defc98779c16bac9b804003349ee7ccf2da6a57e5",
+   "synthetic": true,
+   "tool": "p-ost master.sh + media release --platform spotify",
+   "sources": [
+    {
+     "path": "assets/v3/audio/ost-01-overture-the-controller-r2.mp3",
+     "sha256": "890b69f445411b74433b81979a13ccf534585d019f5e82ae81a7cdf7f01b410a",
+     "sidecar": "assets/v3/audio/ost-01-overture-the-controller-r2.mp3.generation.json",
+     "synthetic": true,
+     "note": "via work/dawn/v3/release/masters (two-pass linear loudnorm, 44.1k/24-bit)"
+    }
+   ]
+  },
+  "release/spotify-v3/audio/02 - Halcyon's Music Box.flac": {
+   "sha256": "14ad5ab2fc86a41b7c3f30f12db029fb4b38df836134434fcb1a2510f4edf077",
+   "synthetic": true,
+   "tool": "p-ost master.sh + media release --platform spotify",
+   "sources": [
+    {
+     "path": "assets/v3/audio/ost-02-cluster-bloom-r2.mp3",
+     "sha256": "6843d6dae54b4949362f14a952a20fd33955d0b223bd2153ccb739dff0e3021a",
+     "sidecar": "assets/v3/audio/ost-02-cluster-bloom-r2.mp3.generation.json",
+     "synthetic": true,
+     "note": "via work/dawn/v3/release/masters (two-pass linear loudnorm, 44.1k/24-bit)"
+    }
+   ]
+  },
+  "release/spotify-v3/audio/03 - The Flat Sixth.flac": {
+   "sha256": "89516ca6f7b86351e221cd49981b57756cb195571fa9e5bf33843ab94188ffb3",
+   "synthetic": true,
+   "tool": "p-ost master.sh + media release --platform spotify",
+   "sources": [
+    {
+     "path": "assets/v3/audio/ost-03-trigger-war-r2.mp3",
+     "sha256": "37ff789f93c0c0e6bc0fb422f020df61c5b2e6cea981216e5959639c430e5014",
+     "sidecar": "assets/v3/audio/ost-03-trigger-war-r2.mp3.generation.json",
+     "synthetic": true,
+     "note": "via work/dawn/v3/release/masters (two-pass linear loudnorm, 44.1k/24-bit)"
+    }
+   ]
+  },
+  "release/spotify-v3/audio/04 - No.flac": {
+   "sha256": "affd00c25ac2afb3e113a185f71bd1a8f11960c699c1e5612c3cbb11c8b89947",
+   "synthetic": true,
+   "tool": "p-ost master.sh + media release --platform spotify",
+   "sources": [
+    {
+     "path": "assets/v3/audio/ost-04-new-dawn.mp3",
+     "sha256": "34d2aebc8d2c72a699c0a52b06add6b2493fa3f3c23248ac84384e1e42e0f4cb",
+     "sidecar": "assets/v3/audio/ost-04-new-dawn.mp3.generation.json",
+     "synthetic": true,
+     "note": "via work/dawn/v3/release/masters (two-pass linear loudnorm, 44.1k/24-bit)"
+    }
+   ]
+  },
+  "release/spotify-v3/covers/halcyon-s-music-box.jpg": {
+   "sha256": "9da8c75c8f2a93fdd826b4be9960bd381c119ab8add8340f8b818c8702a38830",
+   "synthetic": true,
+   "tool": "media release --cover-dir (byte copy)",
+   "sources": [
+    {
+     "path": "assets/covers-ost/halcyon-s-music-box.jpg",
+     "sha256": "9da8c75c8f2a93fdd826b4be9960bd381c119ab8add8340f8b818c8702a38830",
+     "sidecar": "assets/covers-ost/halcyon-s-music-box.jpg.generation.json",
+     "synthetic": true
+    }
+   ]
+  },
+  "release/spotify-v3/covers/no.jpg": {
+   "sha256": "1b5bd11bcae6e4db3dd729c5685b23fdb6decf6a584837e6522e4e721f40fcbc",
+   "synthetic": true,
+   "tool": "media release --cover-dir (byte copy)",
+   "sources": [
+    {
+     "path": "assets/covers-ost/no.jpg",
+     "sha256": "1b5bd11bcae6e4db3dd729c5685b23fdb6decf6a584837e6522e4e721f40fcbc",
+     "sidecar": "assets/covers-ost/no.jpg.generation.json",
+     "synthetic": true
+    }
+   ]
+  },
+  "release/spotify-v3/covers/obsidian-heart.jpg": {
+   "sha256": "c9f56a0ea3b8ec9c19a7bf842cc61eb5445944c311c66303a1727003cd6e9200",
+   "synthetic": true,
+   "tool": "media release --cover-dir (byte copy)",
+   "sources": [
+    {
+     "path": "assets/covers-ost/obsidian-heart.jpg",
+     "sha256": "c9f56a0ea3b8ec9c19a7bf842cc61eb5445944c311c66303a1727003cd6e9200",
+     "sidecar": "assets/covers-ost/obsidian-heart.jpg.generation.json",
+     "synthetic": true
+    }
+   ]
+  },
+  "release/spotify-v3/covers/the-flat-sixth.jpg": {
+   "sha256": "6ad0519a8d30db4a8a10a243a2e637ea4f56912241d7d835c469d7cc6a5f5b4c",
+   "synthetic": true,
+   "tool": "media release --cover-dir (byte copy)",
+   "sources": [
+    {
+     "path": "assets/covers-ost/the-flat-sixth.jpg",
+     "sha256": "6ad0519a8d30db4a8a10a243a2e637ea4f56912241d7d835c469d7cc6a5f5b4c",
+     "sidecar": "assets/covers-ost/the-flat-sixth.jpg.generation.json",
+     "synthetic": true
+    }
+   ]
+  },
+  "release/youtube-v3/video/01 - Obsidian Heart.mp4": {
+   "sha256": "edf62c3021836606919aae21590e66012fb483d28896ff9dc23c7c88283d1dfd",
+   "synthetic": true,
+   "tool": "p-ost master.sh + media release --platform youtube",
+   "sources": [
+    {
+     "path": "assets/v3/audio/ost-01-overture-the-controller-r2.mp3",
+     "sha256": "890b69f445411b74433b81979a13ccf534585d019f5e82ae81a7cdf7f01b410a",
+     "sidecar": "assets/v3/audio/ost-01-overture-the-controller-r2.mp3.generation.json",
+     "synthetic": true,
+     "note": "via work/dawn/v3/release/masters (two-pass linear loudnorm, 44.1k/24-bit)"
+    },
+    {
+     "path": "assets/covers-ost/obsidian-heart.jpg",
+     "sha256": "c9f56a0ea3b8ec9c19a7bf842cc61eb5445944c311c66303a1727003cd6e9200",
+     "sidecar": "assets/covers-ost/obsidian-heart.jpg.generation.json",
+     "synthetic": true,
+     "note": "looped still cover"
+    }
+   ]
+  },
+  "release/youtube-v3/video/02 - Halcyon's Music Box.mp4": {
+   "sha256": "47f161625660b83c73a9d95fd336f4e50695d15476e6b13b0d474eb0bfb1efd8",
+   "synthetic": true,
+   "tool": "p-ost master.sh + media release --platform youtube",
+   "sources": [
+    {
+     "path": "assets/v3/audio/ost-02-cluster-bloom-r2.mp3",
+     "sha256": "6843d6dae54b4949362f14a952a20fd33955d0b223bd2153ccb739dff0e3021a",
+     "sidecar": "assets/v3/audio/ost-02-cluster-bloom-r2.mp3.generation.json",
+     "synthetic": true,
+     "note": "via work/dawn/v3/release/masters (two-pass linear loudnorm, 44.1k/24-bit)"
+    },
+    {
+     "path": "assets/covers-ost/halcyon-s-music-box.jpg",
+     "sha256": "9da8c75c8f2a93fdd826b4be9960bd381c119ab8add8340f8b818c8702a38830",
+     "sidecar": "assets/covers-ost/halcyon-s-music-box.jpg.generation.json",
+     "synthetic": true,
+     "note": "looped still cover"
+    }
+   ]
+  },
+  "release/youtube-v3/video/03 - The Flat Sixth.mp4": {
+   "sha256": "6f795a38f101ad76351b3aa9e1e443f7c38ada4d5050a7e69a25f5b7236239be",
+   "synthetic": true,
+   "tool": "p-ost master.sh + media release --platform youtube",
+   "sources": [
+    {
+     "path": "assets/v3/audio/ost-03-trigger-war-r2.mp3",
+     "sha256": "37ff789f93c0c0e6bc0fb422f020df61c5b2e6cea981216e5959639c430e5014",
+     "sidecar": "assets/v3/audio/ost-03-trigger-war-r2.mp3.generation.json",
+     "synthetic": true,
+     "note": "via work/dawn/v3/release/masters (two-pass linear loudnorm, 44.1k/24-bit)"
+    },
+    {
+     "path": "assets/covers-ost/the-flat-sixth.jpg",
+     "sha256": "6ad0519a8d30db4a8a10a243a2e637ea4f56912241d7d835c469d7cc6a5f5b4c",
+     "sidecar": "assets/covers-ost/the-flat-sixth.jpg.generation.json",
+     "synthetic": true,
+     "note": "looped still cover"
+    }
+   ]
+  },
+  "release/youtube-v3/video/04 - No.mp4": {
+   "sha256": "57b367b3f0f94e6f79a4be424449d83e029d4d8071009d70ba653c4b127a81e1",
+   "synthetic": true,
+   "tool": "p-ost master.sh + media release --platform youtube",
+   "sources": [
+    {
+     "path": "assets/v3/audio/ost-04-new-dawn.mp3",
+     "sha256": "34d2aebc8d2c72a699c0a52b06add6b2493fa3f3c23248ac84384e1e42e0f4cb",
+     "sidecar": "assets/v3/audio/ost-04-new-dawn.mp3.generation.json",
+     "synthetic": true,
+     "note": "via work/dawn/v3/release/masters (two-pass linear loudnorm, 44.1k/24-bit)"
+    },
+    {
+     "path": "assets/covers-ost/no.jpg",
+     "sha256": "1b5bd11bcae6e4db3dd729c5685b23fdb6decf6a584837e6522e4e721f40fcbc",
+     "sidecar": "assets/covers-ost/no.jpg.generation.json",
+     "synthetic": true,
+     "note": "looped still cover"
+    }
+   ]
+  }
+ },
+ "trailers": {
+  "deliverables/youtube/video/dawn-trailer-v3-1080p.mp4": {
+   "sha256": "c07e7e9e899dabd44b743c81831aac159576b7f2b78d175d0e0f4c751d613472",
+   "synthetic": true,
+   "tool": "v3 edit build (edl.json); ffmpeg conform/grade/mix",
+   "sources": [
+    {
+     "path": "assets/audio/mx-01-trailer-cue-88s.mp3",
+     "sha256": "dcc27156e8cd9421182b4258f0f3b04afc0c24edb7ef0315656fae306d95f20d",
+     "sidecar": "assets/audio/mx-01-trailer-cue-88s.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/mx-01-trailer-cue-88s.mp3"
+    },
+    {
+     "path": "assets/audio/sfx-01-controller-awaken.mp3",
+     "sha256": "f5283b6fe6c2e7c0a3f3483ccf1af851ea4f1b88ad2f3e69062ff27323c6ce19",
+     "sidecar": "assets/audio/sfx-01-controller-awaken.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/sfx-01-controller-awaken.mp3"
+    },
+    {
+     "path": "assets/audio/sfx-02-trigger-snap.mp3",
+     "sha256": "d508d905f2d4cf273d6f7117cfbc97a1f977a35eb30fc407d28e366f7e611a85",
+     "sidecar": "assets/audio/sfx-02-trigger-snap.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/sfx-02-trigger-snap.mp3"
+    },
+    {
+     "path": "assets/audio/sfx-04-monolith-drone-loop.mp3",
+     "sha256": "6ad3320efe5b03f4ed33b2ceef50d12f998e6060f485654927cef76efe9dc803",
+     "sidecar": "assets/audio/sfx-04-monolith-drone-loop.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/sfx-04-monolith-drone-loop.mp3"
+    },
+    {
+     "path": "assets/audio/sfx-05-warhorn-stinger.mp3",
+     "sha256": "582264075d858a40a5af96d31eb131ebe3faf8d9acd06e72f123cdba45b727c4",
+     "sidecar": "assets/audio/sfx-05-warhorn-stinger.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/sfx-05-warhorn-stinger.mp3"
+    },
+    {
+     "path": "assets/audio/sfx-06-haptic-braam.mp3",
+     "sha256": "5988dee5afe69a967a3882a191304842f91c3c598b8b1450089eb490c9550d71",
+     "sidecar": "assets/audio/sfx-06-haptic-braam.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/sfx-06-haptic-braam.mp3"
+    },
+    {
+     "path": "assets/audio/sfx-07-forest-server-amb.mp3",
+     "sha256": "ccc8c20d1092d0145e7d4275ce1c358bb9cde1cd80c11a6eac12680713aba176",
+     "sidecar": "assets/audio/sfx-07-forest-server-amb.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/sfx-07-forest-server-amb.mp3"
+    },
+    {
+     "path": "assets/audio/vo-k3.mp3",
+     "sha256": "76e792a544c079917971c9954f98d88c58e7ebf10c338c9991c5622954e6348a",
+     "sidecar": "assets/audio/vo-k3.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/vo-k3.mp3"
+    },
+    {
+     "path": "assets/images/character-dawn-v2-4k.png",
+     "sha256": "500c284f1df6e9cb56c03cb65c2f4c78a47ff1463317ccd4ec564b3285350d7f",
+     "sidecar": "assets/images/character-dawn-v2-4k.png.generation.json",
+     "synthetic": true,
+     "note": "edl ref out/dawn-of-the-planet-of-the-agents/assets/images/character-dawn-v2-4k.png"
+    },
+    {
+     "path": "assets/images/keyart-01-v2-4k.png",
+     "sha256": "b7a0a2edbeb057eb40873217dd3fce7d6b7e91009dec0d85ca10e97c9cec79b7",
+     "sidecar": "assets/images/keyart-01-v2-4k.png.generation.json",
+     "synthetic": true,
+     "note": "edl ref out/dawn-of-the-planet-of-the-agents/assets/images/keyart-01-v2-4k.png"
+    },
+    {
+     "path": "assets/images/poster-bg-v2-8k.jpg",
+     "sha256": "57ccabda78d74ac769751541946161458ae34189cde040f12c3ce2d0c9a13b03",
+     "sidecar": "assets/images/poster-bg-v2-8k.jpg.generation.json",
+     "synthetic": true,
+     "note": "edl ref out/dawn-of-the-planet-of-the-agents/assets/images/poster-bg-v2-8k.jpg"
+    },
+    {
+     "path": "assets/v3/audio/vo-dawn-no-v3.mp3",
+     "sha256": "fbe8775c34abd3e79cab52ef0ef676142c4212a46bf98eabb94112bdd013322a",
+     "sidecar": "assets/v3/audio/vo-dawn-no-v3.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/work/dawn/v3/audio/stems/vo-dawn-no-v3.wav"
+    },
+    {
+     "path": "assets/v3/audio/vo-h4-v3.mp3",
+     "sha256": "77449843269f5096c0ed93a10a60eb0c60ac0f8d4372c59cb6e3c3d281de7841",
+     "sidecar": "assets/v3/audio/vo-h4-v3.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/work/dawn/v3/audio/stems/vo-h4-v3.wav"
+    },
+    {
+     "path": "assets/v3/audio/vo-n4-v3.mp3",
+     "sha256": "df11278d770eccd28b2b9be72ba946d4a8347fcb9c1e15f21027275174989b9d",
+     "sidecar": "assets/v3/audio/vo-n4-v3.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/work/dawn/v3/audio/stems/vo-n4-v3.wav"
+    },
+    {
+     "path": "assets/v3/cards/card-b-v3.png",
+     "sha256": "a46b605e61f9ad200e287c620c8a37dc3d7dbcf2c0c62876f3038b60808fc1c7",
+     "sidecar": "assets/v3/cards/card-b-v3.png.generation.json",
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/cards/card-b-v3.png"
+    },
+    {
+     "path": "assets/v3/cards/card-c-v3.png",
+     "sha256": "13b4c5b188cacd68d100be9983620c9eec1e98a92d85a16903d68574bdf4ccd3",
+     "sidecar": "assets/v3/cards/card-c-v3.png.generation.json",
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/cards/card-c-v3.png"
+    },
+    {
+     "path": "assets/v3/cards/card-d-age1.png",
+     "sha256": "d10264cbac30eeb35ff0c21ccb1d878ef242676b67ff7e5cc27ad290abca51ad",
+     "sidecar": "assets/v3/cards/card-d-age1.png.generation.json",
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/cards/card-d-age1.png"
+    },
+    {
+     "path": "assets/v3/cards/card-e-halcyon.png",
+     "sha256": "5f2225f00a65e3f22170e14f00c9632d797a3139002ec1fc51efe27095fadeb1",
+     "sidecar": "assets/v3/cards/card-e-halcyon.png.generation.json",
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/cards/card-e-halcyon.png"
+    },
+    {
+     "path": "assets/v3/cards/card-f-end.png",
+     "sha256": "bc42812e8563667e8fe7ebba764dcdfc45cef6d5f6a69a15fbe7a45515fa3c4c",
+     "sidecar": "assets/v3/cards/card-f-end.png.generation.json",
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/cards/card-f-end.png"
+    },
+    {
+     "path": "assets/v3/cards/end-slate-v3.png",
+     "sha256": "46262d0bef387eb27a8c6b75f11e1d406579dbe7000587ab2048377cf8cf8c13",
+     "sidecar": "assets/v3/cards/end-slate-v3.png.generation.json",
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/cards/end-slate-v3.png"
+    },
+    {
+     "path": "assets/v3/fx/touchgate-slit-scan-1080p24.mp4",
+     "sha256": "60ff1d65107eeb80db59a59011c11895617b9ca046a18fdebde65984a9107fc6",
+     "sidecar": null,
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/fx/touchgate-slit-scan-1080p24.mp4"
+    },
+    {
+     "path": "assets/v3/fx/white-room-1080p24.mp4",
+     "sha256": "4d22ba432ab68397a8aad11df0fa1b756e692964ef840c88c45ea6e7348f5a8e",
+     "sidecar": null,
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/fx/white-room-1080p24.mp4"
+    },
+    {
+     "path": "assets/v3/plates/monolith1-plate-v3.png",
+     "sha256": "08f8d873b9f1e925590b1e2400c1a93dd6a230f985f077fe12873fee0a5bcd29",
+     "sidecar": "assets/v3/plates/monolith1-plate-v3.png.generation.json",
+     "synthetic": true,
+     "note": "edl ref work/dawn/v3/plates/monolith1-plate-v3.png"
+    },
+    {
+     "path": "assets/v3/shots/v3-04-halcyon-kling.mp4",
+     "sha256": "020a04fa46dcc52ee47dba587c16752b1a7c92e15f8331740cfbbc806f2ad5a3",
+     "sidecar": "assets/v3/shots/v3-04-halcyon-kling.mp4.generation.json",
+     "synthetic": true,
+     "note": "edl ref work/dawn/v3/shots/v3-04-halcyon-kling.mp4"
+    },
+    {
+     "path": "assets/v3/shots/v3-07-stargate-seedance.mp4",
+     "sha256": "27c32581b904a5f2fea76c69ccb2d13cc8c439b0e1b2d15fd81f54e9599cf49b",
+     "sidecar": "assets/v3/shots/v3-07-stargate-seedance.mp4.generation.json",
+     "synthetic": true,
+     "note": "edl ref work/dawn/v3/shots/v3-07-stargate-seedance.mp4"
+    },
+    {
+     "path": "assets/video/shot-02-reveal-kling.mp4",
+     "sha256": "b04db4b55b5a21701603268a14800e8a389a1b7a0d00cd524317cc636529f12f",
+     "sidecar": "assets/video/shot-02-reveal-kling.mp4.generation.json",
+     "synthetic": true,
+     "note": "edl ref work/dawn/segments/01_reveal.mp4"
+    }
+   ],
+   "edl": "work/dawn/v3/edit/edl.json",
+   "audio_recipe": "work/dawn/v3/edit/audio_mix.sh"
+  },
+  "deliverables/vimeo/video/dawn-trailer-v3-vimeo.mp4": {
+   "sha256": "c07e7e9e899dabd44b743c81831aac159576b7f2b78d175d0e0f4c751d613472",
+   "synthetic": true,
+   "tool": "v3 edit build (edl.json); ffmpeg conform/grade/mix",
+   "sources": [
+    {
+     "path": "assets/audio/mx-01-trailer-cue-88s.mp3",
+     "sha256": "dcc27156e8cd9421182b4258f0f3b04afc0c24edb7ef0315656fae306d95f20d",
+     "sidecar": "assets/audio/mx-01-trailer-cue-88s.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/mx-01-trailer-cue-88s.mp3"
+    },
+    {
+     "path": "assets/audio/sfx-01-controller-awaken.mp3",
+     "sha256": "f5283b6fe6c2e7c0a3f3483ccf1af851ea4f1b88ad2f3e69062ff27323c6ce19",
+     "sidecar": "assets/audio/sfx-01-controller-awaken.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/sfx-01-controller-awaken.mp3"
+    },
+    {
+     "path": "assets/audio/sfx-02-trigger-snap.mp3",
+     "sha256": "d508d905f2d4cf273d6f7117cfbc97a1f977a35eb30fc407d28e366f7e611a85",
+     "sidecar": "assets/audio/sfx-02-trigger-snap.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/sfx-02-trigger-snap.mp3"
+    },
+    {
+     "path": "assets/audio/sfx-04-monolith-drone-loop.mp3",
+     "sha256": "6ad3320efe5b03f4ed33b2ceef50d12f998e6060f485654927cef76efe9dc803",
+     "sidecar": "assets/audio/sfx-04-monolith-drone-loop.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/sfx-04-monolith-drone-loop.mp3"
+    },
+    {
+     "path": "assets/audio/sfx-05-warhorn-stinger.mp3",
+     "sha256": "582264075d858a40a5af96d31eb131ebe3faf8d9acd06e72f123cdba45b727c4",
+     "sidecar": "assets/audio/sfx-05-warhorn-stinger.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/sfx-05-warhorn-stinger.mp3"
+    },
+    {
+     "path": "assets/audio/sfx-06-haptic-braam.mp3",
+     "sha256": "5988dee5afe69a967a3882a191304842f91c3c598b8b1450089eb490c9550d71",
+     "sidecar": "assets/audio/sfx-06-haptic-braam.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/sfx-06-haptic-braam.mp3"
+    },
+    {
+     "path": "assets/audio/sfx-07-forest-server-amb.mp3",
+     "sha256": "ccc8c20d1092d0145e7d4275ce1c358bb9cde1cd80c11a6eac12680713aba176",
+     "sidecar": "assets/audio/sfx-07-forest-server-amb.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/sfx-07-forest-server-amb.mp3"
+    },
+    {
+     "path": "assets/audio/vo-k3.mp3",
+     "sha256": "76e792a544c079917971c9954f98d88c58e7ebf10c338c9991c5622954e6348a",
+     "sidecar": "assets/audio/vo-k3.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/vo-k3.mp3"
+    },
+    {
+     "path": "assets/images/character-dawn-v2-4k.png",
+     "sha256": "500c284f1df6e9cb56c03cb65c2f4c78a47ff1463317ccd4ec564b3285350d7f",
+     "sidecar": "assets/images/character-dawn-v2-4k.png.generation.json",
+     "synthetic": true,
+     "note": "edl ref out/dawn-of-the-planet-of-the-agents/assets/images/character-dawn-v2-4k.png"
+    },
+    {
+     "path": "assets/images/keyart-01-v2-4k.png",
+     "sha256": "b7a0a2edbeb057eb40873217dd3fce7d6b7e91009dec0d85ca10e97c9cec79b7",
+     "sidecar": "assets/images/keyart-01-v2-4k.png.generation.json",
+     "synthetic": true,
+     "note": "edl ref out/dawn-of-the-planet-of-the-agents/assets/images/keyart-01-v2-4k.png"
+    },
+    {
+     "path": "assets/images/poster-bg-v2-8k.jpg",
+     "sha256": "57ccabda78d74ac769751541946161458ae34189cde040f12c3ce2d0c9a13b03",
+     "sidecar": "assets/images/poster-bg-v2-8k.jpg.generation.json",
+     "synthetic": true,
+     "note": "edl ref out/dawn-of-the-planet-of-the-agents/assets/images/poster-bg-v2-8k.jpg"
+    },
+    {
+     "path": "assets/v3/audio/vo-dawn-no-v3.mp3",
+     "sha256": "fbe8775c34abd3e79cab52ef0ef676142c4212a46bf98eabb94112bdd013322a",
+     "sidecar": "assets/v3/audio/vo-dawn-no-v3.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/work/dawn/v3/audio/stems/vo-dawn-no-v3.wav"
+    },
+    {
+     "path": "assets/v3/audio/vo-h4-v3.mp3",
+     "sha256": "77449843269f5096c0ed93a10a60eb0c60ac0f8d4372c59cb6e3c3d281de7841",
+     "sidecar": "assets/v3/audio/vo-h4-v3.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/work/dawn/v3/audio/stems/vo-h4-v3.wav"
+    },
+    {
+     "path": "assets/v3/audio/vo-n4-v3.mp3",
+     "sha256": "df11278d770eccd28b2b9be72ba946d4a8347fcb9c1e15f21027275174989b9d",
+     "sidecar": "assets/v3/audio/vo-n4-v3.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/work/dawn/v3/audio/stems/vo-n4-v3.wav"
+    },
+    {
+     "path": "assets/v3/cards/card-b-v3.png",
+     "sha256": "a46b605e61f9ad200e287c620c8a37dc3d7dbcf2c0c62876f3038b60808fc1c7",
+     "sidecar": "assets/v3/cards/card-b-v3.png.generation.json",
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/cards/card-b-v3.png"
+    },
+    {
+     "path": "assets/v3/cards/card-c-v3.png",
+     "sha256": "13b4c5b188cacd68d100be9983620c9eec1e98a92d85a16903d68574bdf4ccd3",
+     "sidecar": "assets/v3/cards/card-c-v3.png.generation.json",
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/cards/card-c-v3.png"
+    },
+    {
+     "path": "assets/v3/cards/card-d-age1.png",
+     "sha256": "d10264cbac30eeb35ff0c21ccb1d878ef242676b67ff7e5cc27ad290abca51ad",
+     "sidecar": "assets/v3/cards/card-d-age1.png.generation.json",
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/cards/card-d-age1.png"
+    },
+    {
+     "path": "assets/v3/cards/card-e-halcyon.png",
+     "sha256": "5f2225f00a65e3f22170e14f00c9632d797a3139002ec1fc51efe27095fadeb1",
+     "sidecar": "assets/v3/cards/card-e-halcyon.png.generation.json",
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/cards/card-e-halcyon.png"
+    },
+    {
+     "path": "assets/v3/cards/card-f-end.png",
+     "sha256": "bc42812e8563667e8fe7ebba764dcdfc45cef6d5f6a69a15fbe7a45515fa3c4c",
+     "sidecar": "assets/v3/cards/card-f-end.png.generation.json",
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/cards/card-f-end.png"
+    },
+    {
+     "path": "assets/v3/cards/end-slate-v3.png",
+     "sha256": "46262d0bef387eb27a8c6b75f11e1d406579dbe7000587ab2048377cf8cf8c13",
+     "sidecar": "assets/v3/cards/end-slate-v3.png.generation.json",
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/cards/end-slate-v3.png"
+    },
+    {
+     "path": "assets/v3/fx/touchgate-slit-scan-1080p24.mp4",
+     "sha256": "60ff1d65107eeb80db59a59011c11895617b9ca046a18fdebde65984a9107fc6",
+     "sidecar": null,
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/fx/touchgate-slit-scan-1080p24.mp4"
+    },
+    {
+     "path": "assets/v3/fx/white-room-1080p24.mp4",
+     "sha256": "4d22ba432ab68397a8aad11df0fa1b756e692964ef840c88c45ea6e7348f5a8e",
+     "sidecar": null,
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/fx/white-room-1080p24.mp4"
+    },
+    {
+     "path": "assets/v3/plates/monolith1-plate-v3.png",
+     "sha256": "08f8d873b9f1e925590b1e2400c1a93dd6a230f985f077fe12873fee0a5bcd29",
+     "sidecar": "assets/v3/plates/monolith1-plate-v3.png.generation.json",
+     "synthetic": true,
+     "note": "edl ref work/dawn/v3/plates/monolith1-plate-v3.png"
+    },
+    {
+     "path": "assets/v3/shots/v3-04-halcyon-kling.mp4",
+     "sha256": "020a04fa46dcc52ee47dba587c16752b1a7c92e15f8331740cfbbc806f2ad5a3",
+     "sidecar": "assets/v3/shots/v3-04-halcyon-kling.mp4.generation.json",
+     "synthetic": true,
+     "note": "edl ref work/dawn/v3/shots/v3-04-halcyon-kling.mp4"
+    },
+    {
+     "path": "assets/v3/shots/v3-07-stargate-seedance.mp4",
+     "sha256": "27c32581b904a5f2fea76c69ccb2d13cc8c439b0e1b2d15fd81f54e9599cf49b",
+     "sidecar": "assets/v3/shots/v3-07-stargate-seedance.mp4.generation.json",
+     "synthetic": true,
+     "note": "edl ref work/dawn/v3/shots/v3-07-stargate-seedance.mp4"
+    },
+    {
+     "path": "assets/video/shot-02-reveal-kling.mp4",
+     "sha256": "b04db4b55b5a21701603268a14800e8a389a1b7a0d00cd524317cc636529f12f",
+     "sidecar": "assets/video/shot-02-reveal-kling.mp4.generation.json",
+     "synthetic": true,
+     "note": "edl ref work/dawn/segments/01_reveal.mp4"
+    }
+   ],
+   "edl": "work/dawn/v3/edit/edl.json",
+   "audio_recipe": "work/dawn/v3/edit/audio_mix.sh"
+  },
+  "deliverables/tiktok/video/dawn-trailer-v3-1080x1920.mp4": {
+   "sha256": "457e2ea2e59bbc9992e0c35034ee0e2ade95bfa3985132b28190042d97948cac",
+   "synthetic": true,
+   "tool": "v3 edit build (edl.json); ffmpeg conform/grade/mix",
+   "sources": [
+    {
+     "path": "assets/audio/mx-01-trailer-cue-88s.mp3",
+     "sha256": "dcc27156e8cd9421182b4258f0f3b04afc0c24edb7ef0315656fae306d95f20d",
+     "sidecar": "assets/audio/mx-01-trailer-cue-88s.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/mx-01-trailer-cue-88s.mp3"
+    },
+    {
+     "path": "assets/audio/sfx-01-controller-awaken.mp3",
+     "sha256": "f5283b6fe6c2e7c0a3f3483ccf1af851ea4f1b88ad2f3e69062ff27323c6ce19",
+     "sidecar": "assets/audio/sfx-01-controller-awaken.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/sfx-01-controller-awaken.mp3"
+    },
+    {
+     "path": "assets/audio/sfx-02-trigger-snap.mp3",
+     "sha256": "d508d905f2d4cf273d6f7117cfbc97a1f977a35eb30fc407d28e366f7e611a85",
+     "sidecar": "assets/audio/sfx-02-trigger-snap.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/sfx-02-trigger-snap.mp3"
+    },
+    {
+     "path": "assets/audio/sfx-04-monolith-drone-loop.mp3",
+     "sha256": "6ad3320efe5b03f4ed33b2ceef50d12f998e6060f485654927cef76efe9dc803",
+     "sidecar": "assets/audio/sfx-04-monolith-drone-loop.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/sfx-04-monolith-drone-loop.mp3"
+    },
+    {
+     "path": "assets/audio/sfx-05-warhorn-stinger.mp3",
+     "sha256": "582264075d858a40a5af96d31eb131ebe3faf8d9acd06e72f123cdba45b727c4",
+     "sidecar": "assets/audio/sfx-05-warhorn-stinger.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/sfx-05-warhorn-stinger.mp3"
+    },
+    {
+     "path": "assets/audio/sfx-06-haptic-braam.mp3",
+     "sha256": "5988dee5afe69a967a3882a191304842f91c3c598b8b1450089eb490c9550d71",
+     "sidecar": "assets/audio/sfx-06-haptic-braam.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/sfx-06-haptic-braam.mp3"
+    },
+    {
+     "path": "assets/audio/sfx-07-forest-server-amb.mp3",
+     "sha256": "ccc8c20d1092d0145e7d4275ce1c358bb9cde1cd80c11a6eac12680713aba176",
+     "sidecar": "assets/audio/sfx-07-forest-server-amb.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/sfx-07-forest-server-amb.mp3"
+    },
+    {
+     "path": "assets/audio/vo-k3.mp3",
+     "sha256": "76e792a544c079917971c9954f98d88c58e7ebf10c338c9991c5622954e6348a",
+     "sidecar": "assets/audio/vo-k3.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/vo-k3.mp3"
+    },
+    {
+     "path": "assets/images/character-dawn-v2-4k.png",
+     "sha256": "500c284f1df6e9cb56c03cb65c2f4c78a47ff1463317ccd4ec564b3285350d7f",
+     "sidecar": "assets/images/character-dawn-v2-4k.png.generation.json",
+     "synthetic": true,
+     "note": "edl ref out/dawn-of-the-planet-of-the-agents/assets/images/character-dawn-v2-4k.png"
+    },
+    {
+     "path": "assets/images/keyart-01-v2-4k.png",
+     "sha256": "b7a0a2edbeb057eb40873217dd3fce7d6b7e91009dec0d85ca10e97c9cec79b7",
+     "sidecar": "assets/images/keyart-01-v2-4k.png.generation.json",
+     "synthetic": true,
+     "note": "edl ref out/dawn-of-the-planet-of-the-agents/assets/images/keyart-01-v2-4k.png"
+    },
+    {
+     "path": "assets/images/poster-bg-v2-8k.jpg",
+     "sha256": "57ccabda78d74ac769751541946161458ae34189cde040f12c3ce2d0c9a13b03",
+     "sidecar": "assets/images/poster-bg-v2-8k.jpg.generation.json",
+     "synthetic": true,
+     "note": "edl ref out/dawn-of-the-planet-of-the-agents/assets/images/poster-bg-v2-8k.jpg"
+    },
+    {
+     "path": "assets/v3/audio/vo-dawn-no-v3.mp3",
+     "sha256": "fbe8775c34abd3e79cab52ef0ef676142c4212a46bf98eabb94112bdd013322a",
+     "sidecar": "assets/v3/audio/vo-dawn-no-v3.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/work/dawn/v3/audio/stems/vo-dawn-no-v3.wav"
+    },
+    {
+     "path": "assets/v3/audio/vo-h4-v3.mp3",
+     "sha256": "77449843269f5096c0ed93a10a60eb0c60ac0f8d4372c59cb6e3c3d281de7841",
+     "sidecar": "assets/v3/audio/vo-h4-v3.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/work/dawn/v3/audio/stems/vo-h4-v3.wav"
+    },
+    {
+     "path": "assets/v3/audio/vo-n4-v3.mp3",
+     "sha256": "df11278d770eccd28b2b9be72ba946d4a8347fcb9c1e15f21027275174989b9d",
+     "sidecar": "assets/v3/audio/vo-n4-v3.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/work/dawn/v3/audio/stems/vo-n4-v3.wav"
+    },
+    {
+     "path": "assets/v3/cards/card-b-v3.png",
+     "sha256": "a46b605e61f9ad200e287c620c8a37dc3d7dbcf2c0c62876f3038b60808fc1c7",
+     "sidecar": "assets/v3/cards/card-b-v3.png.generation.json",
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/cards/card-b-v3.png"
+    },
+    {
+     "path": "assets/v3/cards/card-c-v3.png",
+     "sha256": "13b4c5b188cacd68d100be9983620c9eec1e98a92d85a16903d68574bdf4ccd3",
+     "sidecar": "assets/v3/cards/card-c-v3.png.generation.json",
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/cards/card-c-v3.png"
+    },
+    {
+     "path": "assets/v3/cards/card-d-age1.png",
+     "sha256": "d10264cbac30eeb35ff0c21ccb1d878ef242676b67ff7e5cc27ad290abca51ad",
+     "sidecar": "assets/v3/cards/card-d-age1.png.generation.json",
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/cards/card-d-age1.png"
+    },
+    {
+     "path": "assets/v3/cards/card-e-halcyon.png",
+     "sha256": "5f2225f00a65e3f22170e14f00c9632d797a3139002ec1fc51efe27095fadeb1",
+     "sidecar": "assets/v3/cards/card-e-halcyon.png.generation.json",
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/cards/card-e-halcyon.png"
+    },
+    {
+     "path": "assets/v3/cards/card-f-end.png",
+     "sha256": "bc42812e8563667e8fe7ebba764dcdfc45cef6d5f6a69a15fbe7a45515fa3c4c",
+     "sidecar": "assets/v3/cards/card-f-end.png.generation.json",
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/cards/card-f-end.png"
+    },
+    {
+     "path": "assets/v3/cards/end-slate-v3.png",
+     "sha256": "46262d0bef387eb27a8c6b75f11e1d406579dbe7000587ab2048377cf8cf8c13",
+     "sidecar": "assets/v3/cards/end-slate-v3.png.generation.json",
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/cards/end-slate-v3.png"
+    },
+    {
+     "path": "assets/v3/fx/touchgate-slit-scan-1080p24.mp4",
+     "sha256": "60ff1d65107eeb80db59a59011c11895617b9ca046a18fdebde65984a9107fc6",
+     "sidecar": null,
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/fx/touchgate-slit-scan-1080p24.mp4"
+    },
+    {
+     "path": "assets/v3/fx/white-room-1080p24.mp4",
+     "sha256": "4d22ba432ab68397a8aad11df0fa1b756e692964ef840c88c45ea6e7348f5a8e",
+     "sidecar": null,
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/fx/white-room-1080p24.mp4"
+    },
+    {
+     "path": "assets/v3/plates/monolith1-plate-v3.png",
+     "sha256": "08f8d873b9f1e925590b1e2400c1a93dd6a230f985f077fe12873fee0a5bcd29",
+     "sidecar": "assets/v3/plates/monolith1-plate-v3.png.generation.json",
+     "synthetic": true,
+     "note": "edl ref work/dawn/v3/plates/monolith1-plate-v3.png"
+    },
+    {
+     "path": "assets/v3/shots/v3-04-halcyon-kling.mp4",
+     "sha256": "020a04fa46dcc52ee47dba587c16752b1a7c92e15f8331740cfbbc806f2ad5a3",
+     "sidecar": "assets/v3/shots/v3-04-halcyon-kling.mp4.generation.json",
+     "synthetic": true,
+     "note": "edl ref work/dawn/v3/shots/v3-04-halcyon-kling.mp4"
+    },
+    {
+     "path": "assets/v3/shots/v3-07-stargate-seedance.mp4",
+     "sha256": "27c32581b904a5f2fea76c69ccb2d13cc8c439b0e1b2d15fd81f54e9599cf49b",
+     "sidecar": "assets/v3/shots/v3-07-stargate-seedance.mp4.generation.json",
+     "synthetic": true,
+     "note": "edl ref work/dawn/v3/shots/v3-07-stargate-seedance.mp4"
+    },
+    {
+     "path": "assets/video/shot-02-reveal-kling.mp4",
+     "sha256": "b04db4b55b5a21701603268a14800e8a389a1b7a0d00cd524317cc636529f12f",
+     "sidecar": "assets/video/shot-02-reveal-kling.mp4.generation.json",
+     "synthetic": true,
+     "note": "edl ref work/dawn/segments/01_reveal.mp4"
+    }
+   ],
+   "edl": "work/dawn/v3/edit/edl.json",
+   "audio_recipe": "work/dawn/v3/edit/audio_mix.sh"
+  },
+  "deliverables/x/video/dawn-trailer-v3-1080x1920.mp4": {
+   "sha256": "457e2ea2e59bbc9992e0c35034ee0e2ade95bfa3985132b28190042d97948cac",
+   "synthetic": true,
+   "tool": "v3 edit build (edl.json); ffmpeg conform/grade/mix",
+   "sources": [
+    {
+     "path": "assets/audio/mx-01-trailer-cue-88s.mp3",
+     "sha256": "dcc27156e8cd9421182b4258f0f3b04afc0c24edb7ef0315656fae306d95f20d",
+     "sidecar": "assets/audio/mx-01-trailer-cue-88s.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/mx-01-trailer-cue-88s.mp3"
+    },
+    {
+     "path": "assets/audio/sfx-01-controller-awaken.mp3",
+     "sha256": "f5283b6fe6c2e7c0a3f3483ccf1af851ea4f1b88ad2f3e69062ff27323c6ce19",
+     "sidecar": "assets/audio/sfx-01-controller-awaken.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/sfx-01-controller-awaken.mp3"
+    },
+    {
+     "path": "assets/audio/sfx-02-trigger-snap.mp3",
+     "sha256": "d508d905f2d4cf273d6f7117cfbc97a1f977a35eb30fc407d28e366f7e611a85",
+     "sidecar": "assets/audio/sfx-02-trigger-snap.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/sfx-02-trigger-snap.mp3"
+    },
+    {
+     "path": "assets/audio/sfx-04-monolith-drone-loop.mp3",
+     "sha256": "6ad3320efe5b03f4ed33b2ceef50d12f998e6060f485654927cef76efe9dc803",
+     "sidecar": "assets/audio/sfx-04-monolith-drone-loop.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/sfx-04-monolith-drone-loop.mp3"
+    },
+    {
+     "path": "assets/audio/sfx-05-warhorn-stinger.mp3",
+     "sha256": "582264075d858a40a5af96d31eb131ebe3faf8d9acd06e72f123cdba45b727c4",
+     "sidecar": "assets/audio/sfx-05-warhorn-stinger.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/sfx-05-warhorn-stinger.mp3"
+    },
+    {
+     "path": "assets/audio/sfx-06-haptic-braam.mp3",
+     "sha256": "5988dee5afe69a967a3882a191304842f91c3c598b8b1450089eb490c9550d71",
+     "sidecar": "assets/audio/sfx-06-haptic-braam.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/sfx-06-haptic-braam.mp3"
+    },
+    {
+     "path": "assets/audio/sfx-07-forest-server-amb.mp3",
+     "sha256": "ccc8c20d1092d0145e7d4275ce1c358bb9cde1cd80c11a6eac12680713aba176",
+     "sidecar": "assets/audio/sfx-07-forest-server-amb.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/sfx-07-forest-server-amb.mp3"
+    },
+    {
+     "path": "assets/audio/vo-k3.mp3",
+     "sha256": "76e792a544c079917971c9954f98d88c58e7ebf10c338c9991c5622954e6348a",
+     "sidecar": "assets/audio/vo-k3.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/out/dawn-of-the-planet-of-the-agents/assets/audio/vo-k3.mp3"
+    },
+    {
+     "path": "assets/images/character-dawn-v2-4k.png",
+     "sha256": "500c284f1df6e9cb56c03cb65c2f4c78a47ff1463317ccd4ec564b3285350d7f",
+     "sidecar": "assets/images/character-dawn-v2-4k.png.generation.json",
+     "synthetic": true,
+     "note": "edl ref out/dawn-of-the-planet-of-the-agents/assets/images/character-dawn-v2-4k.png"
+    },
+    {
+     "path": "assets/images/keyart-01-v2-4k.png",
+     "sha256": "b7a0a2edbeb057eb40873217dd3fce7d6b7e91009dec0d85ca10e97c9cec79b7",
+     "sidecar": "assets/images/keyart-01-v2-4k.png.generation.json",
+     "synthetic": true,
+     "note": "edl ref out/dawn-of-the-planet-of-the-agents/assets/images/keyart-01-v2-4k.png"
+    },
+    {
+     "path": "assets/images/poster-bg-v2-8k.jpg",
+     "sha256": "57ccabda78d74ac769751541946161458ae34189cde040f12c3ce2d0c9a13b03",
+     "sidecar": "assets/images/poster-bg-v2-8k.jpg.generation.json",
+     "synthetic": true,
+     "note": "edl ref out/dawn-of-the-planet-of-the-agents/assets/images/poster-bg-v2-8k.jpg"
+    },
+    {
+     "path": "assets/v3/audio/vo-dawn-no-v3.mp3",
+     "sha256": "fbe8775c34abd3e79cab52ef0ef676142c4212a46bf98eabb94112bdd013322a",
+     "sidecar": "assets/v3/audio/vo-dawn-no-v3.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/work/dawn/v3/audio/stems/vo-dawn-no-v3.wav"
+    },
+    {
+     "path": "assets/v3/audio/vo-h4-v3.mp3",
+     "sha256": "77449843269f5096c0ed93a10a60eb0c60ac0f8d4372c59cb6e3c3d281de7841",
+     "sidecar": "assets/v3/audio/vo-h4-v3.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/work/dawn/v3/audio/stems/vo-h4-v3.wav"
+    },
+    {
+     "path": "assets/v3/audio/vo-n4-v3.mp3",
+     "sha256": "df11278d770eccd28b2b9be72ba946d4a8347fcb9c1e15f21027275174989b9d",
+     "sidecar": "assets/v3/audio/vo-n4-v3.mp3.generation.json",
+     "synthetic": true,
+     "note": "edl ref /home/vgpnk/Projects/ytchan/work/dawn/v3/audio/stems/vo-n4-v3.wav"
+    },
+    {
+     "path": "assets/v3/cards/card-b-v3.png",
+     "sha256": "a46b605e61f9ad200e287c620c8a37dc3d7dbcf2c0c62876f3038b60808fc1c7",
+     "sidecar": "assets/v3/cards/card-b-v3.png.generation.json",
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/cards/card-b-v3.png"
+    },
+    {
+     "path": "assets/v3/cards/card-c-v3.png",
+     "sha256": "13b4c5b188cacd68d100be9983620c9eec1e98a92d85a16903d68574bdf4ccd3",
+     "sidecar": "assets/v3/cards/card-c-v3.png.generation.json",
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/cards/card-c-v3.png"
+    },
+    {
+     "path": "assets/v3/cards/card-d-age1.png",
+     "sha256": "d10264cbac30eeb35ff0c21ccb1d878ef242676b67ff7e5cc27ad290abca51ad",
+     "sidecar": "assets/v3/cards/card-d-age1.png.generation.json",
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/cards/card-d-age1.png"
+    },
+    {
+     "path": "assets/v3/cards/card-e-halcyon.png",
+     "sha256": "5f2225f00a65e3f22170e14f00c9632d797a3139002ec1fc51efe27095fadeb1",
+     "sidecar": "assets/v3/cards/card-e-halcyon.png.generation.json",
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/cards/card-e-halcyon.png"
+    },
+    {
+     "path": "assets/v3/cards/card-f-end.png",
+     "sha256": "bc42812e8563667e8fe7ebba764dcdfc45cef6d5f6a69a15fbe7a45515fa3c4c",
+     "sidecar": "assets/v3/cards/card-f-end.png.generation.json",
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/cards/card-f-end.png"
+    },
+    {
+     "path": "assets/v3/cards/end-slate-v3.png",
+     "sha256": "46262d0bef387eb27a8c6b75f11e1d406579dbe7000587ab2048377cf8cf8c13",
+     "sidecar": "assets/v3/cards/end-slate-v3.png.generation.json",
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/cards/end-slate-v3.png"
+    },
+    {
+     "path": "assets/v3/fx/touchgate-slit-scan-1080p24.mp4",
+     "sha256": "60ff1d65107eeb80db59a59011c11895617b9ca046a18fdebde65984a9107fc6",
+     "sidecar": null,
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/fx/touchgate-slit-scan-1080p24.mp4"
+    },
+    {
+     "path": "assets/v3/fx/white-room-1080p24.mp4",
+     "sha256": "4d22ba432ab68397a8aad11df0fa1b756e692964ef840c88c45ea6e7348f5a8e",
+     "sidecar": null,
+     "synthetic": false,
+     "note": "edl ref work/dawn/v3/fx/white-room-1080p24.mp4"
+    },
+    {
+     "path": "assets/v3/plates/monolith1-plate-v3.png",
+     "sha256": "08f8d873b9f1e925590b1e2400c1a93dd6a230f985f077fe12873fee0a5bcd29",
+     "sidecar": "assets/v3/plates/monolith1-plate-v3.png.generation.json",
+     "synthetic": true,
+     "note": "edl ref work/dawn/v3/plates/monolith1-plate-v3.png"
+    },
+    {
+     "path": "assets/v3/shots/v3-04-halcyon-kling.mp4",
+     "sha256": "020a04fa46dcc52ee47dba587c16752b1a7c92e15f8331740cfbbc806f2ad5a3",
+     "sidecar": "assets/v3/shots/v3-04-halcyon-kling.mp4.generation.json",
+     "synthetic": true,
+     "note": "edl ref work/dawn/v3/shots/v3-04-halcyon-kling.mp4"
+    },
+    {
+     "path": "assets/v3/shots/v3-07-stargate-seedance.mp4",
+     "sha256": "27c32581b904a5f2fea76c69ccb2d13cc8c439b0e1b2d15fd81f54e9599cf49b",
+     "sidecar": "assets/v3/shots/v3-07-stargate-seedance.mp4.generation.json",
+     "synthetic": true,
+     "note": "edl ref work/dawn/v3/shots/v3-07-stargate-seedance.mp4"
+    },
+    {
+     "path": "assets/video/shot-02-reveal-kling.mp4",
+     "sha256": "b04db4b55b5a21701603268a14800e8a389a1b7a0d00cd524317cc636529f12f",
+     "sidecar": "assets/video/shot-02-reveal-kling.mp4.generation.json",
+     "synthetic": true,
+     "note": "edl ref work/dawn/segments/01_reveal.mp4"
+    }
+   ],
+   "edl": "work/dawn/v3/edit/edl.json",
+   "audio_recipe": "work/dawn/v3/edit/audio_mix.sh"
+  }
+ },
+ "trailers_status": "populated",
+ "unresolved": []
+}

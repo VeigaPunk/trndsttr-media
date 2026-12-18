@@ -1,0 +1,4 @@
+{"event": "submitted", "id": "v4-05-halcyon", "model": "doubao-seedance-2-6-261215", "seconds": 10, "out": "work/dawn/v4/shots/v4-05-halcyon-seedance26-4k.mp4", "ts": "2026-12-18T14:45:42"}
+{"event": "submitted", "id": "v4-10-room", "model": "doubao-seedance-2-6-261215", "seconds": 8, "out": "work/dawn/v4/shots/v4-10-room-seedance26-4k.mp4", "ts": "2026-12-18T14:45:42"}
+{"event": "failed", "id": "v4-10-room", "error": "AMR quota_exceeded: submission failed (HTTP 402) [insufficient_balance]", "ts": "2026-12-18T14:45:46"}
+{"event": "failed", "id": "v4-05-halcyon", "error": "AMR quota_exceeded: submission failed (HTTP 402) [insufficient_balance]", "ts": "2026-12-18T14:45:55"}

@@ -1,0 +1,71 @@
+{
+  "kind": "dawn-verify-expect",
+  "schema_version": 4,
+  "version": "4.0",
+  "title": "DAWN OF THE PLANET OF THE AGENTS",
+  "text": {
+    "extensions": [".md", ".json", ".txt", ".csv", ".html", ".m3u", ".vtt", ".srt"],
+    "exclude_globs": ["docs/internal/**", "reports/verification.json"]
+  },
+  "sidecars": {
+    "roots": ["assets", "deliverables"],
+    "extensions": [".png", ".jpg", ".jpeg", ".webp", ".gif", ".tif", ".tiff", ".exr",
+                   ".mp4", ".mov", ".mkv", ".webm", ".wav", ".flac", ".mp3", ".aac", ".m4a", ".ogg", ".opus"],
+    "lineage": "reports/derived-lineage.json",
+    "min_coverage": 1.0
+  },
+  "videos": [
+    {"path": "deliverables/youtube/video/dawn-trailer-v4-2160p.mp4", "width": 3840, "height": 2160, "codec": "hevc", "fps": 24,
+     "duration": 104.2, "tol": 0.2, "platform": "youtube", "loudness": true,
+     "silence_hole": {"min_s": 1.5, "noise_db": -70, "before_s": 74}},
+    {"path": "deliverables/youtube/video/dawn-trailer-v4-1080p.mp4", "width": 1920, "height": 1080, "codec": "h264", "fps": 24,
+     "duration": 104.2, "tol": 0.2, "platform": "youtube", "loudness": true,
+     "silence_hole": {"min_s": 1.5, "noise_db": -70, "before_s": 74}},
+    {"path": "deliverables/vimeo/video/dawn-trailer-v4-2160p.mp4", "width": 3840, "height": 2160, "codec": "hevc", "fps": 24,
+     "duration": 104.2, "tol": 0.2, "platform": "vimeo", "loudness": true,
+     "silence_hole": {"min_s": 1.5, "noise_db": -70, "before_s": 74}},
+    {"path": "deliverables/vimeo/video/dawn-trailer-v4-1080p.mp4", "width": 1920, "height": 1080, "codec": "h264", "fps": 24,
+     "duration": 104.2, "tol": 0.2, "platform": "vimeo", "loudness": true,
+     "silence_hole": {"min_s": 1.5, "noise_db": -70, "before_s": 74}},
+    {"path": "deliverables/tiktok/video/dawn-trailer-v4-1080x1920.mp4", "width": 1080, "height": 1920, "codec": "h264", "fps": 24,
+     "duration": 51.0, "tol": 0.2, "platform": "tiktok", "loudness": true},
+    {"path": "deliverables/x/video/dawn-trailer-v4-1080x1920.mp4", "width": 1080, "height": 1920, "codec": "h264", "fps": 24,
+     "duration": 51.0, "tol": 0.2, "platform": "x", "loudness": true},
+    {"path": "deliverables/teaser/dawn-teaser-v4-15s-2160p.mp4", "width": 3840, "height": 2160, "codec": "hevc", "fps": 24,
+     "duration": 15.0, "tol": 0.1, "platform": "youtube", "loudness": true},
+    {"path": "deliverables/teaser/dawn-teaser-v4-15s-1080x1920.mp4", "width": 1080, "height": 1920, "codec": "h264", "fps": 24,
+     "duration": 15.0, "tol": 0.1, "platform": "tiktok", "loudness": true}
+  ],
+  "loudness": {"target_lufs": -14.0, "tol_lu": 1.0, "max_true_peak_dbtp": -1.0},
+  "freeze": {"max_s": 4.0, "noise_db": -60},
+  "motion": {"edl": "timeline/dawn-trailer-v4-edl.json", "static_kinds": ["card", "black"], "min_share": 0.6},
+  "d50": {"gates": {"hero": 35, "poster": 25}, "void_dark_frac": 0.45, "void_dark_level": 0.08},
+  "images": [
+    {"glob": "deliverables/poster/dawn-poster-v4.png", "count": 1, "width": 4096, "height": 6144, "role": "poster"},
+    {"glob": "deliverables/poster/dawn-poster-v4-web.jpg", "count": 1, "width": 2000, "height": 3000},
+    {"glob": "deliverables/youtube/cover/cover-youtube-v4.jpg", "count": 1, "width": 3840, "height": 2160},
+    {"glob": "deliverables/vimeo/cover/cover-vimeo-v4.jpg", "count": 1, "width": 1920, "height": 1080},
+    {"glob": "deliverables/tiktok/cover/cover-tiktok-v4.jpg", "count": 1, "width": 1080, "height": 1920},
+    {"glob": "deliverables/x/cover/cover-x-v4.jpg", "count": 1, "width": 1080, "height": 1920},
+    {"glob": "deliverables/ages/age-??-*.png", "count": 15, "width": 3840, "height": 2160, "role": "hero"},
+    {"glob": "assets/v4/plates/4k/*.png", "exclude": ["assets/v4/plates/4k/poster-bg-v4.png"], "min_count": 1,
+     "width": 3840, "height": 2160, "role": "hero"},
+    {"glob": "assets/v4/plates/4k/poster-bg-v4.png", "count": 1, "width": 4096, "height": 6144, "role": "poster"}
+  ],
+  "ocr": [
+    {"path": "deliverables/poster/dawn-poster-v4-web.jpg", "words": ["DAWN", "PLANET", "AGENTS", "SYNTHETIC"], "required": true},
+    {"path": "deliverables/youtube/cover/cover-youtube-v4.jpg", "words": ["DAWN", "AGENTS"], "required": true},
+    {"path": "deliverables/vimeo/cover/cover-vimeo-v4.jpg", "words": ["DAWN", "AGENTS"], "required": true},
+    {"path": "deliverables/tiktok/cover/cover-tiktok-v4.jpg", "words": ["DAWN", "AGENTS", "AGES"], "required": true},
+    {"path": "deliverables/x/cover/cover-x-v4.jpg", "words": ["DAWN", "AGENTS", "AGES"], "required": true},
+    {"path": "assets/v4/cards/card-b-v4.png", "words": ["MONOLITH"], "required": false},
+    {"path": "assets/v4/cards/card-c-v4.png", "words": ["DAWN", "AGENTS"], "required": false},
+    {"path": "assets/v4/cards/card-d-age1-v4.png", "words": ["DAWN", "TOOL", "HOURS"], "required": false},
+    {"path": "assets/v4/cards/card-e-v4.png", "words": ["CARETAKER", "HUMAN"], "required": false},
+    {"path": "assets/v4/cards/card-f-v4.png", "words": ["PAIRED"], "required": false},
+    {"path": "assets/v4/cards/end-slate-v4.png", "words": ["DAWN", "AGENTS", "SYNTHETIC"], "required": false}
+  ],
+  "vigil": {"manifest": "deliverables/180h-vigil/manifest.json", "entries": 15, "entry_s": 43200, "tol_s": 0.05,
+            "total_s": 648000, "label_contains": "NOT the narrative film"},
+  "opentv": {"glob": "opentv/*.zip"}
+}

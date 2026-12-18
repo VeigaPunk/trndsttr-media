@@ -1,0 +1,80 @@
+{
+  "success": true,
+  "code": "dry_run",
+  "message": "no request sent; rerun with --execute --yes to upload",
+  "platform": "vimeo",
+  "file": {
+    "name": "lunar-spellcast-vimeo.mp4",
+    "bytes": 323024579
+  },
+  "token_env": "VIMEO_ACCESS_TOKEN",
+  "token_env_present": false,
+  "requests": [
+    {
+      "method": "GET",
+      "url": "https://api.vimeo.com/oauth/verify",
+      "purpose": "confirm upload+edit scopes",
+      "headers": {
+        "Authorization": "bearer <from $VIMEO_ACCESS_TOKEN>",
+        "Accept": "application/vnd.vimeo.*+json;version=3.4"
+      }
+    },
+    {
+      "method": "POST",
+      "url": "https://api.vimeo.com/me/videos",
+      "purpose": "create placeholder",
+      "headers": {
+        "Authorization": "bearer <from $VIMEO_ACCESS_TOKEN>",
+        "Accept": "application/vnd.vimeo.*+json;version=3.4",
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "upload": {
+          "approach": "tus",
+          "size": 323024579
+        },
+        "name": "LUNAR SPELLCAST \u2014 923 to 1510 | 347s Arcane Edit (Synthetic VFX + SFX)",
+        "privacy": {
+          "view": "nobody"
+        }
+      }
+    },
+    {
+      "method": "PATCH",
+      "url": "{upload.upload_link}",
+      "purpose": "stream file bytes",
+      "headers": {
+        "Tus-Resumable": "1.0.0",
+        "Upload-Offset": "0",
+        "Content-Type": "application/offset+octet-stream",
+        "Content-Length": "323024579"
+      }
+    },
+    {
+      "method": "HEAD",
+      "url": "{upload.upload_link}",
+      "purpose": "verify Upload-Offset == Upload-Length",
+      "headers": {
+        "Tus-Resumable": "1.0.0",
+        "Accept": "application/vnd.vimeo.*+json;version=3.4"
+      }
+    }
+  ],
+  "docs": "https://developer.vimeo.com/api/upload/videos",
+  "kind": "video",
+  "kind_source": "probe",
+  "probe": {
+    "has_video": true,
+    "has_audio": true
+  },
+  "synthetic_media": {
+    "declared": true,
+    "platform": "vimeo",
+    "surface": "web",
+    "field": "Includes AI-generated content that appears real",
+    "value": true,
+    "operator_step": "In Vimeo video settings open Content and tick 'Includes AI-generated content that appears real', then choose Audio and/or Visuals; the API cannot set it, so confirm before publishing.",
+    "acknowledged": true,
+    "evidence": "operator_required"
+  }
+}

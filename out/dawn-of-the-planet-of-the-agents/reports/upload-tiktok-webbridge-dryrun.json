@@ -1,0 +1,49 @@
+{
+  "platform": "tiktok",
+  "surface": "webbridge",
+  "command": ".venv/bin/media upload webbridge attach --platform tiktok --file out/dawn-of-the-planet-of-the-agents/deliverables/tiktok/video/dawn-trailer-v3-1080x1920.mp4 --metadata-file out/dawn-of-the-planet-of-the-agents/deliverables/tiktok/metadata/dawn-trailer-v3-tiktok.metadata.json --ack-disclosure --json",
+  "exit_code": 0,
+  "stdout_json": {
+    "success": true,
+    "code": "dry_run",
+    "message": "nothing sent; rerun with --execute --yes to attach the file",
+    "platform": "tiktok",
+    "session": "trndsttr-media",
+    "entry_url": "https://www.tiktok.com/tiktokstudio/upload",
+    "file": {
+      "name": "dawn-trailer-v3-1080x1920.mp4",
+      "bytes": 57288720
+    },
+    "steps": [
+      "find_tab or navigate(newTab) in the owned session",
+      "snapshot + read-only file-input probe",
+      "upload(selector, files=[file]) with --selector or the single input[type=file]"
+    ],
+    "handoff_required": "operator reviews the attached file, sets title/privacy/audience in the platform UI and publishes; this tool never clicks publish and does not assert publication",
+    "kind": "video",
+    "kind_source": "probe",
+    "probe": {
+      "has_video": true,
+      "has_audio": true
+    },
+    "synthetic_media": {
+      "declared": true,
+      "platform": "tiktok",
+      "surface": "api",
+      "field": "post_info.is_aigc",
+      "value": true,
+      "operator_step": "In the TikTok app, turn on More options > AI-generated content before publishing; the API field post_info.is_aigc=true is reference only and is not sent.",
+      "acknowledged": true,
+      "evidence": "operator_required",
+      "planned_api_payload": {
+        "post_info": {
+          "is_aigc": true
+        }
+      }
+    }
+  },
+  "stdout_raw": null,
+  "stderr": "",
+  "live": false,
+  "note": "dry run only; --execute was never passed"
+}

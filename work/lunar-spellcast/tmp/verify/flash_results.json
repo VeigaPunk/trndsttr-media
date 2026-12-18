@@ -1,0 +1,51 @@
+{
+  "0": {
+    "flash_yavg": 136.056,
+    "source_flash_yavg": 126.884,
+    "flash_vs_source_ssim": 0.934037,
+    "flash_vs_cue_ssim": 0.522681,
+    "cue_vs_source_ssim": 0.948616
+  },
+  "54": {
+    "flash_yavg": 124.544,
+    "source_flash_yavg": 121.644,
+    "flash_vs_source_ssim": 0.905769,
+    "flash_vs_cue_ssim": 0.66906,
+    "cue_vs_source_ssim": 0.931197
+  },
+  "97": {
+    "flash_yavg": 123.005,
+    "source_flash_yavg": 116.369,
+    "flash_vs_source_ssim": 0.828092,
+    "flash_vs_cue_ssim": 0.670134,
+    "cue_vs_source_ssim": 0.774316
+  },
+  "111": {
+    "flash_yavg": 114.339,
+    "source_flash_yavg": 108.41,
+    "flash_vs_source_ssim": 0.788862,
+    "flash_vs_cue_ssim": 0.547476,
+    "cue_vs_source_ssim": 0.821028
+  },
+  "213": {
+    "flash_yavg": 94.6175,
+    "source_flash_yavg": 75.8627,
+    "flash_vs_source_ssim": 0.673457,
+    "flash_vs_cue_ssim": 0.426585,
+    "cue_vs_source_ssim": 0.937444
+  },
+  "250": {
+    "flash_yavg": 90.6525,
+    "source_flash_yavg": 87.597,
+    "flash_vs_source_ssim": 0.934742,
+    "flash_vs_cue_ssim": 0.640046,
+    "cue_vs_source_ssim": 0.927064
+  },
+  "343": {
+    "flash_yavg": 85.2214,
+    "source_flash_yavg": 75.7384,
+    "flash_vs_source_ssim": 0.859464,
+    "flash_vs_cue_ssim": 0.595836,
+    "cue_vs_source_ssim": 0.970261
+  }
+}

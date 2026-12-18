@@ -1,0 +1,33 @@
+{
+  "kind": "media-loudness",
+  "schema_version": 1,
+  "input": {
+    "name": "lunar-spellcast-tiktok.mp4"
+  },
+  "filter": "ebur128=peak=true",
+  "command": {
+    "program": "ffmpeg",
+    "args": [
+      "-hide_banner",
+      "-nostdin",
+      "-nostats",
+      "-i",
+      "lunar-spellcast-tiktok.mp4",
+      "-map",
+      "0:a:0",
+      "-af",
+      "ebur128=peak=true",
+      "-f",
+      "null",
+      "-"
+    ]
+  },
+  "integrated_lufs": -22.9,
+  "integrated_threshold_lufs": -39.9,
+  "loudness_range_lu": 22.4,
+  "lra_threshold_lufs": -50.5,
+  "lra_low_lufs": -42.9,
+  "lra_high_lufs": -20.5,
+  "true_peak_dbfs": -1.8,
+  "note": "measurement only; no platform loudness target is asserted"
+}

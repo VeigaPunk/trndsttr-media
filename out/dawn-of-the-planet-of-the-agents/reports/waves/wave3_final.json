@@ -1,0 +1,39 @@
+{
+  "kind": "dawn-wave",
+  "wave": "wave3_final",
+  "schema_version": 1,
+  "date": "2026-12-18",
+  "lanes": [
+    {
+      "lane": "p-stage",
+      "paid": false,
+      "spend_usd": "0",
+      "result": "package restaged (v1 frozen as sibling -v1), verify_dawn_v2.py 14 checks, derived lineage",
+      "report": "(parent recon p-stage-report.md)"
+    },
+    {
+      "lane": "p-final",
+      "paid": false,
+      "spend_usd": "0",
+      "result": "deliverables, metadata x4, 5 upload dry-runs, OpenTV export, lineage, --finalize 14/14, zip",
+      "report": "reports/p-final-report.md"
+    }
+  ],
+  "paid_calls": 0,
+  "live_uploads": 0,
+  "metadata": {
+    "youtube": "ok",
+    "vimeo": "ok (operator_required: UI-only disclosure)",
+    "tiktok": "ok",
+    "x": "ok"
+  },
+  "upload_dry_runs": {
+    "youtube_api": 3,
+    "youtube_webbridge": 0,
+    "vimeo_webbridge": 0,
+    "tiktok_webbridge": 0,
+    "x_webbridge": 0
+  },
+  "opentv": "opentv/dawn-trailer-v3.opentv.zip (inspect ok)",
+  "verification": "see reports/verification.json"
+}

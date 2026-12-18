@@ -1,0 +1,686 @@
+{
+  "kind": "media-edit",
+  "schema_version": 1,
+  "command": {
+    "program": "ffmpeg",
+    "argv": [
+      "-hide_banner",
+      "-nostdin",
+      "-nostats",
+      "-v",
+      "error",
+      "-y",
+      "-ss",
+      "563",
+      "-i",
+      "lunaticspellcasting.mp4",
+      "-loop",
+      "1",
+      "-framerate",
+      "30",
+      "-t",
+      "1.5",
+      "-i",
+      "lunar-sigil.png",
+      "-loop",
+      "1",
+      "-framerate",
+      "30",
+      "-t",
+      "1.5",
+      "-i",
+      "lunar-sigil.png",
+      "-loop",
+      "1",
+      "-framerate",
+      "30",
+      "-t",
+      "0.9",
+      "-i",
+      "chidori-bolt.png",
+      "-loop",
+      "1",
+      "-framerate",
+      "30",
+      "-t",
+      "2.4",
+      "-i",
+      "lunar-sigil.png",
+      "-loop",
+      "1",
+      "-framerate",
+      "30",
+      "-t",
+      "1.6",
+      "-i",
+      "lunar-sigil.png",
+      "-i",
+      "bed-lunar-drone.wav",
+      "-i",
+      "cue-0923-lunar-spell-cast.wav",
+      "-i",
+      "cue-1017-allience-approval.wav",
+      "-i",
+      "cue-1100-lunar-spell-cast-2.wav",
+      "-i",
+      "cue-1114-chidori-edit.wav",
+      "-i",
+      "mark-1124.wav",
+      "-i",
+      "cue-1256-lunar-spell-cast-3.wav",
+      "-i",
+      "mark-1301.wav",
+      "-i",
+      "cue-1333-cockblock-evidence.wav",
+      "-i",
+      "cue-1506-blame-lag.wav",
+      "-i",
+      "mark-1510-end.wav",
+      "-/filter_complex",
+      "filtergraph.txt",
+      "-map",
+      "[vout]",
+      "-map",
+      "[aout]",
+      "-t",
+      "347",
+      "-c:v",
+      "libx264",
+      "-pix_fmt",
+      "yuv420p",
+      "-color_range",
+      "tv",
+      "-crf",
+      "20",
+      "-preset",
+      "medium",
+      "-c:a",
+      "aac",
+      "-b:a",
+      "192k",
+      "-ar",
+      "48000",
+      "-ac",
+      "2",
+      "-map_metadata",
+      "0",
+      "-movflags",
+      "+faststart",
+      "-f",
+      "mp4",
+      "lunar-spellcast-tiktok.mp4"
+    ],
+    "args": [
+      "-hide_banner",
+      "-nostdin",
+      "-nostats",
+      "-v",
+      "error",
+      "-y",
+      "-ss",
+      "563",
+      "-i",
+      "lunaticspellcasting.mp4",
+      "-loop",
+      "1",
+      "-framerate",
+      "30",
+      "-t",
+      "1.5",
+      "-i",
+      "lunar-sigil.png",
+      "-loop",
+      "1",
+      "-framerate",
+      "30",
+      "-t",
+      "1.5",
+      "-i",
+      "lunar-sigil.png",
+      "-loop",
+      "1",
+      "-framerate",
+      "30",
+      "-t",
+      "0.9",
+      "-i",
+      "chidori-bolt.png",
+      "-loop",
+      "1",
+      "-framerate",
+      "30",
+      "-t",
+      "2.4",
+      "-i",
+      "lunar-sigil.png",
+      "-loop",
+      "1",
+      "-framerate",
+      "30",
+      "-t",
+      "1.6",
+      "-i",
+      "lunar-sigil.png",
+      "-i",
+      "bed-lunar-drone.wav",
+      "-i",
+      "cue-0923-lunar-spell-cast.wav",
+      "-i",
+      "cue-1017-allience-approval.wav",
+      "-i",
+      "cue-1100-lunar-spell-cast-2.wav",
+      "-i",
+      "cue-1114-chidori-edit.wav",
+      "-i",
+      "mark-1124.wav",
+      "-i",
+      "cue-1256-lunar-spell-cast-3.wav",
+      "-i",
+      "mark-1301.wav",
+      "-i",
+      "cue-1333-cockblock-evidence.wav",
+      "-i",
+      "cue-1506-blame-lag.wav",
+      "-i",
+      "mark-1510-end.wav",
+      "-/filter_complex",
+      "filtergraph.txt",
+      "-map",
+      "[vout]",
+      "-map",
+      "[aout]",
+      "-t",
+      "347",
+      "-c:v",
+      "libx264",
+      "-pix_fmt",
+      "yuv420p",
+      "-color_range",
+      "tv",
+      "-crf",
+      "20",
+      "-preset",
+      "medium",
+      "-c:a",
+      "aac",
+      "-b:a",
+      "192k",
+      "-ar",
+      "48000",
+      "-ac",
+      "2",
+      "-map_metadata",
+      "0",
+      "-movflags",
+      "+faststart",
+      "-f",
+      "mp4",
+      "lunar-spellcast-tiktok.mp4"
+    ],
+    "filtergraph": "[0:v]scale=out_range=tv,scale=1080:1920:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,setsar=1[vbase];\n[1:v]scale=320:-2,format=rgba,colorchannelmixer=aa=0.72,fade=t=in:st=0:d=0.18:alpha=1,fade=t=out:st=1.32:d=0.18:alpha=1,setpts=PTS+0/TB[ov0];\n[vbase][ov0]overlay=x=(W-w)/2:y=260:enable='between(t,0,1.5)'[vov0];\n[2:v]scale=300:-2,format=rgba,colorchannelmixer=aa=0.65,fade=t=in:st=0:d=0.18:alpha=1,fade=t=out:st=1.32:d=0.18:alpha=1,setpts=PTS+97/TB[ov1];\n[vov0][ov1]overlay=x=(W-w)/2:y=260:enable='between(t,97,98.5)'[vov1];\n[3:v]scale=440:-2,format=rgba,colorchannelmixer=aa=0.75,fade=t=in:st=0:d=0.18:alpha=1,fade=t=out:st=0.72:d=0.18:alpha=1,setpts=PTS+111/TB[ov2];\n[vov1][ov2]overlay=x=(W-w)/2:y=320:enable='between(t,111,111.9)'[vov2];\n[4:v]scale=330:-2,format=rgba,colorchannelmixer=aa=0.78,fade=t=in:st=0:d=0.18:alpha=1,fade=t=out:st=2.22:d=0.18:alpha=1,setpts=PTS+213/TB[ov3];\n[vov2][ov3]overlay=x=(W-w)/2:y=250:enable='between(t,213,215.4)'[vov3];\n[5:v]scale=320:-2,format=rgba,colorchannelmixer=aa=0.72,fade=t=in:st=0:d=0.18:alpha=1,fade=t=out:st=1.42:d=0.18:alpha=1,setpts=PTS+345.4/TB[ov4];\n[vov3][ov4]overlay=x=(W-w)/2:y=260:enable='between(t,345.4,347)'[vov4];\ncolor=c=0xa3f9fd:s=1080x1920:r=30:d=0.3,format=rgba,colorchannelmixer=aa=0.32,fade=t=in:st=0:d=0.15:alpha=1,fade=t=out:st=0.15:d=0.15:alpha=1,setpts=PTS+0/TB[flash0];\n[vov4][flash0]overlay=enable='between(t,0,0.3)'[vfl0];\ncolor=c=0xeeac79:s=1080x1920:r=30:d=0.26,format=rgba,colorchannelmixer=aa=0.26,fade=t=in:st=0:d=0.13:alpha=1,fade=t=out:st=0.13:d=0.13:alpha=1,setpts=PTS+54/TB[flash1];\n[vfl0][flash1]overlay=enable='between(t,54,54.26)'[vfl1];\ncolor=c=0xa3f9fd:s=1080x1920:r=30:d=0.28,format=rgba,colorchannelmixer=aa=0.28,fade=t=in:st=0:d=0.14:alpha=1,fade=t=out:st=0.14:d=0.14:alpha=1,setpts=PTS+97/TB[flash2];\n[vfl1][flash2]overlay=enable='between(t,97,97.28)'[vfl2];\ncolor=c=0xa3f9fd:s=1080x1920:r=30:d=0.24,format=rgba,colorchannelmixer=aa=0.3,fade=t=in:st=0:d=0.12:alpha=1,fade=t=out:st=0.12:d=0.12:alpha=1,setpts=PTS+111/TB[flash3];\n[vfl2][flash3]overlay=enable='between(t,111,111.24)'[vfl3];\ncolor=c=0xa3f9fd:s=1080x1920:r=30:d=0.3,format=rgba,colorchannelmixer=aa=0.34,fade=t=in:st=0:d=0.15:alpha=1,fade=t=out:st=0.15:d=0.15:alpha=1,setpts=PTS+213/TB[flash5];\n[vfl3][flash5]overlay=enable='between(t,213,213.3)'[vfl5];\ncolor=c=0xde566a:s=1080x1920:r=30:d=0.22,format=rgba,colorchannelmixer=aa=0.26,fade=t=in:st=0:d=0.11:alpha=1,fade=t=out:st=0.11:d=0.11:alpha=1,setpts=PTS+250/TB[flash7];\n[vfl5][flash7]overlay=enable='between(t,250,250.22)'[vfl7];\ncolor=c=0x6e89e5:s=1080x1920:r=30:d=0.2,format=rgba,colorchannelmixer=aa=0.24,fade=t=in:st=0:d=0.1:alpha=1,fade=t=out:st=0.1:d=0.1:alpha=1,setpts=PTS+343/TB[flash8];\n[vfl7][flash8]overlay=enable='between(t,343,343.2)'[vfl8];\n[vfl8]drawtext=fontfile=/usr/share/fonts/TTF/JetBrainsMonoNLNerdFontMono-Bold.ttf:textfile=caption-0.txt:expansion=none:fontsize=48:fontcolor=0xffffff:box=1:boxcolor=0x070506@0.8:boxborderw=16:borderw=3:bordercolor=0xa3f9fd:shadowx=3:shadowy=3:shadowcolor=0x000000:x=(w-text_w)/2:y=h*0.3+16:alpha='if(lt(t,0),0,if(lt(t,0.18),(t-0)/0.18,if(lt(t,1.32),1,if(lt(t,1.5),(1.5-t)/0.18,0))))':enable='between(t,0,1.5)'[vt0];\n[vt0]drawtext=fontfile=/usr/share/fonts/TTF/JetBrainsMonoNLNerdFontMono-Bold.ttf:textfile=caption-1.txt:expansion=none:fontsize=48:fontcolor=0xffffff:box=1:boxcolor=0x070506@0.8:boxborderw=16:borderw=3:bordercolor=0xeeac79:shadowx=3:shadowy=3:shadowcolor=0x000000:x=(w-text_w)/2:y=h*0.3+16:alpha='if(lt(t,54),0,if(lt(t,54.18),(t-54)/0.18,if(lt(t,55.62),1,if(lt(t,55.8),(55.8-t)/0.18,0))))':enable='between(t,54,55.8)'[vt1];\n[vt1]drawtext=fontfile=/usr/share/fonts/TTF/JetBrainsMonoNLNerdFontMono-Bold.ttf:textfile=caption-2.txt:expansion=none:fontsize=48:fontcolor=0xffffff:box=1:boxcolor=0x070506@0.8:boxborderw=16:borderw=3:bordercolor=0xa3f9fd:shadowx=3:shadowy=3:shadowcolor=0x000000:x=(w-text_w)/2:y=h*0.3+16:alpha='if(lt(t,97),0,if(lt(t,97.18),(t-97)/0.18,if(lt(t,98.32),1,if(lt(t,98.5),(98.5-t)/0.18,0))))':enable='between(t,97,98.5)'[vt2];\n[vt2]drawtext=fontfile=/usr/share/fonts/TTF/JetBrainsMonoNLNerdFontMono-Bold.ttf:textfile=caption-3.txt:expansion=none:fontsize=48:fontcolor=0xffffff:box=1:boxcolor=0x070506@0.8:boxborderw=16:borderw=3:bordercolor=0xa3f9fd:shadowx=3:shadowy=3:shadowcolor=0x000000:x=(w-text_w)/2:y=h*0.3+16:alpha='if(lt(t,111),0,if(lt(t,111.18),(t-111)/0.18,if(lt(t,112.82),1,if(lt(t,113),(113-t)/0.18,0))))':enable='between(t,111,113)'[vt3];\n[vt3]drawtext=fontfile=/usr/share/fonts/TTF/JetBrainsMonoNLNerdFontMono-Bold.ttf:textfile=caption-4.txt:expansion=none:fontsize=48:fontcolor=0xffffff:box=1:boxcolor=0x070506@0.8:boxborderw=16:borderw=3:bordercolor=0xeeac79:shadowx=3:shadowy=3:shadowcolor=0x000000:x=(w-text_w)/2:y=h*0.3+16:alpha='if(lt(t,121),0,if(lt(t,121.18),(t-121)/0.18,if(lt(t,122.02),1,if(lt(t,122.2),(122.2-t)/0.18,0))))':enable='between(t,121,122.2)'[vt4];\n[vt4]drawtext=fontfile=/usr/share/fonts/TTF/JetBrainsMonoNLNerdFontMono-Bold.ttf:textfile=caption-5.txt:expansion=none:fontsize=48:fontcolor=0xffffff:box=1:boxcolor=0x070506@0.8:boxborderw=16:borderw=3:bordercolor=0xf07dec:shadowx=3:shadowy=3:shadowcolor=0x000000:x=(w-text_w)/2:y=h*0.3+16:alpha='if(lt(t,213),0,if(lt(t,213.18),(t-213)/0.18,if(lt(t,214.82),1,if(lt(t,215),(215-t)/0.18,0))))':enable='between(t,213,215)'[vt5];\n[vt5]drawtext=fontfile=/usr/share/fonts/TTF/JetBrainsMonoNLNerdFontMono-Bold.ttf:textfile=caption-6.txt:expansion=none:fontsize=48:fontcolor=0xffffff:box=1:boxcolor=0x070506@0.8:boxborderw=16:borderw=3:bordercolor=0xa3f9fd:shadowx=3:shadowy=3:shadowcolor=0x000000:x=(w-text_w)/2:y=h*0.3+16:alpha='if(lt(t,218),0,if(lt(t,218.18),(t-218)/0.18,if(lt(t,219.02),1,if(lt(t,219.2),(219.2-t)/0.18,0))))':enable='between(t,218,219.2)'[vt6];\n[vt6]drawtext=fontfile=/usr/share/fonts/TTF/JetBrainsMonoNLNerdFontMono-Bold.ttf:textfile=caption-7.txt:expansion=none:fontsize=48:fontcolor=0xffffff:box=1:boxcolor=0x070506@0.8:boxborderw=16:borderw=3:bordercolor=0xde566a:shadowx=3:shadowy=3:shadowcolor=0x000000:x=(w-text_w)/2:y=h*0.3+16:alpha='if(lt(t,250),0,if(lt(t,250.18),(t-250)/0.18,if(lt(t,251.62),1,if(lt(t,251.8),(251.8-t)/0.18,0))))':enable='between(t,250,251.8)'[vt7];\n[vt7]drawtext=fontfile=/usr/share/fonts/TTF/JetBrainsMonoNLNerdFontMono-Bold.ttf:textfile=caption-8.txt:expansion=none:fontsize=48:fontcolor=0xffffff:box=1:boxcolor=0x070506@0.8:boxborderw=16:borderw=3:bordercolor=0x6e89e5:shadowx=3:shadowy=3:shadowcolor=0x000000:x=(w-text_w)/2:y=h*0.3+16:alpha='if(lt(t,343),0,if(lt(t,343.18),(t-343)/0.18,if(lt(t,345.22),1,if(lt(t,345.4),(345.4-t)/0.18,0))))':enable='between(t,343,345.4)'[vt8];\n[vt8]format=yuv420p[vout];\n[0:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,atrim=0:347,asetpts=PTS-STARTPTS,volume=-6dB,apad=whole_dur=347,atrim=0:347[bed];\n[6:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,atrim=0:347,asetpts=PTS-STARTPTS,atrim=0:347[t0];\n[7:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,atrim=0:2,asetpts=PTS-STARTPTS,atrim=0:347[t1];\n[8:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,atrim=0:1.4,asetpts=PTS-STARTPTS,adelay=54000:all=1,atrim=0:347[t2];\n[9:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,atrim=0:2,asetpts=PTS-STARTPTS,adelay=97000:all=1,atrim=0:347[t3];\n[10:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,atrim=0:1.6,asetpts=PTS-STARTPTS,adelay=111000:all=1,atrim=0:347[t4];\n[11:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,atrim=0:0.5,asetpts=PTS-STARTPTS,volume=-10dB,adelay=121000:all=1,atrim=0:347[t5];\n[12:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,atrim=0:1.8,asetpts=PTS-STARTPTS,adelay=213000:all=1,atrim=0:347[t6];\n[13:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,atrim=0:0.4,asetpts=PTS-STARTPTS,volume=-10dB,adelay=218000:all=1,atrim=0:347[t7];\n[14:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,atrim=0:1.2,asetpts=PTS-STARTPTS,adelay=250000:all=1,atrim=0:347[t8];\n[15:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,atrim=0:1.3,asetpts=PTS-STARTPTS,adelay=343000:all=1,atrim=0:347[t9];\n[16:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,atrim=0:1.6,asetpts=PTS-STARTPTS,volume=-4dB,adelay=345400:all=1,atrim=0:347[t10];\n[bed][t0][t1][t2][t3][t4][t5][t6][t7][t8][t9][t10]amix=inputs=12:duration=first:dropout_transition=0:normalize=0,atrim=0:347,alimiter=limit=0.891:attack=5:release=50:level=false:latency=true[aout]\n"
+  },
+  "input": {
+    "name": "lunaticspellcasting.mp4",
+    "sha256": "2c5f4ff6a907dcfb7d835deda20df6eeadcb74a6a7323cb2829d8954c068f477",
+    "probe": {
+      "streams": [
+        {
+          "index": 0,
+          "codec_name": "hevc",
+          "codec_type": "video",
+          "profile": "Main",
+          "width": 1920,
+          "height": 1080,
+          "pix_fmt": "yuv420p",
+          "color_range": "tv",
+          "color_space": "bt709",
+          "color_transfer": "bt709",
+          "color_primaries": "bt709",
+          "r_frame_rate": "30/1",
+          "avg_frame_rate": "1560129062/52026857",
+          "duration": 1060.326344,
+          "bit_rate": 24287004,
+          "rotation": 270
+        },
+        {
+          "index": 1,
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "profile": "LC",
+          "r_frame_rate": "0/0",
+          "avg_frame_rate": "0/0",
+          "sample_rate": 48000,
+          "sample_fmt": "fltp",
+          "bits_per_sample": 0,
+          "channels": 2,
+          "channel_layout": "stereo",
+          "duration": 1060.330167,
+          "bit_rate": 319992
+        }
+      ],
+      "format": {
+        "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+        "duration": 1060.346875,
+        "size": 3263256354,
+        "bit_rate": 24620293,
+        "container": "mp4"
+      }
+    }
+  },
+  "output": {
+    "name": "lunar-spellcast-tiktok.mp4",
+    "sha256": "ccca42f238abb6269eb69aa278e19c8b9e9adc4fb889b36959edb38399ead02d",
+    "probe": {
+      "streams": [
+        {
+          "index": 0,
+          "codec_name": "h264",
+          "codec_type": "video",
+          "profile": "High",
+          "width": 1080,
+          "height": 1920,
+          "pix_fmt": "yuv420p",
+          "sample_aspect_ratio": "1:1",
+          "color_range": "tv",
+          "color_space": "bt709",
+          "color_transfer": "bt709",
+          "color_primaries": "bt709",
+          "r_frame_rate": "30/1",
+          "avg_frame_rate": "10400/347",
+          "bits_per_raw_sample": 8,
+          "duration": 347.0,
+          "bit_rate": 16305819
+        },
+        {
+          "index": 1,
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "profile": "LC",
+          "r_frame_rate": "0/0",
+          "avg_frame_rate": "0/0",
+          "sample_rate": 48000,
+          "sample_fmt": "fltp",
+          "bits_per_sample": 0,
+          "channels": 2,
+          "channel_layout": "stereo",
+          "duration": 346.983646,
+          "bit_rate": 193142
+        }
+      ],
+      "format": {
+        "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+        "duration": 347.0,
+        "size": 716025555,
+        "bit_rate": 16507793,
+        "container": "mp4"
+      }
+    }
+  },
+  "platform": "tiktok",
+  "decisions": {
+    "frame": "portrait",
+    "fit": "contain",
+    "target": {
+      "width": 1080,
+      "height": 1920
+    },
+    "crop": null,
+    "clip": {
+      "start": 563.0,
+      "duration": 347.0
+    },
+    "window_source": "timeline",
+    "timeline": {
+      "file": "lunar-timeline.json",
+      "source_start_seconds": 563,
+      "source_end_seconds": 910,
+      "duration_seconds": 347,
+      "cues": 7,
+      "markers": 2,
+      "chapters": 7
+    },
+    "style": {
+      "file": "style.json",
+      "captions": [
+        {
+          "key": "lunar-spell-cast",
+          "kind": "cue",
+          "slug": "lunar-spell-cast",
+          "raw_timestamp": "923",
+          "start": 0.0,
+          "end": 1.5,
+          "text": "LUNAR SPELL CAST",
+          "flash": true
+        },
+        {
+          "key": "allience-approval",
+          "kind": "cue",
+          "slug": "allience-approval",
+          "raw_timestamp": "1017",
+          "start": 54.0,
+          "end": 55.8,
+          "text": "ALLIENCE APPROVAL",
+          "flash": true
+        },
+        {
+          "key": "lunar-spell-cast-2",
+          "kind": "cue",
+          "slug": "lunar-spell-cast-2",
+          "raw_timestamp": "1100",
+          "start": 97.0,
+          "end": 98.5,
+          "text": "LUNAR SPELL CAST",
+          "flash": true
+        },
+        {
+          "key": "chidori-needs-editing-for-spell-compatibility",
+          "kind": "cue",
+          "slug": "chidori-needs-editing-for-spell-compatibility",
+          "raw_timestamp": "1114",
+          "start": 111.0,
+          "end": 113.0,
+          "text": "CHIDORI NEEDS EDITING\nFOR SPELL COMPATIBILITY",
+          "flash": true
+        },
+        {
+          "key": "1124",
+          "kind": "marker",
+          "slug": "unlabeled-1124",
+          "raw_timestamp": "1124",
+          "start": 121.0,
+          "end": 122.2,
+          "text": "11:24",
+          "flash": false
+        },
+        {
+          "key": "lunar-spell-cast-3",
+          "kind": "cue",
+          "slug": "lunar-spell-cast-3",
+          "raw_timestamp": "1256",
+          "start": 213.0,
+          "end": 215.0,
+          "text": "LUNAR SPELL CAST",
+          "flash": true
+        },
+        {
+          "key": "1301",
+          "kind": "marker",
+          "slug": "unlabeled-1301",
+          "raw_timestamp": "1301",
+          "start": 218.0,
+          "end": 219.2,
+          "text": "13:01",
+          "flash": false
+        },
+        {
+          "key": "cockblock-evidence",
+          "kind": "cue",
+          "slug": "cockblock-evidence",
+          "raw_timestamp": "1333",
+          "start": 250.0,
+          "end": 251.8,
+          "text": "COCKBLOCK EVIDENCE",
+          "flash": true
+        },
+        {
+          "key": "blame-lag",
+          "kind": "cue",
+          "slug": "blame-lag",
+          "raw_timestamp": "1506",
+          "start": 343.0,
+          "end": 345.4,
+          "text": "BLAME LAG",
+          "flash": true
+        }
+      ],
+      "unused_caption_keys": [
+        "1510"
+      ],
+      "overlays": [
+        {
+          "file": "vfx/lunar-sigil.png",
+          "at": 0.0,
+          "duration": 1.5,
+          "width": 320,
+          "x": "center",
+          "y": 260,
+          "alpha": 0.72
+        },
+        {
+          "file": "vfx/lunar-sigil.png",
+          "at": 97.0,
+          "duration": 1.5,
+          "width": 300,
+          "x": "center",
+          "y": 260,
+          "alpha": 0.65
+        },
+        {
+          "file": "vfx/chidori-bolt.png",
+          "at": 111.0,
+          "duration": 0.9,
+          "width": 440,
+          "x": "center",
+          "y": 320,
+          "alpha": 0.75
+        },
+        {
+          "file": "vfx/lunar-sigil.png",
+          "at": 213.0,
+          "duration": 2.4,
+          "width": 330,
+          "x": "center",
+          "y": 250,
+          "alpha": 0.78
+        },
+        {
+          "file": "vfx/lunar-sigil.png",
+          "at": 345.4,
+          "duration": 1.6,
+          "width": 320,
+          "x": "center",
+          "y": 260,
+          "alpha": 0.72
+        }
+      ],
+      "skipped_overlays": []
+    },
+    "sfx": {
+      "file": "sfx.json",
+      "source_gain_db": -6.0,
+      "tracks": [
+        {
+          "file": "bed-lunar-drone.wav",
+          "at": 0.0,
+          "duration": 347.0,
+          "gain_db": 0.0,
+          "label": "lunar-drone-bed"
+        },
+        {
+          "file": "cue-0923-lunar-spell-cast.wav",
+          "at": 0.0,
+          "duration": 2.0,
+          "gain_db": 0.0,
+          "label": "lunar-spell-cast"
+        },
+        {
+          "file": "cue-1017-allience-approval.wav",
+          "at": 54.0,
+          "duration": 1.4,
+          "gain_db": 0.0,
+          "label": "allience-approval"
+        },
+        {
+          "file": "cue-1100-lunar-spell-cast-2.wav",
+          "at": 97.0,
+          "duration": 2.0,
+          "gain_db": 0.0,
+          "label": "lunar-spell-cast-2"
+        },
+        {
+          "file": "cue-1114-chidori-edit.wav",
+          "at": 111.0,
+          "duration": 1.6,
+          "gain_db": 0.0,
+          "label": "chidori-edit"
+        },
+        {
+          "file": "mark-1124.wav",
+          "at": 121.0,
+          "duration": 0.5,
+          "gain_db": -10.0,
+          "label": "mark-1124"
+        },
+        {
+          "file": "cue-1256-lunar-spell-cast-3.wav",
+          "at": 213.0,
+          "duration": 1.8,
+          "gain_db": 0.0,
+          "label": "lunar-spell-cast-3"
+        },
+        {
+          "file": "mark-1301.wav",
+          "at": 218.0,
+          "duration": 0.4,
+          "gain_db": -10.0,
+          "label": "mark-1301"
+        },
+        {
+          "file": "cue-1333-cockblock-evidence.wav",
+          "at": 250.0,
+          "duration": 1.2,
+          "gain_db": 0.0,
+          "label": "cockblock-evidence"
+        },
+        {
+          "file": "cue-1506-blame-lag.wav",
+          "at": 343.0,
+          "duration": 1.3,
+          "gain_db": 0.0,
+          "label": "blame-lag"
+        },
+        {
+          "file": "mark-1510-end.wav",
+          "at": 345.4,
+          "duration": 1.6,
+          "gain_db": -4.0,
+          "label": "mark-1510-end"
+        }
+      ],
+      "skipped_tracks": []
+    },
+    "audio": {
+      "source": true,
+      "output": "aac 192k 48000 Hz stereo"
+    },
+    "poster_at": 250.0
+  },
+  "checks": [
+    {
+      "name": "dimensions",
+      "ok": true,
+      "detail": "1080x1920 == planned 1080x1920"
+    },
+    {
+      "name": "planned_video_codec",
+      "ok": true,
+      "detail": "h264 == h264"
+    },
+    {
+      "name": "planned_audio_codec",
+      "ok": true,
+      "detail": "aac == aac"
+    },
+    {
+      "name": "duration",
+      "ok": true,
+      "detail": "347.0s within 0.1s of planned 347s"
+    },
+    {
+      "name": "audio_stream",
+      "ok": true,
+      "detail": "audio stream present"
+    },
+    {
+      "name": "audio_sample_rate",
+      "ok": true,
+      "detail": "48000 == 48000 Hz"
+    },
+    {
+      "name": "audio_channels",
+      "ok": true,
+      "detail": "2 == 2 channels"
+    },
+    {
+      "name": "video_stream",
+      "ok": true,
+      "detail": "video stream present"
+    },
+    {
+      "name": "container",
+      "ok": true,
+      "detail": "mp4 in tiktok accepted_containers ['mov', 'mp4', 'webm']"
+    },
+    {
+      "name": "video_codec",
+      "ok": true,
+      "detail": "h264 in ['h264', 'hevc', 'vp8', 'vp9']"
+    },
+    {
+      "name": "pix_fmt",
+      "ok": true,
+      "detail": "h264 pix_fmt yuv420p (require yuv420p)"
+    },
+    {
+      "name": "audio_codec",
+      "ok": true,
+      "skipped": true,
+      "detail": "aac; tiktok audio_codecs undocumented"
+    },
+    {
+      "name": "max_bytes",
+      "ok": true,
+      "detail": "716025555 <= 4000000000 bytes"
+    },
+    {
+      "name": "max_duration",
+      "ok": true,
+      "detail": "347.0s <= 600s"
+    }
+  ],
+  "ffmpeg_version": "ffmpeg version n9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+  "evidence": "empirically_tested",
+  "poster": {
+    "name": "poster-1333.png",
+    "at": 250.0,
+    "width": 1080,
+    "height": 1920,
+    "sha256": "dc8ac6cb67e81b64b703e335a813e8d55dac3765bbbe0a88bd1aac8c00b07627",
+    "command": {
+      "program": "ffmpeg",
+      "args": [
+        "-hide_banner",
+        "-nostdin",
+        "-nostats",
+        "-v",
+        "error",
+        "-y",
+        "-ss",
+        "250",
+        "-i",
+        "lunar-spellcast-tiktok.mp4",
+        "-map",
+        "0:v:0",
+        "-frames:v",
+        "1",
+        "-update",
+        "1",
+        "-f",
+        "image2",
+        "-c:v",
+        "png",
+        "poster-1333.png"
+      ]
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "cue-0923-lunar-spell-cast": {
+    "duration": 2.0,
+    "peak_db": -2.0,
+    "rms_db": -16.971
+  },
+  "cue-1017-allience-approval": {
+    "duration": 1.4,
+    "peak_db": -2.0,
+    "rms_db": -18.135
+  },
+  "cue-1100-lunar-spell-cast-2": {
+    "duration": 2.0,
+    "peak_db": -2.0,
+    "rms_db": -16.275
+  },
+  "cue-1114-chidori-edit": {
+    "duration": 1.6,
+    "peak_db": -2.0,
+    "rms_db": -20.757
+  },
+  "mark-1124": {
+    "duration": 0.5,
+    "peak_db": -2.0,
+    "rms_db": -18.368
+  },
+  "cue-1256-lunar-spell-cast-3": {
+    "duration": 1.8,
+    "peak_db": -2.0,
+    "rms_db": -19.941
+  },
+  "mark-1301": {
+    "duration": 0.4,
+    "peak_db": -2.0,
+    "rms_db": -24.898
+  },
+  "cue-1333-cockblock-evidence": {
+    "duration": 1.2,
+    "peak_db": -2.0,
+    "rms_db": -18.676
+  },
+  "cue-1506-blame-lag": {
+    "duration": 1.3,
+    "peak_db": -2.0,
+    "rms_db": -18.704
+  },
+  "mark-1510-end": {
+    "duration": 1.6,
+    "peak_db": -2.0,
+    "rms_db": -14.714
+  },
+  "bed-lunar-drone": {
+    "duration": 347.0,
+    "peak_db": -30.0,
+    "rms_db": -43.206
+  }
+}

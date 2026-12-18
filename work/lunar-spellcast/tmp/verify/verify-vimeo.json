@@ -1,0 +1,46 @@
+{
+  "kind": "media-verify",
+  "schema_version": 1,
+  "platform": "vimeo",
+  "input": {
+    "name": "lunar-spellcast-vimeo.mp4"
+  },
+  "ok": true,
+  "checks": [
+    {
+      "name": "video_stream",
+      "ok": true,
+      "detail": "video stream present"
+    },
+    {
+      "name": "container",
+      "ok": true,
+      "detail": "mp4 in vimeo accepted_containers ['mov', 'mp4']"
+    },
+    {
+      "name": "video_codec",
+      "ok": true,
+      "detail": "h264 in ['h264', 'hevc', 'prores']"
+    },
+    {
+      "name": "pix_fmt",
+      "ok": true,
+      "detail": "h264 pix_fmt yuv420p (require yuv420p)"
+    },
+    {
+      "name": "audio_codec",
+      "ok": true,
+      "detail": "aac in vimeo audio_codecs ['aac']"
+    },
+    {
+      "name": "max_bytes",
+      "ok": true,
+      "detail": "323024579 <= 300000000000 bytes"
+    },
+    {
+      "name": "max_duration",
+      "ok": true,
+      "detail": "347.0s <= 86400s"
+    }
+  ]
+}

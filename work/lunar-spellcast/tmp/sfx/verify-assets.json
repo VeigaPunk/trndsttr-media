@@ -1,0 +1,707 @@
+{
+  "sfx_dir": "/home/vgpnk/Projects/ytchan/out/lunar-spellcast/assets/sfx",
+  "manifest": "sfx.json",
+  "asset_count": 11,
+  "manifest_track_count": 11,
+  "total_wav_bytes": 69274084,
+  "total_wav_mb": 69.274,
+  "errors": [],
+  "overlaps_between_cues": [],
+  "unmanifested_wavs": [],
+  "extra_files": [],
+  "assets": [
+    {
+      "name": "bed-lunar-drone.wav",
+      "bytes": 66624044,
+      "sha256": "d5f9e4e55f748104c2280869e24d593605c8e1c72d03dde396e4721ff8fe1f49",
+      "codec": "pcm_s16le",
+      "codec_long_name": "PCM signed 16-bit little-endian",
+      "sample_format": "s16",
+      "bits_per_sample": 16,
+      "sample_rate": 48000,
+      "channels": 2,
+      "channel_layout": null,
+      "container": "wav",
+      "duration_seconds": 347.0,
+      "stream_duration_seconds": 347.0,
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "pcm_s16le",
+            "sample_fmt": "s16",
+            "sample_rate": "48000",
+            "channels": 2,
+            "bits_per_sample": 16,
+            "duration": "347.000000",
+            "bit_rate": "1536000"
+          }
+        ],
+        "format": {
+          "format_name": "wav",
+          "duration": "347.000000",
+          "size": "66624044",
+          "bit_rate": "1536001"
+        }
+      },
+      "measured": {
+        "max_volume_db": -30.0,
+        "mean_volume_db": -43.2,
+        "astats_peak_db": -30.001539,
+        "astats_rms_db": -43.205545,
+        "flat_factor": 5.376906,
+        "peak_count": 3,
+        "dc_offset": -0.0,
+        "astats_max_level_db": 1036.0
+      },
+      "wave": {
+        "wave_channels": 2,
+        "wave_sampwidth_bytes": 2,
+        "wave_rate": 48000,
+        "wave_frames": 16656000,
+        "wave_duration_seconds": 347.0,
+        "sample_peak": 0.031616,
+        "sample_peak_db": -30.002,
+        "sample_rms_db": -43.206,
+        "first_8_samples_max_abs": 0.0,
+        "last_8_samples_max_abs": 0.0,
+        "full_scale_samples": 0
+      },
+      "expected_timeline": [
+        0.0,
+        347.0
+      ]
+    },
+    {
+      "name": "cue-0923-lunar-spell-cast.wav",
+      "bytes": 384044,
+      "sha256": "efb90160de640338dd4abb4ff5cd3366671d89bcf80e46025bcc158dea16c020",
+      "codec": "pcm_s16le",
+      "codec_long_name": "PCM signed 16-bit little-endian",
+      "sample_format": "s16",
+      "bits_per_sample": 16,
+      "sample_rate": 48000,
+      "channels": 2,
+      "channel_layout": null,
+      "container": "wav",
+      "duration_seconds": 2.0,
+      "stream_duration_seconds": 2.0,
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "pcm_s16le",
+            "sample_fmt": "s16",
+            "sample_rate": "48000",
+            "channels": 2,
+            "bits_per_sample": 16,
+            "duration": "2.000000",
+            "bit_rate": "1536000"
+          }
+        ],
+        "format": {
+          "format_name": "wav",
+          "duration": "2.000000",
+          "size": "384044",
+          "bit_rate": "1536176"
+        }
+      },
+      "measured": {
+        "max_volume_db": -2.0,
+        "mean_volume_db": -17.0,
+        "astats_peak_db": -1.999918,
+        "astats_rms_db": -16.971118,
+        "flat_factor": 0.0,
+        "peak_count": 2,
+        "dc_offset": -0.000196,
+        "astats_max_level_db": 26028.0
+      },
+      "wave": {
+        "wave_channels": 2,
+        "wave_sampwidth_bytes": 2,
+        "wave_rate": 48000,
+        "wave_frames": 96000,
+        "wave_duration_seconds": 2.0,
+        "sample_peak": 0.794312,
+        "sample_peak_db": -2.0,
+        "sample_rms_db": -16.971,
+        "first_8_samples_max_abs": 0.0,
+        "last_8_samples_max_abs": 0.0,
+        "full_scale_samples": 0
+      },
+      "expected_timeline": [
+        0.0,
+        2.0
+      ]
+    },
+    {
+      "name": "cue-1017-allience-approval.wav",
+      "bytes": 268844,
+      "sha256": "46d41961ef6a9125c4f834861d6761a3953ad3a6e32ff18024f9c87d4cd2d06c",
+      "codec": "pcm_s16le",
+      "codec_long_name": "PCM signed 16-bit little-endian",
+      "sample_format": "s16",
+      "bits_per_sample": 16,
+      "sample_rate": 48000,
+      "channels": 2,
+      "channel_layout": null,
+      "container": "wav",
+      "duration_seconds": 1.4,
+      "stream_duration_seconds": 1.4,
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "pcm_s16le",
+            "sample_fmt": "s16",
+            "sample_rate": "48000",
+            "channels": 2,
+            "bits_per_sample": 16,
+            "duration": "1.400000",
+            "bit_rate": "1536000"
+          }
+        ],
+        "format": {
+          "format_name": "wav",
+          "duration": "1.400000",
+          "size": "268844",
+          "bit_rate": "1536251"
+        }
+      },
+      "measured": {
+        "max_volume_db": -2.0,
+        "mean_volume_db": -18.1,
+        "astats_peak_db": -1.999918,
+        "astats_rms_db": -18.135356,
+        "flat_factor": 0.0,
+        "peak_count": 2,
+        "dc_offset": 0.0004,
+        "astats_max_level_db": 26028.0
+      },
+      "wave": {
+        "wave_channels": 2,
+        "wave_sampwidth_bytes": 2,
+        "wave_rate": 48000,
+        "wave_frames": 67200,
+        "wave_duration_seconds": 1.4,
+        "sample_peak": 0.794312,
+        "sample_peak_db": -2.0,
+        "sample_rms_db": -18.136,
+        "first_8_samples_max_abs": 3.1e-05,
+        "last_8_samples_max_abs": 0.0,
+        "full_scale_samples": 0
+      },
+      "expected_timeline": [
+        54.0,
+        1.4
+      ]
+    },
+    {
+      "name": "cue-1100-lunar-spell-cast-2.wav",
+      "bytes": 384044,
+      "sha256": "91accb8f50c9fe03bbe82cb02cc4fd75fdc216d34b2b45c01ef03e8311dc6afa",
+      "codec": "pcm_s16le",
+      "codec_long_name": "PCM signed 16-bit little-endian",
+      "sample_format": "s16",
+      "bits_per_sample": 16,
+      "sample_rate": 48000,
+      "channels": 2,
+      "channel_layout": null,
+      "container": "wav",
+      "duration_seconds": 2.0,
+      "stream_duration_seconds": 2.0,
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "pcm_s16le",
+            "sample_fmt": "s16",
+            "sample_rate": "48000",
+            "channels": 2,
+            "bits_per_sample": 16,
+            "duration": "2.000000",
+            "bit_rate": "1536000"
+          }
+        ],
+        "format": {
+          "format_name": "wav",
+          "duration": "2.000000",
+          "size": "384044",
+          "bit_rate": "1536176"
+        }
+      },
+      "measured": {
+        "max_volume_db": -2.0,
+        "mean_volume_db": -16.3,
+        "astats_peak_db": -1.999918,
+        "astats_rms_db": -16.274505,
+        "flat_factor": 2.922561,
+        "peak_count": 2,
+        "dc_offset": -0.000241,
+        "astats_max_level_db": 26028.0
+      },
+      "wave": {
+        "wave_channels": 2,
+        "wave_sampwidth_bytes": 2,
+        "wave_rate": 48000,
+        "wave_frames": 96000,
+        "wave_duration_seconds": 2.0,
+        "sample_peak": 0.794312,
+        "sample_peak_db": -2.0,
+        "sample_rms_db": -16.275,
+        "first_8_samples_max_abs": 0.0,
+        "last_8_samples_max_abs": 0.0,
+        "full_scale_samples": 0
+      },
+      "expected_timeline": [
+        97.0,
+        2.0
+      ]
+    },
+    {
+      "name": "cue-1114-chidori-edit.wav",
+      "bytes": 307244,
+      "sha256": "66309713226e9c61ba8362badf143fd4ec3e16c5ed3084ce94b04dec47c3de0d",
+      "codec": "pcm_s16le",
+      "codec_long_name": "PCM signed 16-bit little-endian",
+      "sample_format": "s16",
+      "bits_per_sample": 16,
+      "sample_rate": 48000,
+      "channels": 2,
+      "channel_layout": null,
+      "container": "wav",
+      "duration_seconds": 1.6,
+      "stream_duration_seconds": 1.6,
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "pcm_s16le",
+            "sample_fmt": "s16",
+            "sample_rate": "48000",
+            "channels": 2,
+            "bits_per_sample": 16,
+            "duration": "1.600000",
+            "bit_rate": "1536000"
+          }
+        ],
+        "format": {
+          "format_name": "wav",
+          "duration": "1.600000",
+          "size": "307244",
+          "bit_rate": "1536220"
+        }
+      },
+      "measured": {
+        "max_volume_db": -2.0,
+        "mean_volume_db": -20.8,
+        "astats_peak_db": -1.999918,
+        "astats_rms_db": -20.756501,
+        "flat_factor": 0.0,
+        "peak_count": 2,
+        "dc_offset": -2e-05,
+        "astats_max_level_db": 26028.0
+      },
+      "wave": {
+        "wave_channels": 2,
+        "wave_sampwidth_bytes": 2,
+        "wave_rate": 48000,
+        "wave_frames": 76800,
+        "wave_duration_seconds": 1.6,
+        "sample_peak": 0.794312,
+        "sample_peak_db": -2.0,
+        "sample_rms_db": -20.757,
+        "first_8_samples_max_abs": 0.0,
+        "last_8_samples_max_abs": 0.0,
+        "full_scale_samples": 0
+      },
+      "expected_timeline": [
+        111.0,
+        1.6
+      ]
+    },
+    {
+      "name": "cue-1256-lunar-spell-cast-3.wav",
+      "bytes": 345644,
+      "sha256": "5c1f75794e47274eadd31d5f0d1cd83b4ba3057bff51e12d20b5241c10e18aab",
+      "codec": "pcm_s16le",
+      "codec_long_name": "PCM signed 16-bit little-endian",
+      "sample_format": "s16",
+      "bits_per_sample": 16,
+      "sample_rate": 48000,
+      "channels": 2,
+      "channel_layout": null,
+      "container": "wav",
+      "duration_seconds": 1.8,
+      "stream_duration_seconds": 1.8,
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "pcm_s16le",
+            "sample_fmt": "s16",
+            "sample_rate": "48000",
+            "channels": 2,
+            "bits_per_sample": 16,
+            "duration": "1.800000",
+            "bit_rate": "1536000"
+          }
+        ],
+        "format": {
+          "format_name": "wav",
+          "duration": "1.800000",
+          "size": "345644",
+          "bit_rate": "1536195"
+        }
+      },
+      "measured": {
+        "max_volume_db": -2.0,
+        "mean_volume_db": -19.9,
+        "astats_peak_db": -1.999918,
+        "astats_rms_db": -19.940632,
+        "flat_factor": 0.0,
+        "peak_count": 2,
+        "dc_offset": 0.000194,
+        "astats_max_level_db": 21142.0
+      },
+      "wave": {
+        "wave_channels": 2,
+        "wave_sampwidth_bytes": 2,
+        "wave_rate": 48000,
+        "wave_frames": 86400,
+        "wave_duration_seconds": 1.8,
+        "sample_peak": 0.794312,
+        "sample_peak_db": -2.0,
+        "sample_rms_db": -19.941,
+        "first_8_samples_max_abs": 0.0,
+        "last_8_samples_max_abs": 0.0,
+        "full_scale_samples": 0
+      },
+      "expected_timeline": [
+        213.0,
+        1.8
+      ]
+    },
+    {
+      "name": "cue-1333-cockblock-evidence.wav",
+      "bytes": 230444,
+      "sha256": "212f91e975d48955a62b23d6b82b9c428ed96c339b0155e0bf5a7d9b370d842d",
+      "codec": "pcm_s16le",
+      "codec_long_name": "PCM signed 16-bit little-endian",
+      "sample_format": "s16",
+      "bits_per_sample": 16,
+      "sample_rate": 48000,
+      "channels": 2,
+      "channel_layout": null,
+      "container": "wav",
+      "duration_seconds": 1.2,
+      "stream_duration_seconds": 1.2,
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "pcm_s16le",
+            "sample_fmt": "s16",
+            "sample_rate": "48000",
+            "channels": 2,
+            "bits_per_sample": 16,
+            "duration": "1.200000",
+            "bit_rate": "1536000"
+          }
+        ],
+        "format": {
+          "format_name": "wav",
+          "duration": "1.200000",
+          "size": "230444",
+          "bit_rate": "1536293"
+        }
+      },
+      "measured": {
+        "max_volume_db": -2.0,
+        "mean_volume_db": -18.7,
+        "astats_peak_db": -1.999918,
+        "astats_rms_db": -18.675549,
+        "flat_factor": 0.0,
+        "peak_count": 2,
+        "dc_offset": 0.00068,
+        "astats_max_level_db": 26028.0
+      },
+      "wave": {
+        "wave_channels": 2,
+        "wave_sampwidth_bytes": 2,
+        "wave_rate": 48000,
+        "wave_frames": 57600,
+        "wave_duration_seconds": 1.2,
+        "sample_peak": 0.794312,
+        "sample_peak_db": -2.0,
+        "sample_rms_db": -18.676,
+        "first_8_samples_max_abs": 0.0,
+        "last_8_samples_max_abs": 0.0,
+        "full_scale_samples": 0
+      },
+      "expected_timeline": [
+        250.0,
+        1.2
+      ]
+    },
+    {
+      "name": "cue-1506-blame-lag.wav",
+      "bytes": 249644,
+      "sha256": "60d93a28a48e2b0ef62f896bca01524abe929ff103f9c7c64772bdc6a7c8290f",
+      "codec": "pcm_s16le",
+      "codec_long_name": "PCM signed 16-bit little-endian",
+      "sample_format": "s16",
+      "bits_per_sample": 16,
+      "sample_rate": 48000,
+      "channels": 2,
+      "channel_layout": null,
+      "container": "wav",
+      "duration_seconds": 1.3,
+      "stream_duration_seconds": 1.3,
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "pcm_s16le",
+            "sample_fmt": "s16",
+            "sample_rate": "48000",
+            "channels": 2,
+            "bits_per_sample": 16,
+            "duration": "1.300000",
+            "bit_rate": "1536000"
+          }
+        ],
+        "format": {
+          "format_name": "wav",
+          "duration": "1.300000",
+          "size": "249644",
+          "bit_rate": "1536270"
+        }
+      },
+      "measured": {
+        "max_volume_db": -2.0,
+        "mean_volume_db": -18.7,
+        "astats_peak_db": -1.999918,
+        "astats_rms_db": -18.703852,
+        "flat_factor": 0.0,
+        "peak_count": 2,
+        "dc_offset": 4.5e-05,
+        "astats_max_level_db": 26028.0
+      },
+      "wave": {
+        "wave_channels": 2,
+        "wave_sampwidth_bytes": 2,
+        "wave_rate": 48000,
+        "wave_frames": 62400,
+        "wave_duration_seconds": 1.3,
+        "sample_peak": 0.794312,
+        "sample_peak_db": -2.0,
+        "sample_rms_db": -18.704,
+        "first_8_samples_max_abs": 0.0,
+        "last_8_samples_max_abs": 0.0,
+        "full_scale_samples": 0
+      },
+      "expected_timeline": [
+        343.0,
+        1.3
+      ]
+    },
+    {
+      "name": "mark-1124.wav",
+      "bytes": 96044,
+      "sha256": "60353ae6099d651fb8ca8ca935e8c9a9c9620dde3d70633ba5c182803c5a7875",
+      "codec": "pcm_s16le",
+      "codec_long_name": "PCM signed 16-bit little-endian",
+      "sample_format": "s16",
+      "bits_per_sample": 16,
+      "sample_rate": 48000,
+      "channels": 2,
+      "channel_layout": null,
+      "container": "wav",
+      "duration_seconds": 0.5,
+      "stream_duration_seconds": 0.5,
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "pcm_s16le",
+            "sample_fmt": "s16",
+            "sample_rate": "48000",
+            "channels": 2,
+            "bits_per_sample": 16,
+            "duration": "0.500000",
+            "bit_rate": "1536000"
+          }
+        ],
+        "format": {
+          "format_name": "wav",
+          "duration": "0.500000",
+          "size": "96044",
+          "bit_rate": "1536704"
+        }
+      },
+      "measured": {
+        "max_volume_db": -2.0,
+        "mean_volume_db": -18.4,
+        "astats_peak_db": -1.999918,
+        "astats_rms_db": -18.368486,
+        "flat_factor": 0.0,
+        "peak_count": 2,
+        "dc_offset": 3e-06,
+        "astats_max_level_db": 25536.0
+      },
+      "wave": {
+        "wave_channels": 2,
+        "wave_sampwidth_bytes": 2,
+        "wave_rate": 48000,
+        "wave_frames": 24000,
+        "wave_duration_seconds": 0.5,
+        "sample_peak": 0.794312,
+        "sample_peak_db": -2.0,
+        "sample_rms_db": -18.369,
+        "first_8_samples_max_abs": 0.0,
+        "last_8_samples_max_abs": 0.0,
+        "full_scale_samples": 0
+      },
+      "expected_timeline": [
+        121.0,
+        0.5
+      ]
+    },
+    {
+      "name": "mark-1301.wav",
+      "bytes": 76844,
+      "sha256": "93cb7fb14fa5d88f751e00f5aea0795e0e5351922d7b0f4084520599372271fe",
+      "codec": "pcm_s16le",
+      "codec_long_name": "PCM signed 16-bit little-endian",
+      "sample_format": "s16",
+      "bits_per_sample": 16,
+      "sample_rate": 48000,
+      "channels": 2,
+      "channel_layout": null,
+      "container": "wav",
+      "duration_seconds": 0.4,
+      "stream_duration_seconds": 0.4,
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "pcm_s16le",
+            "sample_fmt": "s16",
+            "sample_rate": "48000",
+            "channels": 2,
+            "bits_per_sample": 16,
+            "duration": "0.400000",
+            "bit_rate": "1536000"
+          }
+        ],
+        "format": {
+          "format_name": "wav",
+          "duration": "0.400000",
+          "size": "76844",
+          "bit_rate": "1536880"
+        }
+      },
+      "measured": {
+        "max_volume_db": -2.0,
+        "mean_volume_db": -24.9,
+        "astats_peak_db": -1.999918,
+        "astats_rms_db": -24.897635,
+        "flat_factor": 0.0,
+        "peak_count": 2,
+        "dc_offset": -2e-06,
+        "astats_max_level_db": 26028.0
+      },
+      "wave": {
+        "wave_channels": 2,
+        "wave_sampwidth_bytes": 2,
+        "wave_rate": 48000,
+        "wave_frames": 19200,
+        "wave_duration_seconds": 0.4,
+        "sample_peak": 0.794312,
+        "sample_peak_db": -2.0,
+        "sample_rms_db": -24.898,
+        "first_8_samples_max_abs": 0.0,
+        "last_8_samples_max_abs": 0.0,
+        "full_scale_samples": 0
+      },
+      "expected_timeline": [
+        218.0,
+        0.4
+      ]
+    },
+    {
+      "name": "mark-1510-end.wav",
+      "bytes": 307244,
+      "sha256": "b585521b9f172a34411c5cea7cb1acc51d39859ae77a44c55f7b6c1837c3cff6",
+      "codec": "pcm_s16le",
+      "codec_long_name": "PCM signed 16-bit little-endian",
+      "sample_format": "s16",
+      "bits_per_sample": 16,
+      "sample_rate": 48000,
+      "channels": 2,
+      "channel_layout": null,
+      "container": "wav",
+      "duration_seconds": 1.6,
+      "stream_duration_seconds": 1.6,
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "pcm_s16le",
+            "sample_fmt": "s16",
+            "sample_rate": "48000",
+            "channels": 2,
+            "bits_per_sample": 16,
+            "duration": "1.600000",
+            "bit_rate": "1536000"
+          }
+        ],
+        "format": {
+          "format_name": "wav",
+          "duration": "1.600000",
+          "size": "307244",
+          "bit_rate": "1536220"
+        }
+      },
+      "measured": {
+        "max_volume_db": -2.0,
+        "mean_volume_db": -14.7,
+        "astats_peak_db": -1.999918,
+        "astats_rms_db": -14.713634,
+        "flat_factor": 2.922561,
+        "peak_count": 2,
+        "dc_offset": 5e-06,
+        "astats_max_level_db": 24415.0
+      },
+      "wave": {
+        "wave_channels": 2,
+        "wave_sampwidth_bytes": 2,
+        "wave_rate": 48000,
+        "wave_frames": 76800,
+        "wave_duration_seconds": 1.6,
+        "sample_peak": 0.794312,
+        "sample_peak_db": -2.0,
+        "sample_rms_db": -14.714,
+        "first_8_samples_max_abs": 0.0,
+        "last_8_samples_max_abs": 0.0,
+        "full_scale_samples": 0
+      },
+      "expected_timeline": [
+        345.4,
+        1.6
+      ]
+    }
+  ]
+}

@@ -1,0 +1,282 @@
+{
+  "timeline_trim": {
+    "source_start_seconds": 563,
+    "source_end_seconds": 910,
+    "duration_seconds": 347,
+    "source_start_time": "09:23",
+    "source_end_time": "15:10",
+    "duration_time": "05:47"
+  },
+  "style_validated_by": "tower/lunar/core src/trndsttr_media/edit.py validate_style (commit 14fbde0)",
+  "duration": 347.0,
+  "caption_schedule": [
+    {
+      "key": "lunar-spell-cast",
+      "kind": "cue",
+      "slug": "lunar-spell-cast",
+      "raw_timestamp": "923",
+      "start": 0.0,
+      "end": 1.5,
+      "fade": 0.18,
+      "text": "LUNAR SPELL CAST",
+      "accent": "#a3f9fd",
+      "flash": {
+        "color": "#a3f9fd",
+        "alpha": 0.32,
+        "start": 0.0,
+        "seconds": 0.3,
+        "fade_in": 0.15,
+        "fade_out": 0.15
+      }
+    },
+    {
+      "key": "allience-approval",
+      "kind": "cue",
+      "slug": "allience-approval",
+      "raw_timestamp": "1017",
+      "start": 54.0,
+      "end": 55.8,
+      "fade": 0.18,
+      "text": "ALLIENCE APPROVAL",
+      "accent": "#eeac79",
+      "flash": {
+        "color": "#eeac79",
+        "alpha": 0.26,
+        "start": 54.0,
+        "seconds": 0.26,
+        "fade_in": 0.13,
+        "fade_out": 0.13
+      }
+    },
+    {
+      "key": "lunar-spell-cast-2",
+      "kind": "cue",
+      "slug": "lunar-spell-cast-2",
+      "raw_timestamp": "1100",
+      "start": 97.0,
+      "end": 98.5,
+      "fade": 0.18,
+      "text": "LUNAR SPELL CAST",
+      "accent": "#a3f9fd",
+      "flash": {
+        "color": "#a3f9fd",
+        "alpha": 0.28,
+        "start": 97.0,
+        "seconds": 0.28,
+        "fade_in": 0.14,
+        "fade_out": 0.14
+      }
+    },
+    {
+      "key": "chidori-needs-editing-for-spell-compatibility",
+      "kind": "cue",
+      "slug": "chidori-needs-editing-for-spell-compatibility",
+      "raw_timestamp": "1114",
+      "start": 111.0,
+      "end": 113.0,
+      "fade": 0.18,
+      "text": "CHIDORI NEEDS EDITING\nFOR SPELL COMPATIBILITY",
+      "accent": "#a3f9fd",
+      "flash": {
+        "color": "#a3f9fd",
+        "alpha": 0.3,
+        "start": 111.0,
+        "seconds": 0.24,
+        "fade_in": 0.12,
+        "fade_out": 0.12
+      }
+    },
+    {
+      "key": "1124",
+      "kind": "marker",
+      "slug": "unlabeled-1124",
+      "raw_timestamp": "1124",
+      "start": 121.0,
+      "end": 122.2,
+      "fade": 0.18,
+      "text": "11:24",
+      "accent": "#eeac79",
+      "flash": null
+    },
+    {
+      "key": "lunar-spell-cast-3",
+      "kind": "cue",
+      "slug": "lunar-spell-cast-3",
+      "raw_timestamp": "1256",
+      "start": 213.0,
+      "end": 215.0,
+      "fade": 0.18,
+      "text": "LUNAR SPELL CAST",
+      "accent": "#f07dec",
+      "flash": {
+        "color": "#a3f9fd",
+        "alpha": 0.34,
+        "start": 213.0,
+        "seconds": 0.3,
+        "fade_in": 0.15,
+        "fade_out": 0.15
+      }
+    },
+    {
+      "key": "1301",
+      "kind": "marker",
+      "slug": "unlabeled-1301",
+      "raw_timestamp": "1301",
+      "start": 218.0,
+      "end": 219.2,
+      "fade": 0.18,
+      "text": "13:01",
+      "accent": "#a3f9fd",
+      "flash": null
+    },
+    {
+      "key": "cockblock-evidence",
+      "kind": "cue",
+      "slug": "cockblock-evidence",
+      "raw_timestamp": "1333",
+      "start": 250.0,
+      "end": 251.8,
+      "fade": 0.18,
+      "text": "COCKBLOCK EVIDENCE",
+      "accent": "#de566a",
+      "flash": {
+        "color": "#de566a",
+        "alpha": 0.26,
+        "start": 250.0,
+        "seconds": 0.22,
+        "fade_in": 0.11,
+        "fade_out": 0.11
+      }
+    },
+    {
+      "key": "blame-lag",
+      "kind": "cue",
+      "slug": "blame-lag",
+      "raw_timestamp": "1506",
+      "start": 343.0,
+      "end": 345.4,
+      "fade": 0.18,
+      "text": "BLAME LAG",
+      "accent": "#6e89e5",
+      "flash": {
+        "color": "#6e89e5",
+        "alpha": 0.24,
+        "start": 343.0,
+        "seconds": 0.2,
+        "fade_in": 0.1,
+        "fade_out": 0.1
+      }
+    }
+  ],
+  "caption_keys_total": 10,
+  "caption_keys_unused_in_strict_trim": [
+    "1510"
+  ],
+  "overlays_active": [
+    {
+      "file": "vfx/lunar-sigil.png",
+      "at": 0.0,
+      "duration": 1.5,
+      "width": 320,
+      "x": "center",
+      "y": 260,
+      "alpha": 0.72,
+      "end": 1.5
+    },
+    {
+      "file": "vfx/lunar-sigil.png",
+      "at": 97.0,
+      "duration": 1.5,
+      "width": 300,
+      "x": "center",
+      "y": 260,
+      "alpha": 0.65,
+      "end": 98.5
+    },
+    {
+      "file": "vfx/chidori-bolt.png",
+      "at": 111.0,
+      "duration": 0.9,
+      "width": 440,
+      "x": "center",
+      "y": 320,
+      "alpha": 0.75,
+      "end": 111.9
+    },
+    {
+      "file": "vfx/lunar-sigil.png",
+      "at": 213.0,
+      "duration": 2.4,
+      "width": 330,
+      "x": "center",
+      "y": 250,
+      "alpha": 0.78,
+      "end": 215.4
+    },
+    {
+      "file": "vfx/lunar-sigil.png",
+      "at": 345.4,
+      "duration": 1.6,
+      "width": 320,
+      "x": "center",
+      "y": 260,
+      "alpha": 0.72,
+      "end": 347.0
+    }
+  ],
+  "overlays_skipped": [],
+  "end_overlay_scheduled_at_345_4": true,
+  "last_caption_end": 345.4,
+  "extended_timeline_348_2_schedule": [
+    {
+      "key": "lunar-spell-cast",
+      "start": 0.0,
+      "end": 1.5
+    },
+    {
+      "key": "allience-approval",
+      "start": 54.0,
+      "end": 55.8
+    },
+    {
+      "key": "lunar-spell-cast-2",
+      "start": 97.0,
+      "end": 98.5
+    },
+    {
+      "key": "chidori-needs-editing-for-spell-compatibility",
+      "start": 111.0,
+      "end": 113.0
+    },
+    {
+      "key": "1124",
+      "start": 121.0,
+      "end": 122.2
+    },
+    {
+      "key": "lunar-spell-cast-3",
+      "start": 213.0,
+      "end": 215.0
+    },
+    {
+      "key": "1301",
+      "start": 218.0,
+      "end": 219.2
+    },
+    {
+      "key": "cockblock-evidence",
+      "start": 250.0,
+      "end": 251.8
+    },
+    {
+      "key": "blame-lag",
+      "start": 343.0,
+      "end": 345.4
+    },
+    {
+      "key": "1510",
+      "start": 347.0,
+      "end": 347.133
+    }
+  ]
+}

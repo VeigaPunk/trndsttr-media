@@ -1,0 +1,87 @@
+{
+  "kind": "media-metadata",
+  "schema_version": 1,
+  "platform": "pornhub",
+  "input": {
+    "name": "lunar-spellcast-pornhub.mp4",
+    "duration": 347.0
+  },
+  "title": "LUNAR SPELLCAST — 923 to 1510 (347s Edit)",
+  "description": "LUNAR SPELLCAST — 923 to 1510\n\nA 347-second edit (5:47) cut from the lunar spell casting script at 09:23–15:10 of the source video: seven lunar-script cues, caption typography, flash accents, lunar-sigil and chidori-bolt overlays, and a synthesized drone bed plus ten cue/mark SFX mixed over the original audio (-6 dB).\n\nChapters (relative to the 347s edit):\n00:00 lunar spell cast\n00:54 allience approval\n01:37 lunar spell cast\n01:51 chidori needs editing for spell compatibility\n03:33 lunar spell cast\n04:10 cockblock evidence\n05:43 blame lag\n\nMarkers: 02:01 (source 11:24) and 03:38 (source 13:01).\n\nCues and sound design:\n00:00 lunar spell cast — lunar sigil overlay, flash, cue\n00:54 allience approval — flash, cue\n01:37 lunar spell cast — lunar sigil overlay, flash, cue\n01:51 chidori needs editing for spell compatibility — chidori bolt overlay, flash, cue\n02:01 marker 11:24\n03:33 lunar spell cast — lunar sigil overlay, flash, cue\n03:38 marker 13:01\n04:10 cockblock evidence — flash, cue\n05:43 blame lag — flash, cue\n05:47 15:10 end — closing lunar sigil, end mark\n\nSynthetic media disclosure: this edit uses synthetic VFX overlays (lunar-sigil, chidori-bolt), synthetic captions/flashes and fully synthesized SFX (drone bed + 10 cues/marks); the thumbnail is a frame taken from the final video at 04:10 (source 13:33); no AI-generated cover is used.",
+  "tags": [
+    "lunar spellcast",
+    "arcane edit",
+    "synthetic vfx",
+    "sound design",
+    "lunar sigil",
+    "chidori bolt",
+    "spell cast",
+    "347s edit",
+    "caption edit",
+    "synth drone",
+    "cinematic edit",
+    "cockblock evidence",
+    "blame lag"
+  ],
+  "chapters": [
+    {
+      "time": "00:00",
+      "seconds": 0,
+      "title": "lunar spell cast"
+    },
+    {
+      "time": "00:54",
+      "seconds": 54,
+      "title": "allience approval"
+    },
+    {
+      "time": "01:37",
+      "seconds": 97,
+      "title": "lunar spell cast"
+    },
+    {
+      "time": "01:51",
+      "seconds": 111,
+      "title": "chidori needs editing for spell compatibility"
+    },
+    {
+      "time": "03:33",
+      "seconds": 213,
+      "title": "lunar spell cast"
+    },
+    {
+      "time": "04:10",
+      "seconds": 250,
+      "title": "cockblock evidence"
+    },
+    {
+      "time": "05:43",
+      "seconds": 343,
+      "title": "blame lag"
+    }
+  ],
+  "limits": {
+    "title_max_chars": 65,
+    "description_max_chars": null,
+    "tags_max_chars": null
+  },
+  "tags_length_rule": "comma-joined character count",
+  "synthetic_media": null,
+  "checks": [
+    {
+      "name": "title",
+      "ok": true,
+      "detail": "41 <= 65 chars"
+    },
+    {
+      "name": "description",
+      "ok": true,
+      "detail": "1359 chars; description_max_chars unknown (null), not enforced"
+    },
+    {
+      "name": "tags",
+      "ok": true,
+      "detail": "169 chars; tags_max_chars unknown (null), not enforced"
+    }
+  ]
+}

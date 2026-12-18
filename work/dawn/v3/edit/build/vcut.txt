@@ -1,0 +1,8 @@
+file '/home/vgpnk/Projects/ytchan/work/dawn/v3/edit/build/vcut/00-reveal.mp4'
+file '/home/vgpnk/Projects/ytchan/work/dawn/v3/edit/build/vcut/01-dawn-cu.mp4'
+file '/home/vgpnk/Projects/ytchan/work/dawn/v3/edit/build/vcut/02-keyart.mp4'
+file '/home/vgpnk/Projects/ytchan/work/dawn/v3/edit/build/vcut/03-halcyon.mp4'
+file '/home/vgpnk/Projects/ytchan/work/dawn/v3/edit/build/vcut/04-space.mp4'
+file '/home/vgpnk/Projects/ytchan/work/dawn/v3/edit/build/vcut/05-no.mp4'
+file '/home/vgpnk/Projects/ytchan/work/dawn/v3/edit/build/vcut/06-title.mp4'
+file '/home/vgpnk/Projects/ytchan/work/dawn/v3/edit/build/vcut/07-slate.mp4'

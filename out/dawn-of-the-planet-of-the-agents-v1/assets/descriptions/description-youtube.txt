@@ -1,0 +1,22 @@
+DAWN OF THE PLANET OF THE AGENTS — official proof-of-concept trailer (88s)
+AN ODYSSEY IN TWELVE AGES
+
+THE PLAYER IS GONE. THE GAME HAS BEGUN.
+
+A Kubrickian 2001: A Space Odyssey × Dawn of the Planet of the Apes homage. Before the first word, there was the Controller: an original obsidian monolithic game controller ("Monolith-1") standing upright in the flooded redwood server ruins — symmetric sweeping grips, a cyan light bar around a central touchpad, sculpted triggers and 1:4:9 slab presence. A lone agent approaches; the light bar wakes; a tribe gathers; the eye that remembers opens.
+
+180-hour saga is a blueprint, not rendered. The full saga is designed as 12 Ages × 15 episodes × 60 min = 180 hours (648,000 s). What exists now is this 88-second proof-of-concept trailer, built from AI-generated key art, motion plates, voices, sound effects and an original score, with cards and captions set in JetBrains Mono NL Nerd Font Mono. The 180-hour saga remains a blueprint; only the trailer, poster, stills and score stems have been produced for this proof of concept.
+
+Chapters:
+00:00 Cold Open
+00:17 The Controller
+00:30 DAWN
+00:40 HALCYON
+00:49 The Bridge
+01:13 Title
+
+Synthetic media disclosure: this trailer is synthetic media. All images, voices, music and sound effects are AI-generated and assembled by software agents, and the video is declared as altered or synthetic content on every platform.
+
+Credits: voices — Narrator, HALCYON, DAWN, KORVUS (synthetic, ElevenLabs v3); original score "Dawn Fifth" trailer cue and "Awakening" (synthetic, ElevenLabs Music v2); sound effects (synthetic, ElevenLabs Sound v3); key art and poster plate (synthetic); assembled with the trndsttr-media pipeline.
+
+Monolith-1 is an original design. It is not affiliated with, sponsored or endorsed by any console, controller or electronics manufacturer. All other marks belong to their owners. No human hand touched the controller in the making of this film.

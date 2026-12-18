@@ -1,0 +1,31 @@
+{
+  "success": false,
+  "code": "unavailable",
+  "message": "environment variable YOUTUBE_ACCESS_TOKEN is not set; nothing was sent",
+  "platform": "youtube",
+  "token_env": "YOUTUBE_ACCESS_TOKEN",
+  "token_env_present": false,
+  "evidence": "unavailable",
+  "reason": "videos.insert needs an OAuth access token with the youtube.upload scope",
+  "upstream_docs": [
+    "https://developers.google.com/youtube/v3/docs/videos/insert",
+    "https://developers.google.com/youtube/v3/guides/using_resumable_upload_protocol"
+  ],
+  "see": "docs/FALLBACKS.md",
+  "synthetic_media": {
+    "declared": true,
+    "platform": "youtube",
+    "surface": "api",
+    "field": "status.containsSyntheticMedia",
+    "value": true,
+    "operator_step": "In YouTube Studio, open Attributes and set 'AI use' to 'Yes' (Altered or synthetic content) before publishing. This tool does not send status.containsSyntheticMedia=true. See https://support.google.com/youtube/answer/14328491",
+    "acknowledged": true,
+    "evidence": "operator_required",
+    "planned_api_payload": {
+      "status": {
+        "containsSyntheticMedia": true
+      }
+    },
+    "control_evidence": "documented"
+  }
+}

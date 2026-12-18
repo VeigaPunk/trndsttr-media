@@ -1,0 +1,49 @@
+{
+  "kind": "media-verify",
+  "schema_version": 1,
+  "platform": "pornhub",
+  "input": {
+    "name": "lunar-spellcast-pornhub.mp4"
+  },
+  "ok": true,
+  "checks": [
+    {
+      "name": "video_stream",
+      "ok": true,
+      "detail": "video stream present"
+    },
+    {
+      "name": "container",
+      "ok": true,
+      "detail": "mp4 in pornhub accepted_containers ['avi', 'mov', 'mp4', 'mpeg', 'wmv']"
+    },
+    {
+      "name": "video_codec",
+      "ok": true,
+      "skipped": true,
+      "detail": "h264; pornhub video_codecs undocumented"
+    },
+    {
+      "name": "pix_fmt",
+      "ok": true,
+      "detail": "h264 pix_fmt yuv420p (require yuv420p)"
+    },
+    {
+      "name": "audio_codec",
+      "ok": true,
+      "skipped": true,
+      "detail": "aac; pornhub audio_codecs undocumented"
+    },
+    {
+      "name": "max_bytes",
+      "ok": true,
+      "detail": "323024579 <= 10000000000 bytes"
+    },
+    {
+      "name": "max_duration",
+      "ok": true,
+      "skipped": true,
+      "detail": "347.0s; pornhub max_duration_seconds unknown (null)"
+    }
+  ]
+}

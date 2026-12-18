@@ -1,0 +1,205 @@
+{
+  "runtime": "1.4.4",
+  "results": [
+    {
+      "name": "rb_color_text",
+      "tool": "colorTool",
+      "input": {
+        "text": "#1e90ff"
+      },
+      "exit_code": 0,
+      "result": {
+        "text": "read as hex6 | #1e90ff | alpha 1 | rgb(30 144 255) | oklch(0.65201 0.19012 253.20541) | xterm 33 | nearest name dodgerblue"
+      }
+    },
+    {
+      "name": "rb_color_image",
+      "tool": "colorTool",
+      "input": {
+        "image": "eval/fixtures/apple.png",
+        "x": 512,
+        "y": 512
+      },
+      "exit_code": 0,
+      "result": {
+        "text": "pixel 512,512 of 1024x1024 | read as rgba8 | #c70904 | alpha 1 | rgb(199 9 4) | oklch(0.52341 0.21142 29.32826) | xterm 160 | nearest name firebrick"
+      }
+    },
+    {
+      "name": "rb_keys_C-Space_c",
+      "tool": "keysTool",
+      "input": {
+        "keys": "C-Space c"
+      },
+      "exit_code": 0,
+      "result": {
+        "text": "C-Space c -> new-window -c \"#{pane_current_path}\" | table prefix | prefix C-Space",
+        "details": {
+          "table": "prefix",
+          "prefix": "C-Space",
+          "command": "new-window -c \"#{pane_current_path}\""
+        }
+      }
+    },
+    {
+      "name": "rb_keys_C-Space_M-0",
+      "tool": "keysTool",
+      "input": {
+        "keys": "C-Space M-0"
+      },
+      "exit_code": 0,
+      "result": {
+        "text": "C-Space M-0 -> no binding | table prefix | prefix C-Space",
+        "details": {
+          "table": "prefix",
+          "prefix": "C-Space",
+          "command": null
+        }
+      }
+    },
+    {
+      "name": "rb_keys_C-Space_g_1",
+      "tool": "keysTool",
+      "input": {
+        "keys": "C-Space g 1"
+      },
+      "exit_code": 0,
+      "result": {
+        "text": "C-Space g 1 -> move-pane -P top-left | table move | prefix C-Space",
+        "details": {
+          "table": "move",
+          "prefix": "C-Space",
+          "command": "move-pane -P top-left"
+        }
+      }
+    },
+    {
+      "name": "rb_pad_rest",
+      "tool": "padTool",
+      "input": {},
+      "exit_code": 0,
+      "result": {
+        "text": "pad usb 250 Hz, 50 reports | still yes | sticks L(-0.01,0.00) R(-0.02,0.02) | triggers L2 0.00 R2 0.00 | buttons none | accel g (0.00,0.98,0.17) |a| 0.998 | gyro deg/s (0.16,-0.32,0.19) | pitch -9.9 roll -0.3 deg | tilt flat face up | touch none | battery 100% full",
+        "details": {
+          "window_ms": 200,
+          "transport": "usb",
+          "rate_hz": 249.66499034458863,
+          "reports": 50,
+          "still": true,
+          "pitch_deg": -9.85400256278401,
+          "roll_deg": -0.2726688296851035,
+          "tilt": "flat face up",
+          "accel_g": [
+            -0.0046770655617840605,
+            0.9827822801779295,
+            0.17071006277808248
+          ],
+          "accel_magnitude_g": 0.9975093035694937,
+          "accel_variance_g2": 0.000002639449379948644,
+          "gyro_dps": [
+            0.15629169022046346,
+            -0.32216949152542357,
+            0.19291164999152108
+          ]
+        }
+      }
+    },
+    {
+      "name": "rb_spatial_pitch_roll",
+      "tool": "spatialTool",
+      "input": {},
+      "exit_code": 0,
+      "result": {
+        "text": "space 250 Hz, 50 reports | pose pitch 30.00 roll 45.00 deg | tilt tilted right 45 deg | nav none | sticks L none 0.01 (-0.01,0.00) R none 0.03 (-0.02,0.02) | dpad none | touch none",
+        "details": {
+          "window_ms": 200,
+          "transport": "usb",
+          "rate_hz": 249.66499034458863,
+          "reports": 50,
+          "pose": {
+            "pitch_deg": 30.001842768639488,
+            "roll_deg": 44.998254401502166,
+            "tilt": "tilted right 45 deg"
+          },
+          "nav": "none",
+          "sticks": {
+            "left": {
+              "dir": "none",
+              "magnitude": 0.0078125,
+              "x": -0.0078125,
+              "y": 0
+            },
+            "right": {
+              "dir": "none",
+              "magnitude": 0.028168369339562415,
+              "x": -0.015625,
+              "y": 0.0234375
+            }
+          },
+          "dpad": "none",
+          "touches": []
+        }
+      }
+    },
+    {
+      "name": "rb_spatial_touch_two",
+      "tool": "spatialTool",
+      "input": {},
+      "exit_code": 0,
+      "result": {
+        "text": "space 250 Hz, 50 reports | pose pitch -9.85 roll -0.27 deg | tilt flat face up | nav none | sticks L none 0.01 (-0.01,0.00) R none 0.03 (-0.02,0.02) | dpad none | touch 0:3@100,200 norm 0.052,0.185 cell 0,0 top-left;1:7@1800,1000 norm 0.938,0.926 cell 2,2 bottom-right",
+        "details": {
+          "window_ms": 200,
+          "transport": "usb",
+          "rate_hz": 249.66499034458863,
+          "reports": 50,
+          "pose": {
+            "pitch_deg": -9.85400256278401,
+            "roll_deg": -0.2726688296851035,
+            "tilt": "flat face up"
+          },
+          "nav": "none",
+          "sticks": {
+            "left": {
+              "dir": "none",
+              "magnitude": 0.0078125,
+              "x": -0.0078125,
+              "y": 0
+            },
+            "right": {
+              "dir": "none",
+              "magnitude": 0.028168369339562415,
+              "x": -0.015625,
+              "y": 0.0234375
+            }
+          },
+          "dpad": "none",
+          "touches": [
+            {
+              "slot": 0,
+              "id": 3,
+              "raw_x": 100,
+              "raw_y": 200,
+              "norm_x": 0.052083333333333336,
+              "norm_y": 0.18518518518518517,
+              "cell_x": 0,
+              "cell_y": 0,
+              "zone": "top-left"
+            },
+            {
+              "slot": 1,
+              "id": 7,
+              "raw_x": 1800,
+              "raw_y": 1000,
+              "norm_x": 0.9375,
+              "norm_y": 0.9259259259259259,
+              "cell_x": 2,
+              "cell_y": 2,
+              "zone": "bottom-right"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

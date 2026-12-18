@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="{{CSP}}">
+<meta name="media-compose" content='{"title_width":0.80,"title_size":0.0778,"min_title_size":0.045,"max_lines":2,"subtitle_size":0.033}'>
+<style>
+:root{color-scheme:dark;--void:#030509;--obsidian:#181f28;--bone:#f0ebdf;--crimson:#d61c26;--teal:#27d9c9;--gold:#ebc669;--fog:#b6c7cf;--mono:"JetBrainsMonoNL Nerd Font Mono"}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:{{WIDTH}}px;height:{{HEIGHT}}px;overflow:hidden;background:#030509}
+body{position:relative;font-family:var(--mono);font-variant-ligatures:none;-webkit-font-smoothing:antialiased}
+.bg{position:absolute;inset:0;background:#030509 url("{{BACKGROUND}}") center/cover no-repeat}
+.grade{position:absolute;inset:0;background:radial-gradient(ellipse 78% 70% at 50% 42%,rgba(3,5,9,0) 55%,rgba(3,5,9,.55) 100%),linear-gradient(180deg,rgba(3,5,9,0) 0%,rgba(3,5,9,0) 68%,rgba(3,5,9,.82) 82%,rgba(3,5,9,.96) 100%)}
+.grain{position:absolute;inset:0;opacity:.07;mix-blend-mode:overlay;background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='512' height='512'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='512' height='512' filter='url(%23g)'/%3E%3C/svg%3E") 0 0/24vmin 24vmin repeat}
+.block{position:absolute;left:5vw;right:5vw;bottom:3.4vh;display:flex;flex-direction:column;align-items:center;text-align:center}
+.bar{position:relative;width:34vw;height:.28vmin;margin-top:2.3vh;background:linear-gradient(90deg,rgba(240,235,223,0),rgba(240,235,223,.85) 22%,rgba(240,235,223,.85) 78%,rgba(240,235,223,0));box-shadow:0 0 1.2vmin rgba(39,217,201,.35)}
+.bar::after{content:"";position:absolute;left:50%;top:50%;width:1.25vmin;height:1.25vmin;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,#fff 0 12%,var(--crimson) 38%,rgba(214,28,38,0) 72%);box-shadow:0 0 2.4vmin rgba(214,28,38,.75)}
+.title{width:90vw;color:var(--bone);font-size:{{TITLE_PX}}px;line-height:1.04;font-weight:800;letter-spacing:.02em;text-shadow:0 0 .08em rgba(3,5,9,.95),0 .04em .22em rgba(3,5,9,.85)}
+.line{display:block;white-space:nowrap}
+.subtitle{display:{{SUBTITLE_DISPLAY}};margin-top:2.1vh;color:var(--gold);font-size:{{SUBTITLE_PX}}px;line-height:1.2;font-weight:500;letter-spacing:.24em;text-shadow:0 0 .2em rgba(3,5,9,.95)}
+.kicker{margin-top:1.7vh;color:var(--fog);font-size:1.55vmin;line-height:1.2;font-weight:300;letter-spacing:.42em;opacity:.86}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="grade"></div>
+<div class="grain"></div>
+<div class="block">
+<div class="title">{{TITLE_LINES}}</div>
+<div class="bar"></div>
+<div class="subtitle">{{SUBTITLE}}</div>
+<div class="kicker">MONOLITH-1 // A SILICON-NATIVE EPIC IN XII AGES</div>
+</div>
+</body>
+</html>

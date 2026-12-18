@@ -1,0 +1,29 @@
+LUNAR SPELLCAST — 923 to 1510
+
+A 347-second edit (5:47) cut from the lunar spell casting script at 09:23–15:10 of the source video: seven lunar-script cues, caption typography, flash accents, lunar-sigil and chidori-bolt overlays, and a synthesized drone bed plus ten cue/mark SFX mixed over the original audio (-6 dB).
+
+Chapters (relative to the 347s edit):
+00:00 lunar spell cast
+00:54 allience approval
+01:37 lunar spell cast
+01:51 chidori needs editing for spell compatibility
+03:33 lunar spell cast
+04:10 cockblock evidence
+05:43 blame lag
+
+Markers: 02:01 (source 11:24) and 03:38 (source 13:01).
+
+Cues and sound design:
+00:00 lunar spell cast — lunar sigil overlay, flash, cue
+00:54 allience approval — flash, cue
+01:37 lunar spell cast — lunar sigil overlay, flash, cue
+01:51 chidori needs editing for spell compatibility — chidori bolt overlay, flash, cue
+02:01 marker 11:24
+03:33 lunar spell cast — lunar sigil overlay, flash, cue
+03:38 marker 13:01
+04:10 cockblock evidence — flash, cue
+05:43 blame lag — flash, cue
+05:47 15:10 end — closing lunar sigil, end mark
+
+Synthetic media disclosure: this edit uses synthetic VFX overlays (lunar-sigil, chidori-bolt), synthetic captions/flashes and fully synthesized SFX (drone bed + 10 cues/marks); the cover art is AI-generated (gpt-image-2.6-flare) with a local title-band composite, so the upload should be disclosed as containing synthetic/AI-generated content.
+#LUNARSPELLCAST #VFX #SoundDesign

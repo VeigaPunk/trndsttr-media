@@ -1,0 +1,36 @@
+{
+  "mix/mix-test-10s.wav": {
+    "sample_peak_db": -2.0,
+    "mean_volume_db": -23.9,
+    "integrated_lufs": -16.3,
+    "lra_lu": 17.8,
+    "true_peak_dbfs": -2.0
+  },
+  "mix/mix-test-10s.m4a": {
+    "sample_peak_db": -2.0,
+    "mean_volume_db": -23.9,
+    "integrated_lufs": -16.2,
+    "lra_lu": 17.8,
+    "true_peak_dbfs": -2.0
+  },
+  "mix/source-only-10s.wav": {
+    "sample_peak_db": -20.2,
+    "mean_volume_db": -50.0,
+    "integrated_lufs": -47.4,
+    "lra_lu": 1.0,
+    "true_peak_dbfs": -19.9
+  },
+  "segment_rms_db": {
+    "0.0-2.0s_cue1_active": {
+      "source_only": -50.017,
+      "mix": -16.965,
+      "delta_db": 33.05200000000001
+    },
+    "2.0-10.0s_bed_only": {
+      "source_only": -50.004,
+      "mix": -41.169,
+      "delta_db": 8.835
+    }
+  },
+  "mix_peak_sample": -1.976
+}

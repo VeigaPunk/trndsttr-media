@@ -1,0 +1,89 @@
+{
+  "kind": "dawn-opentv-export-report",
+  "schema_version": 1,
+  "date": "2026-12-18",
+  "command": "media opentv export deliverables/youtube/video/dawn-trailer-v3-1080p.mp4 --out opentv/dawn-trailer-v3.opentv.zip --name \"DAWN OF THE PLANET OF THE AGENTS\" --kind video --project-id dawn-trailer-v3 --overwrite --json",
+  "zip": {
+    "path": "opentv/dawn-trailer-v3.opentv.zip",
+    "sha256": "7bd531846e158aa839a5f2ea6bb53c8a083cd713388a3f728c2fdfcd17d64a43",
+    "bytes": 383428733
+  },
+  "export": {
+    "kind": "opentv-export",
+    "schema_version": 1,
+    "ok": true,
+    "out": "out/dawn-of-the-planet-of-the-agents/opentv/dawn-trailer-v3.opentv.zip",
+    "format": "zip",
+    "project": {
+      "id": "dawn-trailer-v3",
+      "name": "DAWN OF THE PLANET OF THE AGENTS",
+      "kind": "video",
+      "aspectRatio": "16:9",
+      "schemaVersion": 1
+    },
+    "files": [
+      "assets-index.json",
+      "assets/videos/final.mp4",
+      "canvases/canvas-1.canvas.json",
+      "final.mp4",
+      "project.json"
+    ],
+    "video": {
+      "sha256": "c07e7e9e899dabd44b743c81831aac159576b7f2b78d175d0e0f4c751d613472",
+      "width": 1920,
+      "height": 1080,
+      "duration": 104.2,
+      "sizeBytes": 191812834
+    }
+  },
+  "inspect": {
+    "kind": "opentv-inspect",
+    "schema_version": 1,
+    "source": {
+      "type": "zip",
+      "name": "dawn-trailer-v3.opentv.zip"
+    },
+    "project": {
+      "id": "dawn-trailer-v3",
+      "name": "DAWN OF THE PLANET OF THE AGENTS",
+      "description": "",
+      "kind": "video",
+      "aspectRatio": "16:9",
+      "activeCanvasId": "canvas-1",
+      "schemaVersion": 1,
+      "canvasCount": 1,
+      "nodeCount": 1,
+      "tags": []
+    },
+    "canvases": [
+      {
+        "id": "canvas-1",
+        "name": "Canvas 1",
+        "file": "canvases/canvas-1.canvas.json",
+        "nodes": 1,
+        "kinds": {
+          "editor": 1
+        }
+      }
+    ],
+    "assets": [
+      {
+        "path": "assets/videos/final.mp4",
+        "name": "final.mp4",
+        "kind": "video",
+        "category": "final",
+        "role": "final",
+        "indexed": true,
+        "present": true
+      }
+    ],
+    "assetCount": 1,
+    "missingAssets": [],
+    "outputVideos": [
+      "assets/videos/final.mp4",
+      "final.mp4"
+    ],
+    "finalVideo": "assets/videos/final.mp4"
+  },
+  "note": "OpenTV export stores the trailer twice (final.mp4 and assets/videos/final.mp4); this is media opentv export behaviour."
+}

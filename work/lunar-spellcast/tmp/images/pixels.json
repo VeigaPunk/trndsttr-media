@@ -1,0 +1,803 @@
+{
+  "tool": "rosebuttonxxt tools/png.mjs + src/color/index.js",
+  "items": [
+    {
+      "name": "assets/images/lunar-cover-youtube.png",
+      "png": "out/lunar-spellcast/assets/images/lunar-cover-youtube.png",
+      "width": 3840,
+      "height": 2160,
+      "readPngPixel_vs_readPng_center_match": true,
+      "samples": [
+        {
+          "label": "center",
+          "x": 1920,
+          "y": 1080,
+          "rgba": [
+            247,
+            245,
+            243,
+            255
+          ],
+          "hex": "#f7f5f3",
+          "rgb": "rgb(247 245 243)",
+          "oklch": "oklch(0.97113 0.00342 67.78287)",
+          "nearest_name": "whitesmoke",
+          "parse_checks": {
+            "hex6_ok": true,
+            "hex6_roundtrip": true,
+            "oklch_ok": true,
+            "nearest_name_ok": true
+          }
+        },
+        {
+          "label": "top_left",
+          "x": 0,
+          "y": 0,
+          "rgba": [
+            1,
+            1,
+            1,
+            255
+          ],
+          "hex": "#010101",
+          "rgb": "rgb(1 1 1)",
+          "oklch": "oklch(0.0672 0 none)",
+          "nearest_name": "black",
+          "parse_checks": {
+            "hex6_ok": true,
+            "hex6_roundtrip": true,
+            "oklch_ok": true,
+            "nearest_name_ok": true
+          }
+        },
+        {
+          "label": "top_right",
+          "x": 3839,
+          "y": 0,
+          "rgba": [
+            1,
+            0,
+            1,
+            255
+          ],
+          "hex": "#010001",
+          "rgb": "rgb(1 0 1)",
+          "oklch": "oklch(0.04716 0.02167 328.36342)",
+          "nearest_name": "black",
+          "parse_checks": {
+            "hex6_ok": true,
+            "hex6_roundtrip": true,
+            "oklch_ok": true,
+            "nearest_name_ok": true
+          }
+        },
+        {
+          "label": "bottom_left",
+          "x": 0,
+          "y": 2159,
+          "rgba": [
+            1,
+            2,
+            3,
+            255
+          ],
+          "hex": "#010203",
+          "rgb": "rgb(1 2 3)",
+          "oklch": "oklch(0.08231 0.00804 240.75092)",
+          "nearest_name": "black",
+          "parse_checks": {
+            "hex6_ok": true,
+            "hex6_roundtrip": true,
+            "oklch_ok": true,
+            "nearest_name_ok": true
+          }
+        },
+        {
+          "label": "bottom_right",
+          "x": 3839,
+          "y": 2159,
+          "rgba": [
+            0,
+            1,
+            0,
+            255
+          ],
+          "hex": "#000100",
+          "rgb": "rgb(0 1 0)",
+          "oklch": "oklch(0.05823 0.01981 142.49535)",
+          "nearest_name": "black",
+          "parse_checks": {
+            "hex6_ok": true,
+            "hex6_roundtrip": true,
+            "oklch_ok": true,
+            "nearest_name_ok": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "assets/images/lunar-cover-tiktok.jpg",
+      "png": "/home/vgpnk/Projects/ytchan/work/lunar-spellcast/tmp/images/png-lunar-cover-tiktok.png",
+      "width": 1080,
+      "height": 1920,
+      "readPngPixel_vs_readPng_center_match": true,
+      "samples": [
+        {
+          "label": "center",
+          "x": 540,
+          "y": 960,
+          "rgba": [
+            60,
+            86,
+            119,
+            255
+          ],
+          "hex": "#3c5677",
+          "rgb": "rgb(60 86 119)",
+          "oklch": "oklch(0.447 0.06306 254.80427)",
+          "nearest_name": "darkslategray",
+          "parse_checks": {
+            "hex6_ok": true,
+            "hex6_roundtrip": true,
+            "oklch_ok": true,
+            "nearest_name_ok": true
+          }
+        },
+        {
+          "label": "top_left",
+          "x": 0,
+          "y": 0,
+          "rgba": [
+            17,
+            22,
+            26,
+            255
+          ],
+          "hex": "#11161a",
+          "rgb": "rgb(17 22 26)",
+          "oklch": "oklch(0.19679 0.01115 242.35169)",
+          "nearest_name": "midnightblue",
+          "parse_checks": {
+            "hex6_ok": true,
+            "hex6_roundtrip": true,
+            "oklch_ok": true,
+            "nearest_name_ok": true
+          }
+        },
+        {
+          "label": "top_right",
+          "x": 1079,
+          "y": 0,
+          "rgba": [
+            22,
+            27,
+            33,
+            255
+          ],
+          "hex": "#161b21",
+          "rgb": "rgb(22 27 33)",
+          "oklch": "oklch(0.21972 0.014 253.12381)",
+          "nearest_name": "midnightblue",
+          "parse_checks": {
+            "hex6_ok": true,
+            "hex6_roundtrip": true,
+            "oklch_ok": true,
+            "nearest_name_ok": true
+          }
+        },
+        {
+          "label": "bottom_left",
+          "x": 0,
+          "y": 1919,
+          "rgba": [
+            14,
+            24,
+            26,
+            255
+          ],
+          "hex": "#0e181a",
+          "rgb": "rgb(14 24 26)",
+          "oklch": "oklch(0.20026 0.01509 211.36268)",
+          "nearest_name": "midnightblue",
+          "parse_checks": {
+            "hex6_ok": true,
+            "hex6_roundtrip": true,
+            "oklch_ok": true,
+            "nearest_name_ok": true
+          }
+        },
+        {
+          "label": "bottom_right",
+          "x": 1079,
+          "y": 1919,
+          "rgba": [
+            29,
+            25,
+            40,
+            255
+          ],
+          "hex": "#1d1928",
+          "rgb": "rgb(29 25 40)",
+          "oklch": "oklch(0.2254 0.02921 296.22274)",
+          "nearest_name": "midnightblue",
+          "parse_checks": {
+            "hex6_ok": true,
+            "hex6_roundtrip": true,
+            "oklch_ok": true,
+            "nearest_name_ok": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "deliverables/youtube/cover/youtube-cover.jpg",
+      "png": "/home/vgpnk/Projects/ytchan/work/lunar-spellcast/tmp/images/png-youtube-cover.png",
+      "width": 3840,
+      "height": 2160,
+      "readPngPixel_vs_readPng_center_match": true,
+      "samples": [
+        {
+          "label": "center",
+          "x": 1920,
+          "y": 1080,
+          "rgba": [
+            19,
+            21,
+            20,
+            255
+          ],
+          "hex": "#131514",
+          "rgb": "rgb(19 21 20)",
+          "oklch": "oklch(0.1931 0.00371 164.62988)",
+          "nearest_name": "midnightblue",
+          "parse_checks": {
+            "hex6_ok": true,
+            "hex6_roundtrip": true,
+            "oklch_ok": true,
+            "nearest_name_ok": true
+          }
+        },
+        {
+          "label": "top_left",
+          "x": 0,
+          "y": 0,
+          "rgba": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "hex": "#000000",
+          "rgb": "rgb(0 0 0)",
+          "oklch": "oklch(0 0 none)",
+          "nearest_name": "black",
+          "parse_checks": {
+            "hex6_ok": true,
+            "hex6_roundtrip": true,
+            "oklch_ok": true,
+            "nearest_name_ok": true
+          }
+        },
+        {
+          "label": "top_right",
+          "x": 3839,
+          "y": 0,
+          "rgba": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "hex": "#000000",
+          "rgb": "rgb(0 0 0)",
+          "oklch": "oklch(0 0 none)",
+          "nearest_name": "black",
+          "parse_checks": {
+            "hex6_ok": true,
+            "hex6_roundtrip": true,
+            "oklch_ok": true,
+            "nearest_name_ok": true
+          }
+        },
+        {
+          "label": "bottom_left",
+          "x": 0,
+          "y": 2159,
+          "rgba": [
+            0,
+            1,
+            0,
+            255
+          ],
+          "hex": "#000100",
+          "rgb": "rgb(0 1 0)",
+          "oklch": "oklch(0.05823 0.01981 142.49535)",
+          "nearest_name": "black",
+          "parse_checks": {
+            "hex6_ok": true,
+            "hex6_roundtrip": true,
+            "oklch_ok": true,
+            "nearest_name_ok": true
+          }
+        },
+        {
+          "label": "bottom_right",
+          "x": 3839,
+          "y": 2159,
+          "rgba": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "hex": "#000000",
+          "rgb": "rgb(0 0 0)",
+          "oklch": "oklch(0 0 none)",
+          "nearest_name": "black",
+          "parse_checks": {
+            "hex6_ok": true,
+            "hex6_roundtrip": true,
+            "oklch_ok": true,
+            "nearest_name_ok": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "deliverables/vimeo/cover/vimeo-cover.jpg",
+      "png": "/home/vgpnk/Projects/ytchan/work/lunar-spellcast/tmp/images/png-vimeo-cover.png",
+      "width": 1920,
+      "height": 1080,
+      "readPngPixel_vs_readPng_center_match": true,
+      "samples": [
+        {
+          "label": "center",
+          "x": 960,
+          "y": 540,
+          "rgba": [
+            87,
+            89,
+            88,
+            255
+          ],
+          "hex": "#575958",
+          "rgb": "rgb(87 89 88)",
+          "oklch": "oklch(0.46185 0.003 164.97257)",
+          "nearest_name": "dimgray",
+          "parse_checks": {
+            "hex6_ok": true,
+            "hex6_roundtrip": true,
+            "oklch_ok": true,
+            "nearest_name_ok": true
+          }
+        },
+        {
+          "label": "top_left",
+          "x": 0,
+          "y": 0,
+          "rgba": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "hex": "#000000",
+          "rgb": "rgb(0 0 0)",
+          "oklch": "oklch(0 0 none)",
+          "nearest_name": "black",
+          "parse_checks": {
+            "hex6_ok": true,
+            "hex6_roundtrip": true,
+            "oklch_ok": true,
+            "nearest_name_ok": true
+          }
+        },
+        {
+          "label": "top_right",
+          "x": 1919,
+          "y": 0,
+          "rgba": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "hex": "#000000",
+          "rgb": "rgb(0 0 0)",
+          "oklch": "oklch(0 0 none)",
+          "nearest_name": "black",
+          "parse_checks": {
+            "hex6_ok": true,
+            "hex6_roundtrip": true,
+            "oklch_ok": true,
+            "nearest_name_ok": true
+          }
+        },
+        {
+          "label": "bottom_left",
+          "x": 0,
+          "y": 1079,
+          "rgba": [
+            0,
+            1,
+            0,
+            255
+          ],
+          "hex": "#000100",
+          "rgb": "rgb(0 1 0)",
+          "oklch": "oklch(0.05823 0.01981 142.49535)",
+          "nearest_name": "black",
+          "parse_checks": {
+            "hex6_ok": true,
+            "hex6_roundtrip": true,
+            "oklch_ok": true,
+            "nearest_name_ok": true
+          }
+        },
+        {
+          "label": "bottom_right",
+          "x": 1919,
+          "y": 1079,
+          "rgba": [
+            0,
+            0,
+            0,
+            255
+          ],
+          "hex": "#000000",
+          "rgb": "rgb(0 0 0)",
+          "oklch": "oklch(0 0 none)",
+          "nearest_name": "black",
+          "parse_checks": {
+            "hex6_ok": true,
+            "hex6_roundtrip": true,
+            "oklch_ok": true,
+            "nearest_name_ok": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "deliverables/tiktok/cover/tiktok-cover.jpg",
+      "png": "/home/vgpnk/Projects/ytchan/work/lunar-spellcast/tmp/images/png-tiktok-cover.png",
+      "width": 1080,
+      "height": 1920,
+      "readPngPixel_vs_readPng_center_match": true,
+      "samples": [
+        {
+          "label": "center",
+          "x": 540,
+          "y": 960,
+          "rgba": [
+            15,
+            15,
+            23,
+            255
+          ],
+          "hex": "#0f0f17",
+          "rgb": "rgb(15 15 23)",
+          "oklch": "oklch(0.17249 0.01654 284.53429)",
+          "nearest_name": "midnightblue",
+          "parse_checks": {
+            "hex6_ok": true,
+            "hex6_roundtrip": true,
+            "oklch_ok": true,
+            "nearest_name_ok": true
+          }
+        },
+        {
+          "label": "top_left",
+          "x": 0,
+          "y": 0,
+          "rgba": [
+            12,
+            17,
+            20,
+            255
+          ],
+          "hex": "#0c1114",
+          "rgb": "rgb(12 17 20)",
+          "oklch": "oklch(0.17372 0.01004 234.48801)",
+          "nearest_name": "black",
+          "parse_checks": {
+            "hex6_ok": true,
+            "hex6_roundtrip": true,
+            "oklch_ok": true,
+            "nearest_name_ok": true
+          }
+        },
+        {
+          "label": "top_right",
+          "x": 1079,
+          "y": 0,
+          "rgba": [
+            16,
+            21,
+            25,
+            255
+          ],
+          "hex": "#101519",
+          "rgb": "rgb(16 21 25)",
+          "oklch": "oklch(0.19233 0.01121 242.37646)",
+          "nearest_name": "midnightblue",
+          "parse_checks": {
+            "hex6_ok": true,
+            "hex6_roundtrip": true,
+            "oklch_ok": true,
+            "nearest_name_ok": true
+          }
+        },
+        {
+          "label": "bottom_left",
+          "x": 0,
+          "y": 1919,
+          "rgba": [
+            10,
+            20,
+            19,
+            255
+          ],
+          "hex": "#0a1413",
+          "rgb": "rgb(10 20 19)",
+          "oklch": "oklch(0.18107 0.0149 188.08007)",
+          "nearest_name": "midnightblue",
+          "parse_checks": {
+            "hex6_ok": true,
+            "hex6_roundtrip": true,
+            "oklch_ok": true,
+            "nearest_name_ok": true
+          }
+        },
+        {
+          "label": "bottom_right",
+          "x": 1079,
+          "y": 1919,
+          "rgba": [
+            22,
+            21,
+            29,
+            255
+          ],
+          "hex": "#16151d",
+          "rgb": "rgb(22 21 29)",
+          "oklch": "oklch(0.20067 0.01591 290.61884)",
+          "nearest_name": "midnightblue",
+          "parse_checks": {
+            "hex6_ok": true,
+            "hex6_roundtrip": true,
+            "oklch_ok": true,
+            "nearest_name_ok": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "deliverables/x/cover/x-cover.jpg",
+      "png": "/home/vgpnk/Projects/ytchan/work/lunar-spellcast/tmp/images/png-x-cover.png",
+      "width": 1080,
+      "height": 1920,
+      "readPngPixel_vs_readPng_center_match": true,
+      "samples": [
+        {
+          "label": "center",
+          "x": 540,
+          "y": 960,
+          "rgba": [
+            15,
+            15,
+            23,
+            255
+          ],
+          "hex": "#0f0f17",
+          "rgb": "rgb(15 15 23)",
+          "oklch": "oklch(0.17249 0.01654 284.53429)",
+          "nearest_name": "midnightblue",
+          "parse_checks": {
+            "hex6_ok": true,
+            "hex6_roundtrip": true,
+            "oklch_ok": true,
+            "nearest_name_ok": true
+          }
+        },
+        {
+          "label": "top_left",
+          "x": 0,
+          "y": 0,
+          "rgba": [
+            12,
+            17,
+            20,
+            255
+          ],
+          "hex": "#0c1114",
+          "rgb": "rgb(12 17 20)",
+          "oklch": "oklch(0.17372 0.01004 234.48801)",
+          "nearest_name": "black",
+          "parse_checks": {
+            "hex6_ok": true,
+            "hex6_roundtrip": true,
+            "oklch_ok": true,
+            "nearest_name_ok": true
+          }
+        },
+        {
+          "label": "top_right",
+          "x": 1079,
+          "y": 0,
+          "rgba": [
+            16,
+            21,
+            25,
+            255
+          ],
+          "hex": "#101519",
+          "rgb": "rgb(16 21 25)",
+          "oklch": "oklch(0.19233 0.01121 242.37646)",
+          "nearest_name": "midnightblue",
+          "parse_checks": {
+            "hex6_ok": true,
+            "hex6_roundtrip": true,
+            "oklch_ok": true,
+            "nearest_name_ok": true
+          }
+        },
+        {
+          "label": "bottom_left",
+          "x": 0,
+          "y": 1919,
+          "rgba": [
+            10,
+            20,
+            19,
+            255
+          ],
+          "hex": "#0a1413",
+          "rgb": "rgb(10 20 19)",
+          "oklch": "oklch(0.18107 0.0149 188.08007)",
+          "nearest_name": "midnightblue",
+          "parse_checks": {
+            "hex6_ok": true,
+            "hex6_roundtrip": true,
+            "oklch_ok": true,
+            "nearest_name_ok": true
+          }
+        },
+        {
+          "label": "bottom_right",
+          "x": 1079,
+          "y": 1919,
+          "rgba": [
+            22,
+            21,
+            29,
+            255
+          ],
+          "hex": "#16151d",
+          "rgb": "rgb(22 21 29)",
+          "oklch": "oklch(0.20067 0.01591 290.61884)",
+          "nearest_name": "midnightblue",
+          "parse_checks": {
+            "hex6_ok": true,
+            "hex6_roundtrip": true,
+            "oklch_ok": true,
+            "nearest_name_ok": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "deliverables/pornhub/cover/pornhub-thumb-640x360.jpg",
+      "png": "/home/vgpnk/Projects/ytchan/work/lunar-spellcast/tmp/images/png-pornhub-thumb.png",
+      "width": 640,
+      "height": 360,
+      "readPngPixel_vs_readPng_center_match": true,
+      "samples": [
+        {
+          "label": "center",
+          "x": 320,
+          "y": 180,
+          "rgba": [
+            137,
+            145,
+            167,
+            255
+          ],
+          "hex": "#8991a7",
+          "rgb": "rgb(137 145 167)",
+          "oklch": "oklch(0.65762 0.03401 269.62185)",
+          "nearest_name": "lightslategray",
+          "parse_checks": {
+            "hex6_ok": true,
+            "hex6_roundtrip": true,
+            "oklch_ok": true,
+            "nearest_name_ok": true
+          }
+        },
+        {
+          "label": "top_left",
+          "x": 0,
+          "y": 0,
+          "rgba": [
+            162,
+            159,
+            172,
+            255
+          ],
+          "hex": "#a29fac",
+          "rgb": "rgb(162 159 172)",
+          "oklch": "oklch(0.70912 0.01896 296.48086)",
+          "nearest_name": "darkgray",
+          "parse_checks": {
+            "hex6_ok": true,
+            "hex6_roundtrip": true,
+            "oklch_ok": true,
+            "nearest_name_ok": true
+          }
+        },
+        {
+          "label": "top_right",
+          "x": 639,
+          "y": 0,
+          "rgba": [
+            51,
+            54,
+            73,
+            255
+          ],
+          "hex": "#333649",
+          "rgb": "rgb(51 54 73)",
+          "oklch": "oklch(0.33827 0.03365 277.46719)",
+          "nearest_name": "darkslategray",
+          "parse_checks": {
+            "hex6_ok": true,
+            "hex6_roundtrip": true,
+            "oklch_ok": true,
+            "nearest_name_ok": true
+          }
+        },
+        {
+          "label": "bottom_left",
+          "x": 0,
+          "y": 359,
+          "rgba": [
+            28,
+            37,
+            52,
+            255
+          ],
+          "hex": "#1c2534",
+          "rgb": "rgb(28 37 52)",
+          "oklch": "oklch(0.26312 0.0311 260.44039)",
+          "nearest_name": "midnightblue",
+          "parse_checks": {
+            "hex6_ok": true,
+            "hex6_roundtrip": true,
+            "oklch_ok": true,
+            "nearest_name_ok": true
+          }
+        },
+        {
+          "label": "bottom_right",
+          "x": 639,
+          "y": 359,
+          "rgba": [
+            14,
+            20,
+            22,
+            255
+          ],
+          "hex": "#0e1416",
+          "rgb": "rgb(14 20 22)",
+          "oklch": "oklch(0.18591 0.01008 220.09576)",
+          "nearest_name": "midnightblue",
+          "parse_checks": {
+            "hex6_ok": true,
+            "hex6_roundtrip": true,
+            "oklch_ok": true,
+            "nearest_name_ok": true
+          }
+        }
+      ]
+    }
+  ]
+}

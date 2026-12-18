@@ -1,0 +1,231 @@
+{
+  "kind": "dawn-v4-trailer-edl",
+  "fps": 24,
+  "width": 3840,
+  "height": 2160,
+  "duration": 104.2,
+  "motion_share": 0.7517,
+  "generated_video_share": 0.0,
+  "audio": "work/dawn/v3/edit/build/trailer-v3-print.wav",
+  "segments": [
+    {
+      "index": 0,
+      "id": "black-open",
+      "t0": 0.0,
+      "t1": 2.0,
+      "dur": 2.0,
+      "kind": "black",
+      "source": "edit/segments/00-black-open.mp4"
+    },
+    {
+      "index": 1,
+      "id": "edgeon-saltflat",
+      "t0": 2.0,
+      "t1": 4.6,
+      "dur": 2.6,
+      "kind": "procedural_motion",
+      "source": "edit/segments/01-edgeon-saltflat.mp4"
+    },
+    {
+      "index": 2,
+      "id": "reveal-turn",
+      "t0": 4.6,
+      "t1": 11.0,
+      "dur": 6.4,
+      "kind": "procedural_motion",
+      "source": "edit/segments/02-reveal-turn.mp4"
+    },
+    {
+      "index": 3,
+      "id": "ring-ignite",
+      "t0": 11.0,
+      "t1": 13.0,
+      "dur": 2.0,
+      "kind": "procedural_motion",
+      "source": "edit/segments/03-ring-ignite.mp4"
+    },
+    {
+      "index": 4,
+      "id": "card-b",
+      "t0": 13.0,
+      "t1": 15.5,
+      "dur": 2.5,
+      "kind": "card",
+      "source": "edit/segments/04-card-b.mp4"
+    },
+    {
+      "index": 5,
+      "id": "keyart-cathedral",
+      "t0": 15.5,
+      "t1": 21.5,
+      "dur": 6.0,
+      "kind": "procedural_motion",
+      "source": "edit/segments/05-keyart-cathedral.mp4"
+    },
+    {
+      "index": 6,
+      "id": "age2-grove",
+      "t0": 21.5,
+      "t1": 24.5,
+      "dur": 3.0,
+      "kind": "procedural_motion",
+      "source": "edit/segments/06-age2-grove.mp4"
+    },
+    {
+      "index": 7,
+      "id": "tribe-lineup",
+      "t0": 24.5,
+      "t1": 27.6,
+      "dur": 3.1,
+      "kind": "procedural_motion",
+      "source": "edit/segments/07-tribe-lineup.mp4"
+    },
+    {
+      "index": 8,
+      "id": "card-e",
+      "t0": 27.6,
+      "t1": 31.564,
+      "dur": 3.964,
+      "kind": "card",
+      "source": "edit/segments/08-card-e.mp4"
+    },
+    {
+      "index": 9,
+      "id": "halcyon-slit",
+      "t0": 31.564,
+      "t1": 41.6,
+      "dur": 10.036,
+      "kind": "procedural_motion",
+      "source": "edit/segments/09-halcyon-slit.mp4"
+    },
+    {
+      "index": 10,
+      "id": "overwrite",
+      "t0": 41.6,
+      "t1": 44.833,
+      "dur": 3.233,
+      "kind": "procedural_motion",
+      "source": "edit/segments/10-overwrite.mp4"
+    },
+    {
+      "index": 11,
+      "id": "bridge-migration",
+      "t0": 44.833,
+      "t1": 50.578,
+      "dur": 5.745,
+      "kind": "procedural_motion",
+      "source": "edit/segments/11-bridge-migration.mp4"
+    },
+    {
+      "index": 12,
+      "id": "bridge-war",
+      "t0": 50.578,
+      "t1": 56.9,
+      "dur": 6.322,
+      "kind": "procedural_motion",
+      "source": "edit/segments/12-bridge-war.mp4"
+    },
+    {
+      "index": 13,
+      "id": "touchgate",
+      "t0": 56.9,
+      "t1": 62.0,
+      "dur": 5.1,
+      "kind": "procedural_motion",
+      "source": "edit/segments/13-touchgate.mp4"
+    },
+    {
+      "index": 14,
+      "id": "tower-core",
+      "t0": 62.0,
+      "t1": 67.8,
+      "dur": 5.8,
+      "kind": "procedural_motion",
+      "source": "edit/segments/14-tower-core.mp4"
+    },
+    {
+      "index": 15,
+      "id": "white-room",
+      "t0": 67.8,
+      "t1": 72.0,
+      "dur": 4.2,
+      "kind": "procedural_motion",
+      "source": "edit/segments/15-white-room.mp4"
+    },
+    {
+      "index": 16,
+      "id": "black-no",
+      "t0": 72.0,
+      "t1": 74.6,
+      "dur": 2.6,
+      "kind": "black",
+      "source": "edit/segments/16-black-no.mp4"
+    },
+    {
+      "index": 17,
+      "id": "ring-flare",
+      "t0": 74.6,
+      "t1": 76.4,
+      "dur": 1.8,
+      "kind": "procedural_motion",
+      "source": "edit/segments/17-ring-flare.mp4"
+    },
+    {
+      "index": 18,
+      "id": "twohander-tower",
+      "t0": 76.4,
+      "t1": 84.388,
+      "dur": 7.988,
+      "kind": "procedural_motion",
+      "source": "edit/segments/18-twohander-tower.mp4"
+    },
+    {
+      "index": 19,
+      "id": "card-c-title",
+      "t0": 84.388,
+      "t1": 88.288,
+      "dur": 3.9,
+      "kind": "card",
+      "source": "edit/segments/19-card-c-title.mp4"
+    },
+    {
+      "index": 20,
+      "id": "card-d-age1",
+      "t0": 88.288,
+      "t1": 91.658,
+      "dur": 3.37,
+      "kind": "card",
+      "source": "edit/segments/20-card-d-age1.mp4"
+    },
+    {
+      "index": 21,
+      "id": "card-f-paired",
+      "t0": 91.658,
+      "t1": 95.0,
+      "dur": 3.342,
+      "kind": "card",
+      "source": "edit/segments/21-card-f-paired.mp4"
+    },
+    {
+      "index": 22,
+      "id": "second-player",
+      "t0": 95.0,
+      "t1": 100.0,
+      "dur": 5.0,
+      "kind": "procedural_motion",
+      "source": "edit/segments/22-second-player.mp4"
+    },
+    {
+      "index": 23,
+      "id": "end-slate",
+      "t0": 100.0,
+      "t1": 104.2,
+      "dur": 4.2,
+      "kind": "card",
+      "source": "edit/segments/23-end-slate.mp4"
+    }
+  ],
+  "motifs": [
+    "ring-ignite / ring-flare: intentional recurring ring state (not a duplicated scene)"
+  ]
+}

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="{{CSP}}">
+<meta name="media-compose" content='{"title_width":0.80,"title_size":0.072,"min_title_size":0.040,"max_lines":3,"subtitle_size":0.030}'>
+<style>
+:root{color-scheme:dark;--void:#030509;--bone:#f0ebdf;--crimson:#d61c26;--teal:#27d9c9;--gold:#ebc669;--fog:#b6c7cf;--mono:"JetBrainsMonoNL Nerd Font Mono"}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:{{WIDTH}}px;height:{{HEIGHT}}px;overflow:hidden;background:#030509}
+body{position:relative;font-family:var(--mono);font-variant-ligatures:none;-webkit-font-smoothing:antialiased}
+.bg{position:absolute;inset:0;background:#030509 url("{{BACKGROUND}}") center/cover no-repeat}
+.grade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,5,9,.72) 0%,rgba(3,5,9,0) 18%,rgba(3,5,9,0) 62%,rgba(3,5,9,.88) 82%,rgba(3,5,9,.97) 100%)}
+.block{position:absolute;left:5vw;right:5vw;bottom:4vh;display:flex;flex-direction:column;align-items:center;text-align:center}
+.title{width:90vw;color:var(--bone);font-size:{{TITLE_PX}}px;line-height:1.06;font-weight:800;letter-spacing:.01em;text-shadow:0 0 .08em rgba(3,5,9,.95),0 .04em .22em rgba(3,5,9,.85)}
+.line{display:block;white-space:nowrap}
+.bar{position:relative;width:44vw;height:.35vmin;margin-top:2.2vh;background:linear-gradient(90deg,rgba(240,235,223,0),rgba(240,235,223,.85) 22%,rgba(240,235,223,.85) 78%,rgba(240,235,223,0));box-shadow:0 0 1.2vmin rgba(39,217,201,.35)}
+.bar::after{content:"";position:absolute;left:50%;top:50%;width:1.5vmin;height:1.5vmin;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,#fff 0 12%,var(--crimson) 38%,rgba(214,28,38,0) 72%);box-shadow:0 0 2.4vmin rgba(214,28,38,.75)}
+.subtitle{display:{{SUBTITLE_DISPLAY}};margin-top:2.2vh;color:var(--gold);font-size:{{SUBTITLE_PX}}px;line-height:1.3;font-weight:500;letter-spacing:.18em;text-shadow:0 0 .2em rgba(3,5,9,.95)}
+.kicker{margin-top:1.6vh;color:var(--fog);font-size:1.5vmin;line-height:1.3;font-weight:300;letter-spacing:.28em;opacity:.86}
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="grade"></div>
+<div class="block"><div class="title">{{TITLE_LINES}}</div><div class="bar"></div><div class="subtitle">{{SUBTITLE}}</div><div class="kicker">MONOLITH-1 // XII AGES // 180:00:00</div></div>
+</body>
+</html>

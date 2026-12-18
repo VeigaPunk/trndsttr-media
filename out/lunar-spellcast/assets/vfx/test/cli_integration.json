@@ -1,0 +1,599 @@
+{
+  "kind": "lunar-vfx-cli-integration",
+  "schema_version": 1,
+  "cli_source": {
+    "worktree": "/home/vgpnk/Projects/worktrees/lunar-core",
+    "branch": "tower/lunar/core",
+    "commit": "14fbde021efaf52f91e00eb3ea9f018b7e791cb8"
+  },
+  "runs": [
+    {
+      "id": "integration_0923_tiktok",
+      "note": "full style.json + full timeline, --clip 563:12 (cue rel 0 aligns with clip start)",
+      "mp4": "integration_0923_tiktok.mp4",
+      "command": [
+        "python3",
+        "-m",
+        "trndsttr_media",
+        "edit",
+        "/home/vgpnk/Downloads/lunaticspellcasting.mp4",
+        "--platform",
+        "tiktok",
+        "--frame",
+        "portrait",
+        "--clip",
+        "563:12",
+        "--timeline",
+        "timeline.json",
+        "--style",
+        "/home/vgpnk/Projects/ytchan/out/lunar-spellcast/assets/style.json",
+        "--out",
+        "integration_0923_tiktok.mp4",
+        "--overwrite"
+      ],
+      "exit_code": 0,
+      "all_checks_ok": true,
+      "checks": [
+        {
+          "name": "dimensions",
+          "ok": true,
+          "detail": "1080x1920 == planned 1080x1920"
+        },
+        {
+          "name": "planned_video_codec",
+          "ok": true,
+          "detail": "h264 == h264"
+        },
+        {
+          "name": "planned_audio_codec",
+          "ok": true,
+          "detail": "aac == aac"
+        },
+        {
+          "name": "duration",
+          "ok": true,
+          "detail": "12.0s within 0.1s of planned 12s"
+        },
+        {
+          "name": "audio_stream",
+          "ok": true,
+          "detail": "audio stream present"
+        },
+        {
+          "name": "audio_sample_rate",
+          "ok": true,
+          "detail": "48000 == 48000 Hz"
+        },
+        {
+          "name": "audio_channels",
+          "ok": true,
+          "detail": "2 == 2 channels"
+        },
+        {
+          "name": "video_stream",
+          "ok": true,
+          "detail": "video stream present"
+        },
+        {
+          "name": "container",
+          "ok": true,
+          "detail": "mp4 in tiktok accepted_containers ['mov', 'mp4', 'webm']"
+        },
+        {
+          "name": "video_codec",
+          "ok": true,
+          "detail": "h264 in ['h264', 'hevc', 'vp8', 'vp9']"
+        },
+        {
+          "name": "pix_fmt",
+          "ok": true,
+          "detail": "h264 pix_fmt yuv420p (require yuv420p)"
+        },
+        {
+          "name": "audio_codec",
+          "ok": true,
+          "detail": "aac; tiktok audio_codecs undocumented"
+        },
+        {
+          "name": "max_bytes",
+          "ok": true,
+          "detail": "33944369 <= 4000000000 bytes"
+        },
+        {
+          "name": "max_duration",
+          "ok": true,
+          "detail": "12.0s <= 600s"
+        }
+      ],
+      "platform": "tiktok",
+      "output_probe": {
+        "video": {
+          "codec": "h264",
+          "width": 1080,
+          "height": 1920,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "30/1"
+        },
+        "audio": {
+          "codec": "aac",
+          "sample_rate": "48000",
+          "channels": 2
+        },
+        "duration": 12.0,
+        "size_bytes": 33944369
+      },
+      "style_schedule": [
+        {
+          "key": "lunar-spell-cast",
+          "kind": "cue",
+          "slug": "lunar-spell-cast",
+          "raw_timestamp": "923",
+          "start": 0.0,
+          "end": 1.5,
+          "text": "LUNAR SPELL CAST",
+          "flash": true
+        }
+      ],
+      "overlays": [
+        {
+          "file": "vfx/lunar-sigil.png",
+          "at": 0.0,
+          "duration": 1.5,
+          "width": 320,
+          "x": "center",
+          "y": 260,
+          "alpha": 0.72
+        }
+      ],
+      "manifest_kind": "media-edit",
+      "manifest_schema_version": 1,
+      "manifest_evidence": "empirically_tested",
+      "manifest_output": {
+        "name": "integration_0923_tiktok.mp4",
+        "sha256": "93f586b77202675ecf801bb6e92d73ddca7a8ce20757405021d63077ff08ed5d",
+        "probe": {
+          "streams": [
+            {
+              "index": 0,
+              "codec_name": "h264",
+              "codec_type": "video",
+              "profile": "High",
+              "width": 1080,
+              "height": 1920,
+              "pix_fmt": "yuv420p",
+              "sample_aspect_ratio": "1:1",
+              "color_range": "tv",
+              "color_space": "bt709",
+              "color_transfer": "bt709",
+              "color_primaries": "bt709",
+              "r_frame_rate": "30/1",
+              "avg_frame_rate": "30/1",
+              "bits_per_raw_sample": 8,
+              "duration": 12.0,
+              "bit_rate": 22427112
+            },
+            {
+              "index": 1,
+              "codec_name": "aac",
+              "codec_type": "audio",
+              "profile": "LC",
+              "r_frame_rate": "0/0",
+              "avg_frame_rate": "0/0",
+              "sample_rate": 48000,
+              "sample_fmt": "fltp",
+              "bits_per_sample": 0,
+              "channels": 2,
+              "channel_layout": "stereo",
+              "duration": 12.0,
+              "bit_rate": 192342
+            }
+          ],
+          "format": {
+            "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+            "duration": 12.0,
+            "size": 33944369,
+            "bit_rate": 22629579,
+            "container": "mp4"
+          }
+        }
+      }
+    },
+    {
+      "id": "integration_1114_tiktok",
+      "note": "synthetic timeline '1114 chidori... 1124' (674-684) + temp style copy containing only chidori caption and chidori-bolt overlay at=0, absolute overlay path",
+      "mp4": "integration_1114_tiktok.mp4",
+      "command": [
+        "python3",
+        "-m",
+        "trndsttr_media",
+        "edit",
+        "/home/vgpnk/Downloads/lunaticspellcasting.mp4",
+        "--platform",
+        "tiktok",
+        "--frame",
+        "portrait",
+        "--clip",
+        "674:10",
+        "--timeline",
+        "timeline_chidori.json",
+        "--style",
+        "style_chidori_tmp.json",
+        "--out",
+        "integration_1114_tiktok.mp4",
+        "--overwrite"
+      ],
+      "exit_code": 0,
+      "all_checks_ok": true,
+      "checks": [
+        {
+          "name": "dimensions",
+          "ok": true,
+          "detail": "1080x1920 == planned 1080x1920"
+        },
+        {
+          "name": "planned_video_codec",
+          "ok": true,
+          "detail": "h264 == h264"
+        },
+        {
+          "name": "planned_audio_codec",
+          "ok": true,
+          "detail": "aac == aac"
+        },
+        {
+          "name": "duration",
+          "ok": true,
+          "detail": "10.0s within 0.1s of planned 10s"
+        },
+        {
+          "name": "audio_stream",
+          "ok": true,
+          "detail": "audio stream present"
+        },
+        {
+          "name": "audio_sample_rate",
+          "ok": true,
+          "detail": "48000 == 48000 Hz"
+        },
+        {
+          "name": "audio_channels",
+          "ok": true,
+          "detail": "2 == 2 channels"
+        },
+        {
+          "name": "video_stream",
+          "ok": true,
+          "detail": "video stream present"
+        },
+        {
+          "name": "container",
+          "ok": true,
+          "detail": "mp4 in tiktok accepted_containers ['mov', 'mp4', 'webm']"
+        },
+        {
+          "name": "video_codec",
+          "ok": true,
+          "detail": "h264 in ['h264', 'hevc', 'vp8', 'vp9']"
+        },
+        {
+          "name": "pix_fmt",
+          "ok": true,
+          "detail": "h264 pix_fmt yuv420p (require yuv420p)"
+        },
+        {
+          "name": "audio_codec",
+          "ok": true,
+          "detail": "aac; tiktok audio_codecs undocumented"
+        },
+        {
+          "name": "max_bytes",
+          "ok": true,
+          "detail": "23139022 <= 4000000000 bytes"
+        },
+        {
+          "name": "max_duration",
+          "ok": true,
+          "detail": "10.0s <= 600s"
+        }
+      ],
+      "platform": "tiktok",
+      "output_probe": {
+        "video": {
+          "codec": "h264",
+          "width": 1080,
+          "height": 1920,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "30/1"
+        },
+        "audio": {
+          "codec": "aac",
+          "sample_rate": "48000",
+          "channels": 2
+        },
+        "duration": 10.0,
+        "size_bytes": 23139022
+      },
+      "style_schedule": [
+        {
+          "key": "chidori-needs-editing-for-spell-compatibility",
+          "kind": "cue",
+          "slug": "chidori-needs-editing-for-spell-compatibility",
+          "raw_timestamp": "1114",
+          "start": 0.0,
+          "end": 2.0,
+          "text": "CHIDORI NEEDS EDITING\nFOR SPELL COMPATIBILITY",
+          "flash": true
+        }
+      ],
+      "overlays": [
+        {
+          "file": "/home/vgpnk/Projects/ytchan/out/lunar-spellcast/assets/vfx/chidori-bolt.png",
+          "at": 0.0,
+          "duration": 0.9,
+          "width": 440,
+          "x": "center",
+          "y": 320,
+          "alpha": 0.75
+        }
+      ],
+      "manifest_kind": "media-edit",
+      "manifest_schema_version": 1,
+      "manifest_evidence": "empirically_tested",
+      "manifest_output": {
+        "name": "integration_1114_tiktok.mp4",
+        "sha256": "37392cf1e37dfebd78733af5ab8cee0c94795acaf7d61e1ffd01e5202fedfa19",
+        "probe": {
+          "streams": [
+            {
+              "index": 0,
+              "codec_name": "h264",
+              "codec_type": "video",
+              "profile": "High",
+              "width": 1080,
+              "height": 1920,
+              "pix_fmt": "yuv420p",
+              "sample_aspect_ratio": "1:1",
+              "color_range": "tv",
+              "color_space": "bt709",
+              "color_transfer": "bt709",
+              "color_primaries": "bt709",
+              "r_frame_rate": "30/1",
+              "avg_frame_rate": "299/10",
+              "bits_per_raw_sample": 8,
+              "duration": 10.0,
+              "bit_rate": 18309286
+            },
+            {
+              "index": 1,
+              "codec_name": "aac",
+              "codec_type": "audio",
+              "profile": "LC",
+              "r_frame_rate": "0/0",
+              "avg_frame_rate": "0/0",
+              "sample_rate": 48000,
+              "sample_fmt": "fltp",
+              "bits_per_sample": 0,
+              "channels": 2,
+              "channel_layout": "stereo",
+              "duration": 10.0,
+              "bit_rate": 191546
+            }
+          ],
+          "format": {
+            "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+            "duration": 10.0,
+            "size": 23139022,
+            "bit_rate": 18511217,
+            "container": "mp4"
+          }
+        }
+      }
+    },
+    {
+      "id": "integration_1506_tiktok",
+      "note": "synthetic timeline '1506 blame lag 1510' (906-910) + temp style copy containing only blame-lag caption and end lunar-sigil overlay shifted at=2.4 (= rel 345.4..347 in full timeline), absolute overlay path",
+      "mp4": "integration_1506_tiktok.mp4",
+      "command": [
+        "python3",
+        "-m",
+        "trndsttr_media",
+        "edit",
+        "/home/vgpnk/Downloads/lunaticspellcasting.mp4",
+        "--platform",
+        "tiktok",
+        "--frame",
+        "portrait",
+        "--clip",
+        "906:4",
+        "--timeline",
+        "timeline_end.json",
+        "--style",
+        "style_end_tmp.json",
+        "--out",
+        "integration_1506_tiktok.mp4",
+        "--overwrite"
+      ],
+      "exit_code": 0,
+      "all_checks_ok": true,
+      "checks": [
+        {
+          "name": "dimensions",
+          "ok": true,
+          "detail": "1080x1920 == planned 1080x1920"
+        },
+        {
+          "name": "planned_video_codec",
+          "ok": true,
+          "detail": "h264 == h264"
+        },
+        {
+          "name": "planned_audio_codec",
+          "ok": true,
+          "detail": "aac == aac"
+        },
+        {
+          "name": "duration",
+          "ok": true,
+          "detail": "4.0s within 0.1s of planned 4s"
+        },
+        {
+          "name": "audio_stream",
+          "ok": true,
+          "detail": "audio stream present"
+        },
+        {
+          "name": "audio_sample_rate",
+          "ok": true,
+          "detail": "48000 == 48000 Hz"
+        },
+        {
+          "name": "audio_channels",
+          "ok": true,
+          "detail": "2 == 2 channels"
+        },
+        {
+          "name": "video_stream",
+          "ok": true,
+          "detail": "video stream present"
+        },
+        {
+          "name": "container",
+          "ok": true,
+          "detail": "mp4 in tiktok accepted_containers ['mov', 'mp4', 'webm']"
+        },
+        {
+          "name": "video_codec",
+          "ok": true,
+          "detail": "h264 in ['h264', 'hevc', 'vp8', 'vp9']"
+        },
+        {
+          "name": "pix_fmt",
+          "ok": true,
+          "detail": "h264 pix_fmt yuv420p (require yuv420p)"
+        },
+        {
+          "name": "audio_codec",
+          "ok": true,
+          "detail": "aac; tiktok audio_codecs undocumented"
+        },
+        {
+          "name": "max_bytes",
+          "ok": true,
+          "detail": "7984070 <= 4000000000 bytes"
+        },
+        {
+          "name": "max_duration",
+          "ok": true,
+          "detail": "4.0s <= 600s"
+        }
+      ],
+      "platform": "tiktok",
+      "output_probe": {
+        "video": {
+          "codec": "h264",
+          "width": 1080,
+          "height": 1920,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "30/1"
+        },
+        "audio": {
+          "codec": "aac",
+          "sample_rate": "48000",
+          "channels": 2
+        },
+        "duration": 4.0,
+        "size_bytes": 7984070
+      },
+      "style_schedule": [
+        {
+          "key": "blame-lag",
+          "kind": "cue",
+          "slug": "blame-lag",
+          "raw_timestamp": "1506",
+          "start": 0.0,
+          "end": 2.4,
+          "text": "BLAME LAG",
+          "flash": true
+        }
+      ],
+      "overlays": [
+        {
+          "file": "/home/vgpnk/Projects/ytchan/out/lunar-spellcast/assets/vfx/lunar-sigil.png",
+          "at": 2.4,
+          "duration": 1.6,
+          "width": 320,
+          "x": "center",
+          "y": 260,
+          "alpha": 0.72
+        }
+      ],
+      "manifest_kind": "media-edit",
+      "manifest_schema_version": 1,
+      "manifest_evidence": "empirically_tested",
+      "manifest_output": {
+        "name": "integration_1506_tiktok.mp4",
+        "sha256": "06da06430f37b92bebda51f2414d56880d5fdcad69f28fa0bd85b17536e16403",
+        "probe": {
+          "streams": [
+            {
+              "index": 0,
+              "codec_name": "h264",
+              "codec_type": "video",
+              "profile": "High",
+              "width": 1080,
+              "height": 1920,
+              "pix_fmt": "yuv420p",
+              "sample_aspect_ratio": "1:1",
+              "color_range": "tv",
+              "color_space": "bt709",
+              "color_transfer": "bt709",
+              "color_primaries": "bt709",
+              "r_frame_rate": "30/1",
+              "avg_frame_rate": "119/4",
+              "bits_per_raw_sample": 8,
+              "duration": 4.0,
+              "bit_rate": 15764142
+            },
+            {
+              "index": 1,
+              "codec_name": "aac",
+              "codec_type": "audio",
+              "profile": "LC",
+              "r_frame_rate": "0/0",
+              "avg_frame_rate": "0/0",
+              "sample_rate": 48000,
+              "sample_fmt": "fltp",
+              "bits_per_sample": 0,
+              "channels": 2,
+              "channel_layout": "stereo",
+              "duration": 4.0,
+              "bit_rate": 191230
+            }
+          ],
+          "format": {
+            "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+            "duration": 4.0,
+            "size": 7984070,
+            "bit_rate": 15968140,
+            "container": "mp4"
+          }
+        }
+      }
+    }
+  ],
+  "env": {
+    "PYTHONPATH": "/home/vgpnk/Projects/worktrees/lunar-core/src",
+    "TMPDIR": "/home/vgpnk/Projects/ytchan/work/lunar-spellcast/tmp/vfx"
+  },
+  "timeline_command": [
+    "python3",
+    "-m",
+    "trndsttr_media",
+    "timeline",
+    "<full lunar script>",
+    "--out",
+    "timeline.json",
+    "--overwrite",
+    "--json"
+  ]
+}

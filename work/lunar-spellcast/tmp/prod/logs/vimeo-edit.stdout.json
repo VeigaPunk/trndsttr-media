@@ -1,0 +1,291 @@
+{
+  "kind": "media-edit",
+  "schema_version": 1,
+  "command": {
+    "program": "ffmpeg",
+    "argv": [
+      "-hide_banner",
+      "-nostdin",
+      "-nostats",
+      "-v",
+      "error",
+      "-y",
+      "-i",
+      "lunar-spellcast-tiktok.mp4",
+      "-/filter_complex",
+      "filtergraph.txt",
+      "-map",
+      "[vout]",
+      "-map",
+      "[aout]",
+      "-t",
+      "347",
+      "-c:v",
+      "libx264",
+      "-pix_fmt",
+      "yuv420p",
+      "-color_range",
+      "tv",
+      "-crf",
+      "20",
+      "-preset",
+      "medium",
+      "-c:a",
+      "aac",
+      "-b:a",
+      "192k",
+      "-ar",
+      "48000",
+      "-ac",
+      "2",
+      "-map_metadata",
+      "0",
+      "-movflags",
+      "+faststart",
+      "-f",
+      "mp4",
+      "lunar-spellcast-vimeo.mp4"
+    ],
+    "args": [
+      "-hide_banner",
+      "-nostdin",
+      "-nostats",
+      "-v",
+      "error",
+      "-y",
+      "-i",
+      "lunar-spellcast-tiktok.mp4",
+      "-/filter_complex",
+      "filtergraph.txt",
+      "-map",
+      "[vout]",
+      "-map",
+      "[aout]",
+      "-t",
+      "347",
+      "-c:v",
+      "libx264",
+      "-pix_fmt",
+      "yuv420p",
+      "-color_range",
+      "tv",
+      "-crf",
+      "20",
+      "-preset",
+      "medium",
+      "-c:a",
+      "aac",
+      "-b:a",
+      "192k",
+      "-ar",
+      "48000",
+      "-ac",
+      "2",
+      "-map_metadata",
+      "0",
+      "-movflags",
+      "+faststart",
+      "-f",
+      "mp4",
+      "lunar-spellcast-vimeo.mp4"
+    ],
+    "filtergraph": "[0:v]crop=1080:608:0:180,scale=out_range=tv,scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,setsar=1[vbase];\n[vbase]format=yuv420p[vout];\n[0:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,atrim=0:347,asetpts=PTS-STARTPTS,apad=whole_dur=347,atrim=0:347[aout]\n"
+  },
+  "input": {
+    "name": "lunar-spellcast-tiktok.mp4",
+    "sha256": "ccca42f238abb6269eb69aa278e19c8b9e9adc4fb889b36959edb38399ead02d",
+    "probe": {
+      "streams": [
+        {
+          "index": 0,
+          "codec_name": "h264",
+          "codec_type": "video",
+          "profile": "High",
+          "width": 1080,
+          "height": 1920,
+          "pix_fmt": "yuv420p",
+          "sample_aspect_ratio": "1:1",
+          "color_range": "tv",
+          "color_space": "bt709",
+          "color_transfer": "bt709",
+          "color_primaries": "bt709",
+          "r_frame_rate": "30/1",
+          "avg_frame_rate": "10400/347",
+          "bits_per_raw_sample": 8,
+          "duration": 347.0,
+          "bit_rate": 16305819
+        },
+        {
+          "index": 1,
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "profile": "LC",
+          "r_frame_rate": "0/0",
+          "avg_frame_rate": "0/0",
+          "sample_rate": 48000,
+          "sample_fmt": "fltp",
+          "bits_per_sample": 0,
+          "channels": 2,
+          "channel_layout": "stereo",
+          "duration": 346.983646,
+          "bit_rate": 193142
+        }
+      ],
+      "format": {
+        "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+        "duration": 347.0,
+        "size": 716025555,
+        "bit_rate": 16507793,
+        "container": "mp4"
+      }
+    }
+  },
+  "output": {
+    "name": "lunar-spellcast-vimeo.mp4",
+    "sha256": "bfae46c135c9e0b8b31a88b79f93d129082d9f85025e97f0e9e0897b448b68a6",
+    "probe": {
+      "streams": [
+        {
+          "index": 0,
+          "codec_name": "h264",
+          "codec_type": "video",
+          "profile": "High",
+          "width": 1920,
+          "height": 1080,
+          "pix_fmt": "yuv420p",
+          "sample_aspect_ratio": "1:1",
+          "color_range": "tv",
+          "color_space": "bt709",
+          "color_transfer": "bt709",
+          "color_primaries": "bt709",
+          "r_frame_rate": "30/1",
+          "avg_frame_rate": "10400/347",
+          "bits_per_raw_sample": 8,
+          "duration": 347.0,
+          "bit_rate": 7245745
+        },
+        {
+          "index": 1,
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "profile": "LC",
+          "r_frame_rate": "0/0",
+          "avg_frame_rate": "0/0",
+          "sample_rate": 48000,
+          "sample_fmt": "fltp",
+          "bits_per_sample": 0,
+          "channels": 2,
+          "channel_layout": "stereo",
+          "duration": 346.983646,
+          "bit_rate": 192760
+        }
+      ],
+      "format": {
+        "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+        "duration": 347.0,
+        "size": 323024579,
+        "bit_rate": 7447252,
+        "container": "mp4"
+      }
+    }
+  },
+  "platform": "vimeo",
+  "decisions": {
+    "frame": "landscape",
+    "fit": "cover",
+    "target": {
+      "width": 1920,
+      "height": 1080
+    },
+    "crop": {
+      "x": 0,
+      "y": 180,
+      "width": 1080,
+      "height": 608
+    },
+    "clip": null,
+    "window_source": "input",
+    "timeline": null,
+    "style": null,
+    "sfx": null,
+    "audio": {
+      "source": true,
+      "output": "aac 192k 48000 Hz stereo"
+    },
+    "poster_at": null
+  },
+  "checks": [
+    {
+      "name": "dimensions",
+      "ok": true,
+      "detail": "1920x1080 == planned 1920x1080"
+    },
+    {
+      "name": "planned_video_codec",
+      "ok": true,
+      "detail": "h264 == h264"
+    },
+    {
+      "name": "planned_audio_codec",
+      "ok": true,
+      "detail": "aac == aac"
+    },
+    {
+      "name": "duration",
+      "ok": true,
+      "detail": "347.0s within 0.1s of planned 347s"
+    },
+    {
+      "name": "audio_stream",
+      "ok": true,
+      "detail": "audio stream present"
+    },
+    {
+      "name": "audio_sample_rate",
+      "ok": true,
+      "detail": "48000 == 48000 Hz"
+    },
+    {
+      "name": "audio_channels",
+      "ok": true,
+      "detail": "2 == 2 channels"
+    },
+    {
+      "name": "video_stream",
+      "ok": true,
+      "detail": "video stream present"
+    },
+    {
+      "name": "container",
+      "ok": true,
+      "detail": "mp4 in vimeo accepted_containers ['mov', 'mp4']"
+    },
+    {
+      "name": "video_codec",
+      "ok": true,
+      "detail": "h264 in ['h264', 'hevc', 'prores']"
+    },
+    {
+      "name": "pix_fmt",
+      "ok": true,
+      "detail": "h264 pix_fmt yuv420p (require yuv420p)"
+    },
+    {
+      "name": "audio_codec",
+      "ok": true,
+      "detail": "aac in vimeo audio_codecs ['aac']"
+    },
+    {
+      "name": "max_bytes",
+      "ok": true,
+      "detail": "323024579 <= 300000000000 bytes"
+    },
+    {
+      "name": "max_duration",
+      "ok": true,
+      "detail": "347.0s <= 86400s"
+    }
+  ],
+  "ffmpeg_version": "ffmpeg version n9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+  "evidence": "empirically_tested"
+}

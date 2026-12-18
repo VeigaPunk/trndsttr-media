@@ -1,0 +1,10 @@
+{
+  "success": false,
+  "code": "unavailable",
+  "message": "pornhub API upload is not implemented by this tool",
+  "platform": "pornhub",
+  "evidence": "unavailable",
+  "reason": "no public upload API is documented; use the operator-driven browser flow",
+  "upstream_docs": [],
+  "see": "docs/FALLBACKS.md"
+}

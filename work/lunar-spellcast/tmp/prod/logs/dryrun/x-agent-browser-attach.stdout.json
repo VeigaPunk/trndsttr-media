@@ -1,0 +1,60 @@
+{
+  "success": true,
+  "code": "dry_run",
+  "message": "nothing launched; rerun with --execute --yes to attach the file",
+  "platform": "x",
+  "session": "trndsttr-media-x",
+  "entry_url": "https://x.com/compose/post",
+  "file": {
+    "name": "lunar-spellcast-x.mp4",
+    "bytes": 716025555
+  },
+  "commands": [
+    [
+      "agent-browser",
+      "--session",
+      "trndsttr-media-x",
+      "--json",
+      "open",
+      "https://x.com/compose/post"
+    ],
+    [
+      "agent-browser",
+      "--session",
+      "trndsttr-media-x",
+      "--json",
+      "get",
+      "count",
+      "input[type=file]"
+    ],
+    [
+      "agent-browser",
+      "--session",
+      "trndsttr-media-x",
+      "--json",
+      "upload",
+      "input[type=file]",
+      "/home/vgpnk/Projects/ytchan/out/lunar-spellcast/deliverables/x/video/lunar-spellcast-x.mp4"
+    ]
+  ],
+  "handoff_required": "operator reviews the attached file, sets title/privacy/audience in the platform UI and publishes; this tool never clicks publish and does not assert publication",
+  "kind": "video",
+  "kind_source": "probe",
+  "probe": {
+    "has_video": true,
+    "has_audio": true
+  },
+  "synthetic_media": {
+    "declared": true,
+    "platform": "x",
+    "surface": "api",
+    "field": "made_with_ai",
+    "value": true,
+    "operator_step": "No documented UI toggle; disclose AI use in the post text and verify it before publishing; the API field made_with_ai=true is reference only and is not sent.",
+    "acknowledged": true,
+    "evidence": "operator_required",
+    "planned_api_payload": {
+      "made_with_ai": true
+    }
+  }
+}

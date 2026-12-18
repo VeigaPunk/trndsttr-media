@@ -1,0 +1,325 @@
+{
+  "schema_version": 1,
+  "note": "Expectations for verify_dawn_v2.py checks 10-14. Rows marked trailer:true are PENDING under --skip-trailers. Trailer geometry and silence are MEASURED on the staged deliverables (work/dawn/v3/edit/edl.json): master 1920x1080 at 30 fps, 104.2 s; digital silence 72.0-73.5 then 'No.' at 73.5; vertical 1080x1920 at 30 fps, 51.0 s, hole 32.2-33.7; end-slate silence from 102.29. Trailer deliverables: deliverables/{youtube,vimeo}/video/dawn-trailer-v3-*.mp4 and deliverables/{tiktok,x}/video/dawn-trailer-v3-1080x1920.mp4.",
+  "tmp_dir": null,
+  "v3_assets": [
+    {
+      "id": "trailer_v3_youtube",
+      "trailer": true,
+      "glob": [
+        "deliverables/youtube/video/*trailer*.mp4"
+      ],
+      "min_count": 1,
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "vcodec": "h264",
+      "pix_fmt": "yuv420p",
+      "acodec": "aac",
+      "sample_rate": 48000,
+      "channels": 2,
+      "audio": true,
+      "duration": [
+        100.0,
+        110.0
+      ]
+    },
+    {
+      "id": "trailer_v3_vertical",
+      "trailer": true,
+      "glob": [
+        "deliverables/tiktok/video/*trailer*.mp4"
+      ],
+      "min_count": 1,
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "audio": true,
+      "duration": [
+        45.0,
+        60.0
+      ]
+    },
+    {
+      "id": "trailer_v3_vimeo",
+      "trailer": true,
+      "required": false,
+      "glob": [
+        "deliverables/vimeo/video/*trailer*.mp4"
+      ],
+      "width": 1920,
+      "height": 1080,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "audio": true,
+      "duration": [
+        100.0,
+        110.0
+      ],
+      "fps": 30
+    },
+    {
+      "id": "trailer_v3_x",
+      "trailer": true,
+      "required": false,
+      "glob": [
+        "deliverables/x/video/*trailer*.mp4"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "vcodec": "h264",
+      "acodec": "aac",
+      "audio": true,
+      "duration": [
+        45.0,
+        60.0
+      ],
+      "fps": 30
+    },
+    {
+      "id": "plates_v3",
+      "glob": "assets/v3/plates/*.png",
+      "min_count": 5,
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "id": "shots_v3",
+      "glob": "assets/v3/shots/*.mp4",
+      "min_count": 2,
+      "width": 1920,
+      "height": 1080,
+      "fps": 24,
+      "duration": [
+        5.0,
+        15.0
+      ]
+    },
+    {
+      "id": "fx_v3",
+      "glob": "assets/v3/fx/*.mp4",
+      "min_count": 2,
+      "width": 1920,
+      "height": 1080,
+      "fps": 24,
+      "vcodec": "h264",
+      "pix_fmt": "yuv420p",
+      "duration": [
+        3.0,
+        15.0
+      ]
+    },
+    {
+      "id": "titlecards_v3",
+      "glob": [
+        "assets/v3/cards/card-*.png",
+        "assets/v3/cards/end-slate-v3.png"
+      ],
+      "min_count": 6,
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "id": "poster_v3_8k",
+      "path": "assets/v3/cards/dawn-poster-v3.png",
+      "aspect": "2:3",
+      "min_width": 6000
+    },
+    {
+      "id": "poster_v3_web",
+      "path": "assets/v3/cards/dawn-poster-v3-web.jpg",
+      "aspect": "2:3",
+      "min_width": 2000
+    },
+    {
+      "id": "cover_v3_youtube",
+      "path": "assets/v3/covers/cover-youtube-v3.jpg",
+      "width": 3840,
+      "height": 2160,
+      "max_bytes": 52428800
+    },
+    {
+      "id": "cover_v3_vimeo",
+      "path": "assets/v3/covers/cover-vimeo-v3.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "id": "cover_v3_tiktok",
+      "path": "assets/v3/covers/cover-tiktok-v3.jpg",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "id": "cover_v3_x",
+      "path": "assets/v3/covers/cover-x-v3.jpg",
+      "width": 1080,
+      "height": 1920,
+      "max_bytes": 5000000
+    },
+    {
+      "id": "ost_covers",
+      "glob": "assets/covers-ost/*.jpg",
+      "min_count": 4,
+      "width": 3000,
+      "height": 3000
+    },
+    {
+      "id": "audio_v3_delivered",
+      "glob": [
+        "assets/v3/audio/*.mp3",
+        "assets/v3/audio/*.wav"
+      ],
+      "min_count": 17
+    },
+    {
+      "id": "audio_v3_stems",
+      "glob": "assets/v3/audio/stems/*.wav",
+      "min_count": 19,
+      "sample_rate": 48000,
+      "channels": 2
+    },
+    {
+      "id": "spotify_v3",
+      "glob": "release/spotify-v3/audio/*.flac",
+      "min_count": 4,
+      "acodec": "flac",
+      "sample_rate": 44100,
+      "channels": 2,
+      "duration": [
+        290.0,
+        310.0
+      ]
+    },
+    {
+      "id": "youtube_ost_v3",
+      "required": false,
+      "glob": "release/youtube-v3/video/*.mp4",
+      "min_count": 4,
+      "width": 1920,
+      "height": 1080,
+      "acodec": "aac",
+      "audio": true,
+      "duration": [
+        290.0,
+        310.0
+      ]
+    },
+    {
+      "id": "spatial_glb",
+      "path": "assets/3d/monolith-controller-tripo.glb"
+    }
+  ],
+  "spatial": {
+    "dirs": [
+      "assets/3d",
+      "assets/world",
+      "assets/spatial"
+    ],
+    "status": "assets/spatial/status.json",
+    "require_recovered": true
+  },
+  "silence_beats": [
+    {
+      "id": "master_no_beat",
+      "trailer": true,
+      "glob": "deliverables/youtube/video/*trailer*.mp4",
+      "window": [
+        71.0,
+        74.5
+      ],
+      "noise_db": -70,
+      "min_duration": 1.5,
+      "max_peak_db": -80,
+      "next_onset_by": 73.6
+    },
+    {
+      "id": "vertical_hole",
+      "trailer": true,
+      "glob": "deliverables/tiktok/video/*trailer*.mp4",
+      "window": [
+        31.2,
+        34.7
+      ],
+      "noise_db": -70,
+      "min_duration": 1.5,
+      "max_peak_db": -80
+    },
+    {
+      "id": "master_end_slate",
+      "trailer": true,
+      "required": false,
+      "glob": "deliverables/youtube/video/*trailer*.mp4",
+      "window": [
+        101.8,
+        105.0
+      ],
+      "noise_db": -70,
+      "min_duration": 1.5,
+      "max_peak_db": -80
+    }
+  ],
+  "title_cards": [
+    {
+      "image": "assets/v3/cards/card-b-v3.png",
+      "metrics": "assets/v3/cards/card-b-v3.metrics.json"
+    },
+    {
+      "image": "assets/v3/cards/card-c-v3.png",
+      "metrics": "assets/v3/cards/card-c-v3.metrics.json"
+    },
+    {
+      "image": "assets/v3/cards/card-d-age1.png",
+      "metrics": "assets/v3/cards/card-d-age1.metrics.json"
+    },
+    {
+      "image": "assets/v3/cards/card-e-halcyon.png",
+      "metrics": "assets/v3/cards/card-e-halcyon.metrics.json"
+    },
+    {
+      "image": "assets/v3/cards/card-f-end.png",
+      "metrics": "assets/v3/cards/card-f-end.metrics.json"
+    },
+    {
+      "image": "assets/v3/cards/end-slate-v3.png",
+      "metrics": "assets/v3/cards/end-slate-v3.metrics.json"
+    },
+    {
+      "image": "assets/v3/cards/dawn-poster-v3-web.jpg",
+      "metrics": "assets/v3/cards/dawn-poster-v3-web.metrics.json",
+      "required": false
+    },
+    {
+      "image": "assets/v3/covers/cover-youtube-v3.jpg",
+      "metrics": "assets/v3/covers/cover-youtube-v3.metrics.json",
+      "required": false
+    },
+    {
+      "image": "assets/v3/covers/cover-tiktok-v3.jpg",
+      "metrics": "assets/v3/covers/cover-tiktok-v3.metrics.json",
+      "required": false
+    }
+  ],
+  "lineage": "reports/derived-lineage.json",
+  "lineage_required_globs": [
+    "assets/v3/cards/*.png",
+    "assets/v3/cards/*.jpg",
+    "assets/v3/covers/*.jpg",
+    "assets/v3/fx/*.mp4",
+    "assets/covers-ost/*.jpg",
+    "release/*/covers/*.jpg",
+    "release/*/audio/*.flac",
+    "release/*/video/*.mp4",
+    "deliverables/*/video/*.mp4",
+    "deliverables/**/*trailer*.mp4",
+    "deliverables/poster/*",
+    "deliverables/*/cover/*"
+  ],
+  "require_synthetic_globs": [
+    "assets/covers-ost/*.jpg",
+    "release/*/covers/*.jpg",
+    "deliverables/*/video/*.mp4"
+  ]
+}

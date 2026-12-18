@@ -1,0 +1,144 @@
+{
+ "master": {
+  "probe": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "codec_name": "h264",
+     "width": 1920,
+     "height": 1080,
+     "pix_fmt": "yuv420p",
+     "r_frame_rate": "30/1",
+     "bit_rate": "14475400"
+    },
+    {
+     "codec_name": "aac",
+     "sample_rate": "48000",
+     "channels": 2,
+     "r_frame_rate": "0/0",
+     "bit_rate": "242345"
+    }
+   ],
+   "format": {
+    "duration": "104.200000",
+    "bit_rate": "14726513"
+   }
+  },
+  "verify": {
+   "youtube": "PASS video_stream: video stream present\nPASS container: mp4 in youtube accepted_containers ['3gp', 'avi', 'flv', 'mov', 'mp4', 'mpeg', 'webm', 'wmv']\nPASS video_codec: h264 in ['cfhd', 'dnxhd', 'h264', 'hevc', 'mpeg1video', 'mpeg2video', 'prores']\nPASS pix_fmt: h264 pix_fmt yuv420p (require yuv420p)\nPASS audio_codec: aac in youtube audio_codecs ['aac', 'ac3', 'mp2', 'opus']\nPASS max_bytes: 191812834 <= 274877906944 bytes\nPASS max_duration: 104.2s <= 43200s\nok",
+   "vimeo": "PASS video_stream: video stream present\nPASS container: mp4 in vimeo accepted_containers ['mov', 'mp4']\nPASS video_codec: h264 in ['h264', 'hevc', 'prores']\nPASS pix_fmt: h264 pix_fmt yuv420p (require yuv420p)\nPASS audio_codec: aac in vimeo audio_codecs ['aac']\nPASS max_bytes: 191812834 <= 300000000000 bytes\nPASS max_duration: 104.2s <= 86400s\nok"
+  },
+  "media_loudness": "integrated: -14.0 LUFS\nrange:      7.9 LU\ntrue peak:  -2.5 dBFS",
+  "ebur128_aac": {
+   "I": -14.0,
+   "LRA": 7.9,
+   "TP": -2.5,
+   "M_max": -8.1
+  },
+  "decode_errors": "none",
+  "freeze_gt4s": [],
+  "black_ge1.2s": [
+   [
+    "0",
+    "2.533333",
+    "2.533333"
+   ],
+   [
+    "72",
+    "74.6",
+    "2.6"
+   ]
+  ],
+  "dead_audio_gt2s_-50dB": [],
+  "silence_-70dB": [
+   [
+    72.006,
+    73.557,
+    1.551
+   ]
+  ],
+  "silence_inner_peak_dB": "-inf",
+  "print_wav": {
+   "I": -14.0,
+   "LRA": 7.9,
+   "TP": -2.7,
+   "M_max": -8.1
+  },
+  "dx_stem": {
+   "I": -16.0,
+   "LRA": 16.8,
+   "TP": -2.5,
+   "M_max": -11.3
+  },
+  "no_vs_hb": {
+   "no_M_max": -9.8,
+   "hb_gain_dB": 8.9,
+   "hb_bed_M_max": -22.2,
+   "margin_LU": 12.4,
+   "margin_LU_wide_74.6-84.3": 10.3
+  }
+ },
+ "vertical": {
+  "probe": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "codec_name": "h264",
+     "width": 1080,
+     "height": 1920,
+     "pix_fmt": "yuv420p",
+     "r_frame_rate": "30/1",
+     "bit_rate": "8730545"
+    },
+    {
+     "codec_name": "aac",
+     "sample_rate": "48000",
+     "channels": 2,
+     "r_frame_rate": "0/0",
+     "bit_rate": "246977"
+    }
+   ],
+   "format": {
+    "duration": "51.000000",
+    "bit_rate": "8986465"
+   }
+  },
+  "verify": {
+   "tiktok": "PASS video_stream: video stream present\nPASS container: mp4 in tiktok accepted_containers ['mov', 'mp4', 'webm']\nPASS video_codec: h264 in ['h264', 'hevc', 'vp8', 'vp9']\nPASS pix_fmt: h264 pix_fmt yuv420p (require yuv420p)\nSKIP audio_codec: aac; tiktok audio_codecs undocumented\nPASS max_bytes: 57288720 <= 4000000000 bytes\nPASS max_duration: 51.0s <= 600s\nok",
+   "x": "PASS video_stream: video stream present\nPASS container: mp4 in x accepted_containers ['mov', 'mp4', 'ts', 'webm']\nPASS video_codec: h264 in ['h264']\nPASS pix_fmt: h264 pix_fmt yuv420p (require yuv420p)\nPASS audio_codec: aac in x audio_codecs ['aac']\nSKIP max_bytes: 57288720 bytes; x max_bytes unknown (null)\nSKIP max_duration: 51.0s; x max_duration_seconds unknown (null)\nok"
+  },
+  "media_loudness": "integrated: -13.9 LUFS\nrange:      5.9 LU\ntrue peak:  -4.1 dBFS",
+  "ebur128_aac": {
+   "I": -13.9,
+   "LRA": 5.9,
+   "TP": -4.1,
+   "M_max": -9.1
+  },
+  "decode_errors": "none",
+  "freeze_gt4s": [],
+  "black_ge1.2s": [
+   [
+    "32.2",
+    "34.8",
+    "2.6"
+   ]
+  ],
+  "dead_audio_gt2s_-50dB": [],
+  "silence_-70dB": [
+   [
+    32.207,
+    33.759,
+    1.552
+   ]
+  ],
+  "silence_inner_peak_dB": "-inf",
+  "no_vs_hb": {
+   "no_M_max": -11.2,
+   "low_level_gain_vs_master_dB": 0.1,
+   "hb_bed_M_max": -22.1,
+   "margin_LU": 10.9
+  }
+ }
+}
