@@ -80,11 +80,14 @@ def run_tests(scratch: Path) -> tuple[dict[str, float], dict[str, Any]]:
         cases = [case for report in pool.map(shard, range(SHARDS)) for case in ET.parse(report).iter("testcase")]
     # A subtest failure is reported as an extra entry with the same name, so names are counted once.
     names = {(case.get("classname"), case.get("name")) for case in cases}
-    failed = sorted({f"{case.get('classname')}::{case.get('name')}" for case in cases
-                     if case.find("failure") is not None or case.find("error") is not None})
+    failed = {}
+    for case in cases:
+        problem = next((node for node in case if node.tag in ("failure", "error")), None)
+        if problem is not None:
+            failed[f"{case.get('classname')}::{case.get('name')}"] = (problem.get("message") or "")[:400]
     slow = sorted(cases, key=lambda case: -float(case.get("time") or 0))[:5]
     return ({"tests_failed": len(failed), "tests_collected": len(names)},
-            {"failed_tests": failed,
+            {"failed_tests": dict(sorted(failed.items())),
              "slowest_tests": [f"{float(case.get('time') or 0):.1f}s {case.get('name')}" for case in slow]})
 
 

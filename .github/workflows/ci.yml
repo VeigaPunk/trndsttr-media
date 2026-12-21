@@ -17,13 +17,19 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
       - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core
       - run: python -m pip install "pytest>=9"
+      # Ubuntu's AppArmor lets the installed Chrome open its sandbox, but not the image's plain Chromium build.
+      - name: Use Chrome for the cover tests
+        run: |
+          mkdir -p "$RUNNER_TEMP/bin"
+          ln -s "$(command -v google-chrome-stable)" "$RUNNER_TEMP/bin/chromium"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
       # Tests, docs and encode counts must be at least as good as on main.
       - run: python scripts/improve.py gate --baseline-ref origin/main
