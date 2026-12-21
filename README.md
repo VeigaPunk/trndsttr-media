@@ -9,7 +9,17 @@ An agent-operable media toolchain, not another video editor. Local CLIs shape an
 - A command that ran is not necessarily a successful upload. Every integration states what actually ran.
 - Generated media is an input, not a deliverable; a generated asset makes synthetic-media disclosure an operator step before any live upload.
 
-**Status (2026-12-17).** 2026-12-17 lunar run: the local `media timeline`/`media edit` pipeline produced and independently verified a 5-platform package (youtube, vimeo, tiktok, x, pornhub) from a 563→910 s (347 s) trim with captions, flashes, overlays and synthesized SFX; two paid `gpt-image-2.6-flare` image calls, recursive self-improvement microbenchmarks and rosebutton parsing were verified, with no live upload in that run ([`evidence/lunar-spellcast-2026-12-17.json`](evidence/lunar-spellcast-2026-12-17.json)). In the follow-up live publish wave, YouTube, Vimeo, TikTok and X were published publicly and verified via their direct URLs (X used its 720x1280 fallback), while Pornhub remains `operator_required` at its age/eligibility upload gate ([`evidence/lunar-publish-2026-12-17.json`](evidence/lunar-publish-2026-12-17.json)). The local pipeline (probe, plan, render, verify, loudness, metadata) and the six platform profiles are tested. Generation: AMR image generation, AMR video generation at the Go-Pro unlimited caps (`magi-2` 1080p/5 s, `happywan` 480p/5 s) and offline cover composition are live-tested; two other video submissions were rejected by the account tier, and the remaining video models were not run. Live uploads run through Kimi WebBridge. **No generated asset has been uploaded.** Music packaging (`media release`) built five 21-track OST packages on 2026-12-12. The live OST run published all 21 tracks on Vimeo and X and 21 public TikTok posts (20 captions verified; track 16 retains a duplicated filename prefix). YouTube stopped at the channel's daily-upload/one-time-verification gate. Spotify removed all 21 Spotify-for-Creators episodes under its primarily-music policy; **there is no Spotify music-catalog release.** Details and URLs: [`evidence/ost-upload-2026-12-12.json`](evidence/ost-upload-2026-12-12.json) and [`docs/OST-RELEASE.md`](docs/OST-RELEASE.md). Pornhub has no live upload.
+**Status (2026-12-17).** 2026-12-17 lunar run: the local `media timeline`/`media edit` pipeline produced and independently verified a 5-platform package (youtube, vimeo, tiktok, x, pornhub) from a 563→910 s (347 s) trim with captions, flashes, overlays and synthesized SFX; two paid `gpt-image-2.6-flare` image calls, recursive self-improvement microbenchmarks and rosebutton parsing were verified, with no live upload in that run ([`evidence/lunar-spellcast-2026-12-17.json`](evidence/lunar-spellcast-2026-12-17.json)). In the follow-up live publish wave, YouTube, Vimeo, TikTok and X were published publicly and verified via their direct URLs (X used its 720x1280 fallback), while Pornhub remains `operator_required` at its age/eligibility upload gate ([`evidence/lunar-publish-2026-12-17.json`](evidence/lunar-publish-2026-12-17.json)). The local pipeline (probe, plan, render, verify, loudness, metadata) and the six platform profiles are tested. Generation: AMR image generation, AMR video generation at the Go-Pro unlimited caps (`magi-2` 1080p/5 s, `happywan` 480p/5 s) and offline cover composition are live-tested; two other video submissions were rejected by the account tier, and the remaining video models were not run. Live uploads run through Kimi WebBridge. Music packaging (`media release`) built five 21-track OST packages on 2026-12-12. The live OST run published all 21 tracks on Vimeo and X and 21 public TikTok posts (20 captions verified; track 16 retains a duplicated filename prefix). YouTube stopped at the channel's daily-upload/one-time-verification gate. Spotify removed all 21 Spotify-for-Creators episodes under its primarily-music policy; **there is no Spotify music-catalog release.** Details and URLs: [`evidence/ost-upload-2026-12-12.json`](evidence/ost-upload-2026-12-12.json) and [`docs/OST-RELEASE.md`](docs/OST-RELEASE.md). Pornhub has no live upload.
+
+## One command for every platform
+
+```sh
+media ledger import evidence/*.json      # once per machine: remember what is already published
+media publish job.json                   # dry run: render, check and describe for every platform in the job
+media publish job.json --execute --yes   # upload; rerun the same command to continue after any stop
+```
+
+A rerun encodes nothing that is current and never sends bytes a platform already acknowledged. Platforms that need the same encode share it. The job format and the rules are in [`docs/PUBLISH.md`](docs/PUBLISH.md). To improve the pipeline itself, follow the loop in [`AGENTS.md`](AGENTS.md).
 
 ## Prerequisites
 
@@ -52,7 +62,7 @@ Every invocation below was read from `PYTHONPATH=src python -m trndsttr_media <v
 | --- | --- | --- |
 | `media probe INPUT [--json] [--ffprobe]` | — | Sanitized ffprobe `streams[]` / `format` (plus a derived `format.container`) |
 | `media plan INPUT --platform ID [--frame F] [--fit F] [--clip S:D] [--poster-at S] [--cover IMAGE] [--json] [--ffprobe]` | — | Decide `passthrough` / `remux` / `transcode` and print reasons, warnings and skipped checks; audio-only inputs are planned against the profile's `music` block, and `--cover` probes a candidate cover and uses its dimensions as the cover target |
-| `media render INPUT --platform ID [--frame F] [--fit F] [--clip S:D] [--poster-at S] [--cover IMAGE] [--normalize] --out FILE [--poster-out PNG] [--overwrite] [--ffmpeg] [--ffprobe]` | `--out`, `<out>.manifest.json`, optional `--poster-out` | Encode to the platform profile and verify the result before committing it; `--cover` supplies the still image for a `wrap` plan and `--normalize` applies the profile's `loudnorm` filter |
+| `media render INPUT --platform ID [--frame F] [--fit F] [--clip S:D] [--poster-at S] [--cover IMAGE] [--normalize] --out FILE [--poster-out PNG] [--overwrite] [--reuse] [--ffmpeg] [--ffprobe]` | `--out`, `<out>.manifest.json`, optional `--poster-out` | Encode to the platform profile and verify the result before committing it; `--cover` supplies the still image for a `wrap` plan and `--normalize` applies the profile's `loudnorm` filter |
 | `media verify INPUT --platform ID [--json] [--ffprobe]` | — | Check a file against the profile; exit 0 pass, 1 fail |
 | `media loudness INPUT [--json] [--ffmpeg] [--ffprobe]` | — | EBU R128 measurement (`ebur128=peak=true`) |
 | `media metadata INPUT --platform ID --title T [--description D] [--chapters F.json] [--tags F.json] [--generated MANIFEST]… --out FILE [--overwrite] [--ffprobe]` | `--out` (JSON) | Validate title/description/tags/chapters against the profile; declare synthetic media from generation manifests |
@@ -67,6 +77,8 @@ Every invocation below was read from `PYTHONPATH=src python -m trndsttr_media <v
 | `media upload webbridge {status,inspect,attach} --platform ID …` | — (stdout JSON only) | Kimi WebBridge daemon in the user's browser |
 | `media upload agent-browser {status,inspect,attach} --platform ID …` | — (stdout JSON only) | `agent-browser` CLI in an isolated, signed-out session |
 | `media upload android {status,share} [--file FILE] …` | — (stdout JSON only) | ADB push + `ACTION_SEND` handoff |
+| `media publish JOB.json [--only ID]… [--execute --yes] [--ack-disclosure] [--again]` | Deliverables, manifests, metadata and `publish.json` in the job's output folder | Bring every platform of a job up to date; see [`docs/PUBLISH.md`](docs/PUBLISH.md) |
+| `media ledger {list,import,record,forget,verify} …` | The publish ledger in the local state folder | Show and maintain the record of what was uploaded where |
 | `media opentv {inspect,extract,plan,render,verify,metadata,release,export} …` | — (`extract`/`export` write a folder or `.opentv.zip`; `plan`/`render`/`verify`/`metadata`/`release` follow the matching pipeline verb) | Read an OpenTV project folder or `.opentv.zip` safely, deliver its final video/audio through the existing plan/render/verify/metadata/release helpers, and package an MP4 as an OpenTV-importable project |
 
 Shared conventions:
@@ -75,7 +87,7 @@ Shared conventions:
 - `--frame` is `landscape`, `portrait` or `square`; the default is the profile's `default_frame`. `--fit` is `contain` (default), `cover` or `stretch`.
 - `--clip START:DURATION` is in seconds; a clip always forces a re-encode.
 - Output paths are exactly what you pass: `render` never derives a name from the input, and it refuses to overwrite an existing `--out` or `--poster-out` without `--overwrite`.
-- `media upload …` prints one JSON object rooted at `{"success", "code", "message", …}` and writes no files.
+- `media upload …` prints one JSON object rooted at `{"success", "code", "message", …}`. Live steps record their outcome in the publish ledger; nothing else is written.
 - `--kind {auto,video,audio}` is accepted on `api`, `webbridge`, `agent-browser` and `android`; `auto` probes the file and infers `audio` when there is no video stream. No surface sends an audio file: a wrap platform returns `invalid_arguments` with the hint `media render SONG --platform <id> --cover ART --out OUT.mp4`, and `spotify` returns `operator_required` on the browser and Android surfaces, where no ingest input exists.
 - `TRNDSTTR_MEDIA_PLATFORMS` overrides the directory the profiles are loaded from.
 
@@ -83,10 +95,10 @@ Exit codes:
 
 | Exit | Meaning |
 | --- | --- |
-| 0 | Success (upload: `dry_run`, `ready`, `inspected`, `attached`, `share_started`, `transfer_verified`) |
+| 0 | Success (upload: `dry_run`, `ready`, `inspected`, `attached`, `share_started`, `transfer_verified`, `upload_accepted`, `already_uploaded`) |
 | 1 | Runtime failure (missing executable, ffprobe/ffmpeg failure, failed verification, network/transfer errors, an unknown AMR model, a failed or timed-out generation job) |
 | 2 | Invalid request (`MediaError` / `PlatformError`, upload or AMR `invalid_arguments`, argparse usage errors) |
-| 3 | Stop gate, the operator acts: `operator_required`, `selector_required`, `unavailable`, `auth_failed`, `insufficient_scope`, `rate_limited`, `quota_exceeded`, `disclosure_unacknowledged` — on the upload surfaces and on `media generate` (a missing `AMR_API_KEY` exits 3) |
+| 3 | Stop gate, the operator acts: `operator_required`, `selector_required`, `unavailable`, `auth_failed`, `insufficient_scope`, `rate_limited`, `quota_exceeded`, `disclosure_unacknowledged`, `already_handed_off`, `reconcile_required`, `upload_in_progress`, `ledger_unavailable` — on the upload surfaces and on `media generate` (a missing `AMR_API_KEY` exits 3) |
 
 ## Complete local workflow
 
@@ -259,7 +271,7 @@ Stop triggers, identical on every surface:
 - **Rate limit / quota** — HTTP 429 → `rate_limited`; Vimeo 4101/4102/4104 → `quota_exceeded`.
 - **Policy, audience, consent and rights prompts** — operator only.
 - **Ambiguous UI** — zero or several file inputs → `selector_required`. The tool never clicks "Create", "Upload" or "Publish" and never patches the DOM.
-- **Network** — the Vimeo PATCH gets exactly one resume (HEAD for the server offset, then PATCH the remainder). Nothing else is retried.
+- **Network** — the Vimeo PATCH gets exactly one resume (HEAD for the server offset, then PATCH the remainder). Nothing else is retried within a run; a rerun continues the open upload.
 - **Synthetic media** — see the disclosure gate above.
 
 Entry URLs are official and host-checked; `--entry-url` may override them only with an https URL on that platform's own hosts. Pornhub has no verified upload route, so a browser surface there requires an operator-supplied `--entry-url` or stops with `operator_required`. `spotify`'s entry URL is the distributor provider page, `https://artists.spotify.com/providers`.
@@ -270,10 +282,10 @@ Profiles are machine-readable and versioned: [`platforms/<id>.json`](platforms/)
 
 | Platform | Official API | Default frame | Max bytes / duration | Title / description / tags (chars) | Generated cover target | Live upload |
 | --- | --- | --- | --- | --- | --- | --- |
-| YouTube | Data API v3 `videos.insert` (resumable) | landscape | 256 GiB / 12 h | 100 / 5000 / 500 | 3840x2160 jpg or png, ≤ 50 MiB | **Yes** — two, via Kimi WebBridge, 2026-12-09 |
-| Vimeo | API 3.4 `POST /me/videos` + tus | landscape | 300 GB / 24 h | 128 / 5000 / — | 1920x1080 jpg or png | No — local fake only |
-| TikTok | Content Posting API (audit-gated; inbox is the honest route) | portrait | 4 GB / 10 min | 2200 / — / — | 1080x1920 jpg (web/app only) | No |
-| X | API v2 chunked upload + `POST /2/tweets` | portrait | account-tier dependent | 280 weighted / — / — | 1080x1920 jpg or png, ≤ 5 MB (`preview_image` untested) | No |
+| YouTube | Data API v3 `videos.insert` (resumable) | landscape | 256 GiB / 12 h | 100 / 5000 / 500 | 3840x2160 jpg or png, ≤ 50 MiB | **Yes** — via Kimi WebBridge, most recently 2026-12-17; the API client has run only against a local fake |
+| Vimeo | API 3.4 `POST /me/videos` + tus | landscape | 300 GB / 24 h | 128 / 5000 / — | 1920x1080 jpg or png | **Yes** — via Kimi WebBridge, most recently 2026-12-17; the API client has run only against a local fake |
+| TikTok | Content Posting API (audit-gated; inbox is the honest route) | portrait | 4 GB / 10 min | 2200 / — / — | 1080x1920 jpg (web/app only) | **Yes** — via Kimi WebBridge, most recently 2026-12-17 |
+| X | API v2 chunked upload + `POST /2/tweets` | portrait | account-tier dependent | 280 weighted / — / — | 1080x1920 jpg or png, ≤ 5 MB (`preview_image` untested) | **Yes** — via Kimi WebBridge, most recently 2026-12-17 |
 | Pornhub | **None public** | landscape | 10 GB conservative / — | 65 conservative / — / — | 640x360, formats undocumented | No |
 | Spotify | **None public** — distributor/label ingestion | — | — | — | 3000x3000 jpg or png | No — package only |
 
@@ -283,17 +295,18 @@ Labels are defined in [`docs/POSTURE.md`](docs/POSTURE.md): `documented`, `envir
 
 | Claim | Status | Record |
 | --- | --- | --- |
-| Local pipeline, profiles, catalog | Tested | `pytest -q`: 278 passed, 2 skipped (real-sample checks need `MEDIA_SAMPLE`), 255 subtests |
+| Local pipeline, profiles, catalog | Tested | `python scripts/improve.py gate`; current counts in [`improve/baseline.json`](improve/baseline.json) |
 | YouTube upload via Kimi WebBridge | Live, 2026-12-09, two videos, both switched to Public and present in the channel RSS feed | [`evidence/youtube-upload-2026-12-09.json`](evidence/youtube-upload-2026-12-09.json), [`…-2026-12-09b.json`](evidence/youtube-upload-2026-12-09b.json) |
 | AMR image generation | Live, 2026-12-11: `gpt-image-2.6-flare` (native probe), `nano-banana-2-lite` through the CLI, `nano-banana-3`, `seedream-5.5`, `seedream-5.0-flash` (twice) | [`evidence/generation-2026-12-11.json`](evidence/generation-2026-12-11.json), [`evidence/generation-unlimited-2026-12-11.json`](evidence/generation-unlimited-2026-12-11.json) |
 | AMR video generation | Live, 2026-12-11 at the Go-Pro unlimited caps: `magi-2` 1080p/5 s (1920x1080, 25 fps, 5.2 s) and `happywan` 480p/5 s (854x480, 24 fps, 5.04 s) | same two files |
 | Other video models | `doubao-seedance-2-5-flash-261115` and an earlier `magi-2` 4 s submit: HTTP 429 `tier_limit_exceeded` before a task existed | [`evidence/generation-2026-12-11.json`](evidence/generation-2026-12-11.json) |
 | Cover composition over a generated background | Live: 3840x2160 JPEG with `synthetic: true` inherited; also `lower-third` at 1080x1920 | [`evidence/generation-2026-12-11.json`](evidence/generation-2026-12-11.json) |
 | Generated asset through `compose → plan → render → verify → metadata` | Live, all local, no upload | [`research/opendesign/live-unlimited-2026-12-11.md`](research/opendesign/live-unlimited-2026-12-11.md) |
-| Vimeo tus protocol | Loopback fake only; no live Vimeo upload | [`docs/FALLBACKS.md`](docs/FALLBACKS.md) |
-| TikTok, X, Pornhub | No upload, publication, processing status or playback | [`docs/VERIFICATION.md`](docs/VERIFICATION.md) |
-| Upload of a generated asset | **None.** The disclosure gate is tested offline only | [`docs/GENERATION.md`](docs/GENERATION.md) |
-| Music release packaging | `media release` is implemented locally; **no live music upload** has been run on any surface | [`docs/OST-RELEASE.md`](docs/OST-RELEASE.md) |
+| Vimeo and YouTube API clients, including resume and rerun | Loopback fakes only; no live API upload | [`docs/FALLBACKS.md`](docs/FALLBACKS.md) |
+| YouTube, Vimeo, TikTok and X through the browser | Live and publicly reachable, 2026-12-17 | [`evidence/lunar-publish-2026-12-17.json`](evidence/lunar-publish-2026-12-17.json), [`evidence/ytchan-surface-proof-2026-12-17.json`](evidence/ytchan-surface-proof-2026-12-17.json) |
+| Pornhub | No upload: the account is outside the Model and Content Partner programs | [`evidence/lunar-publish-2026-12-17.json`](evidence/lunar-publish-2026-12-17.json) |
+| Upload of a generated asset | Live, 2026-12-17, with the AI disclosure set and read back on YouTube, Vimeo, TikTok and X | [`evidence/lunar-publish-2026-12-17.json`](evidence/lunar-publish-2026-12-17.json) |
+| Music release packaging | `media release` packages locally; the 2026-12-12 wrapped OST videos went live on Vimeo, X and TikTok, not on YouTube or Spotify | [`evidence/ost-upload-2026-12-12.json`](evidence/ost-upload-2026-12-12.json) |
 
 Go-Pro allowances (`documented`, accessed 2026-12-11): 10 unlimited items, 14 d unlimited yearly / 7 d unlimited monthly, covering Nano Banana 3 at 1K, Seedream 5.5 at 1K, Seedream 5.0 at 1K, Magi-2 at 1080p/5 s and HappyWan at 480p/5 s. The Seedream 5.0 badge maps to `seedream-5.0-flash`; native `seedream-5.0` publishes only 2K/3K and was not run at 1K. Audio and 3D entries have no unlimited badge and were not run.
 
@@ -307,13 +320,15 @@ Go-Pro allowances (`documented`, accessed 2026-12-11): 10 unlimited items, 14 d 
 | [`docs/GENERATION.md`](docs/GENERATION.md) | AMR generation, cover composition, provenance sidecars, per-platform disclosure, substrate verdicts, known limits |
 | [`docs/FALLBACKS.md`](docs/FALLBACKS.md) | The four upload surfaces, stop conditions, exit codes and the disclosure gate |
 | [`docs/VERIFICATION.md`](docs/VERIFICATION.md) | Test commands, results on the reference host, sample deliverables, live-upload records |
+| [`docs/PUBLISH.md`](docs/PUBLISH.md) | The end-to-end publish job, the ledger and what a rerun does |
+| [`AGENTS.md`](AGENTS.md), [`improve/`](improve/) | The improvement loop, its accepted baseline and its history |
 | [`docs/OST-RELEASE.md`](docs/OST-RELEASE.md) | The OST music-release runbook: discovery, covers, the Spotify package, YouTube wraps and the operator handoff |
 | [`docs/platforms/`](docs/platforms/) | Platform deliverable/component/upload playbooks, each with Transferred / Processed / Public success checks |
 | [`platforms/`](platforms/) | Versioned, source-backed machine-readable delivery profiles |
 | [`catalog/`](catalog/) | [`tools.json`](catalog/tools.json) for 41 candidate tools with verdicts; [`generation.json`](catalog/generation.json) for AMR models, roles, limits and plan allowances |
 | [`evidence/`](evidence/) | Sanitized host observations, fixture and render manifests, live upload and generation records |
 | [`research/`](research/) | Raw research-lane reports behind the profiles and catalog; provenance, not authority |
-| [`src/trndsttr_media/`](src/trndsttr_media/) | The package: `cli.py`, `media.py`, `platforms.py`, `music.py`, `release.py`, `generate.py`, `compose.py`, `upload.py`, `clients/`, `templates/covers/` |
+| [`src/trndsttr_media/`](src/trndsttr_media/) | The package: `cli.py`, `media.py`, `platforms.py`, `music.py`, `release.py`, `generate.py`, `compose.py`, `upload.py`, `ledger.py`, `publish.py`, `clients/`, `templates/covers/` |
 | [`tests/`](tests/) | Unit, CLI and subprocess integration tests plus the lavfi fixture generator |
 
 ## Development and testing
@@ -337,23 +352,21 @@ python tests/fixtures/generate.py --out "$TMPDIR/fixtures" [--rgb24] [--overwrit
 
 - `pytest` writes through `tmp_path`, which follows `TMPDIR`; point it at a scratch directory so nothing lands in the host `/tmp`.
 - `tests/test_integration.py` runs the CLI as a subprocess. `MEDIA_CLI` (shell-split) overrides the prefix, e.g. `MEDIA_CLI=media`; the default is `<current python> -m trndsttr_media`, so the package must be installed or on `PYTHONPATH`. A missing or broken CLI fails those tests loudly instead of skipping them.
-- Collected tests: `pytest --collect-only -q` reports 635 tests, including `test_opentv.py` (40 OpenTV adapter tests).
 - No test contacts AMR, a platform API or the network: `test_generate.py` points `AMR_BASE_URL` at a loopback `ThreadingHTTPServer` that plays both the router and the signed asset host, and the upload tests use fake runners and fakes.
 - `test_compose.py` skips its render cases when no Chromium is on `PATH`.
 - Every external program is run from an argv list with `shell=False`; nothing is interpolated into a shell string.
-- There is no CI configuration, Makefile, Justfile, pre-commit hook or lint configuration in this repository.
+- CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs `python scripts/improve.py gate`, which runs the whole suite and fails if any axis is worse than on `main`.
 
 ## Limitations
 
 - Caption burn-in is verified only by frame inspection for the 2026-12-17 `media edit` run (captions, flashes and overlays in final portrait/landscape frames), not by OCR or human review; platform acceptance of a rendered file is not verified. [`docs/VERIFICATION.md`](docs/VERIFICATION.md) also still lists the reference-sample render by the CLI as pending; the parent-session render records for that sample are in [`evidence/sample-deliverables.json`](evidence/sample-deliverables.json).
-- No upload of a generated asset exists, and the disclosure gate is exercised offline only.
-- Music packaging is local: Spotify ingestion is distributor/label-only, and YouTube accepts no audio-only upload, so `media release` builds the package or the still-cover MP4 and every delivery, distributor review and processing step stays with the operator. **No music upload has been run.**
+- Music packaging is local: Spotify ingestion is distributor/label-only, and YouTube accepts no audio-only upload, so `media release` builds the package or the still-cover MP4 and every delivery, distributor review and processing step stays with the operator.
 - `release.csv` carries `isrc` and `upc` columns; the tool issues neither code, so the operator supplies them for a real delivery.
 - `X`'s `max_bytes` and `max_duration_seconds` are `null` because they follow the posting account's tier; the caller must apply that entitlement. Its `preview_image` cover field is an untested schema stub.
 - TikTok's cover has no API field (frame timestamp only), and Pornhub requires a custom thumbnail to be a frame from the video or the set, so an independently generated cover is at review risk there.
 - `--seed` is forwarded unchanged and not schema-checked; only some image models publish it, and a seed never certifies determinism.
 - `nano-banana-3-lite` and `happywan-lite` appear in `/v1/models` (so `generate models` lists them) but not in the native catalogue; submitting either fails with `model_not_found`.
-- Upload is not idempotent: re-running a Vimeo upload creates another placeholder, and a failure after creation reports `placeholder_uri` for the operator to resume or delete.
+- The publish ledger is local to one machine and knows only files that went through this tool, `media ledger import` or `media ledger record`. It cannot see an upload made by hand elsewhere, and a re-encoded file counts as new.
 - Loudness output is a measurement; no platform loudness target is asserted for video, and a music profile's target is applied only with `--normalize`.
 
 ## Scope and license

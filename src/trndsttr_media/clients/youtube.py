@@ -10,6 +10,9 @@ Sources (accessed 2026-12-12):
 2. ``PUT {session}`` streams the file in 8 MiB blocks with
    ``Content-Range: bytes first-last/total``. ``308 Resume Incomplete`` carries
    ``Range: bytes=0-last``; the next PUT continues after ``last``.
+   An interrupted session is continued by an empty ``PUT`` with
+   ``Content-Range: bytes */total``: ``308`` reports the stored range, ``200``/``201``
+   means the video already exists, ``404`` means the session expired.
 3. ``GET https://www.googleapis.com/youtube/v3/videos?part=status,processingDetails&id=...``
    reports upload and processing state. Publication is asynchronous and is
    never asserted by this client.
@@ -300,25 +303,29 @@ def _resume_offset(resp: Response, sent: int, size: int) -> int:
     return last + 1
 
 
-def upload(file: MediaFile, metadata: dict[str, Any], token: str, *,
-           connect: Connect = default_connect, timeout: float = 60.0) -> dict[str, Any]:
-    """Create a resumable session, stream ``file`` in chunks, return the video id.
+def _accepted(resp: Response, file: MediaFile, chunks: int, resumed: bool,
+              transport: Transport) -> dict[str, Any]:
+    """The result for a 2xx reply, which carries the created video resource."""
+    payload = _json(resp, "video upload")
+    video_id = payload.get("id")
+    if not isinstance(video_id, str) or not video_id:
+        raise UploadError("api_error", "YouTube upload reply lacks a video id",
+                          http_status=resp.status, requests=transport.log)
+    state = payload.get("status") if isinstance(payload.get("status"), dict) else {}
+    return {
+        "video_id": video_id,
+        "upload_status": state.get("uploadStatus"),
+        "privacy_status": state.get("privacyStatus"),
+        "bytes": file.size,
+        "chunks": chunks,
+        "resumed": resumed,
+        "evidence": "upload_bytes_accepted",
+        "publication": "not_asserted",
+        "requests": transport.log,
+    }
 
-    ``308`` replies resume at the server's ``Range`` offset; a 308 that reports
-    no progress is retried at most ``MAX_STALLS`` times. Publication is not
-    asserted: the reply only proves YouTube accepted the bytes.
-    """
-    token = _check_token(token)
-    if not isinstance(file, MediaFile):
-        raise UploadError("invalid_arguments", "file must be a common.MediaFile")
-    if file.size <= 0:
-        raise UploadError("invalid_arguments", "file is empty")
-    if file.size > MAX_BYTES:
-        raise UploadError("invalid_arguments", "file exceeds YouTube's 256 GiB resumable-upload maximum",
-                          bytes=file.size, max_bytes=MAX_BYTES)
-    _validated(metadata)
 
-    transport = Transport(connect=connect, timeout=timeout)
+def _open_session(transport: Transport, file: MediaFile, metadata: dict[str, Any], token: str) -> str:
     try:
         body = json.dumps(metadata, ensure_ascii=False).encode("utf-8")
     except (TypeError, ValueError):
@@ -336,11 +343,56 @@ def upload(file: MediaFile, metadata: dict[str, Any], token: str, *,
     if not session:
         raise UploadError("api_error", "YouTube did not return a resumable session URI",
                           http_status=resp.status)
-    session = _session_url(session)
+    return _session_url(session)
 
+
+def upload(file: MediaFile, metadata: dict[str, Any], token: str, *,
+           connect: Connect = default_connect, timeout: float = 60.0,
+           session: str | None = None,
+           on_session: Callable[[str], None] | None = None) -> dict[str, Any]:
+    """Create a resumable session, stream ``file`` in chunks, return the video id.
+
+    ``session`` continues an interrupted upload: YouTube is asked what it already holds, and a
+    session that already produced a video returns that video instead of sending a second copy.
+    An expired session stops: its last request may have completed the video, and only the channel
+    can tell. ``on_session`` receives the new session URI before any byte is sent.
+
+    ``308`` replies resume at the server's ``Range`` offset; a 308 that reports
+    no progress is retried at most ``MAX_STALLS`` times. Publication is not
+    asserted: the reply only proves YouTube accepted the bytes.
+    """
+    token = _check_token(token)
+    if not isinstance(file, MediaFile):
+        raise UploadError("invalid_arguments", "file must be a common.MediaFile")
+    if file.size <= 0:
+        raise UploadError("invalid_arguments", "file is empty")
+    if file.size > MAX_BYTES:
+        raise UploadError("invalid_arguments", "file exceeds YouTube's 256 GiB resumable-upload maximum",
+                          bytes=file.size, max_bytes=MAX_BYTES)
+    _validated(metadata)
+
+    transport = Transport(connect=connect, timeout=timeout)
     sent = 0
-    chunks = 0
     resumed = False
+    if session is not None:
+        session = _session_url(session)
+        resp = transport.request("PUT", session, headers={"Content-Range": f"bytes */{file.size}"}, body=b"")
+        if 200 <= resp.status < 300:
+            return _accepted(resp, file, 0, True, transport)
+        if resp.status == 308:
+            sent = _resume_offset(resp, 0, file.size)
+            resumed = True
+        elif resp.status == 404:
+            raise UploadError("reconcile_required", "the interrupted YouTube session expired; check the channel "
+                              "for this video before sending it again", http_status=resp.status)
+        else:
+            raise _api_error(resp, "resumable session check")
+    else:
+        session = _open_session(transport, file, metadata, token)
+        if on_session is not None:
+            on_session(session)
+
+    chunks = 0
     stalls = 0
     try:
         handle = file.path.open("rb")
@@ -372,23 +424,7 @@ def upload(file: MediaFile, metadata: dict[str, Any], token: str, *,
                 continue
             if not 200 <= resp.status < 300:
                 raise _api_error(resp, "video upload")
-            payload = _json(resp, "video upload")
-            video_id = payload.get("id")
-            if not isinstance(video_id, str) or not video_id:
-                raise UploadError("api_error", "YouTube upload reply lacks a video id",
-                                  http_status=resp.status, requests=transport.log)
-            state = payload.get("status") if isinstance(payload.get("status"), dict) else {}
-            return {
-                "video_id": video_id,
-                "upload_status": state.get("uploadStatus"),
-                "privacy_status": state.get("privacyStatus"),
-                "bytes": file.size,
-                "chunks": chunks,
-                "resumed": resumed,
-                "evidence": "upload_bytes_accepted",
-                "publication": "not_asserted",
-                "requests": transport.log,
-            }
+            return _accepted(resp, file, chunks, resumed, transport)
     raise UploadError("upload_incomplete", "upload loop ended before the file was sent",
                       bytes=file.size, requests=transport.log)
 

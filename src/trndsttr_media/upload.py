@@ -6,6 +6,12 @@ dry-run plan and sends nothing. Output is one JSON object rooted at
 or sharing the file: publication is always left to the operator, and no command
 here claims a published video.
 
+Live steps are idempotent. Each one passes through the publish ledger
+(``ledger.py``), keyed on platform, account and the sha256 of the file: bytes a
+platform already acknowledged are not sent again, an interrupted API upload
+continues in its open session, and an unknown outcome stops for the operator.
+``--again`` is the explicit way to send a second copy.
+
 Audio-only deliverables are recognised (``--kind audio``, or ffprobe for
 ``--kind auto``): wrap platforms refuse them with a wrapped-MP4 hint, and
 Spotify audio is distributor/label-only, so it stops as ``operator_required``
@@ -16,6 +22,7 @@ never asserts publication.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import sys
@@ -24,7 +31,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from . import media
+from . import ledger, media
 from .clients import agent_browser as ab
 from .clients import android as droid
 from .clients import vimeo
@@ -123,6 +130,7 @@ class Deps:
     webbridge_opener: wb.Opener = wb.default_opener
     runner: ab.Runner = ab.default_runner
     sleep: Callable[[float], None] = droid.time.sleep
+    ledger: ledger.Ledger = field(default_factory=ledger.Ledger)
 
 
 @dataclass(frozen=True)
@@ -224,6 +232,11 @@ def _live_flags(parser: argparse.ArgumentParser) -> None:
                         help="media metadata JSON; only its synthetic_media declaration is read")
     parser.add_argument("--ack-disclosure", action="store_true",
                         help="acknowledge the synthetic-media operator step; does not set the platform field")
+    parser.add_argument("--account", default=ledger.DEFAULT_ACCOUNT, metavar="LABEL",
+                        help="label of the channel or account, so one file can go to several (default: "
+                             f"{ledger.DEFAULT_ACCOUNT})")
+    parser.add_argument("--again", action="store_true",
+                        help="send a second copy although the publish ledger already records this file")
 
 
 def add_parser(subparsers: argparse._SubParsersAction[argparse.ArgumentParser]) -> argparse.ArgumentParser:
@@ -248,6 +261,7 @@ def add_parser(subparsers: argparse._SubParsersAction[argparse.ArgumentParser]) 
     api.add_argument("--token-env",
                      help="environment variable holding the access token (never printed); default "
                           "VIMEO_ACCESS_TOKEN for vimeo, YOUTUBE_ACCESS_TOKEN for youtube")
+    api.add_argument("--tags", metavar="FILE.json", help="YouTube tags: a JSON list of strings")
     api.add_argument("--category-id",
                      help=f"YouTube categoryId (default {YOUTUBE_CATEGORY_MUSIC}: Music)")
     api.add_argument("--synthetic-media", choices=("true", "false"),
@@ -321,8 +335,71 @@ def _load_disclosure(args: argparse.Namespace) -> dict[str, Any] | None:
     return build_disclosure(metadata, _disclosure_platform(args), args.ack_disclosure)
 
 
+def _ledger_platform(args: argparse.Namespace) -> str:
+    if args.upload_surface == "android":
+        return _disclosure_platform(args) or f"android:{'any' if args.any_app else args.package}"
+    return args.platform
+
+
+def _settled(entry: dict[str, Any], surface: str) -> dict[str, Any] | None:
+    """The result for a file whose earlier attempt leaves nothing to send, else None."""
+    state = entry.get("state")
+    shown = ledger.public_entry(entry)
+    if state in ledger.DONE:
+        return success("already_uploaded", "these exact bytes are already on the platform; nothing was sent",
+                       platform=entry.get("platform"), url=entry.get("url"), remote_id=entry.get("remote_id"),
+                       ledger=shown)
+    if state == "partial" and entry.get("surface") == surface:
+        return None
+    if state == "handed_off":
+        return failure("already_handed_off", "this file was already handed to the platform UI; finish it there "
+                       "and run `media ledger record`, or pass --again if that handoff was abandoned",
+                       platform=entry.get("platform"), ledger=shown)
+    return failure("reconcile_required", "an earlier upload ended without a clear answer and may exist on the "
+                   "platform; check the account, then run `media ledger record` or pass --again",
+                   platform=entry.get("platform"), remote_id=entry.get("remote_id"), ledger=shown)
+
+
+def _run_surface(args: argparse.Namespace, deps: Deps) -> dict[str, Any]:
+    """Run one surface; a live step holds the file's ledger slot and may settle without sending."""
+    handler = {"api": _api, "webbridge": _webbridge, "agent-browser": _agent_browser,
+               "android": _android}[args.upload_surface]
+    sends = (args.platform in DEFAULT_TOKEN_ENV if args.upload_surface == "api"
+             else args.action in ("attach", "share"))
+    if not sends:
+        return handler(args, deps, None)
+    file, platform = media_file(args.file), _ledger_platform(args)
+    if not require_confirmation(args.execute, args.yes):
+        result = handler(args, deps, None)
+        entry = deps.ledger.peek(platform, args.account, file.path, file.size)
+        if entry is not None:
+            result["ledger"] = ledger.public_entry(entry)
+        return result
+    with deps.ledger.attempt(platform, args.account, file.path, file.size, args.upload_surface,
+                             again=args.again) as attempt:
+        settled = _settled(attempt.previous, args.upload_surface) if attempt.previous else None
+        return settled or handler(args, deps, attempt)
+
+
+def _was_refused(exc: UploadError) -> bool:
+    """True when the platform answered with a definite refusal, so nothing was created."""
+    status = exc.details.get("http_status")
+    return isinstance(status, int) and 400 <= status < 500
+
+
+def _digest(metadata: dict[str, Any]) -> str:
+    return hashlib.sha256(json.dumps(metadata, sort_keys=True).encode()).hexdigest()
+
+
+def _resume_warnings(attempt: ledger.Attempt, metadata: dict[str, Any]) -> list[str]:
+    previous = attempt.previous or {}
+    if attempt.resume and previous.get("metadata_sha256") != _digest(metadata):
+        return ["resumed an upload that was opened with different metadata; the platform keeps the earlier "
+                "title, description and privacy, so edit them there"]
+    return []
+
+
 def execute_upload(args: argparse.Namespace, deps: Deps) -> dict[str, Any]:
-    handlers = {"api": _api, "webbridge": _webbridge, "agent-browser": _agent_browser, "android": _android}
     disclosure = None
     try:
         disclosure = _load_disclosure(args)
@@ -332,7 +409,7 @@ def execute_upload(args: argparse.Namespace, deps: Deps) -> dict[str, Any]:
                 "the metadata file declares synthetic media; pass --ack-disclosure to confirm the "
                 "operator step (it does not set the platform field)",
             )
-        result = handlers[args.upload_surface](args, deps)
+        result = _run_surface(args, deps)
     except UploadError as exc:
         result = exc.result()
     if disclosure is not None:
@@ -344,19 +421,33 @@ def execute_upload(args: argparse.Namespace, deps: Deps) -> dict[str, Any]:
 
 # --------------------------------------------------------------------------- API
 
-def _load_metadata(path: str, flag: str) -> dict[str, Any]:
+def _load_json(path: str, flag: str) -> Any:
     try:
-        data = json.loads(Path(path).read_text(encoding="utf-8"))
+        return json.loads(Path(path).read_text(encoding="utf-8"))
     except (OSError, ValueError) as exc:
         raise UploadError("invalid_arguments", f"{flag} unreadable: {type(exc).__name__}") from None
+
+
+def _load_metadata(path: str, flag: str) -> dict[str, Any]:
+    data = _load_json(path, flag)
     if not isinstance(data, dict):
         raise UploadError("invalid_arguments", f"{flag} must hold a JSON object")
     return data
 
 
-def _api(args: argparse.Namespace, deps: Deps) -> dict[str, Any]:
+def _synthetic_choice(args: argparse.Namespace) -> bool | None:
+    """--synthetic-media, or the declaration the operator acknowledged; the two may not disagree."""
+    flag = None if args.synthetic_media is None else args.synthetic_media == "true"
+    declared = _load_disclosure(args) is not None
+    if declared and flag is False:
+        raise UploadError("invalid_arguments", "the metadata file declares synthetic media, but "
+                          "--synthetic-media is false", field="status.containsSyntheticMedia")
+    return True if declared and args.ack_disclosure else flag
+
+
+def _api(args: argparse.Namespace, deps: Deps, attempt: ledger.Attempt | None) -> dict[str, Any]:
     if args.platform == "youtube":
-        return _youtube_api(args, deps)
+        return _youtube_api(args, deps, attempt)
     if args.platform != "vimeo":
         info = API_UNAVAILABLE[args.platform]
         return failure("unavailable",
@@ -386,16 +477,33 @@ def _api(args: argparse.Namespace, deps: Deps) -> dict[str, Any]:
         raise UploadError("operator_required", f"environment variable {token_env} is not set")
     client = vimeo.VimeoClient(token=token, api_base=deps.vimeo_api_base, connect=deps.vimeo_connect,
                                allow_loopback_http=deps.vimeo_allow_loopback_http)
-    video_uri = None
+    resume = attempt.resume
+    video_uri = attempt.previous["remote_id"] if resume else None
+    warnings = _resume_warnings(attempt, metadata)
     try:
         scopes = client.verify_scopes()
-        video_uri, link = client.create(media, metadata)
-        transfer = client.transfer(link, media)
+        if resume:
+            link = resume["link"]
+        else:
+            attempt.save("creating")
+            try:
+                video_uri, link = client.create(media, metadata)
+            except UploadError as exc:
+                if _was_refused(exc):
+                    attempt.clear()
+                raise
+            attempt.save("partial", remote_id=video_uri, resume={"link": link},
+                         metadata_sha256=_digest(metadata))
+        transfer = client.transfer(link, media, resume=bool(resume))
+        attempt.save("uploaded", remote_id=video_uri, url=f"https://vimeo.com/{video_uri.rsplit('/', 1)[-1]}")
     except UploadError as exc:
         exc.details.setdefault("requests", client.log)
         if video_uri:
             exc.details["placeholder_uri"] = video_uri
-            exc.details["note"] = "Vimeo created a placeholder; resume or delete it in the account"
+            exc.details["note"] = "Vimeo created a placeholder; rerun the same command to continue it"
+        if resume and exc.details.get("http_status") in (404, 410):
+            exc.code, exc.message = "reconcile_required", "the interrupted Vimeo upload link is gone"
+            exc.details["note"] = "check the placeholder in the account, then pass --again to start over"
         raise
     result = success("transfer_verified",
                      "Vimeo reported Upload-Offset equal to the file size; processing is asynchronous",
@@ -404,7 +512,9 @@ def _api(args: argparse.Namespace, deps: Deps) -> dict[str, Any]:
                      evidence="transfer_verified_by_upload_offset", publication="not_asserted",
                      requests=client.log, **kind.fields())
     if scopes is None:
-        result["warnings"] = ["/oauth/verify reply had no 'scope' field; upload+edit scopes were not confirmed"]
+        warnings.append("/oauth/verify reply had no 'scope' field; upload+edit scopes were not confirmed")
+    if warnings:
+        result["warnings"] = warnings
     if args.check_status:
         try:
             result["native_status"] = client.status(video_uri)
@@ -413,7 +523,7 @@ def _api(args: argparse.Namespace, deps: Deps) -> dict[str, Any]:
     return result
 
 
-def _youtube_api(args: argparse.Namespace, deps: Deps) -> dict[str, Any]:
+def _youtube_api(args: argparse.Namespace, deps: Deps, attempt: ledger.Attempt | None) -> dict[str, Any]:
     """YouTube Data API v3 resumable videos.insert, gated on an OAuth token."""
     media = media_file(args.file)
     kind = _resolve_kind(args, probe=True)
@@ -434,14 +544,17 @@ def _youtube_api(args: argparse.Namespace, deps: Deps) -> dict[str, Any]:
                        evidence="unavailable",
                        reason="videos.insert needs an OAuth access token with the youtube.upload scope",
                        upstream_docs=YOUTUBE_DOCS, see=FALLBACKS_DOC)
-    if args.synthetic_media is None:
+    synthetic = _synthetic_choice(args)
+    if synthetic is None:
         raise UploadError("disclosure_unacknowledged",
                           "YouTube needs an explicit containsSyntheticMedia declaration; pass "
                           "--synthetic-media true|false (true for realistic altered or synthetic "
                           "content, false only when the operator confirms it is not)",
                           field="status.containsSyntheticMedia", see=FALLBACKS_DOC)
     fields: dict[str, Any] = {"category_id": args.category_id or YOUTUBE_CATEGORY_MUSIC,
-                              "contains_synthetic_media": args.synthetic_media == "true"}
+                              "contains_synthetic_media": synthetic}
+    if args.tags is not None:
+        fields["tags"] = _load_json(args.tags, "--tags")
     if args.privacy is not None:
         fields["privacy"] = args.privacy
     metadata = youtube.build_metadata(args.title, args.description, **fields)
@@ -454,12 +567,17 @@ def _youtube_api(args: argparse.Namespace, deps: Deps) -> dict[str, Any]:
                        platform="youtube", file={"name": media.name, "bytes": media.size},
                        token_env=token_env, token_env_present=True, metadata=metadata,
                        request=request, docs=YOUTUBE_DOCS, **kind.fields())
-    uploaded = youtube.upload(media, metadata, token)
+    warnings = _resume_warnings(attempt, metadata)
+    uploaded = youtube.upload(
+        media, metadata, token, session=(attempt.resume or {}).get("session"),
+        on_session=lambda session: attempt.save("partial", resume={"session": session},
+                                                metadata_sha256=_digest(metadata)))
     video_id = uploaded.get("video_id") if isinstance(uploaded, dict) else None
     if not video_id:
         raise UploadError("transfer_incomplete",
                           "YouTube returned no video id; the upload is not verified",
                           response={k: uploaded.get(k) for k in ("video_id", "upload_status")})
+    attempt.save("uploaded", remote_id=video_id, url=f"https://www.youtube.com/watch?v={video_id}")
     result = success("upload_accepted",
                      "YouTube accepted the resumable upload and returned a video id; processing and "
                      "publication are not asserted",
@@ -467,6 +585,8 @@ def _youtube_api(args: argparse.Namespace, deps: Deps) -> dict[str, Any]:
                      upload_status=uploaded.get("upload_status"), bytes=media.size,
                      metadata=metadata, token_env=token_env, evidence="upload_accepted_by_api",
                      publication="not_asserted", **kind.fields())
+    if warnings:
+        result["warnings"] = warnings
     if args.check_status:
         try:
             result["native_status"] = youtube.poll_status(video_id, token)
@@ -485,7 +605,7 @@ def _attach_gate(args: argparse.Namespace) -> tuple[Any, bool]:
     return media_file(args.file), require_confirmation(args.execute, args.yes)
 
 
-def _webbridge(args: argparse.Namespace, deps: Deps) -> dict[str, Any]:
+def _webbridge(args: argparse.Namespace, deps: Deps, attempt: ledger.Attempt | None) -> dict[str, Any]:
     client = wb.WebBridgeClient(daemon_url=args.daemon_url, session=args.session, opener=deps.webbridge_opener)
     if args.action == "status":
         if args.execute or args.yes:
@@ -539,6 +659,7 @@ def _webbridge(args: argparse.Namespace, deps: Deps) -> dict[str, Any]:
     if not data.get("success") or data.get("fileCount") != 1:
         raise UploadError("transport_error", "WebBridge upload did not report exactly one attached file",
                           daemon_data={"success": data.get("success"), "fileCount": data.get("fileCount")})
+    attempt.save("handed_off")
     # Upload widgets often consume and clear the input on its change event, so an
     # empty input afterwards is reported, not treated as failure.
     attached = client.attached_files(selector)
@@ -564,7 +685,7 @@ def _choose_selector(explicit: str | None, count: int, present: Callable[[str], 
 
 # --------------------------------------------------------------------------- agent-browser
 
-def _agent_browser(args: argparse.Namespace, deps: Deps) -> dict[str, Any]:
+def _agent_browser(args: argparse.Namespace, deps: Deps, attempt: ledger.Attempt | None) -> dict[str, Any]:
     session = f"trndsttr-media-{args.platform}"
     browser = ab.AgentBrowser(session=session, binary=args.agent_browser_bin, headed=args.headed,
                               executable_path=args.executable_path, runner=deps.runner)
@@ -605,6 +726,7 @@ def _agent_browser(args: argparse.Namespace, deps: Deps) -> dict[str, Any]:
                        session=session, page=page, file_input_count=count, selector=selector,
                        close_command=close_cmd, commands=browser.commands, **_music_advisory(args.platform))
     browser.run("upload", selector, str(media.path))
+    attempt.save("handed_off")
     return success("attached", "agent-browser set the file on the input; the platform UI owns the upload",
                    platform=args.platform, session=session, page=page, selector=selector,
                    evidence="attach_reported_by_agent_browser", publication="not_asserted",
@@ -614,7 +736,7 @@ def _agent_browser(args: argparse.Namespace, deps: Deps) -> dict[str, Any]:
 
 # --------------------------------------------------------------------------- Android
 
-def _android(args: argparse.Namespace, deps: Deps) -> dict[str, Any]:
+def _android(args: argparse.Namespace, deps: Deps, attempt: ledger.Attempt | None) -> dict[str, Any]:
     adb = droid.Adb(binary=args.adb, device=args.device, runner=deps.runner, sleep=deps.sleep)
     package = None if args.any_app else args.package
     if args.action == "status":
@@ -673,6 +795,7 @@ def _android(args: argparse.Namespace, deps: Deps) -> dict[str, Any]:
     if not started["started"]:
         raise UploadError("transport_error", "am start did not report Status: ok", intent=started,
                           remote_path=remote, commands=adb.commands)
+    attempt.save("handed_off")
     return success("share_started", "ACTION_SEND started with a MediaStore content URI", device=device,
                    package=package, content_uri=uri, remote_path=remote, intent=started,
                    evidence="intent_started", publication="not_asserted",

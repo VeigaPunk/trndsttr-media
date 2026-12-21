@@ -31,9 +31,9 @@ root, so a WebBridge `ok:true` is not an upload result.
 
 | Exit | Codes |
 | --- | --- |
-| 0 | `dry_run`, `ready`, `inspected`, `attached`, `share_started`, `transfer_verified` |
+| 0 | `dry_run`, `ready`, `inspected`, `attached`, `share_started`, `transfer_verified`, `upload_accepted`, `already_uploaded` |
 | 2 | `invalid_arguments` |
-| 3 (stop gate, operator acts) | `operator_required`, `selector_required`, `unavailable`, `auth_failed`, `insufficient_scope`, `rate_limited`, `quota_exceeded`, `disclosure_unacknowledged` |
+| 3 (stop gate, operator acts) | `operator_required`, `selector_required`, `unavailable`, `auth_failed`, `insufficient_scope`, `rate_limited`, `quota_exceeded`, `disclosure_unacknowledged`, `already_handed_off`, `reconcile_required`, `upload_in_progress`, `ledger_unavailable` |
 | 1 | `network_error`, `transfer_incomplete`, `transfer_mismatch`, `api_error`, `transport_error`, `content_uri_unresolved`, `file_changed` |
 
 Secrets: tokens are read from an environment variable named by `--token-env` and are never
@@ -52,7 +52,8 @@ Automation stops and reports; it never rotates to another surface or retries in 
 - **Ambiguous UI**: zero or several file inputs → `selector_required`; the tool never clicks
   "Create"/"Upload"/"Publish" and never patches the DOM.
 - **Network**: the Vimeo PATCH gets exactly one resume (HEAD for the server offset, then PATCH the
-  remainder). No other request is retried.
+  remainder). No other request is retried within a run. A rerun continues the open Vimeo placeholder
+  or YouTube session ([PUBLISH.md](PUBLISH.md)).
 - **Synthetic media**: a `--metadata-file` that declares synthetic media, with `--execute` but
   without `--ack-disclosure` → `disclosure_unacknowledged` before any transport step.
 - **Audio file**: a wrap platform refuses it with `invalid_arguments` and the render hint; a
@@ -132,8 +133,8 @@ Vimeo notes some values need extra parameters; `password` needs a `"password"` k
 rejection is reported with the sanitized `error_code` and `invalid_parameters`.
 `--metadata-json` accepts only `name`, `description`, `privacy{view,embed,download}`, `password`.
 
-On failure after step 2 the output includes `placeholder_uri`: Vimeo keeps the placeholder, which
-the operator resumes or deletes in the account.
+On failure after step 2 the output includes `placeholder_uri`: Vimeo keeps the placeholder, and
+rerunning the same command sends the missing bytes into it.
 
 Equivalent curl (for operators; `documented`):
 

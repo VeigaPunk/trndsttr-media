@@ -6,11 +6,13 @@ Every external program runs through :func:`run_argv` with an argv list and
 
 from __future__ import annotations
 
+import fcntl
 import hashlib
 import json
 import math
 import os
 import re
+import shutil
 import subprocess
 import tempfile
 from pathlib import Path
@@ -70,6 +72,7 @@ _CONTAINER_ALIASES = {
 _CODEC_ALIASES = {"avc": "h264", "h265": "hevc", "x264": "h264", "x265": "hevc"}
 _EXT_CONTAINERS = {".mp4": "mp4", ".m4v": "mp4", ".mov": "mov", ".mkv": "mkv", ".webm": "webm",
                    ".wav": "wav", ".flac": "flac"}
+_FICLONE = 0x40049409  # linux/fs.h: share extents instead of copying bytes
 _MUXERS = {"mp4": "mp4", "mov": "mov", "wav": "wav", "flac": "flac"}
 
 
@@ -934,6 +937,43 @@ def _relativize(args: list[str], replacements: dict[str, str]) -> list[str]:
     return [replacements.get(a, a) for a in args]
 
 
+def _recipe(args: Sequence[str], input_sha256: str, cover_sha256: str | None, version: str | None) -> str:
+    """Identity of an encode: the same recipe yields the same picture and sound.
+
+    ``args`` must already have its host paths replaced, so the recipe survives a move.
+    """
+    return hashlib.sha256(json.dumps([list(args), input_sha256, cover_sha256, version]).encode()).hexdigest()
+
+
+def _own_manifest(output_path: Path, recipe: str | None = None) -> dict[str, Any] | None:
+    """The manifest beside a deliverable, if it still describes the bytes on disk (and ``recipe``)."""
+    try:
+        manifest = json.loads(manifest_path(output_path).read_text(encoding="utf-8"))
+        recorded = manifest["output"]["sha256"]
+        if recipe is not None and manifest.get("recipe") != recipe:
+            return None
+        return manifest if recorded == sha256_file(output_path) else None
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
+def _poster_current(manifest: dict[str, Any], poster_out: Path | None, poster_at: float | None) -> bool:
+    if poster_out is None:
+        return True
+    poster = manifest.get("poster") or {}
+    return (poster.get("at") == poster_at and poster_out.is_file()
+            and poster.get("sha256") == sha256_file(poster_out))
+
+
+def _copy_file(source: Path, target: Path) -> None:
+    """Copy-on-write where the filesystem offers it, otherwise a plain copy."""
+    with open(source, "rb") as src, open(target, "wb") as dst:
+        try:
+            fcntl.ioctl(dst, _FICLONE, src.fileno())
+        except OSError:
+            shutil.copyfileobj(src, dst, 1 << 20)
+
+
 def render(
     input_path: Path,
     output_path: Path,
@@ -949,9 +989,17 @@ def render(
     ffprobe: str = "ffprobe",
     cover: Path | str | None = None,
     normalize: bool = False,
+    reuse: bool = False,
+    donors: Sequence[Path] = (),
     runner: Runner = run_argv,
 ) -> tuple[int, dict[str, Any]]:
     """Render a deliverable. Returns (exit_code, report); the manifest is written only on success.
+
+    ``reuse`` makes the call idempotent: an output whose manifest matches this exact request is
+    returned as is, an outdated output this tool wrote is replaced, and an output somebody else
+    wrote or edited still needs ``overwrite``. ``donors`` are deliverables made for other
+    platforms; one encoded by the same recipe is copied instead of encoded again. A copy goes
+    through every check a fresh encode does.
 
     Music profiles render either an audio deliverable (``portable`` wav/flac, no video) or a
     still-cover wrapped video; video-only profiles keep the original behavior.
@@ -971,8 +1019,10 @@ def render(
         raise MediaError("--out must differ from INPUT")
     if cover_path is not None and cover_path.resolve() == output_path.resolve():
         raise MediaError("--cover must differ from --out")
+    current = _own_manifest(output_path) if reuse and output_path.exists() else None
+    ours = set() if current is None else {current["output"]["sha256"], (current.get("poster") or {}).get("sha256")}
     for target in (output_path, poster_out):
-        if target is not None and target.exists() and not overwrite:
+        if target is not None and target.exists() and not overwrite and not (ours and sha256_file(target) in ours):
             raise MediaError(f"refusing to overwrite existing {target}; pass --overwrite")
 
     info = probe(input_path, ffprobe, runner)
@@ -994,6 +1044,21 @@ def render(
             raise MediaError("--normalize is only supported for music deliverables")
     elif kind == "wrap" and cover_path is None:
         raise MediaError(f"{platform['id']} wraps audio on a still cover image; pass --cover IMAGE")
+    input_sha256 = sha256_file(input_path)
+    cover_sha256 = sha256_file(cover_path) if cover_path is not None else None
+    version = ffmpeg_version(ffmpeg, runner)
+    recipe = _recipe(build_render_args(plan, "INPUT", "OUTPUT", _MUXERS[container],
+                                       cover_path="COVER" if cover_path is not None else None,
+                                       normalize=normalize), input_sha256, cover_sha256, version)
+    if (current is not None and current.get("recipe") == recipe and current.get("platform") == platform["id"]
+            and current.get("decisions") == json.loads(json.dumps(plan["decisions"]))
+            and _poster_current(current, poster_out, poster_at)):
+        # The bytes are known; the platform's limits may have changed since, so check them again.
+        checks = verify_probe(current["output"]["probe"], platform, output_path.stat().st_size,
+                              audio_only=kind == "audio")
+        if all(c["ok"] for c in checks):
+            return 0, {**current, "reused": output_path.name}
+    donor = next((path for path in donors if _own_manifest(path, recipe)), None)
     fd, tmp = sibling_temp(output_path, output_path.suffix)
     os.close(fd)
     poster_tmp: Path | None = None
@@ -1001,9 +1066,12 @@ def render(
         args = build_render_args(plan, str(input_path), str(tmp), _MUXERS[container],
                                  cover_path=str(cover_path) if cover_path is not None else None,
                                  normalize=normalize)
-        result = runner([ffmpeg, *args], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL)
-        if result.returncode != 0:
-            raise MediaError(f"ffmpeg exited {result.returncode}", exit_code=1)
+        if donor is not None:
+            _copy_file(donor, tmp)
+        else:
+            result = runner([ffmpeg, *args], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL)
+            if result.returncode != 0:
+                raise MediaError(f"ffmpeg exited {result.returncode}", exit_code=1)
         out_info = probe(tmp, ffprobe, runner)
         size = tmp.stat().st_size
         checks = (_plan_checks(out_info, plan) + _deliverable_checks(out_info, plan, _MUXERS[container])
@@ -1048,21 +1116,24 @@ def render(
                 "program": Path(ffmpeg).name,
                 "args": _relativize(args, replacements),
             },
-            "input": {"name": input_path.name, "sha256": sha256_file(input_path), "probe": info},
+            "recipe": recipe,
+            "input": {"name": input_path.name, "sha256": input_sha256, "probe": info},
             "output": {"name": output_path.name, "sha256": sha256_file(output_path), "probe": out_info},
             "platform": platform["id"],
             "action": plan["action"],
             "reasons": plan["reasons"],
             "decisions": plan["decisions"],
             "checks": checks,
-            "ffmpeg_version": ffmpeg_version(ffmpeg, runner),
+            "ffmpeg_version": version,
             "evidence": "empirically_tested",
         }
+        if donor is not None:
+            manifest["encoded_as"] = donor.name
         if poster is not None:
             manifest["poster"] = poster
         if cover_path is not None:
             manifest["cover"] = {"name": cover_path.name, "width": cover_dims[0], "height": cover_dims[1],
-                                 "sha256": sha256_file(cover_path)}
+                                 "sha256": cover_sha256}
         if normalize:
             loudness = plan["decisions"].get("loudness") or _DEFAULT_LOUDNESS
             manifest["normalize"] = {"lufs": loudness["lufs"], "true_peak": loudness["true_peak"]}

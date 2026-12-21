@@ -285,10 +285,15 @@ class VimeoClient:
             raise UploadError("api_error", "PATCH response lacks Upload-Offset")
         return new_offset
 
-    def transfer(self, link: str, media: MediaFile) -> dict[str, Any]:
-        resumed = False
+    def transfer(self, link: str, media: MediaFile, *, resume: bool = False) -> dict[str, Any]:
+        """Send the file, or with ``resume`` only the bytes an earlier run did not deliver."""
+        resumed = resume
         try:
-            offset = self._patch(link, media, 0)
+            offset = self.head_offset(link)[0] if resume else 0
+            if offset > media.size:
+                raise UploadError("transfer_mismatch", "server offset exceeds file size")
+            if offset < media.size:
+                offset = self._patch(link, media, offset)
         except NetworkFailure as first:
             resumed = True
             offset, _ = self.head_offset(link)
