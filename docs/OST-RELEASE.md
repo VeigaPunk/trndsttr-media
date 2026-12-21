@@ -341,7 +341,8 @@ ones. The CSV is a convenience, not any distributor's import format.
 
 ### `SHA256SUMS`
 
-One sha256 line per deliverable. Check it from the package directory:
+One sha256 line per package file: deliverables, manifests, covers, cover provenance, `release.json`
+and `release.csv`. Check it from the package directory:
 
 ```sh
 (cd "$OUT" && sha256sum -c SHA256SUMS)
@@ -582,12 +583,19 @@ from this tool.
 
 ## 11. Re-runs, overwrite and rollback
 
-- **`--overwrite`** lets a run replace deliverables already present in `--out`. Without it, do not
-  expect a second run to replace files; write a new `--out` instead. Nothing deletes stale
-  deliverables that are no longer in the source, so a package is only as clean as its directory.
-- **`release.json`, `release.csv` and `SHA256SUMS`** are rewritten by each run and describe that
-  run, including failed tracks. A failed track has `"ok": false` and no deliverable; no partial
-  deliverable is kept.
+- **`--overwrite`** lets a run replace the package already present in `--out`; with unchanged inputs
+  the result is byte-identical. Without it, a run that would replace any file exits 2 before doing
+  any work and changes nothing. Nothing deletes stale deliverables that are no longer in the source,
+  so a package is only as clean as its directory.
+- **The package changes as a whole.** A run builds in a hidden directory inside `--out` (allow disk
+  space for a second copy) and moves the files into place at the end, `SHA256SUMS` last. A run that
+  fails or is interrupted with Ctrl-C leaves the previous package as it was; a run that is killed
+  outright can leave a `.release-work-*` directory, which is safe to delete once no run is active.
+- **`release.json`, `release.csv` and `SHA256SUMS`** describe the run that wrote the package,
+  including failed tracks. A failed track has `"ok": false` and no deliverable. If a track that the
+  existing package delivers fails, the existing package is kept, the command exits 1 and the failure
+  is only in the command output.
+- **One run per `--out`:** a second run on the same directory exits 1 while the first is active.
 - **One failed track:** fix the source or its cover, then re-run the whole package with
   `--overwrite` (or re-render that track with `media render` and rebuild). Then repeat the checks in
   [§7](#7-verify-the-package).
