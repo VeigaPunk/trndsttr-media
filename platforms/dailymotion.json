@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "id": "dailymotion",
+  "sources": [
+    {
+      "url": "https://developers.dailymotion.com/guides/upload/",
+      "accessed": "2026-12-22",
+      "section": "Steps 1-4",
+      "claims": "documented"
+    },
+    {
+      "url": "https://developers.dailymotion.com/reference/create-profile-video",
+      "accessed": "2026-12-22",
+      "section": "Body Params",
+      "claims": "documented"
+    },
+    {
+      "url": "https://developers.dailymotion.com/docs/authenticate",
+      "accessed": "2026-12-22",
+      "section": "Private API key; 30 minute token",
+      "claims": "documented"
+    },
+    {
+      "url": "https://faq.dailymotion.com/hc/en-us/articles/115009030568-Upload-policies-technical-specifications",
+      "accessed": "2026-12-22",
+      "section": "Upload limits; Upload specifications",
+      "claims": "documented"
+    },
+    {
+      "url": "https://faq.dailymotion.com/hc/en-us/articles/360011342860-Customize-your-thumbnail",
+      "accessed": "2026-12-22",
+      "section": "Thumbnail specifications",
+      "claims": "documented"
+    }
+  ],
+  "accepted_containers": [
+    "mp4",
+    "mov",
+    "avi",
+    "matroska",
+    "flv"
+  ],
+  "video_codecs": [
+    "h264",
+    "hevc"
+  ],
+  "audio_codecs": [
+    "aac",
+    "mp3"
+  ],
+  "max_bytes": null,
+  "max_duration_seconds": null,
+  "metadata": {
+    "title_max_chars": 255,
+    "description_max_chars": 3000,
+    "tags_max_chars": null
+  },
+  "profiles": {
+    "landscape": {
+      "width": 1920,
+      "height": 1080
+    },
+    "portrait": {
+      "width": 1080,
+      "height": 1920
+    },
+    "square": {
+      "width": 1080,
+      "height": 1080
+    }
+  },
+  "default_frame": "landscape",
+  "api": {
+    "documented": true,
+    "docs_url": "https://developers.dailymotion.com/guides/upload/"
+  },
+  "notes": [
+    "Create a private API key in Dailymotion Studio and exchange it for a token with video.manage. The token lasts 30 minutes, so request it right before publishing.",
+    "Standard accounts: 4 GB and 2 hours per file, 15 videos and 10 hours in 24 hours. Premium: 64 GB, no duration limit. The bounds depend on the account, so they are null here.",
+    "The create request requires is_for_kids; the operator answers it with --made-for-kids or made_for_kids."
+  ],
+  "music": {
+    "role": "wrap_video",
+    "ingestion": "upload",
+    "accepted_containers": [
+      "mp4"
+    ],
+    "audio_codecs": [
+      "aac"
+    ],
+    "sample_rate": 48000,
+    "bit_depth": null,
+    "loudness_lufs": null,
+    "true_peak_dbtp": null,
+    "cover": {
+      "width": 1920,
+      "height": 1080,
+      "formats": [
+        "jpg",
+        "png"
+      ],
+      "max_bytes": null
+    },
+    "wrap": {
+      "frame": "landscape",
+      "container": "mp4"
+    },
+    "notes": [
+      "This tool publishes videos here, so a song ships as an MP4 with a still cover. No loudness target was found in the pages read."
+    ],
+    "sources": [
+      {
+        "url": "https://developers.dailymotion.com/guides/upload/",
+        "accessed": "2026-12-22",
+        "section": "Steps 1-4",
+        "claims": "documented"
+      }
+    ]
+  },
+  "generation": {
+    "disclosure": {
+      "field": "is_ai_altered",
+      "value": true,
+      "surface": "api",
+      "evidence": "documented",
+      "notes": "Boolean of the create request: whether the video content was altered with AI.",
+      "source": "https://developers.dailymotion.com/reference/create-profile-video"
+    },
+    "targets": {
+      "cover": {
+        "width": 1920,
+        "height": 1080,
+        "formats": [
+          "jpg",
+          "png"
+        ],
+        "max_bytes": 5000000,
+        "api_field": null,
+        "evidence": "documented",
+        "source": "https://faq.dailymotion.com/hc/en-us/articles/360011342860-Customize-your-thumbnail",
+        "notes": "640x360 to 5000x5000, up to 5 MB, landscape 16:9. Own images are for Premium Creators and Edge; this tool does not send them."
+      },
+      "clip": {
+        "width": 1920,
+        "height": 1080,
+        "aspect": "16:9",
+        "max_seconds": null,
+        "evidence": "unavailable"
+      }
+    }
+  }
+}

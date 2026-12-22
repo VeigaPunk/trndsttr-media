@@ -37,7 +37,7 @@ The command-style `command=INIT/APPEND/FINALIZE` on `POST /2/media/upload` is th
 
 ## API commands
 
-The official CLI is **xurl** (`github.com/xdevplatform/xurl`). Its `xurl media upload` uses the v2 path endpoints. On this host it is *environment_observed: not on PATH* (2026-12-09). Allowed install routes are `npm install -g @xdevplatform/xurl` via fnm's npm, or `go install github.com/xdevplatform/xurl@latest`. Its `curl | bash` script is not allowed by host rules, and its `xurl mcp` subcommand is out of scope (no MCP). None of the commands below was executed.
+The official CLI is **xurl** (`github.com/xdevplatform/xurl`). Its `xurl media upload` uses the v2 path endpoints. On this host it is *environment_observed: not on PATH* (2026-12-09). Allowed install routes are `npm install -g @xdevplatform/xurl` via fnm's npm, or `go install github.com/xdevplatform/xurl@latest`. Its `curl | bash` script is not allowed by host rules, and its `xurl mcp` subcommand is out of scope (no MCP). None of the commands below was executed. `media upload api --platform x` runs the same lifecycle with `X_USER_ACCESS_TOKEN` and has run only against a local stand-in.
 
 ```bash
 xurl auth oauth2 --app my-app            # operator login (stores tokens in ~/.xurl/auth.yml)

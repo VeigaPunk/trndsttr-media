@@ -20,10 +20,13 @@ media publish job.json --execute --yes   # upload; add --ack-disclosure when the
   "tags": ["one", "two"],
   "generated": ["cover.jpg.generation.json"],
   "platforms": {
-    "youtube": {"privacy": "private"},
+    "youtube": {"privacy": "private", "synthetic_media": false},
     "vimeo": {"privacy": "nobody"},
     "tiktok": {"title": "Caption"},
-    "x": {"title": "Post text", "clip": "0:60"}
+    "x": {"title": "Post text", "clip": "0:60"},
+    "instagram": {"privacy": "public", "synthetic_media": false},
+    "bluesky": {"privacy": "public"},
+    "telegram": {"privacy": "chat", "target": "@channel"}
   }
 }
 ```
@@ -35,12 +38,39 @@ Paths resolve beside the job file. The whole file is validated before any work s
 | `source` | job | The file to publish |
 | `out` | job | Output folder; default `<job name>.out` |
 | `title`, `description`, `tags`, `chapters`, `generated`, `cover`, `frame`, `fit`, `clip`, `normalize` | job or platform | Same meaning as the flags of `media metadata` and `media render`; the platform value wins |
-| `surface` | platform | `api` (default for youtube and vimeo), `webbridge` (default for the rest), `agent-browser`, or `none` to only build the package |
+| `surface` | platform | `api` (default wherever an API exists; tiktok and x switch to it once their token is set or an `api` key is given), `webbridge` (otherwise), `agent-browser`, or `none` to only build the package |
 | `account` | platform | Label of the channel, when one file goes to several |
-| `privacy`, `category_id`, `synthetic_media` | platform, `api` only | Same as `media upload api`. YouTube needs `synthetic_media`, or a declaration through `generated` acknowledged with `--ack-disclosure` |
+| `privacy`, `category_id`, `synthetic_media`, `made_for_kids`, `target`, `token_env` | platform, `api` only | Same as `media upload api`. YouTube, TikTok, X, Instagram, Facebook and Dailymotion need `synthetic_media`, or a declaration through `generated` acknowledged with `--ack-disclosure` |
 | `entry_url`, `selector` | platform, browser surfaces | Same as `media upload webbridge` |
 
 Each platform gets `<source>.<platform>.mp4` with its manifest, `<source>.<platform>.metadata.json`, and a line in `publish.json`. The exit code is 1 if a platform failed, else 2 if its settings are invalid, else 3 if one waits for the operator, else 0.
+
+## Direct publishing
+
+Renders run one after another, because platforms share them. Then every API upload runs at the same time, so a job takes as long as its slowest platform. Browser handoffs share one window and take turns.
+
+`media channels` prints, for each platform, the token and target variables, the privacy values, the text limit and what this shell still lacks. It never prints a value.
+
+| Platform | Token | Where to post | Before the first post |
+| --- | --- | --- | --- |
+| YouTube | `YOUTUBE_ACCESS_TOKEN` | the token's channel | OAuth client with `youtube.upload` |
+| Vimeo | `VIMEO_ACCESS_TOKEN` | the token's account | upload access on the app |
+| TikTok | `TIKTOK_ACCESS_TOKEN` | the token's account | developer app; public posts need TikTok's audit, `draft` does not |
+| X | `X_USER_ACCESS_TOKEN` | the token's account | developer app with API access |
+| Instagram | `INSTAGRAM_ACCESS_TOKEN` | `INSTAGRAM_USER_ID` | professional account linked to a Page |
+| Facebook | `FACEBOOK_PAGE_TOKEN` | `FACEBOOK_PAGE_ID` | a Page; Reels of 3 to 90 seconds |
+| LinkedIn | `LINKEDIN_ACCESS_TOKEN` | `LINKEDIN_AUTHOR_URN` | developer app with a posting scope |
+| Bluesky | `BLUESKY_APP_PASSWORD` | `BLUESKY_HANDLE` | app password, verified email |
+| Mastodon | `MASTODON_ACCESS_TOKEN` | `MASTODON_INSTANCE` | token from the server's settings |
+| Telegram | `TELEGRAM_BOT_TOKEN` | `TELEGRAM_CHAT_ID` | bot that may post in the channel; 50 MB |
+| Dailymotion | `DAILYMOTION_ACCESS_TOKEN` | `DAILYMOTION_PROFILE_ID` | private API key; the token lasts 30 minutes |
+| PeerTube | `PEERTUBE_ACCESS_TOKEN` | `PEERTUBE_CHANNEL` | account on an instance; the token lasts a day |
+
+Limits and sources are on each page in [`platforms/`](platforms/README.md). Pornhub and Spotify have no upload API. Threads is left out because its API fetches videos from a public URL and cannot take a local file.
+
+Every client has two steps. `upload` moves the bytes; nothing is visible yet, so it may continue or start over. `publish` is the single request that creates the post. The ledger is written before each step. If the answer to `publish` is lost, the next run asks TikTok, Instagram, Facebook, Bluesky or Mastodon what happened. X, LinkedIn, Telegram, Dailymotion and PeerTube offer no safe way to ask, so the run stops with `reconcile_required` instead of risking a second post.
+
+One `account` label stands for one `target`. For a second page or chat, give each its own label.
 
 ## What "idempotent" covers
 
@@ -52,6 +82,9 @@ Each platform gets `<source>.<platform>.mp4` with its manifest, `<source>.<platf
 | --- | --- |
 | Platform acknowledged all bytes, or a URL is on record | `already_uploaded`, exit 0; nothing is sent |
 | API upload was interrupted | Continues in the same YouTube session or Vimeo placeholder |
+| A direct upload was interrupted, or the platform is still processing (`still_processing`, exit 3) | Continues; starts over if the text changed or the session expired |
+| A direct post request got no answer | Asks the platform where it can, else `reconcile_required` |
+| A TikTok or Facebook draft was sent (`draft_sent`) | `already_handed_off`, exit 3; finish it there, then `media ledger record` |
 | File was handed to a browser or app | `already_handed_off`, exit 3; finish it there, then `media ledger record` |
 | Vimeo never answered the create request, or the session expired | `reconcile_required`, exit 3; look in the account first |
 | Platform refused with a 4xx | No entry; the run starts normally |
@@ -72,8 +105,8 @@ media ledger verify                      # signed-out oEmbed check that recorded
 
 `import` reads only evidence that ties a file hash to a permalink. The 2026-12-12 OST wave has URLs but no deliverable hashes, so those posts are not protected until you run `media ledger record` for each file.
 
-`verify` proves that a link opens, not that a video is listed: an unlisted video answers the same way. X can refuse a public post there, so a refusal from X is reported as `unknown`.
+`verify` covers YouTube, Vimeo, TikTok, X and Bluesky and skips the rest. It proves that a link opens, not that a video is listed: an unlisted video answers the same way. X can refuse a public post there, so a refusal from X is reported as `unknown`.
 
 ## Evidence
 
-The API paths, interruptions and handoffs are `empirically_tested` against local servers that play the platforms (`tests/test_ledger.py`, `tests/test_publish.py`). No live upload has been run through `media publish`. YouTube's resume behaviour follows its [resumable upload guide](https://developers.google.com/youtube/v3/guides/using_resumable_upload_protocol) (`documented`, accessed 2026-12-21).
+The API paths, interruptions and handoffs are `empirically_tested` against local servers that play the platforms (`tests/test_ledger.py`, `tests/test_publish.py`, `tests/test_direct.py`). Those servers answer in the documented shapes; a real platform may still differ. No live upload has been run through `media publish`. YouTube's resume behaviour follows its [resumable upload guide](https://developers.google.com/youtube/v3/guides/using_resumable_upload_protocol) (`documented`, accessed 2026-12-21).

@@ -10,12 +10,14 @@ Sources accessed 2026-12-09; music-release sources accessed 2026-12-12. Evidence
 | --- | --- | --- | --- |
 | Vimeo API (tus) | `media upload api --platform vimeo` | Vimeo's `Upload-Offset` (PATCH reply and a follow-up HEAD) equals the file size | `documented`; protocol `empirically_tested` against a loopback fake only; no live Vimeo upload has been run |
 | YouTube Data API (resumable) | `media upload api --platform youtube` | YouTube returned a `video_id`; `upload_status` is receipt only, processing stays asynchronous | `documented` (v3 `videos.insert`); token-gated; no live YouTube upload has been run |
-| TikTok / X / Pornhub / Spotify API | `media upload api --platform …` | Never; prints `unavailable` with the documented reason | `unavailable` (curl recipes below; Spotify ingestion is distributor-only) |
+| Direct clients: TikTok, X, Instagram, Facebook, LinkedIn, Bluesky, Mastodon, Telegram, Dailymotion and PeerTube | `media upload api --platform …` | `published`: the platform returned the post's id. `draft_sent`: it holds a draft for the operator | `documented`; protocol `empirically_tested` against a local stand-in only; no live post has been made |
+| Pornhub / Spotify API | `media upload api --platform …` | Never; prints `unavailable` with the documented reason | `unavailable` (Spotify ingestion is distributor-only) |
 | WebBridge | `media upload webbridge status\|inspect\|attach` | The daemon set the file on one `input[type=file]` | `environment_observed` (status, inspect on vimeo.com); attach `empirically_tested` on a loopback page only |
 | agent-browser | `media upload agent-browser status\|inspect\|attach` | agent-browser `upload` returned success | `environment_observed` (status, inspect on vimeo.com) |
 | Android | `media upload android status\|share` | `am start` reported `Status: ok` for ACTION_SEND with a content URI | `environment_observed` (status; YouTube 20.10.41 on the emulator registers no SEND handler) |
 
-No surface reports a published video. Browser and Android results always carry
+Vimeo and YouTube results never claim publication. A direct client reports `publication: "accepted_by_platform"`, which
+means the platform's own answer, not a signed-out check; `media ledger verify` does that where it can. Browser and Android results always carry
 `publication: "not_asserted"` and a `handoff_required` instruction.
 
 Music releases reuse that order only where the platform accepts a video: the audio is wrapped on a
@@ -31,10 +33,10 @@ root, so a WebBridge `ok:true` is not an upload result.
 
 | Exit | Codes |
 | --- | --- |
-| 0 | `dry_run`, `ready`, `inspected`, `attached`, `share_started`, `transfer_verified`, `upload_accepted`, `already_uploaded` |
+| 0 | `dry_run`, `ready`, `inspected`, `attached`, `share_started`, `transfer_verified`, `upload_accepted`, `published`, `draft_sent`, `already_uploaded` |
 | 2 | `invalid_arguments` |
-| 3 (stop gate, operator acts) | `operator_required`, `selector_required`, `unavailable`, `auth_failed`, `insufficient_scope`, `rate_limited`, `quota_exceeded`, `disclosure_unacknowledged`, `already_handed_off`, `reconcile_required`, `upload_in_progress`, `ledger_unavailable` |
-| 1 | `network_error`, `transfer_incomplete`, `transfer_mismatch`, `api_error`, `transport_error`, `content_uri_unresolved`, `file_changed` |
+| 3 (stop gate, operator acts) | `operator_required`, `selector_required`, `unavailable`, `auth_failed`, `insufficient_scope`, `rate_limited`, `quota_exceeded`, `disclosure_unacknowledged`, `already_handed_off`, `reconcile_required`, `still_processing`, `upload_in_progress`, `ledger_unavailable` |
+| 1 | `network_error`, `transfer_incomplete`, `transfer_mismatch`, `api_error`, `media_rejected`, `transport_error`, `content_uri_unresolved`, `file_changed` |
 
 Secrets: tokens are read from an environment variable named by `--token-env` and are never
 printed; dry runs report only `token_env_present`. Vimeo tus links are capability URLs, so the
@@ -76,14 +78,15 @@ equal `--platform`.
 | Declared, `--execute --yes`, no `--ack-disclosure` | `disclosure_unacknowledged`, exit 3; nothing is sent |
 | Declared, `--execute --yes --ack-disclosure` | Transport step runs; result carries `synthetic_media` with `acknowledged: true`, `evidence: operator_required` and the operator step |
 
-`--ack-disclosure` records that the operator will set the control. **It sets no platform field on
-any surface.**
+`--ack-disclosure` records that the operator will set the control. **On
+Vimeo and in browsers it sets no platform field;** direct clients with an AI field send it.
 
 | Surface | Platform profile used | What happens to the disclosure field |
 | --- | --- | --- |
 | `api --platform vimeo` | vimeo (web surface) | Not sent: the documented API has no write for it. Operator ticks "Includes AI-generated content that appears real" in video settings. |
 | `api --platform youtube` | youtube (api surface) | `status.containsSyntheticMedia` is the documented writable field; the client's metadata defaults it to `false`, so the operator confirms YouTube Studio's "AI use" control before publishing. |
-| `api --platform tiktok\|x` | that platform (api surface) | The result shows `planned_api_payload` (`{"post_info":{"is_aigc":true}}`, `{"made_with_ai":true}`); the command itself returns `unavailable`, so nothing is sent. |
+| `api --platform tiktok\|x\|instagram\|facebook\|dailymotion` | that platform (api surface) | `--synthetic-media true\|false` is required and sent (`is_aigc`, `made_with_ai`, `is_ai_generated`, `is_ai_altered`). A declaration acknowledged with `--ack-disclosure` counts as `true`. A TikTok draft has no such field; set it in the app. |
+| `api` on the other direct platforms | that platform (no field) | No field was found; the result warns so the operator says it in the post text. |
 | `api --platform pornhub` | pornhub (web surface) | `unavailable`; operator self-declares in the upload form. |
 | `webbridge` / `agent-browser` | `--platform` | Only the file is attached. The operator sets the control in the page (YouTube Studio "AI use", Vimeo Content checkbox, Pornhub form; X has no documented toggle, so disclose in the post text). |
 | `android share` | youtube when `--package` is the YouTube default; otherwise the metadata file's own platform | Share intent only; the operator sets the control in the app (TikTok: More options → AI-generated content). |
@@ -152,7 +155,7 @@ Official tus clients exist (PyVimeo, `@vimeo/vimeo`); this package uses stdlib o
 
 ## 2. Native API curl lifecycles
 
-`media upload api --platform tiktok|x|pornhub|spotify` returns `unavailable` with these links. The
+TikTok and X have clients in `src/trndsttr_media/clients/`; the recipes stay as the protocol reference. `media channels` shows what every direct platform needs. The
 recipes below are `documented`, not executed here; run them only with your own approved
 credentials. Tokens come from your own OAuth client; client secrets never belong in this repository.
 

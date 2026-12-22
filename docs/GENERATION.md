@@ -126,14 +126,17 @@ Names are basenames. Prompts and titles are public provenance by design; keys, s
 
 ## Disclosure by platform
 
-From `generation.disclosure` in each profile (all `documented`). The upload gate records the step; it does not set the field.
+From `generation.disclosure` in each profile (all `documented`). The upload gate records the step; API clients that have the field send it.
 
 | Platform | Field | Value | Surface | Operator step reported by `media upload` |
 | --- | --- | --- | --- | --- |
 | YouTube | `status.containsSyntheticMedia` | `true` | api | Studio → Attributes → "AI use" = Yes. The Data API upload sends it when `--synthetic-media true` is passed; browser handoffs leave the Studio control to the operator. It cannot be read back via `videos.list`. |
 | Vimeo | "Includes AI-generated content that appears real" | `true` | web | Video settings → Content: tick it, then Audio and/or Visuals. The API exposes `metadata.ai_content` read-only; no documented write. |
-| TikTok | `post_info.is_aigc` | `true` | api | App: More options → AI-generated content. Upload-to-inbox has no `post_info`; the field is reference only. |
-| X | `made_with_ai` | `true` | api | Per post, in `POST /2/tweets`; no documented UI toggle, so disclose in the post text. Reference only. |
+| TikTok | `post_info.is_aigc` | `true` | api | App: More options → AI-generated content. Sent by a direct post; upload-to-inbox has no `post_info`. |
+| X | `made_with_ai` | `true` | api | Per post, in `POST /2/tweets`; no documented UI toggle, so disclose in the post text on browser surfaces. Sent by the API client. |
+| Instagram, Facebook | `is_ai_generated` | `true` | api | Sent by the API client. |
+| Dailymotion | `is_ai_altered` | `true` | api | Sent by the API client. |
+| LinkedIn, Bluesky, Mastodon, Telegram, PeerTube | none found | — | none | Say it in the post text. |
 | Pornhub | AI-generated content self-declaration (upload form) | "fully or partially AI-generated" | web | Select it in the upload form; the exact label is unpublished. No public API. |
 
 The YouTube profile applies the flag whenever any generated asset is used, which is stricter than Google's exemption for AI-made thumbnails.

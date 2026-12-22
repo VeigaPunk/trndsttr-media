@@ -225,7 +225,7 @@ def test_api_metadata_rejects_undocumented_keys(video, tmp_path):
     assert code == 2 and "content_rating" in out["message"]
 
 
-@pytest.mark.parametrize("platform", ["youtube", "tiktok", "x", "pornhub"])
+@pytest.mark.parametrize("platform", ["youtube", "pornhub"])
 def test_api_other_platforms_unavailable(video, platform):
     code, out = run(upload.Deps(env={}), "api", "--platform", platform, "--file", str(video))
     assert code == 3 and out["code"] == "unavailable" and out["evidence"] == "unavailable"
@@ -549,12 +549,13 @@ def test_disclosure_plan_refusal_and_ack(video, tmp_path, transport, platform, s
 @pytest.mark.parametrize("platform, payload", PLANNED.items())
 def test_native_api_declaration_is_planned_not_sent(video, tmp_path, platform, payload):
     meta = declared_metadata(tmp_path, platform)
-    argv = ("api", "--platform", platform, "--file", str(video), "--metadata-file", str(meta), "--execute", "--yes")
+    argv = ("api", "--platform", platform, "--file", str(video), "--metadata-file", str(meta), "--title", "T",
+            "--privacy", {"tiktok": "SELF_ONLY"}.get(platform, "public"), "--execute", "--yes")
     deps = upload.Deps(env={})
     code, out = run(deps, *argv)
     assert code == 3 and out["code"] == "disclosure_unacknowledged"
     code, out = run(deps, *argv, "--ack-disclosure")
-    assert code == 3 and out["code"] == "unavailable" and out["evidence"] == "unavailable"
+    assert code == 3 and out["code"] == ("unavailable" if platform == "youtube" else "operator_required")
     plan = out["synthetic_media"]
     assert plan["acknowledged"] is True and plan["planned_api_payload"] == payload
     assert "video_uri" not in out
@@ -632,6 +633,12 @@ WRAP_PLATFORMS = ("youtube", "vimeo", "tiktok", "x")
 def test_kind_and_json_flags_on_every_surface(argv):
     args = parse(*argv, "--kind", "audio", "--json")
     assert args.kind == "audio" and args.json is True
+
+
+@pytest.mark.parametrize("platform", [name for name, url in upload.ENTRY_URLS.items() if url is None and name != "pornhub"])
+def test_platforms_without_an_upload_page_point_at_the_api(video, platform):
+    code, out = wb_run("http://127.0.0.1:9", "attach", "--platform", platform, "--file", str(video))
+    assert code == 3 and out["code"] == "operator_required" and "use the api surface" in out["message"]
 
 
 def test_spotify_platform_tables():

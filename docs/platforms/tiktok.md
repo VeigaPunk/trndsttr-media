@@ -95,11 +95,11 @@ media render "/home/vgpnk/Music/ost/Chill_Ol'_Fan.mp3" --platform tiktok \
 **Publishing gate (unchanged):**
 
 - Raw audio is refused before any transport step. `media upload … --kind audio` (or `--kind auto` on a file with no video stream) on `tiktok` returns `invalid_arguments` with the hint `media render SONG --platform tiktok --cover ART --out OUT.mp4`. [documented as the command contract]
-- A wrapped MP4 then follows the ordinary video gate: same surfaces, same operator token/consent requirements, same evidence rules. `media upload api --platform tiktok` still reports `unavailable`; the Studio/inbox/Android routes stay `operator_required`. No command in this repository publishes a music release. [documented / `unavailable`]
+- A wrapped MP4 then follows the ordinary video gate: same surfaces, same operator token/consent requirements, same evidence rules. `media upload api --platform tiktok --privacy draft` sends it to the inbox; the Studio/inbox/Android routes stay `operator_required`. A draft becomes a post only when the operator finishes it in the app. [documented / `unavailable`]
 
 ## API commands
 
-These are not executed. Live Direct Post is restricted (see above). Tokens come from the environment.
+`media upload api --platform tiktok` runs this lifecycle with `TIKTOK_ACCESS_TOKEN`: `--privacy draft` uses the inbox, any other documented level uses Direct Post, which stays restricted as described above. It has run only against a local stand-in. The raw requests:
 
 ```bash
 curl -sS -X POST https://open.tiktokapis.com/v2/post/publish/creator_info/query/ \

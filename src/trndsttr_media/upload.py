@@ -1,10 +1,11 @@
-"""``media upload``: native API upload plus explicit WebBridge, agent-browser and ADB handoffs.
+"""``media upload``: direct API publishing plus explicit WebBridge, agent-browser and ADB handoffs.
 
 Every live step needs ``--execute --yes``; without them each command prints a
 dry-run plan and sends nothing. Output is one JSON object rooted at
 ``{"success", "code", "message"}``. Browser and Android paths stop at attaching
 or sharing the file: publication is always left to the operator, and no command
-here claims a published video.
+here claims a published video. The API surface publishes what the operator asked for with
+an explicit ``--privacy`` and reports the platform's own answer.
 
 Live steps are idempotent. Each one passes through the publish ledger
 (``ledger.py``), keyed on platform, account and the sha256 of the file: bytes a
@@ -26,6 +27,7 @@ import hashlib
 import json
 import os
 import sys
+import time
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -34,7 +36,7 @@ from typing import Any
 from . import ledger, media
 from .clients import agent_browser as ab
 from .clients import android as droid
-from .clients import vimeo
+from .clients import direct, meta, social, video_hosts, vimeo
 from .clients import webbridge as wb
 from .clients.common import (
     ENTRY_URLS,
@@ -51,6 +53,7 @@ from .clients.common import (
     safe_host,
     success,
 )
+from .clients.http import Connect, default_connect
 from .platforms import PlatformError, load_platform
 
 try:  # optional: the YouTube Data API client lives in its own module (clients/youtube.py)
@@ -67,7 +70,11 @@ ANDROID_HANDOFF = ("user selects or confirms the app, authorizes in its UI, comp
 FILE_INPUT = "input[type=file]"
 
 KINDS = ("auto", "video", "audio")
-DEFAULT_TOKEN_ENV = {"youtube": "YOUTUBE_ACCESS_TOKEN", "vimeo": "VIMEO_ACCESS_TOKEN"}
+CHANNELS: dict[str, type[direct.Channel]] = {channel.platform: channel for channel in (
+    video_hosts.TikTok, social.X, meta.Instagram, meta.Facebook, social.LinkedIn, social.Bluesky, social.Mastodon,
+    social.Telegram, video_hosts.Dailymotion, video_hosts.PeerTube)}
+DEFAULT_TOKEN_ENV = {"youtube": "YOUTUBE_ACCESS_TOKEN", "vimeo": "VIMEO_ACCESS_TOKEN",
+                     **{name: channel.token_env for name, channel in CHANNELS.items()}}
 YOUTUBE_CATEGORY_MUSIC = "10"
 YOUTUBE_CHUNK_BYTES = 8 * 1024 * 1024
 YOUTUBE_UPLOAD_URL = "https://www.googleapis.com/upload/youtube/v3/videos"
@@ -85,9 +92,8 @@ DOCUMENTED_MUSIC_ROLES = {
     "spotify": "distributor",
     "youtube": "wrap_video",
     "vimeo": "wrap_video",
-    "tiktok": "wrap_video",
-    "x": "wrap_video",
     "pornhub": "unsupported",
+    **{name: "wrap_video" for name in CHANNELS},
 }
 
 # Native APIs this tool does not drive. Each entry is an upstream capability or gate,
@@ -99,18 +105,6 @@ API_UNAVAILABLE: dict[str, dict[str, Any]] = {
         "reason": "artist- and label-facing ingestion is distributor-only; build a distributor-ready "
                   "package with `media release` (audio, 3000x3000 cover, metadata CSV)",
         "docs": SPOTIFY_AUDIO_DOCS,
-    },
-    "tiktok": {
-        "reason": "TikTok Content Posting API needs an approved app with the video.publish scope; "
-                  "content from unaudited clients is restricted to private viewing; not implemented locally",
-        "docs": ["https://developers.tiktok.com/doc/content-posting-api-get-started",
-                 "https://developers.tiktok.com/doc/content-posting-api-reference-direct-post"],
-    },
-    "x": {
-        "reason": "X API v2 chunked media upload plus POST /2/tweets needs a user-context token with "
-                  "media.write and tweet.write; not implemented locally (official CLI: xurl media upload)",
-        "docs": ["https://docs.x.com/x-api/media/quickstart/media-upload-chunked",
-                 "https://github.com/xdevplatform/xurl"],
     },
     "pornhub": {
         "reason": "no public upload API is documented; use the operator-driven browser flow",
@@ -124,12 +118,14 @@ class Deps:
     """Injectable side-effect boundaries (tests replace these; defaults touch the real host)."""
 
     env: dict[str, str] = field(default_factory=lambda: dict(os.environ))
-    vimeo_connect: vimeo.Connect = vimeo.default_connect
+    vimeo_connect: Connect = default_connect
     vimeo_api_base: str = vimeo.API_BASE
     vimeo_allow_loopback_http: bool = False
+    direct_connect: Connect = default_connect
     webbridge_opener: wb.Opener = wb.default_opener
     runner: ab.Runner = ab.default_runner
-    sleep: Callable[[float], None] = droid.time.sleep
+    sleep: Callable[[float], None] = time.sleep
+    clock: Callable[[], float] = time.time
     ledger: ledger.Ledger = field(default_factory=ledger.Ledger)
 
 
@@ -246,27 +242,34 @@ def add_parser(subparsers: argparse._SubParsersAction[argparse.ArgumentParser]) 
                     "agent-browser or ADB. Dry run unless --execute --yes. See docs/FALLBACKS.md.")
     surfaces = parser.add_subparsers(dest="upload_surface", metavar="SURFACE", required=True)
 
-    api = surfaces.add_parser("api", help="native platform API (Vimeo implemented)",
-                              description="Native API upload. Only Vimeo tus is implemented; other "
-                                          "platforms report 'unavailable' with their upstream docs.")
+    api = surfaces.add_parser("api", help="native platform API: every platform but Pornhub and Spotify",
+                              description="Native API upload. `media channels` lists the token, target and "
+                                          "privacy values of each platform. Pornhub and Spotify have no upload "
+                                          "API and report 'unavailable'.")
     api.add_argument("--platform", required=True, choices=PLATFORMS)
     api.add_argument("--file", required=True, help="local media file")
-    api.add_argument("--title", help="video title (Vimeo 'name')")
+    api.add_argument("--title", help="video title, or the first line of the post")
     api.add_argument("--description")
     api.add_argument("--privacy",
                      help="Vimeo privacy.view (anybody/contacts/disable/nobody/password/unlisted/users) "
-                          "or YouTube public|unlisted|private")
+                          "or YouTube public|unlisted|private; the other platforms' values are in "
+                          "`media channels`")
     api.add_argument("--metadata-json", help="JSON object with documented keys: name, description, "
                                              "privacy{view,embed,download}, password")
     api.add_argument("--token-env",
-                     help="environment variable holding the access token (never printed); default "
-                          "VIMEO_ACCESS_TOKEN for vimeo, YOUTUBE_ACCESS_TOKEN for youtube")
-    api.add_argument("--tags", metavar="FILE.json", help="YouTube tags: a JSON list of strings")
+                     help="environment variable holding the access token (never printed); `media channels` "
+                          "shows the default, e.g. VIMEO_ACCESS_TOKEN")
+    api.add_argument("--target", help="where on the platform to post: page, chat, server or author id; "
+                                      "default from the variable `media channels` shows")
+    api.add_argument("--tags", metavar="FILE.json",
+                     help="JSON list of strings, for YouTube, Dailymotion and PeerTube")
     api.add_argument("--category-id",
                      help=f"YouTube categoryId (default {YOUTUBE_CATEGORY_MUSIC}: Music)")
     api.add_argument("--synthetic-media", choices=("true", "false"),
-                     help="declare YouTube status.containsSyntheticMedia; required for every YouTube "
-                          "API upload so the operator, not the tool, answers the disclosure")
+                     help="answer the platform's AI disclosure field; required wherever the API has one, so "
+                          "the operator, not the tool, answers it")
+    api.add_argument("--made-for-kids", choices=("true", "false"),
+                     help="answer Dailymotion's required audience question")
     api.add_argument("--check-status", action="store_true",
                      help="after a verified transfer, read the native upload/transcode status once")
     _live_flags(api)
@@ -349,8 +352,12 @@ def _settled(entry: dict[str, Any], surface: str) -> dict[str, Any] | None:
         return success("already_uploaded", "these exact bytes are already on the platform; nothing was sent",
                        platform=entry.get("platform"), url=entry.get("url"), remote_id=entry.get("remote_id"),
                        ledger=shown)
-    if state == "partial" and entry.get("surface") == surface:
-        return None
+    if state == "partial" and (entry.get("surface") == surface or entry.get("platform") in CHANNELS):
+        return None  # continue it; a direct client's unfinished upload is not visible to anyone
+    if state == "creating" and entry.get("surface") == surface and entry.get("resume"):
+        channel = CHANNELS.get(str(entry.get("platform")))
+        if channel is not None and channel.recovers:
+            return None  # the client asks the platform what happened
     if state == "handed_off":
         return failure("already_handed_off", "this file was already handed to the platform UI; finish it there "
                        "and run `media ledger record`, or pass --again if that handoff was abandoned",
@@ -377,8 +384,25 @@ def _run_surface(args: argparse.Namespace, deps: Deps) -> dict[str, Any]:
         return result
     with deps.ledger.attempt(platform, args.account, file.path, file.size, args.upload_surface,
                              again=args.again) as attempt:
+        if attempt.previous:
+            _same_target(args, deps, attempt.previous)
         settled = _settled(attempt.previous, args.upload_surface) if attempt.previous else None
         return settled or handler(args, deps, attempt)
+
+
+def _same_target(args: argparse.Namespace, deps: Deps, entry: dict[str, Any]) -> None:
+    """One account label stands for one page, chat or server; a second one needs its own label."""
+    if args.upload_surface != "api" or args.platform not in CHANNELS:
+        return
+    before, target = entry.get("target"), _target(args, deps)
+    if before and target and before != target:
+        raise UploadError("invalid_arguments", f"account {args.account!r} already stands for another target on "
+                          f"{args.platform}; pass a different --account for this one",
+                          recorded_target=before, target=target)
+
+
+def _target(args: argparse.Namespace, deps: Deps) -> str:
+    return (args.target or deps.env.get(CHANNELS[args.platform].target_env or "") or "").strip()
 
 
 def _was_refused(exc: UploadError) -> bool:
@@ -448,6 +472,8 @@ def _synthetic_choice(args: argparse.Namespace) -> bool | None:
 def _api(args: argparse.Namespace, deps: Deps, attempt: ledger.Attempt | None) -> dict[str, Any]:
     if args.platform == "youtube":
         return _youtube_api(args, deps, attempt)
+    if args.platform in CHANNELS:
+        return _direct_api(args, deps, attempt)
     if args.platform != "vimeo":
         info = API_UNAVAILABLE[args.platform]
         return failure("unavailable",
@@ -593,6 +619,119 @@ def _youtube_api(args: argparse.Namespace, deps: Deps, attempt: ledger.Attempt |
         except UploadError as exc:
             result["native_status"] = exc.result()
     return result
+
+
+def _direct_post(args: argparse.Namespace, channel: direct.Channel, file: Any, live: bool
+                 ) -> tuple[direct.Post, list[str]]:
+    """Check the request against the platform before anything is sent."""
+    name, profile = args.platform, load_platform(args.platform)
+    title = (args.title or "").strip()
+    if not title:
+        raise UploadError("invalid_arguments", "a title is required (--title)")
+    if profile["max_bytes"] and file.size > profile["max_bytes"]:
+        raise UploadError("invalid_arguments", f"the file is larger than {name} accepts",
+                          bytes=file.size, limit=profile["max_bytes"])
+    if args.privacy not in (None, *channel.privacy):
+        raise UploadError("invalid_arguments", f"--privacy for {name} must be one of {', '.join(channel.privacy)}")
+    if live and args.privacy is None:
+        raise UploadError("invalid_arguments",
+                          f"--execute needs an explicit --privacy: {', '.join(channel.privacy)}")
+    tags = _load_json(args.tags, "--tags") if args.tags else []
+    if not isinstance(tags, list) or not all(isinstance(tag, str) for tag in tags):
+        raise UploadError("invalid_arguments", "--tags must hold a JSON list of strings")
+    text, warnings = direct.compose_text(channel, title, args.description, channel.text_limit)
+    try:
+        info = media.probe(file.path)
+        stream = media.video_stream(info) or {}
+        longest, seconds = profile["max_duration_seconds"], (info.get("format") or {}).get("duration")
+    except (media.MediaError, OSError):
+        stream, longest, seconds = {}, None, None
+    if longest and seconds and float(seconds) > longest:
+        raise UploadError("invalid_arguments", f"the video is longer than {name} accepts",
+                          seconds=float(seconds), limit=longest)
+    synthetic = _synthetic_choice(args)
+    post = direct.Post(file=file, title=title, text=text, description=args.description or None,
+                       privacy=args.privacy or channel.privacy[0], tags=tuple(tags), synthetic=synthetic,
+                       made_for_kids=None if args.made_for_kids is None else args.made_for_kids == "true",
+                       width=stream.get("width"), height=stream.get("height"))
+    if synthetic is None and live and channel.needs_synthetic_answer(post):
+        raise UploadError("disclosure_unacknowledged", f"{name} has an AI disclosure field; pass "
+                          "--synthetic-media true|false", see=FALLBACKS_DOC,
+                          field=profile["generation"]["disclosure"]["field"])
+    if synthetic and not channel.needs_synthetic_answer(post):
+        warnings.append(f"this {name} upload carries no AI disclosure field; say it in the post text")
+    if post.made_for_kids is None and live and channel.needs_kids_answer:
+        raise UploadError("invalid_arguments", f"{name} requires an answer to --made-for-kids true|false")
+    return post, warnings
+
+
+def _direct_api(args: argparse.Namespace, deps: Deps, attempt: ledger.Attempt | None) -> dict[str, Any]:
+    """Publish through a platform client that follows ``clients/direct.py``."""
+    file = media_file(args.file)
+    kind = _resolve_kind(args, probe=True)
+    _music_gate(args.platform, kind)
+    live = require_confirmation(args.execute, args.yes)
+    token_env = args.token_env or DEFAULT_TOKEN_ENV[args.platform]
+    channel = CHANNELS[args.platform](token=deps.env.get(token_env, ""), target=_target(args, deps),
+                                      connect=deps.direct_connect, sleep=deps.sleep, clock=deps.clock)
+    if channel.target:
+        channel.check_target()
+    post, warnings = _direct_post(args, channel, file, live)
+    common: dict[str, Any] = {"platform": args.platform, "privacy": args.privacy, "text": post.text}
+    if warnings:
+        common["warnings"] = warnings
+    if not live:
+        return success("dry_run", "no request sent; rerun with --execute --yes to publish", **common,
+                       file={"name": file.name, "bytes": file.size}, token_env=token_env,
+                       token_env_present=bool(channel.token), target_env=channel.target_env,
+                       target=channel.target or None, privacy_values=list(channel.privacy),
+                       requests=channel.steps(post), docs=list(channel.docs), **kind.fields())
+    if not channel.token:
+        raise UploadError("operator_required", f"environment variable {token_env} is not set", platform=args.platform,
+                          needs=channel.token_help, docs=list(channel.docs))
+    if channel.target_env and not channel.target:
+        raise UploadError("operator_required", f"--target or {channel.target_env} is needed", platform=args.platform,
+                          needs=channel.target_help)
+    try:
+        sent = direct.send(channel, post, attempt, target=channel.target or None)
+    except UploadError as exc:
+        exc.details.setdefault("platform", args.platform)
+        exc.details.setdefault("requests", channel.log)
+        raise
+    notes = [*warnings, *sent.notes]
+    if notes:
+        common["warnings"] = notes
+    return success("draft_sent" if sent.draft else "published",
+                   "the platform holds a draft; finish it there, then run `media ledger record`" if sent.draft else
+                   "the platform accepted the post", **common, remote_id=sent.remote_id, url=sent.url,
+                   bytes=file.size, evidence="accepted_by_api",
+                   publication="draft" if sent.draft else "accepted_by_platform",
+                   requests=channel.log, **kind.fields())
+
+
+def channel_map(env: dict[str, str]) -> list[dict[str, Any]]:
+    """What each platform needs for direct publishing, and whether this shell already has it."""
+    rows = []
+    for name in PLATFORMS:
+        if name in API_UNAVAILABLE:
+            rows.append({"platform": name, "direct": False, "ready": False,
+                         "reason": API_UNAVAILABLE[name]["reason"], "docs": API_UNAVAILABLE[name]["docs"]})
+            continue
+        channel, token_env = CHANNELS.get(name), DEFAULT_TOKEN_ENV[name]
+        target_env = channel.target_env if channel else None
+        missing = [key for key in (token_env, target_env) if key and not env.get(key)]
+        row: dict[str, Any] = {"platform": name, "direct": True, "ready": not missing, "missing": missing,
+                               "token_env": token_env}
+        if channel is None:
+            row |= {"privacy": list(vimeo.PRIVACY_VIEWS if name == "vimeo" else ("public", "unlisted", "private")),
+                    "after_lost_answer": "resume", "docs": [vimeo.DOCS] if name == "vimeo" else YOUTUBE_DOCS}
+        else:
+            row |= {"token": channel.token_help, "target_env": target_env, "target": channel.target_help,
+                    "privacy": list(channel.privacy), "text_limit": channel.text_limit,
+                    "after_lost_answer": "ask the platform" if channel.recovers else "stop for the operator",
+                    "docs": list(channel.docs)}
+        rows.append(row)
+    return rows
 
 
 # --------------------------------------------------------------------------- WebBridge

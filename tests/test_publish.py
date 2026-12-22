@@ -5,9 +5,11 @@ from __future__ import annotations
 import json
 import shutil
 import subprocess
+import threading
 
 import pytest
 
+from test_direct import TARGETS, Clock, platforms
 from test_upload import TOKEN, fake_daemon, fake_vimeo, serve
 from test_youtube import fake_youtube, point_at
 from trndsttr_media import cli, media, publish, upload
@@ -122,6 +124,67 @@ def test_one_stopped_platform_does_not_hold_back_the_next(job):
     assert code == 3 and items["youtube"]["code"] == "unavailable" and items["vimeo"]["success"]
 
 
+DIRECT_JOB = {
+    "instagram": {"privacy": "public", "synthetic_media": False},
+    "bluesky": {"privacy": "public"},
+    "tiktok": {"privacy": "draft"},
+    "telegram": {"privacy": "chat", "target": TARGETS["telegram"]},
+    "peertube": {"privacy": "unlisted", "target": TARGETS["peertube"]},
+    "dailymotion": {"privacy": "private", "synthetic_media": False, "made_for_kids": False},
+}
+
+
+def direct_deps(world, **extra):
+    clock = Clock()
+    return upload.Deps(env={"INSTAGRAM_ACCESS_TOKEN": TOKEN, "INSTAGRAM_USER_ID": TARGETS["instagram"],
+                            "BLUESKY_APP_PASSWORD": TOKEN, "BLUESKY_HANDLE": TARGETS["bluesky"],
+                            "TIKTOK_ACCESS_TOKEN": TOKEN, "TELEGRAM_BOT_TOKEN": TOKEN,
+                            "PEERTUBE_ACCESS_TOKEN": TOKEN, "DAILYMOTION_ACCESS_TOKEN": TOKEN,
+                            "DAILYMOTION_PROFILE_ID": TARGETS["dailymotion"], **extra},
+                       direct_connect=world.connect, sleep=clock.sleep, clock=clock)
+
+
+def test_one_command_publishes_directly_and_repeats_nothing(job, encodes):
+    path = job(DIRECT_JOB, tags=["a"])
+    with platforms() as world:
+        code, report = publish.run_job(path, live=True, deps=direct_deps(world))
+        items = by_platform(report)
+        assert code == 0, [(i["platform"], i["code"], i["message"]) for i in report["platforms"]]
+        assert list(items) == list(DIRECT_JOB) and len(encodes) == 2
+        assert {name: item["code"] for name, item in items.items()} == {
+            **dict.fromkeys(DIRECT_JOB, "published"), "tiktok": "draft_sent"}
+        assert world.posts["dailymotion"][0]["tags"] == ["a"] and world.posts["peertube"][0]["tags"] == ["a"]
+        assert world.posts["peertube"][0]["privacy"] == 2
+        sent = len(world.requests)
+        code, report = publish.run_job(path, live=True, deps=direct_deps(world))
+        assert code == 3 and len(world.requests) == sent and len(encodes) == 2  # the TikTok draft waits
+        assert all(len(posts) == 1 for posts in world.posts.values())
+
+
+def test_direct_uploads_overlap_and_one_crash_stays_alone(job, monkeypatch):
+    names = ("bluesky", "telegram", "peertube")
+    together = threading.Barrier(2, timeout=30)
+
+    def fake(argv, deps):
+        name = argv[argv.index("--platform") + 1]
+        if name == "peertube":
+            raise KeyError("a reply nobody expected")
+        together.wait()  # passes only when both uploads run at the same time
+        return {"success": True, "code": "published", "message": name}
+    monkeypatch.setattr(publish, "_upload", fake)
+    code, report = publish.run_job(job({name: DIRECT_JOB[name] for name in names}), live=True, deps=upload.Deps(env={}))
+    items = by_platform(report)
+    assert code == 1 and items["peertube"]["code"] == "local_failure" and "KeyError" in items["peertube"]["message"]
+    assert items["bluesky"]["success"] and items["telegram"]["success"]
+
+
+@pytest.mark.parametrize("block, env, surface", [
+    ({}, {}, "webbridge"), ({}, {"TIKTOK_ACCESS_TOKEN": TOKEN}, "api"), ({"privacy": "draft"}, {}, "api"),
+    ({"surface": "webbridge"}, {"TIKTOK_ACCESS_TOKEN": TOKEN}, "webbridge")])
+def test_tiktok_goes_direct_as_soon_as_it_can(job, block, env, surface):
+    assert publish.load_job(job({"tiktok": block}), env)["targets"]["tiktok"]["surface"] == surface
+
+
 def test_dry_run_sends_nothing_and_prints_the_command(job):
     def refuse(*_):
         raise AssertionError("dry run opened a connection")
@@ -135,7 +198,9 @@ def test_dry_run_sends_nothing_and_prints_the_command(job):
 @pytest.mark.parametrize("change, message", [
     ({"platforms": {"myspace": {}}}, "unknown platform"),
     ({"platforms": {"vimeo": {"titel": "x"}}}, "unknown keys: titel"),
-    ({"platforms": {"tiktok": {"privacy": "nobody"}}}, "apply only to the api surface"),
+    ({"platforms": {"tiktok": {"privacy": "draft", "surface": "webbridge"}}}, "apply only to the api surface"),
+    ({"platforms": {"pornhub": {"target": "me"}}}, "apply only to the api surface"),
+    ({"platforms": {"tiktok": {"privacy": "nobody"}}}, "privacy must be one of draft"),
     ({"platforms": {"vimeo": {"synthetic_media": "false"}}}, "must be of type bool"),
     ({"title": " "}, "needs a title"),
     ({"schema_version": 2}, "schema_version 1"),

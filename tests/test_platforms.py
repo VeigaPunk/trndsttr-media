@@ -15,7 +15,10 @@ ROOT = Path(__file__).resolve().parents[1]
 PLATFORM_DIR = ROOT / "platforms"
 DOCS_DIR = ROOT / "docs" / "platforms"
 
-EXPECTED_IDS = {"youtube", "vimeo", "pornhub", "tiktok", "x", "spotify"}
+EXPECTED_IDS = {
+    "youtube", "vimeo", "pornhub", "tiktok", "x", "spotify", "instagram", "facebook", "linkedin", "bluesky", "mastodon",
+    "telegram", "dailymotion", "peertube",
+}
 TOP_KEYS = {
     "schema_version", "id", "sources", "accepted_containers", "video_codecs", "audio_codecs",
     "max_bytes", "max_duration_seconds", "metadata", "profiles", "default_frame", "api", "notes",
@@ -166,7 +169,7 @@ class PlatformCatalogTest(unittest.TestCase):
     def setUpClass(cls):
         cls.platforms = load_all()
 
-    def test_exactly_the_six_targets(self):
+    def test_exactly_the_expected_targets(self):
         self.assertEqual(set(self.platforms), EXPECTED_IDS)
 
     def test_contract_shape(self):
