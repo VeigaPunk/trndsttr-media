@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 from typing import Any, Sequence
@@ -291,6 +292,14 @@ def _add_publish_parser(sub: argparse._SubParsersAction) -> None:
     _add_tools(parser)
 
 
+def _add_channels_parser(sub: argparse._SubParsersAction) -> None:
+    parser = sub.add_parser(
+        "channels", help="show what each platform needs for direct publishing and whether it is set",
+        description="Print, for every platform, its token and target variables, privacy values, text limit and "
+                    "documentation, and which variables this shell still lacks. Values are never printed.")
+    parser.add_argument("--platform", choices=upload.PLATFORMS)
+
+
 def _add_ledger_parser(sub: argparse._SubParsersAction) -> None:
     parser = sub.add_parser(
         "ledger", help="show and maintain the record of what was uploaded where",
@@ -370,6 +379,7 @@ def build_parser() -> argparse.ArgumentParser:
     if upload is not None:
         upload.add_parser(sub)
         _add_publish_parser(sub)
+        _add_channels_parser(sub)
     _add_ledger_parser(sub)
     return parser
 
@@ -763,7 +773,13 @@ def cmd_ledger(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_channels(args: argparse.Namespace) -> int:
+    _emit([row for row in upload.channel_map(dict(os.environ)) if args.platform in (None, row["platform"])])
+    return 0
+
+
 COMMANDS = {
+    "channels": cmd_channels,
     "publish": cmd_publish,
     "ledger": cmd_ledger,
     "probe": cmd_probe,

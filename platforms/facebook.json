@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "id": "facebook",
+  "sources": [
+    {
+      "url": "https://developers.facebook.com/docs/video-api/guides/reels-publishing/",
+      "accessed": "2026-12-22",
+      "section": "Limitations; Rate Limit; Video Specifications; Steps 1-3; Get the Upload Status; Resume an Interrupted Upload",
+      "claims": "documented"
+    },
+    {
+      "url": "https://developers.facebook.com/docs/graph-api/reference/page/video_reels/",
+      "accessed": "2026-12-22",
+      "section": "Creating: title, description, is_ai_generated, video_state",
+      "claims": "documented"
+    }
+  ],
+  "accepted_containers": [
+    "mp4"
+  ],
+  "video_codecs": [
+    "h264",
+    "hevc",
+    "vp9",
+    "av1"
+  ],
+  "audio_codecs": [
+    "aac"
+  ],
+  "max_bytes": null,
+  "max_duration_seconds": 90,
+  "metadata": {
+    "title_max_chars": null,
+    "description_max_chars": null,
+    "tags_max_chars": null
+  },
+  "profiles": {
+    "landscape": {
+      "width": 1920,
+      "height": 1080
+    },
+    "portrait": {
+      "width": 1080,
+      "height": 1920
+    },
+    "square": {
+      "width": 1080,
+      "height": 1080
+    }
+  },
+  "default_frame": "portrait",
+  "api": {
+    "documented": true,
+    "docs_url": "https://developers.facebook.com/docs/video-api/guides/reels-publishing/"
+  },
+  "notes": [
+    "Only Pages can be published to, not personal profiles. The Page token needs pages_show_list, pages_read_engagement and pages_manage_posts, from someone with the CREATE_CONTENT task.",
+    "Meta documents 3 to 90 seconds for a Reel, 24-60 fps and at least 540x960; use `clip` in a publish job for longer sources. Third parties report longer Reels being accepted, which Meta's page does not say.",
+    "Limit: 30 API Reels in 24 hours."
+  ],
+  "music": {
+    "role": "wrap_video",
+    "ingestion": "upload",
+    "accepted_containers": [
+      "mp4"
+    ],
+    "audio_codecs": [
+      "aac"
+    ],
+    "sample_rate": 48000,
+    "bit_depth": null,
+    "loudness_lufs": null,
+    "true_peak_dbtp": null,
+    "cover": {
+      "width": 1080,
+      "height": 1920,
+      "formats": [
+        "jpg",
+        "png"
+      ],
+      "max_bytes": null
+    },
+    "wrap": {
+      "frame": "portrait",
+      "container": "mp4"
+    },
+    "notes": [
+      "This tool publishes videos here, so a song ships as an MP4 with a still cover. No loudness target was found in the pages read."
+    ],
+    "sources": [
+      {
+        "url": "https://developers.facebook.com/docs/video-api/guides/reels-publishing/",
+        "accessed": "2026-12-22",
+        "section": "Limitations; Rate Limit; Video Specifications; Steps 1-3; Get the Upload Status; Resume an Interrupted Upload",
+        "claims": "documented"
+      }
+    ]
+  },
+  "generation": {
+    "disclosure": {
+      "field": "is_ai_generated",
+      "value": true,
+      "surface": "api",
+      "evidence": "documented",
+      "notes": "Boolean of the finish request: the developer's claim that the video was created with AI.",
+      "source": "https://developers.facebook.com/docs/video-api/guides/reels-publishing/"
+    },
+    "targets": {
+      "cover": null,
+      "clip": {
+        "width": 1080,
+        "height": 1920,
+        "aspect": "9:16",
+        "max_seconds": 90,
+        "evidence": "documented"
+      }
+    }
+  }
+}

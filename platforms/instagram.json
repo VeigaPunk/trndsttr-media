@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "id": "instagram",
+  "sources": [
+    {
+      "url": "https://developers.facebook.com/docs/instagram-platform/content-publishing/",
+      "accessed": "2026-12-22",
+      "section": "Requirements; Resumable Upload Session; Publish the container; AI Content; Container publishing status; Rate Limit",
+      "claims": "documented"
+    },
+    {
+      "url": "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media",
+      "accessed": "2026-12-22",
+      "section": "Reel Specifications; Resumable upload session; caption (2200 characters, 30 hashtags, 20 mentions)",
+      "claims": "documented"
+    }
+  ],
+  "accepted_containers": [
+    "mp4",
+    "mov"
+  ],
+  "video_codecs": [
+    "h264",
+    "hevc"
+  ],
+  "audio_codecs": [
+    "aac"
+  ],
+  "max_bytes": 300000000,
+  "max_duration_seconds": 900,
+  "metadata": {
+    "title_max_chars": 2200,
+    "description_max_chars": null,
+    "tags_max_chars": null
+  },
+  "profiles": {
+    "landscape": {
+      "width": 1920,
+      "height": 1080
+    },
+    "portrait": {
+      "width": 1080,
+      "height": 1920
+    },
+    "square": {
+      "width": 1080,
+      "height": 1080
+    }
+  },
+  "default_frame": "portrait",
+  "api": {
+    "documented": true,
+    "docs_url": "https://developers.facebook.com/docs/instagram-platform/content-publishing/"
+  },
+  "notes": [
+    "Needs an Instagram professional account linked to a Facebook Page and an app with Facebook Login for Business. The resumable upload of a local file is documented only for that login; the Instagram Login variant fetches media from a public URL.",
+    "Reels take 3 seconds to 15 minutes, at most 1920 columns, 23-60 fps and 300 MB. The caption is the only text field: 2200 characters, 30 hashtags, 20 mentions.",
+    "Limits: 100 API posts in 24 hours and 400 containers in 24 hours. An unpublished container expires after 24 hours and is never visible."
+  ],
+  "music": {
+    "role": "wrap_video",
+    "ingestion": "upload",
+    "accepted_containers": [
+      "mp4"
+    ],
+    "audio_codecs": [
+      "aac"
+    ],
+    "sample_rate": 48000,
+    "bit_depth": null,
+    "loudness_lufs": null,
+    "true_peak_dbtp": null,
+    "cover": {
+      "width": 1080,
+      "height": 1920,
+      "formats": [
+        "jpg",
+        "png"
+      ],
+      "max_bytes": null
+    },
+    "wrap": {
+      "frame": "portrait",
+      "container": "mp4"
+    },
+    "notes": [
+      "This tool publishes videos here, so a song ships as an MP4 with a still cover. No loudness target was found in the pages read."
+    ],
+    "sources": [
+      {
+        "url": "https://developers.facebook.com/docs/instagram-platform/content-publishing/",
+        "accessed": "2026-12-22",
+        "section": "Requirements; Resumable Upload Session; Publish the container; AI Content; Container publishing status; Rate Limit",
+        "claims": "documented"
+      }
+    ]
+  },
+  "generation": {
+    "disclosure": {
+      "field": "is_ai_generated",
+      "value": true,
+      "surface": "api",
+      "evidence": "documented",
+      "notes": "Boolean of the media container request: a self-disclosure of AI usage.",
+      "source": "https://developers.facebook.com/docs/instagram-platform/content-publishing/"
+    },
+    "targets": {
+      "cover": {
+        "width": 1080,
+        "height": 1920,
+        "formats": [
+          "jpg"
+        ],
+        "max_bytes": 8000000,
+        "api_field": "cover_url",
+        "evidence": "documented",
+        "source": "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media",
+        "notes": "JPEG up to 8 MB, 9:16 recommended. cover_url must be a public address, so this tool cannot send a local cover; the platform uses the first frame."
+      },
+      "clip": {
+        "width": 1080,
+        "height": 1920,
+        "aspect": "9:16",
+        "max_seconds": 900,
+        "evidence": "documented"
+      }
+    }
+  }
+}

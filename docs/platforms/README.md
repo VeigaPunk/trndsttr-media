@@ -1,13 +1,21 @@
 # Platform deliverables
 
-One page per target. Each page maps every native deliverable part: streams, container, cover, captions, chapters, metadata, audience and rights, privacy and scheduling, access and quota, and processing state. Each part names its official API field or the UI step, and gives the evidence label. All sources were accessed 2026-12-09 unless the page states otherwise. The machine-readable copy for `media plan|verify|metadata` is in [`platforms/<id>.json`](../../platforms/).
+One page per target. Each page maps every native deliverable part: streams, container, cover, captions, chapters, metadata, audience and rights, privacy and scheduling, access and quota, and processing state. Each part names its official API field or the UI step, and gives the evidence label. All sources were accessed 2026-12-09 unless the page states otherwise. `media channels` prints what each API needs and what is still missing. The machine-readable copy for `media plan|verify|metadata` is in [`platforms/<id>.json`](../../platforms/).
 
 | Platform | Official upload API | Public post from this CLI | Default frame (editorial) | Page |
 | --- | --- | --- | --- | --- |
 | YouTube | Data API v3 `videos.insert` | Possible once the operator grants OAuth. Omitted privacy defaults to **public**, so always pass `privacyStatus`. | landscape | [youtube.md](youtube.md) |
 | Vimeo | API 3.4 `POST /me/videos` (tus) | Possible with upload access and the `upload`+`edit` scopes | landscape | [vimeo.md](vimeo.md) |
-| TikTok | Content Posting API (Direct Post / Upload to inbox) | Direct Post is `SELF_ONLY` until audited, and a personal uploader is not an eligible audit use. Inbox draft is the honest route. | portrait | [tiktok.md](tiktok.md) |
+| TikTok | Content Posting API (Direct Post / Upload to inbox) | Direct Post is `SELF_ONLY` until audited, and a personal uploader is not an eligible audit use. Inbox draft is the honest route, and `--privacy draft` takes it. | portrait | [tiktok.md](tiktok.md) |
 | X | API v2 chunked `/2/media/upload/*` + `POST /2/tweets` | Possible. Limits follow the posting user's Premium status. | portrait | [x.md](x.md) |
+| Instagram Reels | Graph API resumable container + `media_publish` | Needs a professional account and Facebook Login | portrait | [instagram.md](instagram.md) |
+| Facebook Reels | Graph API `/{page}/video_reels` | Pages only; 3 to 90 seconds | portrait | [facebook.md](facebook.md) |
+| LinkedIn | Videos API + Posts API | As a person or a company page | landscape | [linkedin.md](linkedin.md) |
+| Bluesky | `app.bsky.video.uploadVideo` + `createRecord` | App password is enough; no review | landscape | [bluesky.md](bluesky.md) |
+| Mastodon | `/api/v2/media` + `/api/v1/statuses` | User token is enough; no review | landscape | [mastodon.md](mastodon.md) |
+| Telegram | Bot API `sendVideo` | Bot token is enough; 50 MB | landscape | [telegram.md](telegram.md) |
+| Dailymotion | API v2 upload session + create video | Private API key; token lasts 30 minutes | landscape | [dailymotion.md](dailymotion.md) |
+| PeerTube | `/api/v1/videos/upload-resumable` | Account token of the instance; no review | landscape | [peertube.md](peertube.md) |
 | Pornhub | **None public** | Web uploader only, for verified creators, after moderation | landscape | [pornhub.md](pornhub.md) |
 | Spotify | **None for audio.** Audio reaches Spotify only through a distributor or label; there is no public audio-upload endpoint. | No. This CLI builds a distributor-ready package (WAV audio, 3000x3000 cover, metadata CSV) and stops at the package. | n/a (audio only) | [spotify.md](spotify.md) |
 

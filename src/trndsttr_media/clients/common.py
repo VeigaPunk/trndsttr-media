@@ -28,11 +28,12 @@ EXIT_STOPPED = 3  # operator_required / selector_required / unavailable gates
 STOP_CODES = frozenset({
     "already_handed_off", "ledger_unavailable", "reconcile_required", "upload_in_progress",
     "disclosure_unacknowledged",
-    "operator_required", "selector_required", "unavailable",
+    "operator_required", "selector_required", "still_processing", "unavailable",
     "auth_failed", "insufficient_scope", "rate_limited", "quota_exceeded",
 })
 
-PLATFORMS = ("youtube", "vimeo", "tiktok", "x", "pornhub", "spotify")
+PLATFORMS = ("youtube", "vimeo", "tiktok", "x", "pornhub", "spotify", "instagram", "facebook", "linkedin",
+             "bluesky", "mastodon", "telegram", "dailymotion", "peertube")
 
 # Official browser entry points. ``None`` means no exact upload route was
 # verified; the operator must pass --entry-url explicitly.
@@ -44,6 +45,9 @@ ENTRY_URLS: dict[str, str | None] = {
     "pornhub": None,
     # No upload input: this is Spotify's distributor/label onboarding console.
     "spotify": "https://artists.spotify.com/providers",
+    # Published through their APIs; no browser upload route has been verified.
+    **dict.fromkeys(("instagram", "facebook", "linkedin", "bluesky", "mastodon", "telegram", "dailymotion",
+                     "peertube")),
 }
 
 # Hosts an entry URL (and the page it lands on) may live on, per platform.
@@ -54,6 +58,15 @@ ALLOWED_HOSTS: dict[str, frozenset[str]] = {
     "x": frozenset({"x.com", "twitter.com"}),
     "pornhub": frozenset({"www.pornhub.com", "pornhub.com"}),
     "spotify": frozenset({"artists.spotify.com"}),
+    "instagram": frozenset({"www.instagram.com", "instagram.com"}),
+    "facebook": frozenset({"www.facebook.com", "facebook.com", "business.facebook.com"}),
+    "linkedin": frozenset({"www.linkedin.com", "linkedin.com"}),
+    "bluesky": frozenset({"bsky.app"}),
+    "telegram": frozenset({"t.me", "web.telegram.org"}),
+    "dailymotion": frozenset({"www.dailymotion.com", "dailymotion.com", "studio.dailymotion.com"}),
+    # Anyone can run a server, so there is no fixed host to trust.
+    "mastodon": frozenset(),
+    "peertube": frozenset(),
 }
 
 FALLBACKS_DOC = "docs/FALLBACKS.md"
@@ -132,12 +145,11 @@ def entry_url(platform: str, override: str | None) -> str:
     if override is None:
         url = ENTRY_URLS[platform]
         if url is None:
-            raise UploadError(
-                "operator_required",
-                f"no verified upload URL for {platform}; pass --entry-url with an https URL on "
-                + ", ".join(sorted(ALLOWED_HOSTS[platform])),
-                docs=FALLBACKS_DOC,
-            )
+            ways = [] if platform == "pornhub" else ["use the api surface"]
+            if ALLOWED_HOSTS[platform]:
+                ways.append(f"pass --entry-url with an https URL on {', '.join(sorted(ALLOWED_HOSTS[platform]))}")
+            raise UploadError("operator_required", f"no verified upload URL for {platform}; {' or '.join(ways)}",
+                              docs=FALLBACKS_DOC)
         return url
     parts = urlsplit(override)
     if parts.scheme != "https" or parts.hostname not in ALLOWED_HOSTS[platform]:
@@ -188,14 +200,16 @@ def _disclosure_step(platform: str, surface: str, field: str | None, value: Any)
         return (f"In Vimeo video settings open Content and tick '{field}', then choose Audio and/or Visuals; "
                 "the API cannot set it, so confirm before publishing.")
     if platform == "tiktok":
-        return ("In the TikTok app, turn on More options > AI-generated content before publishing; the API field "
-                f"{field}={rendered} is reference only and is not sent.")
+        return (f"A direct post through the API sends {field}={rendered}. For an inbox draft or a browser handoff, "
+                "turn on More options > AI-generated content in the TikTok app before publishing.")
     if platform == "x":
-        return ("No documented UI toggle; disclose AI use in the post text and verify it before publishing; "
-                f"the API field {field}={rendered} is reference only and is not sent.")
+        return (f"The API upload sends {field}={rendered}. A browser handoff has no documented toggle, so disclose "
+                "AI use in the post text there and verify it before publishing.")
     if platform == "pornhub":
         return (f"In the Pornhub upload form find '{field}' and select the option for {rendered}; the exact "
                 "label is unpublished, so verify it before publishing.")
+    if surface == "api":
+        return f"The API upload sends {field}={rendered}; verify the label on the published post."
     return f"Set '{field}' to {rendered} in the platform UI and verify it before publishing."
 
 

@@ -5,7 +5,8 @@ step the uploader asks the ledger what already happened to those bytes:
 
 ====================  ==========================================================
 ``creating``          the create request went out and no answer came back, so a remote
-                      object may exist; stop until the operator looks
+                      object may exist; ask the platform if it can tell, else stop
+                      until the operator looks
 ``partial``           a resumable session is open; continue it instead of starting over
 ``uploaded``          the platform acknowledged every byte; never send them again
 ``handed_off``        a browser or app holds the file; the outcome is unknown here
@@ -50,6 +51,14 @@ _VIDEO_PATHS = {
     "vimeo": re.compile(r"/(\d+)(?:/[0-9a-f]+)?/?"),
     "tiktok": re.compile(r"/@[^/]+/video/(\d+)/?"),
     "x": re.compile(r"/[^/]+/status/(\d+)/?"),
+    "instagram": re.compile(r"/(?:[^/]+/)?(?:reel|reels|p|tv)/([A-Za-z0-9_-]+)/?"),
+    "facebook": re.compile(r"/(?:reel|[^/]+/videos(?:/[^/]+)?)/(\d+)/?"),
+    "linkedin": re.compile(r"/feed/update/(urn:li:(?:share|ugcPost|activity):\d+)/?"),
+    "bluesky": re.compile(r"/profile/[^/]+/post/([2-7a-z]{13})/?"),
+    "telegram": re.compile(r"/(?:s/)?[A-Za-z0-9_]+/(\d+)/?"),
+    "dailymotion": re.compile(r"/video/([A-Za-z0-9]+)/?"),
+    "mastodon": re.compile(r"/@[^/]+/(\d+)/?"),
+    "peertube": re.compile(r"/(?:w|videos/watch)/([A-Za-z0-9-]{22,36})/?"),
 }
 
 
@@ -92,7 +101,8 @@ def remote_id(platform: str, url: str) -> str | None:
             return None
         return candidate if re.fullmatch(r"[A-Za-z0-9_-]{11}", candidate) else None
     pattern = _VIDEO_PATHS.get(platform)
-    if pattern is None or parts.hostname not in ALLOWED_HOSTS[platform]:
+    hosts = ALLOWED_HOSTS.get(platform)
+    if pattern is None or not parts.hostname or (hosts and parts.hostname not in hosts):
         return None
     match = pattern.fullmatch(parts.path)
     return match.group(1) if match else None
@@ -207,7 +217,7 @@ class Attempt:
     def resume(self) -> dict[str, Any] | None:
         """The open session, when the same surface left one behind."""
         entry = self.previous or {}
-        if entry.get("state") == "partial" and entry.get("surface") == self.identity["surface"]:
+        if entry.get("state") in ("partial", "creating") and entry.get("surface") == self.identity["surface"]:
             return entry.get("resume")
         return None
 
@@ -291,6 +301,7 @@ OEMBED = {
     "vimeo": "https://vimeo.com/api/oembed.json?url=",
     "tiktok": "https://www.tiktok.com/oembed?url=",
     "x": "https://publish.x.com/oembed?url=",
+    "bluesky": "https://embed.bsky.app/oembed?format=json&url=",
 }
 
 

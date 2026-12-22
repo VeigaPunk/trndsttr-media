@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "id": "mastodon",
+  "sources": [
+    {
+      "url": "https://docs.joinmastodon.org/methods/media/",
+      "accessed": "2026-12-22",
+      "section": "Upload media as an attachment (async); Get media attachment",
+      "claims": "documented"
+    },
+    {
+      "url": "https://docs.joinmastodon.org/methods/statuses/",
+      "accessed": "2026-12-22",
+      "section": "Post a new status; Idempotency-Key",
+      "claims": "documented"
+    },
+    {
+      "url": "https://docs.joinmastodon.org/user/posting/",
+      "accessed": "2026-12-22",
+      "section": "Text; Links; Attachments; Post visibility",
+      "claims": "documented"
+    }
+  ],
+  "accepted_containers": [
+    "mp4",
+    "mov",
+    "webm"
+  ],
+  "video_codecs": [],
+  "audio_codecs": [],
+  "max_bytes": null,
+  "max_duration_seconds": null,
+  "metadata": {
+    "title_max_chars": 500,
+    "description_max_chars": null,
+    "tags_max_chars": null
+  },
+  "profiles": {
+    "landscape": {
+      "width": 1920,
+      "height": 1080
+    },
+    "portrait": {
+      "width": 1080,
+      "height": 1920
+    },
+    "square": {
+      "width": 1080,
+      "height": 1080
+    }
+  },
+  "default_frame": "landscape",
+  "api": {
+    "documented": true,
+    "docs_url": "https://docs.joinmastodon.org/methods/media/"
+  },
+  "notes": [
+    "Free and without app review: create a token under Preferences > Development with write:media and write:statuses.",
+    "The default is 500 characters and 99 MB per video, but each server sets its own; the client reads /api/v2/instance and checks both before sending, so max_bytes is null here.",
+    "Links count 23 characters. The server transcodes to H.264 at up to 1300 kbps."
+  ],
+  "music": {
+    "role": "wrap_video",
+    "ingestion": "upload",
+    "accepted_containers": [
+      "mp4"
+    ],
+    "audio_codecs": [
+      "aac"
+    ],
+    "sample_rate": 48000,
+    "bit_depth": null,
+    "loudness_lufs": null,
+    "true_peak_dbtp": null,
+    "cover": {
+      "width": 1920,
+      "height": 1080,
+      "formats": [
+        "jpg",
+        "png"
+      ],
+      "max_bytes": null
+    },
+    "wrap": {
+      "frame": "landscape",
+      "container": "mp4"
+    },
+    "notes": [
+      "This tool publishes videos here, so a song ships as an MP4 with a still cover. No loudness target was found in the pages read."
+    ],
+    "sources": [
+      {
+        "url": "https://docs.joinmastodon.org/methods/media/",
+        "accessed": "2026-12-22",
+        "section": "Upload media as an attachment (async); Get media attachment",
+        "claims": "documented"
+      }
+    ]
+  },
+  "generation": {
+    "disclosure": {
+      "field": null,
+      "value": null,
+      "surface": "none",
+      "evidence": "unavailable",
+      "notes": "No AI disclosure field was found in the API pages read; say it in the post text.",
+      "source": "https://docs.joinmastodon.org/methods/media/"
+    },
+    "targets": {
+      "cover": null,
+      "clip": {
+        "width": 1920,
+        "height": 1080,
+        "aspect": "16:9",
+        "max_seconds": null,
+        "evidence": "unavailable"
+      }
+    }
+  }
+}

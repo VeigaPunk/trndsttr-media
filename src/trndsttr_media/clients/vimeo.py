@@ -18,21 +18,18 @@ then PATCH the remainder). No other step is retried.
 
 from __future__ import annotations
 
-import http.client
 import json
-from collections.abc import Callable
-from dataclasses import dataclass, field
-from typing import Any, BinaryIO
+from dataclasses import dataclass
+from typing import Any
 from urllib.parse import urlencode, urlsplit
 
 from .common import MediaFile, UploadError, bounded_text
+from .http import MAX_JSON, NetworkFailure, Response, Transport
 
 API_BASE = "https://api.vimeo.com"
 ACCEPT = "application/vnd.vimeo.*+json;version=3.4"
 TUS_VERSION = "1.0.0"
-CHUNK = 1024 * 1024
 MAX_BYTES = 300 * 1000**3  # "The maximum file size is 300 GB"
-MAX_JSON = 1024 * 1024
 REQUIRED_SCOPES = ("upload", "edit")
 # privacy.view values listed in Table 5 of the upload guide.
 PRIVACY_VIEWS = ("anybody", "contacts", "disable", "nobody", "password", "unlisted", "users")
@@ -42,26 +39,6 @@ PRIVACY_KEYS = frozenset({"view", "embed", "download"})
 STATUS_FIELDS = "uri,link,status,upload.status,upload.approach,transcode.status"
 QUOTA_ERRORS = {4101: "yearly or lifetime", 4102: "weekly", 4104: "daily"}
 DOCS = "https://developer.vimeo.com/api/upload/videos"
-
-Connect = Callable[[str, str, int | None, float], http.client.HTTPConnection]
-NETWORK_ERRORS = (OSError, http.client.HTTPException)
-
-
-def default_connect(scheme: str, host: str, port: int | None, timeout: float) -> http.client.HTTPConnection:
-    if scheme == "https":
-        return http.client.HTTPSConnection(host, port, timeout=timeout)
-    return http.client.HTTPConnection(host, port, timeout=timeout)
-
-
-@dataclass
-class Response:
-    status: int
-    headers: dict[str, str]
-    body: bytes
-
-
-class NetworkFailure(Exception):
-    pass
 
 
 def build_metadata(title: str | None, description: str | None, privacy: str | None,
@@ -142,60 +119,13 @@ def api_error(resp: Response, step: str) -> UploadError:
 
 
 @dataclass
-class VimeoClient:
+class VimeoClient(Transport):
     token: str
     api_base: str = API_BASE
-    connect: Connect = default_connect
-    timeout: float = 60.0
-    allow_loopback_http: bool = False
-    log: list[dict[str, Any]] = field(default_factory=list)
 
-    # -- transport -----------------------------------------------------
-    def _target(self, url: str) -> tuple[str, str, int | None, str]:
-        parts = urlsplit(url)
-        loopback = parts.hostname in {"127.0.0.1", "localhost", "::1"}
-        if parts.scheme != "https" and not (self.allow_loopback_http and loopback and parts.scheme == "http"):
-            raise UploadError("api_error", "refusing a non-https Vimeo URL", host=parts.hostname)
-        path = parts.path or "/"
-        if parts.query:
-            path += "?" + parts.query
-        return parts.scheme, parts.hostname or "", parts.port, path
-
-    def _request(self, method: str, url: str, headers: dict[str, str], body: bytes | None = None,
-                 stream: tuple[BinaryIO, int] | None = None) -> Response:
-        scheme, host, port, path = self._target(url)
-        conn = self.connect(scheme, host, port, self.timeout)
-        try:
-            conn.putrequest(method, path, skip_accept_encoding=True)
-            for key, value in headers.items():
-                conn.putheader(key, value)
-            if body is not None:
-                conn.putheader("Content-Length", str(len(body)))
-            elif stream is not None:
-                conn.putheader("Content-Length", str(stream[1]))
-            conn.endheaders()
-            if body is not None:
-                conn.send(body)
-            elif stream is not None:
-                handle, remaining = stream
-                while remaining > 0:
-                    block = handle.read(min(CHUNK, remaining))
-                    if not block:
-                        raise UploadError("file_changed", "file shrank while uploading")
-                    conn.send(block)
-                    remaining -= len(block)
-            raw = conn.getresponse()
-            data = raw.read(MAX_JSON) if method != "HEAD" else b""
-            resp = Response(raw.status, {k.lower(): v for k, v in raw.getheaders()}, data)
-        except NETWORK_ERRORS as exc:
-            self.log.append({"method": method, "host": host, "error": type(exc).__name__})
-            raise NetworkFailure(type(exc).__name__) from None
-        finally:
-            conn.close()
+    def _loggable(self, host: str, path: str) -> str | None:
         # Path only for the API; tus links are capability URLs, so log the host alone.
-        where = path.split("?")[0] if host == urlsplit(self.api_base).hostname else None
-        self.log.append({"method": method, "host": host, "path": where, "status": resp.status})
-        return resp
+        return path if host == urlsplit(self.api_base).hostname else None
 
     def _api_headers(self, json_body: bool = False) -> dict[str, str]:
         headers = {"Authorization": f"bearer {self.token}", "Accept": ACCEPT}

@@ -19,7 +19,7 @@ media publish job.json                   # dry run: render, check and describe f
 media publish job.json --execute --yes   # upload; rerun the same command to continue after any stop
 ```
 
-A rerun encodes nothing that is current and never sends bytes a platform already acknowledged. Platforms that need the same encode share it. The job format and the rules are in [`docs/PUBLISH.md`](docs/PUBLISH.md). To improve the pipeline itself, follow the loop in [`AGENTS.md`](AGENTS.md).
+A rerun encodes nothing that is current and never sends bytes a platform already acknowledged. Platforms that need the same encode share it, and API uploads run at the same time. Twelve platforms publish directly: YouTube, Vimeo, TikTok, X, Instagram, Facebook, LinkedIn, Bluesky, Mastodon, Telegram, Dailymotion and PeerTube; `media channels` shows the token each one needs and which are missing. The job format and the rules are in [`docs/PUBLISH.md`](docs/PUBLISH.md). To improve the pipeline itself, follow the loop in [`AGENTS.md`](AGENTS.md).
 
 ## Prerequisites
 
@@ -33,6 +33,7 @@ A rerun encodes nothing that is current and never sends bytes a platform already
 | `agent-browser` CLI | `media upload agent-browser` | `--agent-browser PATH`, plus `--executable-path` for the browser binary |
 | `adb` | `media upload android` | `andypip` is queried for `status` only and is optional |
 | `VIMEO_ACCESS_TOKEN` (or `--token-env NAME`) | `media upload api --platform vimeo --execute` | Token is read from the environment, never from the command line |
+| The other direct platforms' tokens and targets | `media upload api --platform … --execute` | Listed by `media channels`; read from the environment, never printed |
 | `YOUTUBE_ACCESS_TOKEN` (or `--token-env NAME`) | `media upload api --platform youtube --execute` | Token is read from the environment, never printed, never logged |
 
 No model key and no network access are needed for `probe`, `plan`, `render`, `verify`, `loudness`, `metadata` or `release`.
@@ -73,7 +74,8 @@ Every invocation below was read from `PYTHONPATH=src python -m trndsttr_media <v
 | `media generate models [--kind image\|video] [--json]` | — | List enabled AMR models with image or video output |
 | `media generate image --prompt P --model M --out PATH [--platform ID] [--ref PATH]… [--seed N] [--role cover] [--json]` | `--out` + `<out>.generation.json` | AMR image; fits the platform cover target when `--platform` is given |
 | `media generate video --prompt P --model M --out PATH --duration SECONDS [--platform ID] [--ref PATH]… [--seed N] [--json]` | `--out` + `<out>.generation.json` | AMR video; the raw provider clip is kept |
-| `media upload api --platform ID --file FILE …` | — (stdout JSON only) | Native API: Vimeo tus and YouTube Data API v3 `videos.insert`; every other platform reports `unavailable` |
+| `media upload api --platform ID --file FILE …` | — (stdout JSON only) | Native API publishing on every platform but Pornhub and Spotify, which report `unavailable` |
+| `media channels [--platform ID]` | — (stdout JSON only) | What each platform needs for direct publishing, and what this shell still lacks |
 | `media upload webbridge {status,inspect,attach} --platform ID …` | — (stdout JSON only) | Kimi WebBridge daemon in the user's browser |
 | `media upload agent-browser {status,inspect,attach} --platform ID …` | — (stdout JSON only) | `agent-browser` CLI in an isolated, signed-out session |
 | `media upload android {status,share} [--file FILE] …` | — (stdout JSON only) | ADB push + `ACTION_SEND` handoff |
@@ -83,7 +85,7 @@ Every invocation below was read from `PYTHONPATH=src python -m trndsttr_media <v
 
 Shared conventions:
 
-- `--platform` ids are `youtube`, `vimeo`, `tiktok`, `x`, `pornhub`, `spotify` (the files in [`platforms/`](platforms/)). An unknown id exits 2 and lists the available ones. `spotify` is a music-only profile: it accepts no video, and its `music.role` is `distributor`, so audio enters the catalogue through a distributor or label, not an upload surface.
+- `--platform` ids are `youtube`, `vimeo`, `tiktok`, `x`, `instagram`, `facebook`, `linkedin`, `bluesky`, `mastodon`, `telegram`, `dailymotion`, `peertube`, `pornhub`, `spotify` (the files in [`platforms/`](platforms/)). An unknown id exits 2 and lists the available ones. `spotify` is a music-only profile: it accepts no video, and its `music.role` is `distributor`, so audio enters the catalogue through a distributor or label, not an upload surface.
 - `--frame` is `landscape`, `portrait` or `square`; the default is the profile's `default_frame`. `--fit` is `contain` (default), `cover` or `stretch`.
 - `--clip START:DURATION` is in seconds; a clip always forces a re-encode.
 - Output paths are exactly what you pass: `render` never derives a name from the input, and it refuses to overwrite an existing `--out` or `--poster-out` without `--overwrite`.
@@ -95,10 +97,10 @@ Exit codes:
 
 | Exit | Meaning |
 | --- | --- |
-| 0 | Success (upload: `dry_run`, `ready`, `inspected`, `attached`, `share_started`, `transfer_verified`, `upload_accepted`, `already_uploaded`) |
+| 0 | Success (upload: `dry_run`, `ready`, `inspected`, `attached`, `share_started`, `transfer_verified`, `upload_accepted`, `published`, `draft_sent`, `already_uploaded`) |
 | 1 | Runtime failure (missing executable, ffprobe/ffmpeg failure, failed verification, network/transfer errors, an unknown AMR model, a failed or timed-out generation job) |
 | 2 | Invalid request (`MediaError` / `PlatformError`, upload or AMR `invalid_arguments`, argparse usage errors) |
-| 3 | Stop gate, the operator acts: `operator_required`, `selector_required`, `unavailable`, `auth_failed`, `insufficient_scope`, `rate_limited`, `quota_exceeded`, `disclosure_unacknowledged`, `already_handed_off`, `reconcile_required`, `upload_in_progress`, `ledger_unavailable` — on the upload surfaces and on `media generate` (a missing `AMR_API_KEY` exits 3) |
+| 3 | Stop gate, the operator acts: `operator_required`, `selector_required`, `unavailable`, `auth_failed`, `insufficient_scope`, `rate_limited`, `quota_exceeded`, `disclosure_unacknowledged`, `already_handed_off`, `reconcile_required`, `still_processing`, `upload_in_progress`, `ledger_unavailable` — on the upload surfaces and on `media generate` (a missing `AMR_API_KEY` exits 3) |
 
 ## Complete local workflow
 
@@ -194,15 +196,18 @@ How provenance flows:
 
 1. **Manifest.** `generate` writes `provider: amr`, `model`, the public `request` (prompt, target size, duration, seed, per-reference `{name, sha256}`), `provider_task_id`, `output` (name, sha256, bytes, dimensions, duration, `postprocess[]`), `synthetic: true`, UTC `started_at`/`finished_at` and `evidence: empirically_tested`. `compose cover` writes `provider: local-compose`, `model` = template name, the title/subtitle in `request`, and references to the background (with its own `synthetic`/provider/model) and the template; `synthetic` is inherited from the background's sidecar when its sha256 matches — a mismatching sidecar is an error, not a silent downgrade. Names are basenames; keys, signed URLs and host paths never enter the file.
 2. **Declaration.** `media metadata --generated MANIFEST` (repeatable) reads the sidecars. Any manifest with `synthetic: true` adds a `synthetic_media` section (`declared`, `field`, `value`, `surface`, `assets[{role, model, sha256}]`, `operator_required`) taken from the platform's `generation.disclosure`, plus a `synthetic_media` check. A platform with no disclosure block is an error, not a silent omission.
-3. **Gate.** `media upload … --metadata-file FILE` re-validates that section against the profile (surface, field, value **and value type** must match, and the file's `platform` must equal `--platform`); a hand-edited declaration is refused with `invalid_arguments`. With `--execute` and no `--ack-disclosure`, the command stops with `disclosure_unacknowledged` (exit 3) before any transport step. With `--ack-disclosure` the result carries the operator step and `evidence: operator_required`. `--ack-disclosure` sets no platform field on any surface.
+3. **Gate.** `media upload … --metadata-file FILE` re-validates that section against the profile (surface, field, value **and value type** must match, and the file's `platform` must equal `--platform`); a hand-edited declaration is refused with `invalid_arguments`. With `--execute` and no `--ack-disclosure`, the command stops with `disclosure_unacknowledged` (exit 3) before any transport step. With `--ack-disclosure` the result carries the operator step and `evidence: operator_required`. Direct clients whose API has an AI field send it; on Vimeo and in browsers the operator sets the control.
 4. **Operator step.** You set the platform's control yourself.
 
 | Platform | Disclosure field | Value | Surface | What the operator does |
 | --- | --- | --- | --- | --- |
 | YouTube | `status.containsSyntheticMedia` | `true` | api | Studio → Attributes → "AI use" = Yes. The Data API upload sends it when `--synthetic-media true` is passed; browser handoffs leave the Studio control to the operator. Not readable back via `videos.list`. |
 | Vimeo | Includes AI-generated content that appears real | `true` | web | Video settings → Content: tick it, then Audio and/or Visuals. The API exposes `metadata.ai_content` read-only. |
-| TikTok | `post_info.is_aigc` | `true` | api | App: More options → AI-generated content. Upload-to-inbox has no `post_info`; reference only. |
-| X | `made_with_ai` | `true` | api | Per post in `POST /2/tweets`; no documented UI toggle, so disclose in the post text. Reference only. |
+| TikTok | `post_info.is_aigc` | `true` | api | App: More options → AI-generated content. Sent by a direct post; upload-to-inbox has no `post_info`. |
+| X | `made_with_ai` | `true` | api | Per post in `POST /2/tweets`; no documented UI toggle, so disclose in the post text on browser surfaces. Sent by the API client. |
+| Instagram, Facebook | `is_ai_generated` | `true` | api | Sent by the API client. |
+| Dailymotion | `is_ai_altered` | `true` | api | Sent by the API client. |
+| LinkedIn, Bluesky, Mastodon, Telegram, PeerTube | none found | — | none | Say it in the post text. |
 | Pornhub | AI-generated content self-declaration (upload form) | fully or partially AI-generated | web | Select it in the upload form; the exact label is unpublished. No public API. |
 
 The YouTube profile applies the flag whenever any generated asset is used, which is stricter than Google's exemption for AI-made thumbnails.
@@ -241,13 +246,14 @@ The four surfaces are a decision sequence the **operator** walks; the CLI never 
 | --- | --- | --- | --- | --- |
 | 1 | Native API | `media upload api --platform vimeo` | Vimeo's `Upload-Offset` (PATCH reply and a follow-up HEAD) equals the file size | Protocol tested against a loopback fake only; no live Vimeo upload |
 | 1 | Native API | `media upload api --platform youtube` | A `videos.insert` session returned a `video_id`; processing is a separate state | Implemented against Data API v3; **no live upload** |
-| 1 | Native API | `media upload api --platform tiktok\|x\|pornhub` | Never; prints `unavailable` with the upstream docs | `unavailable` |
+| 1 | Native API | `media upload api --platform …` for TikTok, X, Instagram, Facebook, LinkedIn, Bluesky, Mastodon, Telegram, Dailymotion and PeerTube | The platform returned the post's id (`published`) or holds a draft (`draft_sent`) | Tested against a local stand-in only; **no live post** |
+| 1 | Native API | `media upload api --platform pornhub` | Never; no public upload API | `unavailable` |
 | 1 | Native API | `media upload api --platform spotify` | Never — ingestion is distributor/label-only | `unavailable`; build the package with `media release` |
 | 2 | Kimi WebBridge | `media upload webbridge status\|inspect\|attach` | The daemon set the file on one `input[type=file]` | `status`/`inspect` observed on vimeo.com; attach tested on a loopback page only; **two live YouTube uploads** were done through the Studio dialog |
 | 3 | `agent-browser` | `media upload agent-browser status\|inspect\|attach` | `agent-browser upload` returned success | `status`/`inspect` observed on vimeo.com; no attach on a platform |
 | 4 | Android | `media upload android status\|share` | `am start` reported `Status: ok` for `ACTION_SEND` with a MediaStore content URI | `status` observed; the emulator's YouTube app registers no SEND handler, so `share` stops with `unavailable` |
 
-No surface asserts a published video or track: browser and Android results always carry `publication: "not_asserted"` and a `handoff_required` instruction. On `spotify` no surface has an ingest input: `api` returns `unavailable`, the browser and Android surfaces stop with `operator_required`, and the deliverable stays the `media release` package for the operator's distributor.
+Vimeo and YouTube results never assert publication; direct clients report the platform's own acceptance. Browser and Android results always carry `publication: "not_asserted"` and a `handoff_required` instruction. On `spotify` no surface has an ingest input: `api` returns `unavailable`, the browser and Android surfaces stop with `operator_required`, and the deliverable stays the `media release` package for the operator's distributor.
 
 ```sh
 export VIMEO_ACCESS_TOKEN=…
@@ -286,6 +292,14 @@ Profiles are machine-readable and versioned: [`platforms/<id>.json`](platforms/)
 | Vimeo | API 3.4 `POST /me/videos` + tus | landscape | 300 GB / 24 h | 128 / 5000 / — | 1920x1080 jpg or png | **Yes** — via Kimi WebBridge, most recently 2026-12-17; the API client has run only against a local fake |
 | TikTok | Content Posting API (audit-gated; inbox is the honest route) | portrait | 4 GB / 10 min | 2200 / — / — | 1080x1920 jpg (web/app only) | **Yes** — via Kimi WebBridge, most recently 2026-12-17 |
 | X | API v2 chunked upload + `POST /2/tweets` | portrait | account-tier dependent | 280 weighted / — / — | 1080x1920 jpg or png, ≤ 5 MB (`preview_image` untested) | **Yes** — via Kimi WebBridge, most recently 2026-12-17 |
+| Instagram | Graph API Reels container | portrait | 300 MB / 15 min | 2200 / — / — | 1080x1920 jpg, needs a public URL | No |
+| Facebook | Graph API `video_reels`, Pages only | portrait | — / 90 s | — | — | No |
+| LinkedIn | Videos API + Posts API | landscape | 500 MB / 30 min | 3000 / — / — | — | No |
+| Bluesky | `app.bsky.video.uploadVideo` + `createRecord` | landscape | 300 MB / 10 min | 300 / — / — | — | No |
+| Mastodon | `/api/v2/media` + `/api/v1/statuses` | landscape | set by the server | 500 by default / — / — | — | No |
+| Telegram | Bot API `sendVideo` | landscape | 50 MB / — | 1024 / — / — | — | No |
+| Dailymotion | API v2 | landscape | account-dependent (4 GB / 2 h standard) | 255 / 3000 / — | 1920x1080 jpg or png, paid accounts | No |
+| PeerTube | Resumable upload | landscape | set by the instance | — | — | No |
 | Pornhub | **None public** | landscape | 10 GB conservative / — | 65 conservative / — / — | 640x360, formats undocumented | No |
 | Spotify | **None public** — distributor/label ingestion | — | — | — | 3000x3000 jpg or png | No — package only |
 
@@ -302,7 +316,7 @@ Labels are defined in [`docs/POSTURE.md`](docs/POSTURE.md): `documented`, `envir
 | Other video models | `doubao-seedance-2-5-flash-261115` and an earlier `magi-2` 4 s submit: HTTP 429 `tier_limit_exceeded` before a task existed | [`evidence/generation-2026-12-11.json`](evidence/generation-2026-12-11.json) |
 | Cover composition over a generated background | Live: 3840x2160 JPEG with `synthetic: true` inherited; also `lower-third` at 1080x1920 | [`evidence/generation-2026-12-11.json`](evidence/generation-2026-12-11.json) |
 | Generated asset through `compose → plan → render → verify → metadata` | Live, all local, no upload | [`research/opendesign/live-unlimited-2026-12-11.md`](research/opendesign/live-unlimited-2026-12-11.md) |
-| Vimeo and YouTube API clients, including resume and rerun | Loopback fakes only; no live API upload | [`docs/FALLBACKS.md`](docs/FALLBACKS.md) |
+| All twelve API clients, including resume, lost answers and rerun | Local stand-ins only; no live API upload | [`docs/FALLBACKS.md`](docs/FALLBACKS.md) |
 | YouTube, Vimeo, TikTok and X through the browser | Live and publicly reachable, 2026-12-17 | [`evidence/lunar-publish-2026-12-17.json`](evidence/lunar-publish-2026-12-17.json), [`evidence/ytchan-surface-proof-2026-12-17.json`](evidence/ytchan-surface-proof-2026-12-17.json) |
 | Pornhub | No upload: the account is outside the Model and Content Partner programs | [`evidence/lunar-publish-2026-12-17.json`](evidence/lunar-publish-2026-12-17.json) |
 | Upload of a generated asset | Live, 2026-12-17, with the AI disclosure set and read back on YouTube, Vimeo, TikTok and X | [`evidence/lunar-publish-2026-12-17.json`](evidence/lunar-publish-2026-12-17.json) |
