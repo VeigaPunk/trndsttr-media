@@ -765,7 +765,7 @@ class FakeYouTube:
         return {"snippet": {"title": title, "description": description or "", "categoryId": category_id},
                 "status": {"privacyStatus": privacy}}
 
-    def upload(self, file, metadata, token, *, connect=None, timeout=60.0):
+    def upload(self, file, metadata, token, *, connect=None, timeout=60.0, session=None, on_session=None):
         self.calls.append({"file": file, "metadata": metadata, "token": token})
         return {"video_id": "vid-123", "upload_status": "uploaded"}
 

@@ -26,6 +26,7 @@ EXIT_INVALID = 2
 EXIT_STOPPED = 3  # operator_required / selector_required / unavailable gates
 
 STOP_CODES = frozenset({
+    "already_handed_off", "ledger_unavailable", "reconcile_required", "upload_in_progress",
     "disclosure_unacknowledged",
     "operator_required", "selector_required", "unavailable",
     "auth_failed", "insufficient_scope", "rate_limited", "quota_exceeded",

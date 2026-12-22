@@ -8,16 +8,17 @@ import sys
 from pathlib import Path
 from typing import Any, Sequence
 
-from . import __version__, compose, edit, generate, media, opentv, release, timeline
+from . import __version__, compose, edit, generate, ledger, media, opentv, release, timeline
 from .clients.amr import AMRClient
+from .clients.common import PLATFORMS, UploadError, exit_code_for, media_file
 from .platforms import FRAMES, PlatformError, load_platform
 
 try:
-    from . import upload
+    from . import publish, upload
 except ImportError as exc:  # the uploader module is optional and owned by another writer
     if exc.name not in (__package__, f"{__package__}.upload"):
         raise
-    upload = None
+    publish = upload = None
 
 
 def _emit(data: Any) -> None:
@@ -272,6 +273,47 @@ def _add_plan_options(parser: argparse.ArgumentParser) -> None:
                         help="poster frame time on the output timeline")
 
 
+def _add_publish_parser(sub: argparse._SubParsersAction) -> None:
+    parser = sub.add_parser(
+        "publish", help="render, describe and upload one source to every platform in a job file",
+        description="Bring every platform of a media-publish-job up to date. Finished work is skipped, "
+                    "interrupted uploads continue and one platform never blocks another, so rerun the "
+                    "same command until it exits 0. Dry run unless --execute --yes. See docs/PUBLISH.md.")
+    parser.add_argument("job", type=Path, metavar="JOB.json")
+    parser.add_argument("--only", action="append", choices=PLATFORMS, metavar="PLATFORM",
+                        help="only this platform (repeatable)")
+    parser.add_argument("--execute", action="store_true", help="perform the uploads (default: dry run)")
+    parser.add_argument("--yes", action="store_true", help="confirm the uploads; required with --execute")
+    parser.add_argument("--ack-disclosure", action="store_true",
+                        help="acknowledge the synthetic-media operator step on every platform")
+    parser.add_argument("--again", action="store_true",
+                        help="send a second copy although the publish ledger already records it")
+    _add_tools(parser)
+
+
+def _add_ledger_parser(sub: argparse._SubParsersAction) -> None:
+    parser = sub.add_parser(
+        "ledger", help="show and maintain the record of what was uploaded where",
+        description="The publish ledger keeps uploads idempotent. It lives in $TRNDSTTR_MEDIA_STATE, "
+                    "else the XDG state directory, and always prints JSON without resume links.")
+    actions = parser.add_subparsers(dest="ledger_action", required=True, metavar="ACTION")
+    p = actions.add_parser("list", help="print the entries")
+    p.add_argument("--platform", choices=PLATFORMS)
+    p = actions.add_parser("import", help="seed the ledger from evidence files")
+    p.add_argument("evidence", nargs="+", type=Path, metavar="EVIDENCE.json")
+    p.add_argument("--account", default=ledger.DEFAULT_ACCOUNT, metavar="LABEL")
+    for name, helptext in (("record", "record that a file is published at a URL"),
+                           ("forget", "drop the entry of a file")):
+        p = actions.add_parser(name, help=helptext)
+        p.add_argument("--platform", required=True, choices=PLATFORMS)
+        p.add_argument("--file", required=True)
+        p.add_argument("--account", default=ledger.DEFAULT_ACCOUNT, metavar="LABEL")
+        if name == "record":
+            p.add_argument("--url", required=True, help="public permalink of the video")
+    p = actions.add_parser("verify", help="check signed out that recorded URLs open")
+    p.add_argument("--platform", choices=PLATFORMS)
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="media",
@@ -297,6 +339,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--out", required=True, metavar="FILE", help="output file (.mp4 or .mov)")
     p.add_argument("--poster-out", metavar="PNG", help="also extract one poster frame (requires --poster-at)")
     p.add_argument("--overwrite", action="store_true", help="replace existing output files")
+    p.add_argument("--reuse", action="store_true",
+                   help="do nothing when --out already is this exact render; replace it when it is outdated")
     p.add_argument("--normalize", action="store_true",
                    help="apply EBU R128 loudnorm to an audio deliverable")
     _add_tools(p)
@@ -325,6 +369,8 @@ def build_parser() -> argparse.ArgumentParser:
     _add_opentv_parser(sub)
     if upload is not None:
         upload.add_parser(sub)
+        _add_publish_parser(sub)
+    _add_ledger_parser(sub)
     return parser
 
 
@@ -441,6 +487,8 @@ def cmd_render(args: argparse.Namespace) -> int:
         options["cover"] = Path(args.cover)
     if args.normalize:
         options["normalize"] = True
+    if args.reuse:
+        options["reuse"] = True
     code, report = media.render(Path(args.input), Path(args.out), platform, **options)
     _emit(report)
     if code != 0:
@@ -680,7 +728,44 @@ def cmd_generate(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_publish(args: argparse.Namespace) -> int:
+    if args.execute != args.yes:
+        raise media.MediaError("--execute and --yes go together")
+    code, report = publish.run_job(args.job, live=args.execute, ack=args.ack_disclosure, again=args.again,
+                                   only=args.only, ffmpeg=args.ffmpeg, ffprobe=args.ffprobe)
+    _emit(report)
+    return code
+
+
+def cmd_ledger(args: argparse.Namespace) -> int:
+    book = ledger.Ledger()
+    try:
+        if args.ledger_action == "list":
+            _emit([ledger.public_entry(entry) for entry in book.entries().values()
+                   if args.platform in (None, entry.get("platform"))])
+        elif args.ledger_action == "import":
+            _emit(ledger.import_evidence(book, args.evidence, args.account))
+        elif args.ledger_action == "record":
+            file = media_file(args.file).path
+            _emit(ledger.public_entry(ledger.record(book, args.platform, args.account, file, args.url)))
+        elif args.ledger_action == "forget":
+            key = ledger.entry_key(args.platform, args.account, media.sha256_file(media_file(args.file).path))
+            known = key in book.entries()
+            book.update({key: None})
+            _emit({"forgotten": known})
+        else:
+            results = ledger.verify(book, args.platform)
+            _emit(results)
+            return 0 if all(result["reach"] == "reachable" for result in results) else 1
+    except UploadError as exc:
+        _emit(exc.result())
+        return exit_code_for(exc.result())
+    return 0
+
+
 COMMANDS = {
+    "publish": cmd_publish,
+    "ledger": cmd_ledger,
     "probe": cmd_probe,
     "plan": cmd_plan,
     "render": cmd_render,

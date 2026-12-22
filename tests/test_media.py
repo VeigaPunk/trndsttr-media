@@ -367,7 +367,9 @@ def test_wrap_normalize_render_keeps_duration(music_assets, tmp_path):
     assert media.media_duration(manifest["output"]["probe"]) == pytest.approx(0.8, abs=media.DURATION_TOLERANCE)
     args = manifest["command"]["args"]
     assert args[args.index("-af") + 1] == "loudnorm=I=-14:TP=-1:LRA=11"
-    assert args[args.index("-t") + 1] == "0.8"
+    # ffprobe counts MP3 encoder padding differently across versions, so compare with its own reading.
+    source = media.media_duration(manifest["input"]["probe"])
+    assert args[args.index("-t") + 1] == f"{source:g}"
 
 
 def test_wrap_render_requires_cover(music_assets, tmp_path):
