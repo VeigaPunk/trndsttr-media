@@ -593,6 +593,19 @@ def resolve_asset(source: Path | str, asset: str | None = None) -> str:
         return _resolve(_analyze(project), asset)
 
 
+def _scratch_dir() -> Path | None:
+    """Where commands without an output file unpack media: ``TMPDIR`` when set, else the user cache.
+
+    Never the system default, which is ``/tmp`` and often a RAM disk.
+    """
+    if os.environ.get("TMPDIR"):
+        return None
+    cache = os.environ.get("XDG_CACHE_HOME", "")
+    scratch = (Path(cache) if os.path.isabs(cache) else Path.home() / ".cache") / "trndsttr-media"
+    scratch.mkdir(parents=True, exist_ok=True)
+    return scratch
+
+
 @contextlib.contextmanager
 def _selected(source: Path | str, asset: str | None,
               temp_dir: Path | None = None) -> Iterator[tuple[Path, str, dict[str, Any]]]:
@@ -603,7 +616,7 @@ def _selected(source: Path | str, asset: str | None,
         if project.archive is None:
             yield project.materialize(rel, Path()), rel, report
             return
-        with tempfile.TemporaryDirectory(dir=temp_dir, prefix=".opentv-") as tmp:
+        with tempfile.TemporaryDirectory(dir=temp_dir or _scratch_dir(), prefix=".opentv-") as tmp:
             yield project.materialize(rel, Path(tmp)), rel, report
 
 
@@ -757,7 +770,9 @@ def release(source: Path | str, platform: dict[str, Any], out: Path | str, *, as
                 raise OpenTVError(f"audio assets {names[base]} and {rel} share the file name {base}; "
                                   "pass --asset NAME to release one of them")
             names[base] = rel
-        with tempfile.TemporaryDirectory(prefix=".opentv-release-") as tmp:
+        out = Path(out)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=out.parent, prefix=".opentv-release-") as tmp:
             staging = Path(tmp)
             for base, rel in names.items():
                 target = staging / base
@@ -767,7 +782,7 @@ def release(source: Path | str, platform: dict[str, Any], out: Path | str, *, as
                     _copy_entry(project.archive, project.entries[rel], target)
             return release_mod.build_release(
                 staging, platform, out, artist=artist, background=background, cover_dir=cover_dir,
-                normalize=normalize, recursive=recursive, overwrite=overwrite,
+                normalize=normalize, recursive=recursive, overwrite=overwrite, source_label=source,
                 ffmpeg=ffmpeg, ffprobe=ffprobe, runner=runner)
 
 
@@ -1172,8 +1187,11 @@ def export_project(input_path: Path | str, out: Path | str, *, name: str | None 
             project = stack.enter_context(_Project(input_path))
             report = _analyze(project)
             rel = _resolve(report, asset)
-            tmp = Path() if project.archive is None else Path(
-                stack.enter_context(tempfile.TemporaryDirectory(prefix=".opentv-")))
+            tmp = Path()
+            if project.archive is not None:
+                out.parent.mkdir(parents=True, exist_ok=True)
+                tmp = Path(stack.enter_context(
+                    tempfile.TemporaryDirectory(dir=out.parent, prefix=".opentv-")))
             video = project.materialize(rel, tmp)
             source = report["project"]
             label = rel

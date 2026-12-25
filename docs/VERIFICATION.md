@@ -86,9 +86,17 @@ Run tests with the project installed (`uv run --with pytest pytest`, no `--no-pr
 | Whole suite `PYTHONPATH=src uv run --with pytest --no-project pytest -q` | 278 passed, 2 skipped (real-sample tests need `MEDIA_SAMPLE`), 255 subtests passed, 9.7 s | `empirically_tested` |
 | Catalog `python3 -m unittest tests/test_catalog.py` | 16 tests OK (41 catalog entries) | `empirically_tested` |
 
-## Generation stage
+### Status on the reference host (release re-runs, 2026-12-21)
 
-Collected tests per file (280 total): `test_media.py` 75, `test_upload.py` 66, `test_cli.py` 42, `test_generate.py` 30, `test_integration.py` 19, `test_platforms.py` 18, `test_catalog.py` 16, `test_compose.py` 14.
+The counts in the dated sections of this page are what ran on that date. For the current number of tests run `uv run --with pytest pytest --collect-only -q`.
+
+| Check | Result | Label |
+| --- | --- | --- |
+| Whole suite `uv run --with pytest pytest -q` | 669 passed, 2 skipped (real-sample tests need `MEDIA_SAMPLE`), 323 subtests passed, 67.5 s on a loaded host | `empirically_tested` |
+| `media release --platform spotify --background auto` on a 0.8 s tone, then the same command with `--overwrite` | exit 0 both times; every file has the same sha256 | `empirically_tested` |
+| The same command without `--overwrite` | exit 2; every file has the same sha256 | `empirically_tested` |
+
+## Generation stage
 
 - `tests/test_generate.py` sends every HTTP request to a loopback `ThreadingHTTPServer` that plays both the AMR router and the signed asset host (`AMR_BASE_URL` points at it). It covers model filtering, HTTP failure → code mapping, missing key, poll timeout, failed tasks, cover normalization, the key never reaching storage URLs, references and seed in the sidecar, video poll/download/redirect, unsupported durations refused before any request, no overwrite, and no partial output. No test calls the real AMR.
 - `tests/test_compose.py` runs the title wrapper and the template escaping without a browser; the render tests are marked `skipif` when no Chromium is on `PATH` (Chromium 155 was present here, so they ran).
@@ -254,8 +262,8 @@ read-back and stay `operator_required` here.
 The music lanes add stdlib-only unit coverage for the `music` helpers, the audio and wrap plan
 decisions, render argv, package layout and per-track failure continuation, plus the YouTube client
 over an injected `connect` fake (no network, no token). Profile validation for the block extends
-`tests/test_platforms.py`. The integrated tree runs `593 passed, 2 skipped, 323 subtests passed`
-(2026-12-17); the audio-verify, YouTube disclosure-gate, timeline and edit cases are included.
+`tests/test_platforms.py`. On 2026-12-17 the integrated tree ran `593 passed, 2 skipped, 323 subtests
+passed`; the audio-verify, YouTube disclosure-gate, timeline and edit cases are included.
 
 ### Commands the parent will run
 
