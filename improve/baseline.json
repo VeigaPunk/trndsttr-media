@@ -2,7 +2,7 @@
   "schema_version": 1,
   "axes": {
     "tests_failed": 0,
-    "tests_collected": 801,
+    "tests_collected": 812,
     "commands": 16,
     "undocumented_commands": 0,
     "broken_doc_links": 0,

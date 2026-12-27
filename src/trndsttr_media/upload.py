@@ -33,7 +33,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from . import ledger, media
+from . import helper, ledger, media
 from .clients import agent_browser as ab
 from .clients import android as droid
 from .clients import direct, meta, social, video_hosts, vimeo
@@ -75,6 +75,15 @@ CHANNELS: dict[str, type[direct.Channel]] = {channel.platform: channel for chann
     social.Telegram, video_hosts.Dailymotion, video_hosts.PeerTube)}
 DEFAULT_TOKEN_ENV = {"youtube": "YOUTUBE_ACCESS_TOKEN", "vimeo": "VIMEO_ACCESS_TOKEN",
                      **{name: channel.token_env for name, channel in CHANNELS.items()}}
+TOKEN_VARIABLES = frozenset(DEFAULT_TOKEN_ENV.values()) | {
+    channel.target_env for channel in CHANNELS.values() if channel.target_env}
+
+
+def environment() -> helper.Environment:
+    """The process environment; a token or target variable it lacks is asked of the token helper."""
+    return helper.environment(TOKEN_VARIABLES)
+
+
 YOUTUBE_CATEGORY_MUSIC = "10"
 YOUTUBE_CHUNK_BYTES = 8 * 1024 * 1024
 YOUTUBE_UPLOAD_URL = "https://www.googleapis.com/upload/youtube/v3/videos"
@@ -117,7 +126,7 @@ API_UNAVAILABLE: dict[str, dict[str, Any]] = {
 class Deps:
     """Injectable side-effect boundaries (tests replace these; defaults touch the real host)."""
 
-    env: dict[str, str] = field(default_factory=lambda: dict(os.environ))
+    env: dict[str, str] = field(default_factory=environment)
     vimeo_connect: Connect = default_connect
     vimeo_api_base: str = vimeo.API_BASE
     vimeo_allow_loopback_http: bool = False
@@ -722,6 +731,12 @@ def channel_map(env: dict[str, str]) -> list[dict[str, Any]]:
         missing = [key for key in (token_env, target_env) if key and not env.get(key)]
         row: dict[str, Any] = {"platform": name, "direct": True, "ready": not missing, "missing": missing,
                                "token_env": token_env}
+        helped = sorted(key for key in (token_env, target_env) if key in getattr(env, "from_helper", ()))
+        refused = {key: getattr(env, "refused", {}).get(key) for key in missing if key in getattr(env, "refused", {})}
+        if helped:
+            row["from_token_helper"] = helped
+        if refused:
+            row["token_helper"] = refused
         if channel is None:
             row |= {"privacy": list(vimeo.PRIVACY_VIEWS if name == "vimeo" else ("public", "unlisted", "private")),
                     "after_lost_answer": "resume", "docs": [vimeo.DOCS] if name == "vimeo" else YOUTUBE_DOCS}

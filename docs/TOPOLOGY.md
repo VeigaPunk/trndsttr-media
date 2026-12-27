@@ -30,6 +30,8 @@ flowchart LR
     AND --> EV
 ```
 
+Where the token of `media upload api` comes from, and where xsnap fits as source material, is in [`GATEWAY.md`](GATEWAY.md).
+
 Every arrow after `verify` stops at the first human gate: login, 2FA, CAPTCHA, rights or audience declaration, synthetic-media disclosure, publish confirmation. Fallbacks are a decision order, not automatic retries. A generated clip is a source like any other: it goes through `probe → plan → render → verify`.
 
 An audio-only source is not a video with a missing stream. A profile may carry an optional `music` block; without it, `media plan` keeps today's refusal. With it, the source takes the music release path below.
