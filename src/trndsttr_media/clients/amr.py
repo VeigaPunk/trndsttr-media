@@ -34,17 +34,15 @@ JSON_LIMIT = 64 * 1024 * 1024  # Includes synchronous base64 images.
 class AMRError(MediaError):
     """Safe to display; never include an upstream body, signed URL or headers."""
 
-    label = "AMR"
-
     def __init__(self, code: str, message: str, *, status: int | None = None) -> None:
         exit_code = EXIT_STOPPED if code in STOP_CODES else EXIT_FAILED
-        super().__init__(f"{self.label} {code}: {message}", EXIT_INVALID if code == "invalid_arguments" else exit_code)
+        super().__init__(f"AMR {code}: {message}", EXIT_INVALID if code == "invalid_arguments" else exit_code)
         self.code = code
         self.status = status
 
 
 @contextmanager
-def trace_task(task_id: str | None, make: type[AMRError] = AMRError):
+def trace_task(task_id: str | None):
     """Keep an accepted job traceable if download or local processing fails."""
     try:
         yield
@@ -56,7 +54,7 @@ def trace_task(task_id: str | None, make: type[AMRError] = AMRError):
             # below may contain absolute paths or other untrusted diagnostics.
             exc.args = (f"{exc} (provider_task_id={task_id})",)
             raise
-        raise make("asset_error", f"local processing failed (provider_task_id={task_id})") from None
+        raise AMRError("asset_error", f"local processing failed (provider_task_id={task_id})") from None
 
 
 class _NoRedirect(HTTPRedirectHandler):
@@ -64,7 +62,7 @@ class _NoRedirect(HTTPRedirectHandler):
         return None
 
 
-def _http_error(error: HTTPError, step: str, make: type[AMRError] = AMRError) -> AMRError:
+def _http_error(error: HTTPError, step: str) -> AMRError:
     status = error.code
     code = {401: "auth_failed", 403: "auth_failed", 402: "quota_exceeded",
             429: "rate_limited"}.get(status, "api_error")
@@ -79,10 +77,10 @@ def _http_error(error: HTTPError, step: str, make: type[AMRError] = AMRError) ->
         code = "quota_exceeded"
     elif detail == "model_not_found" or (status == 404 and step in ("image submit", "video submit")):
         code = "model_not_found"
-    return make(code, f"{step} failed (HTTP {status})", status=status)
+    return AMRError(code, f"{step} failed (HTTP {status})", status=status)
 
 
-def _url_parts(url: str, *, allow_loopback: bool, make: type[AMRError] = AMRError):
+def _url_parts(url: str, *, allow_loopback: bool):
     try:
         parts = urlsplit(url)
         local = allow_loopback and parts.hostname in LOOPBACK
@@ -92,7 +90,7 @@ def _url_parts(url: str, *, allow_loopback: bool, make: type[AMRError] = AMRErro
             return parts
     except ValueError:
         pass
-    raise make("api_error", "expected an HTTPS URL without credentials")
+    raise AMRError("api_error", "expected an HTTPS URL without credentials")
 
 
 def _resolution(value: str) -> float:
@@ -104,34 +102,26 @@ def _resolution(value: str) -> float:
 
 
 class AMRClient:
-    provider = "amr"
-    error: type[AMRError] = AMRError
-    key_env, base_env, default_base = "AMR_API_KEY", "AMR_BASE_URL", DEFAULT_BASE_URL
-    done_status, max_poll_interval = "succeeded", 10.0
-
     def __init__(self, *, timeout: float = 120, poll_timeout: float = 720, poll_interval: float = 2) -> None:
-        self._key = os.environ.get(self.key_env, "").strip()
+        self._key = os.environ.get("AMR_API_KEY", "").strip()
         if not self._key:
-            raise self.error("auth_failed", f"{self.key_env} is not set")
-        self.base_url = (os.environ.get(self.base_env) or self.default_base).rstrip("/")
-        parts = _url_parts(self.base_url, allow_loopback=True, make=self.error)
+            raise AMRError("auth_failed", "AMR_API_KEY is not set")
+        self.base_url = (os.environ.get("AMR_BASE_URL") or DEFAULT_BASE_URL).rstrip("/")
+        parts = _url_parts(self.base_url, allow_loopback=True)
         if parts.query:
-            raise self.error("invalid_arguments", f"{self.base_env} cannot contain a query")
+            raise AMRError("invalid_arguments", "AMR_BASE_URL cannot contain a query")
         self._loopback = parts.hostname in LOOPBACK
         self._native = self.base_url.removesuffix("/v1") + "/api/v1/media"
         self._opener = build_opener(_NoRedirect())
         if not all(math.isfinite(v) and v > 0 for v in (timeout, poll_timeout, poll_interval)):
-            raise self.error("invalid_arguments", "timeouts and poll interval must be positive and finite")
+            raise AMRError("invalid_arguments", "timeouts and poll interval must be positive and finite")
         self.timeout, self.poll_timeout, self.poll_interval = timeout, poll_timeout, poll_interval
 
     def _storage(self, url: str, **kwargs) -> Request:
         if not isinstance(url, str) or self._key in url:
-            raise self.error("api_error", "invalid storage URL")
-        _url_parts(url, allow_loopback=self._loopback, make=self.error)
+            raise AMRError("api_error", "invalid storage URL")
+        _url_parts(url, allow_loopback=self._loopback)
         return Request(url, **kwargs)  # Never attach API credentials to storage requests.
-
-    def _http_error(self, error: HTTPError, step: str) -> AMRError:
-        return _http_error(error, step, self.error)
 
     @contextmanager
     def _open(self, request: Request, step: str, *, auth=True, redirect=False, timeout=None):
@@ -152,13 +142,13 @@ class AMRClient:
                 yield response
         except HTTPError as exc:
             with exc:
-                raise self._http_error(exc, step) from None
+                raise _http_error(exc, step) from None
         except (OSError, http.client.HTTPException) as exc:
             reason = exc.reason if isinstance(exc, URLError) else exc
             code = "timeout" if isinstance(reason, TimeoutError) else "network_error"
-            raise self.error(code, f"{step} interrupted") from None
+            raise AMRError(code, f"{step} interrupted") from None
         except ValueError:
-            raise self.error("api_error", f"invalid URL or headers during {step}") from None
+            raise AMRError("api_error", f"invalid URL or headers during {step}") from None
 
     def _json(self, url: str, step: str, payload: dict | None = None, *, timeout=None) -> dict:
         request = Request(url, headers={"Accept": "application/json"})
@@ -169,13 +159,13 @@ class AMRClient:
         with self._open(request, step, timeout=timeout) as response:
             raw = response.read(JSON_LIMIT + 1)
         if len(raw) > JSON_LIMIT:
-            raise self.error("api_error", f"{step} response too large")
+            raise AMRError("api_error", f"{step} response too large")
         try:
             value = json.loads(raw)
         except ValueError:
-            raise self.error("api_error", f"invalid JSON during {step}") from None
+            raise AMRError("api_error", f"invalid JSON during {step}") from None
         if not isinstance(value, dict):
-            raise self.error("api_error", f"expected an object during {step}")
+            raise AMRError("api_error", f"expected an object during {step}")
         return value
 
     def _download(self, request: Request, out: Path, *, video=False) -> None:
@@ -183,15 +173,15 @@ class AMRClient:
             length = response.headers.get("Content-Length")
             shutil.copyfileobj(response, file, 1 << 20)
             if not file.tell() or (length and str(file.tell()) != length):
-                raise self.error("network_error", "incomplete asset download")
+                raise AMRError("network_error", "incomplete asset download")
 
     def list_models(self, kind: str | None = None) -> list[dict[str, Any]]:
         """Filter on output modalities, not vision/video understanding support."""
         if kind not in (None, "image", "video"):
-            raise self.error("invalid_arguments", "expected image or video")
+            raise AMRError("invalid_arguments", "expected image or video")
         rows = self._json(self.base_url + "/models", "model listing").get("data")
         if not isinstance(rows, list):
-            raise self.error("api_error", "invalid model listing")
+            raise AMRError("api_error", "invalid model listing")
         kinds = (kind,) if kind else ("image", "video")
         models = []
         for row in rows:
@@ -214,7 +204,7 @@ class AMRClient:
     def _capabilities(self, model: str, kind: str, count: int) -> dict:
         rows = self._json(self._native + "/models?expand=schema", "media catalogue").get("models")
         if not isinstance(rows, list):
-            raise self.error("api_error", "invalid media catalogue")
+            raise AMRError("api_error", "invalid media catalogue")
         for row in rows:
             if not isinstance(row, dict) or row.get("model") != model or row.get("kind") != kind:
                 continue
@@ -222,14 +212,14 @@ class AMRClient:
                 break
             caps = row.get("capabilities") or {}
             if count and (count > caps.get("max_input_images", 0) or (kind == "image" and not caps.get("edits"))):
-                raise self.error("invalid_arguments", "reference images exceed model capabilities")
+                raise AMRError("invalid_arguments", "reference images exceed model capabilities")
             return caps
-        raise self.error("model_not_found", f"requested model unavailable for {kind} generation")
+        raise AMRError("model_not_found", f"requested model unavailable for {kind} generation")
 
     def _id(self, obj: dict, field: str) -> str:
         value = obj.get(field)
         if not isinstance(value, str) or not re.fullmatch(r"[a-zA-Z0-9_-]{1,180}", value) or self._key in value:
-            raise self.error("api_error", f"missing or invalid {field}")
+            raise AMRError("api_error", f"missing or invalid {field}")
         return value
 
     def _upload(self, path: Path) -> str:
@@ -243,7 +233,7 @@ class AMRClient:
             elif head[:4] == b"RIFF" and head[8:] == b"WEBP":
                 mime = "image/webp"
             else:
-                raise self.error("invalid_arguments", "expected a PNG, JPEG or WebP reference")
+                raise AMRError("invalid_arguments", "expected a PNG, JPEG or WebP reference")
             size = os.fstat(file.fileno()).st_size
             created = self._json(self._native + "/uploads", "reference upload", {"size_bytes": size, "mime_type": mime})
             asset_id = self._id(created, "asset_id")
@@ -253,11 +243,8 @@ class AMRClient:
                 pass
         committed = self._json(f"{self._native}/uploads/{asset_id}/commit", "reference commit", {})
         if committed.get("status") != "ready":
-            raise self.error("api_error", "reference upload was not accepted")
+            raise AMRError("api_error", "reference upload was not accepted")
         return asset_id
-
-    def _job_error(self, data: dict) -> AMRError:
-        return self.error("job_failed", "generation task failed or was cancelled")
 
     def _poll(self, url: str) -> dict:
         deadline = time.monotonic() + self.poll_timeout
@@ -265,15 +252,15 @@ class AMRClient:
         while (remaining := deadline - time.monotonic()) > 0:
             data = self._json(url, "task status", timeout=min(self.timeout, remaining))
             status = data.get("status")
-            if status == self.done_status:
+            if status == "succeeded":
                 return data
             if status in ("failed", "error", "cancelled", "canceled", "expired"):
-                raise self._job_error(data)
+                raise AMRError("job_failed", "generation task failed or was cancelled")
             if status not in ("queued", "pending", "running", "processing", "submitted", "in_progress"):
-                raise self.error("api_error", "unrecognized task status")
+                raise AMRError("api_error", "unrecognized task status")
             time.sleep(max(0, min(delay, deadline - time.monotonic())))
-            delay = min(delay * 2, self.max_poll_interval)
-        raise self.error("timeout", "generation task did not finish before the deadline")
+            delay = min(delay * 2, 10)
+        raise AMRError("timeout", "generation task did not finish before the deadline")
 
     def generate_image(self, model: str, prompt: str, out: Path, *, width=None, height=None,
                        references=(), seed=None) -> str | None:
@@ -293,18 +280,18 @@ class AMRClient:
             body["images"] = [self._upload(path) for path in references]
         result = self._json(f"{self._native}/images/{operation}", "image submit", body)
         task_id = self._id(result, "task_id") if "task_id" in result else None
-        with trace_task(task_id, self.error):
+        with trace_task(task_id):
             if task_id:
                 result = self._poll(f"{self._native}/images/tasks/{task_id}")
             entries = result.get("assets" if task_id else "data")
             if not isinstance(entries, list) or not entries or not isinstance(entries[0], dict):
-                raise self.error("api_error", "no generated image returned")
+                raise AMRError("api_error", "no generated image returned")
             encoded = entries[0].get("b64_json")
             if isinstance(encoded, str) and encoded:
                 try:
                     out.write_bytes(base64.b64decode(encoded, validate=True))
                 except ValueError:
-                    raise self.error("api_error", "invalid base64 image") from None
+                    raise AMRError("api_error", "invalid base64 image") from None
             else:
                 self._download(self._storage(entries[0].get("url")), out)
         return task_id
@@ -312,11 +299,11 @@ class AMRClient:
     def generate_video(self, model: str, prompt: str, out: Path, *, duration_seconds: float,
                        aspect=None, references=(), seed=None) -> str:
         if not float(duration_seconds).is_integer() or duration_seconds <= 0:
-            raise self.error("invalid_arguments", "duration must be a positive whole number of seconds")
+            raise AMRError("invalid_arguments", "duration must be a positive whole number of seconds")
         caps = self._capabilities(model, "video", len(references))
         durations = caps.get("durations", {}).get("values")
         if durations and duration_seconds not in durations:
-            raise self.error("invalid_arguments", "duration not supported by the selected model")
+            raise AMRError("invalid_arguments", "duration not supported by the selected model")
         body: dict[str, Any] = {"model": model, "prompt": prompt, "duration": int(duration_seconds)}
         resolutions = caps.get("resolutions", {}).get("values")
         if resolutions:
@@ -333,7 +320,7 @@ class AMRClient:
         result = self._json(self._native + "/videos/tasks", "video submit", body)
         task_id = self._id(result, "task_id")
         url = f"{self._native}/videos/tasks/{task_id}"
-        with trace_task(task_id, self.error):
+        with trace_task(task_id):
             self._poll(url)
             self._download(Request(url + "/content"), out, video=True)
         return task_id

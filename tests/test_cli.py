@@ -310,8 +310,7 @@ def test_generate_video_args(capsys, tmp_path):
     platform, prompt, model, passed_out = video.call_args.args
     assert (platform["id"], prompt, model) == ("fixture", "p", "happywan-lite")
     assert passed_out == out and video.call_args.kwargs == {"duration_seconds": 5.0,
-                                                            "references": [ref], "seed": 3,
-                                                            "continue_from": None, "edit_from": None}
+                                                            "references": [ref], "seed": 3}
 
 
 def test_generate_video_requires_duration(capsys, tmp_path):
