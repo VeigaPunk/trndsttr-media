@@ -86,5 +86,5 @@ xsnap answers plain `GET` requests with JSON and needs no key, so a script can r
 
 - The token helper is `empirically_tested` against local helper scripts (`tests/test_helper.py`): precedence of the environment, one call per variable, refusal, a helper that cannot start or hangs, and no value in any output.
 - The import of gateway posts into the ledger is `empirically_tested` with a document of the gateway's shape (`tests/test_helper.py`).
-- The gateway's handout of tokens is tested in its own repository against a local gateway with no account connected. No token of a real account has been handed to `media`, and no upload has been run with one: that needs the operator's deployed gateway and connected accounts.
-- The xsnap operations are `documented` from the xsnap pull request that adds them ([VeigaPunk/xsnap#30](https://github.com/VeigaPunk/xsnap/pull/30)). They are not deployed at the time of writing (2026-12-27), so `https://xsnap.app/api/openapi.json` may still answer 404.
+- The gateway's handout of tokens is tested in its own repository against a local gateway with no account connected. No token of a real account has been handed to `media`, and no upload has been run with one: that needs accounts connected to the operator's gateway.
+- The xsnap operations are `environment_observed`: on 2026-12-27 `https://xsnap.app/api/openapi.json` answered 200 and listed the six operations. They were added in [VeigaPunk/xsnap#30](https://github.com/VeigaPunk/xsnap/pull/30). No stage of this pipeline has called them yet.
