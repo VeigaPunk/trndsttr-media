@@ -1,4 +1,4 @@
-"""Generate AMR images/videos with a provenance manifest beside each asset.
+"""Generate AMR images/videos, or import an app's clip, with a provenance manifest beside each asset.
 
 Runs are transactional: an existing asset or manifest is never overwritten and
 a failed provider, probe, FFmpeg or manifest step leaves no temporary or partial
@@ -10,6 +10,7 @@ from __future__ import annotations
 import math
 import os
 import re
+import shutil
 from contextlib import ExitStack
 from datetime import datetime, timezone
 from pathlib import Path
@@ -116,6 +117,20 @@ def _normalize(raw, stage, fmt, dims):
     return f"ffmpeg scale+crop {dims[0]}x{dims[1]}" if dims else f"ffmpeg convert {fmt}"
 
 
+def _commit(asset, out, sidecar, manifest):
+    """Publish the asset and its manifest together, or neither."""
+    try:
+        os.link(asset, out)
+    except FileExistsError:
+        raise media.MediaError(f"refusing to overwrite existing output: {out.name}") from None
+    try:
+        _absent(sidecar, "generation manifest")
+        media.write_json_atomic(sidecar, manifest)
+    except BaseException:
+        out.unlink(missing_ok=True)
+        raise
+
+
 def _generate(kind, platform, role, prompt, model, out, target, duration, raw_refs, seed, client, fmt):
     prompt = _text(prompt, "prompt")
     model = _text(model, "model")
@@ -179,16 +194,7 @@ def _generate(kind, platform, role, prompt, model, out, target, duration, raw_re
             "synthetic": True, "started_at": started, "finished_at": _now(),
             "evidence": "empirically_tested",
         }
-        try:
-            os.link(asset, out)
-        except FileExistsError:
-            raise media.MediaError(f"refusing to overwrite existing output: {out.name}") from None
-        try:
-            _absent(sidecar, "generation manifest")
-            media.write_json_atomic(sidecar, manifest)
-        except BaseException:
-            out.unlink(missing_ok=True)
-            raise
+        _commit(asset, out, sidecar, manifest)
         return manifest
 
 
@@ -222,3 +228,48 @@ def generate_video(platform: dict | None, prompt: str, model: str, out: Path,
     target = (platform or {}).get("generation", {}).get("targets", {}).get("clip")
     return _generate("video", platform, "clip", prompt, model, Path(out), target,
                      duration, references, seed, client, None)
+
+
+def import_clip(platform: dict | None, source: Path, out: Path, *, prompt: str | None = None,
+                model: str = "muse-video-2.0") -> dict:
+    """Bring in a clip the operator made in the Muse app with the same manifest.
+
+    The file is copied unchanged. What only the app knows (the job, its times) stays null, and the
+    model and prompt are the operator's word.
+    """
+    source, out = Path(source), Path(out)
+    if prompt is not None:
+        prompt = _text(prompt, "prompt")
+    model = _text(model, "model")
+    key = os.environ.get("AMR_API_KEY", "").strip()
+    if key and any(key in value for value in (model, prompt or "", str(out), str(source))):
+        raise media.MediaError("generation inputs must not contain AMR_API_KEY")
+    if not source.is_file():
+        raise media.MediaError(f"clip not found: {source.name}")
+    sidecar = out.with_name(out.name + ".generation.json")
+    if out.suffix.lower() != source.suffix.lower():
+        raise media.MediaError(f"the clip is copied unchanged, so --out must end in {source.suffix}")
+    _absent(out, "output")
+    _absent(sidecar, "generation manifest")
+    target = (platform or {}).get("generation", {}).get("targets", {}).get("clip") or {}
+    with ExitStack() as stack:
+        copy = _temp(out, out.suffix)
+        stack.callback(copy.unlink, missing_ok=True)
+        shutil.copyfile(source, copy)
+        width, height, duration = _video_info(copy)
+        manifest = {
+            "schema_version": 1, "kind": "video", "role": "clip",
+            "platform": platform.get("id") if platform else None,
+            "provider": "muse-app", "model": model,
+            "request": {"prompt": prompt, "negative_prompt": None,
+                        "width": target.get("width"), "height": target.get("height"),
+                        "duration_seconds": None, "seed": None, "references": []},
+            "provider_task_id": None,
+            "output": {"name": out.name, "sha256": media.sha256_file(copy),
+                       "bytes": copy.stat().st_size, "width": width, "height": height,
+                       "duration_seconds": duration, "postprocess": []},
+            "synthetic": True, "started_at": None, "finished_at": None, "imported_at": _now(),
+            "evidence": "operator_required",
+        }
+        _commit(copy, out, sidecar, manifest)
+    return manifest

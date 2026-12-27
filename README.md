@@ -75,6 +75,7 @@ Every invocation below was read from `PYTHONPATH=src python -m trndsttr_media <v
 | `media generate models [--kind image\|video] [--json]` | — | List enabled AMR models with image or video output |
 | `media generate image --prompt P --model M --out PATH [--platform ID] [--ref PATH]… [--seed N] [--role cover] [--json]` | `--out` + `<out>.generation.json` | AMR image; fits the platform cover target when `--platform` is given |
 | `media generate video --prompt P --model M --out PATH --duration SECONDS [--platform ID] [--ref PATH]… [--seed N] [--json]` | `--out` + `<out>.generation.json` | AMR video; the raw provider clip is kept |
+| `media generate import CLIP --out PATH [--prompt P] [--model M] [--platform ID] [--json]` | `--out` + `<out>.generation.json` | Bring in a clip made in the Muse app, unchanged, with the manifest the disclosure gate reads; see [`docs/MUSE.md`](docs/MUSE.md) |
 | `media upload api --platform ID --file FILE …` | — (stdout JSON only) | Native API publishing on every platform but Pornhub and Spotify, which report `unavailable` |
 | `media channels [--platform ID]` | — (stdout JSON only) | What each platform needs for direct publishing, and what this shell still lacks |
 | `media upload webbridge {status,inspect,attach} --platform ID …` | — (stdout JSON only) | Kimi WebBridge daemon in the user's browser |

@@ -83,6 +83,17 @@ def _add_generate_parser(sub: argparse._SubParsersAction) -> None:
     p.add_argument("--duration", required=True, type=_seconds, metavar="SECONDS",
                    help="clip duration in seconds")
 
+    p = surfaces.add_parser("import", help="bring in a clip made in the Muse app",
+                            description="Copy a clip that the operator made in the Muse app and write the "
+                                        "<asset>.generation.json manifest that the disclosure gate reads. No key, "
+                                        "no request.")
+    p.add_argument("clip", type=Path, metavar="CLIP", help="the file saved from the app")
+    p.add_argument("--out", required=True, type=Path, metavar="PATH", help="output asset path")
+    p.add_argument("--prompt", help="the prompt used in the app")
+    p.add_argument("--model", default="muse-video-2.0", help="model used in the app (default: muse-video-2.0)")
+    p.add_argument("--platform", help="platform id for target dimensions")
+    p.add_argument("--json", action="store_true", help="JSON output")
+
 
 def _add_compose_parser(sub: argparse._SubParsersAction) -> None:
     parser = sub.add_parser(
@@ -724,6 +735,8 @@ def cmd_generate(args: argparse.Namespace) -> int:
             platform, args.role, args.prompt, args.model, args.out,
             references=args.refs, seed=args.seed,
         )
+    elif args.generate_kind == "import":
+        manifest = generate.import_clip(platform, args.clip, args.out, prompt=args.prompt, model=args.model)
     else:
         manifest = generate.generate_video(
             platform, args.prompt, args.model, args.out,

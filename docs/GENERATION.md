@@ -4,6 +4,8 @@ How `media generate` and `media compose` produce covers and clips, how their pro
 
 Generated media is an input, not a deliverable. It enters the same `plan → render → verify` contract as any source, and a generated asset makes the synthetic-media disclosure an operator step before any live upload.
 
+A clip made in the Muse app comes in with `media generate import`: [MUSE.md](MUSE.md). The rest of this page is about AMR.
+
 ## Reaching AMR
 
 | Input | Use | Evidence |
@@ -106,7 +108,7 @@ Every asset is written with `<asset>.generation.json` beside it (`schema_version
 | `kind` | `image` or `video` | `image` |
 | `role` | `cover` or `clip` | `cover` |
 | `platform` | `--platform` id or `null` | platform id |
-| `provider` | `amr` | `local-compose` |
+| `provider` | `amr`, or `muse-app` for an imported clip | `local-compose` |
 | `model` | AMR model id | template name |
 | `request.prompt`, `negative_prompt` | prompt, `null` | `null`, `null` |
 | `request.width`, `height` | target size or `null` | cover size |
