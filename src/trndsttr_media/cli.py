@@ -12,6 +12,7 @@ from typing import Any, Sequence
 from . import __version__, compose, edit, generate, ledger, media, opentv, release, timeline
 from .clients.amr import AMRClient
 from .clients.common import PLATFORMS, UploadError, exit_code_for, media_file
+from .clients.muse import MuseClient
 from .platforms import FRAMES, PlatformError, load_platform
 
 try:
@@ -54,19 +55,19 @@ def _add_tools(parser: argparse.ArgumentParser, ffmpeg: bool = True) -> None:
 
 def _add_generate_parser(sub: argparse._SubParsersAction) -> None:
     parser = sub.add_parser(
-        "generate", help="generate images or videos with AMR models",
-        description="Generate media through the AMR router and write the asset plus a "
+        "generate", help="generate images or videos with AMR or Muse models",
+        description="Generate media through the AMR router or Meta's Muse Video and write the asset plus a "
                     "<asset>.generation.json provenance manifest.")
     surfaces = parser.add_subparsers(dest="generate_kind", metavar="KIND", required=True)
 
     p = surfaces.add_parser("models", help="list models with image or video output",
-                            description="List enabled AMR models that output images or videos.")
+                            description="List the image and video models of each provider whose key is set.")
     p.add_argument("--kind", choices=("image", "video"), help="only models with this output kind")
     p.add_argument("--json", action="store_true", help="JSON output")
 
     def add_generation_options(sp: argparse.ArgumentParser) -> None:
         sp.add_argument("--prompt", required=True, help="generation prompt")
-        sp.add_argument("--model", required=True, help="AMR model id (see 'generate models')")
+        sp.add_argument("--model", required=True, help="model id (see 'generate models')")
         sp.add_argument("--out", required=True, type=Path, metavar="PATH", help="output asset path")
         sp.add_argument("--platform", help="platform id for target dimensions/format")
         sp.add_argument("--ref", dest="refs", type=Path, action="append", default=[], metavar="PATH",
@@ -82,6 +83,21 @@ def _add_generate_parser(sub: argparse._SubParsersAction) -> None:
     add_generation_options(p)
     p.add_argument("--duration", required=True, type=_seconds, metavar="SECONDS",
                    help="clip duration in seconds")
+    p.add_argument("--continue", dest="continue_from", type=Path, metavar="CLIP",
+                   help="continue an earlier Muse clip from its final frame")
+    p.add_argument("--edit", dest="edit_from", type=Path, metavar="CLIP",
+                   help="edit an earlier Muse clip; the prompt calls it @Video1")
+
+    p = surfaces.add_parser("import", help="bring in a clip made in the Muse app",
+                            description="Copy a clip that the operator made in the Muse app and write the "
+                                        "<asset>.generation.json manifest that the disclosure gate reads. No key, "
+                                        "no request.")
+    p.add_argument("clip", type=Path, metavar="CLIP", help="the file saved from the app")
+    p.add_argument("--out", required=True, type=Path, metavar="PATH", help="output asset path")
+    p.add_argument("--prompt", help="the prompt used in the app")
+    p.add_argument("--model", default="muse-video-2.0", help="model used in the app (default: muse-video-2.0)")
+    p.add_argument("--platform", help="platform id for target dimensions")
+    p.add_argument("--json", action="store_true", help="JSON output")
 
 
 def _add_compose_parser(sub: argparse._SubParsersAction) -> None:
@@ -711,7 +727,10 @@ def cmd_opentv(args: argparse.Namespace) -> int:
 
 def cmd_generate(args: argparse.Namespace) -> int:
     if args.generate_kind == "models":
-        models = AMRClient().list_models(kind=args.kind)
+        muse = MuseClient().list_models(kind=args.kind) if os.environ.get(MuseClient.key_env, "").strip() else []
+        # Without any key the AMR client reports the missing one.
+        use_amr = not muse or os.environ.get(AMRClient.key_env, "").strip()
+        models = (AMRClient().list_models(kind=args.kind) if use_amr else []) + muse
         if args.json:
             _emit(models)
         else:
@@ -724,10 +743,13 @@ def cmd_generate(args: argparse.Namespace) -> int:
             platform, args.role, args.prompt, args.model, args.out,
             references=args.refs, seed=args.seed,
         )
+    elif args.generate_kind == "import":
+        manifest = generate.import_clip(platform, args.clip, args.out, prompt=args.prompt, model=args.model)
     else:
         manifest = generate.generate_video(
             platform, args.prompt, args.model, args.out,
             duration_seconds=args.duration, references=args.refs, seed=args.seed,
+            continue_from=args.continue_from, edit_from=args.edit_from,
         )
     if args.json:
         _emit(manifest)
