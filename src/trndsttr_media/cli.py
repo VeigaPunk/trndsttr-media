@@ -774,7 +774,7 @@ def cmd_ledger(args: argparse.Namespace) -> int:
 
 
 def cmd_channels(args: argparse.Namespace) -> int:
-    _emit([row for row in upload.channel_map(dict(os.environ)) if args.platform in (None, row["platform"])])
+    _emit([row for row in upload.channel_map(upload.environment()) if args.platform in (None, row["platform"])])
     return 0
 
 

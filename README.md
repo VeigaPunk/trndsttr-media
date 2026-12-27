@@ -19,7 +19,7 @@ media publish job.json                   # dry run: render, check and describe f
 media publish job.json --execute --yes   # upload; rerun the same command to continue after any stop
 ```
 
-A rerun encodes nothing that is current and never sends bytes a platform already acknowledged. Platforms that need the same encode share it, and API uploads run at the same time. Twelve platforms publish directly: YouTube, Vimeo, TikTok, X, Instagram, Facebook, LinkedIn, Bluesky, Mastodon, Telegram, Dailymotion and PeerTube; `media channels` shows the token each one needs and which are missing. The job format and the rules are in [`docs/PUBLISH.md`](docs/PUBLISH.md). To improve the pipeline itself, follow the loop in [`AGENTS.md`](AGENTS.md).
+A rerun encodes nothing that is current and never sends bytes a platform already acknowledged. Platforms that need the same encode share it, and API uploads run at the same time. Twelve platforms publish directly: YouTube, Vimeo, TikTok, X, Instagram, Facebook, LinkedIn, Bluesky, Mastodon, Telegram, Dailymotion and PeerTube; `media channels` shows the token each one needs and which are missing. The job format and the rules are in [`docs/PUBLISH.md`](docs/PUBLISH.md). Tokens can come from the operator's own gateway instead of being pasted before each run, and xsnap can supply source material: [`docs/GATEWAY.md`](docs/GATEWAY.md). To improve the pipeline itself, follow the loop in [`AGENTS.md`](AGENTS.md).
 
 ## Prerequisites
 
@@ -35,6 +35,7 @@ A rerun encodes nothing that is current and never sends bytes a platform already
 | `VIMEO_ACCESS_TOKEN` (or `--token-env NAME`) | `media upload api --platform vimeo --execute` | Token is read from the environment, never from the command line |
 | The other direct platforms' tokens and targets | `media upload api --platform … --execute` | Listed by `media channels`; read from the environment, never printed |
 | `YOUTUBE_ACCESS_TOKEN` (or `--token-env NAME`) | `media upload api --platform youtube --execute` | Token is read from the environment, never printed, never logged |
+| `TRNDSTTR_MEDIA_TOKEN_HELPER` (optional) | `media upload api`, `media publish`, `media channels` | A command run as `HELPER NAME` that prints the value of a token variable the environment lacks, such as the gateway's `afg-token`; see [`docs/GATEWAY.md`](docs/GATEWAY.md) |
 
 No model key and no network access are needed for `probe`, `plan`, `render`, `verify`, `loudness`, `metadata` or `release`.
 

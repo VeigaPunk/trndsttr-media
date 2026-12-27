@@ -51,6 +51,8 @@ Renders run one after another, because platforms share them. Then every API uplo
 
 `media channels` prints, for each platform, the token and target variables, the privacy values, the text limit and what this shell still lacks. It never prints a value.
 
+These tokens are short-lived, and nothing here renews one. Set `TRNDSTTR_MEDIA_TOKEN_HELPER` to a command that prints a current token, and a variable that the environment lacks is asked of it once per run. `media channels` then shows `from_token_helper`, or the helper's reason under `token_helper`. The operator's gateway is such a helper: [`GATEWAY.md`](GATEWAY.md).
+
 | Platform | Token | Where to post | Before the first post |
 | --- | --- | --- | --- |
 | YouTube | `YOUTUBE_ACCESS_TOKEN` | the token's channel | OAuth client with `youtube.upload` |
