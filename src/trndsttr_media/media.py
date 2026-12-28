@@ -16,9 +16,15 @@ import shutil
 import subprocess
 import tempfile
 from pathlib import Path
+from statistics import median
 from typing import Any, Callable, Sequence
 
 FITS = ("contain", "cover", "stretch")
+# The opening check: the first seconds are quiet when they move under this share of what follows.
+OPENING_SECONDS = 3
+OPENING_FPS = 10
+OPENING_SAMPLE_SECONDS = 45.0
+OPENING_QUIET_RATIO = 0.5
 DURATION_TOLERANCE = 0.1
 CRF = "20"
 PRESET = "medium"
@@ -303,6 +309,35 @@ def reward_warning(platform: dict[str, Any], duration: float | None) -> str | No
     if over is None or duration is None or duration > over:
         return None
     return f"{duration:g}s earns no {platform['id']} creator rewards; they need a video over {over:g}s"
+
+
+def opening_motion(path: Path, clip: dict[str, float] | None = None, ffmpeg: str = "ffmpeg",
+                   runner: Runner = run_argv) -> tuple[float, float] | None:
+    """Typical change between frames in the opening seconds and in the footage after them.
+
+    Medians, so a hard cut counts as one frame and not as motion. None when the video is too short
+    to compare or cannot be read; a render reports unreadable files itself.
+    """
+    window = clip or {"start": 0.0, "duration": OPENING_SAMPLE_SECONDS}
+    result = runner(
+        [ffmpeg, "-hide_banner", "-nostdin", "-v", "error", "-ss", f"{window['start']:g}",
+         "-t", f"{min(window['duration'], OPENING_SAMPLE_SECONDS):g}", "-i", str(path), "-map", "0:v:0", "-an", "-vf",
+         f"fps={OPENING_FPS},scale=160:160,format=gray,tblend=all_mode=difference,signalstats,"
+         "metadata=print:key=lavfi.signalstats.YAVG:file=-", "-f", "null", "-"],
+        stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
+    changes = [float(value) for value in re.findall(r"YAVG=([\d.]+)", result.stdout or "")]
+    first = OPENING_SECONDS * OPENING_FPS
+    if result.returncode != 0 or len(changes) < 2 * first - 1:
+        return None
+    return median(changes[:first]), median(changes[first:])
+
+
+def opening_warning(motion: tuple[float, float] | None) -> str | None:
+    """Why viewers may leave at once: the video opens on something that moves far less than the rest."""
+    if motion is None or motion[0] >= motion[1] * OPENING_QUIET_RATIO:
+        return None
+    return (f"the first {OPENING_SECONDS}s move far less than the rest, like a title or menu screen; "
+            "open on the action, or skip the still part with clip")
 
 
 def parse_clip(text: str) -> dict[str, float]:

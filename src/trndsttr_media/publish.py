@@ -149,7 +149,7 @@ def _upload(argv: list[str], deps: upload.Deps) -> dict[str, Any]:
 
 
 def _prepare(job: dict[str, Any], name: str, target: dict[str, Any], donors: list[Path], tools: dict[str, str],
-             flags: dict[str, bool]) -> tuple[dict[str, Any], list[str] | None]:
+             flags: dict[str, bool], openings: dict[Any, str | None]) -> tuple[dict[str, Any], list[str] | None]:
     """Render and describe one deliverable; returns its report and the upload command, if one follows."""
     platform = load_platform(name)
     file, made = _deliverable(job, name, target, platform, donors, tools)
@@ -172,9 +172,13 @@ def _prepare(job: dict[str, Any], name: str, target: dict[str, Any], donors: lis
         _write_if_changed(tags, document["tags"])
     result: dict[str, Any] = {"platform": name, "surface": target["surface"], "deliverable": made,
                               "metadata": metadata.name}
-    warning = media.reward_warning(platform, document["input"]["duration"])
-    if warning:
-        result["warnings"] = [warning]
+    cut = (target["source"], target.get("clip"))
+    if cut not in openings:  # platforms that share a cut share the measurement
+        clip = media.parse_clip(target["clip"]) if "clip" in target else None
+        openings[cut] = media.opening_warning(media.opening_motion(target["source"], clip, tools["ffmpeg"]))
+    warnings = [text for text in (media.reward_warning(platform, document["input"]["duration"]), openings[cut]) if text]
+    if warnings:
+        result["warnings"] = warnings
     if target["surface"] == "none":
         return {**result, "success": True, "code": "packaged", "message": "deliverable and metadata are ready"}, None
     return result, _upload_argv(name, target, file, metadata, tags, **flags)
@@ -211,13 +215,14 @@ def run_job(path: Path, *, live: bool = False, ack: bool = False, again: bool = 
     if missing:
         raise media.MediaError(f"--only names platforms the job does not have: {', '.join(missing)}")
     donors: list[Path] = []
+    openings: dict[Any, str | None] = {}
     results: dict[str, dict[str, Any]] = {}
     commands: dict[str, list[str]] = {}
     for name, target in job["targets"].items():
         if only and name not in only:
             continue
         ready, failed = _guarded(lambda: _prepare(job, name, target, donors, {"ffmpeg": ffmpeg, "ffprobe": ffprobe},
-                                                  {"live": live, "ack": ack, "again": again}))
+                                                  {"live": live, "ack": ack, "again": again}, openings))
         if failed:
             results[name] = {"platform": name, "surface": target["surface"], **failed}
             continue

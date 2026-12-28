@@ -129,6 +129,44 @@ def test_reward_rules_need_a_number_and_a_source(change, message):
         validate_platform(profile, "tiktok")
 
 
+@pytest.fixture(scope="module")
+def titled(tmp_path_factory):
+    """Three seconds of a still title, then five of moving footage."""
+    path = tmp_path_factory.mktemp("titled") / "titled.mp4"
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=navy:size=160x90:rate=30:duration=3",
+                    "-f", "lavfi", "-i", "testsrc2=size=160x90:rate=30:duration=5", "-filter_complex",
+                    "[0:v][1:v]concat=n=2", "-c:v", "libx264", "-pix_fmt", "yuv420p", str(path)], check=True)
+    return path
+
+
+def test_a_cut_that_opens_on_a_title_warns_until_the_title_is_skipped(job, titled, tmp_path, monkeypatch):
+    shutil.copy(titled, tmp_path / "titled.mp4")
+    measured = []
+    original = media.opening_motion
+    monkeypatch.setattr(media, "opening_motion", lambda *args: measured.append(args) or original(*args))
+    cut = {**PACKAGED, "source": "titled.mp4"}
+    code, report = publish.run_job(job({"youtube": cut, "instagram": cut, "vimeo": {**cut, "clip": "3:5"}}))
+    items = by_platform(report)
+    assert code == 0 and len(measured) == 2  # the shared cut is measured once
+    for name in ("youtube", "instagram"):
+        assert len(items[name]["warnings"]) == 1 and "open on the action" in items[name]["warnings"][0]
+    assert "warnings" not in items["vimeo"]
+
+
+def test_opening_motion_needs_footage_to_compare(clip, titled, tmp_path):
+    opening, rest = media.opening_motion(titled)
+    assert opening < 0.1 < rest
+    assert media.opening_motion(clip) is None  # one second
+    (tmp_path / "broken.mp4").write_bytes(b"not a video")
+    assert media.opening_motion(tmp_path / "broken.mp4") is None
+
+
+@pytest.mark.parametrize("motion, warns", [(None, False), ((0, 0), False), ((0.17, 0.91), True), ((0.5, 1), False),
+                                           ((2, 1), False)])
+def test_only_an_opening_quieter_than_the_rest_warns(motion, warns):
+    assert (media.opening_warning(motion) is not None) == warns
+
+
 def test_live_run_is_idempotent_across_platforms(job, monkeypatch):
     vimeo_handler, vimeo_state = fake_vimeo()
     tube_handler, tube_state = fake_youtube()
