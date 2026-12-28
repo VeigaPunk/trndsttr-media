@@ -87,12 +87,13 @@ def go(url, then=9):
 
 
 def fresh():
-    """The start page of an app that was just started, so nothing is left open over it."""
-    sh(f"am force-stop {APP}")
+    """The start page of an app without extensions, scripts or history."""
+    sh(f"pm clear {APP}")
+    sh(f"pm grant {APP} android.permission.POST_NOTIFICATIONS")
     sh(f"am start -W -n {APP}/.MainActivity")
-    time.sleep(5)
-    press("Menu")
-    press("New tab", then=2)
+    time.sleep(6)
+    if not find("Add an extension", 40):
+        raise RuntimeError("the start page didn't come")
 
 
 def install(address, label="Add an extension"):
@@ -116,7 +117,9 @@ def install(address, label="Add an extension"):
 def search():
     install("VeigaPunk/searchxxt")
     shot("ready")
-    press("Open", 5, then=4) if find("Open", 3) else (press("Extensions and scripts"), press("Search.*", then=4))
+    go(PAGE)
+    press("Extensions and scripts")
+    press("Search.*", then=5)
     shot("panel")
     time.sleep(2)
 
@@ -127,8 +130,13 @@ def rose():
     press("Extensions and scripts")
     press("rosebutton.*", then=3)
     shot("panel")
-    for i, (x, y) in enumerate(((330, 640), (700, 960), (420, 520))):
+    for i, (x, y) in enumerate(((420, 520), (660, 325), (980, 585), (560, 955))):
         mark(f"pick {x},{y}")
+        if i == 3:  # a word is selected first, and then its font is asked for
+            sh(f"input swipe {x} {y} {x} {y} 900")
+            time.sleep(1.5)
+            shot("word")
+            mark("ask font")
         tap(x, y)
         time.sleep(4)
         shot(f"pick{i}")
@@ -140,11 +148,9 @@ def rose():
 def amazon():
     install("VeigaPunk/amazing-amazon")
     go("https://www.amazon.com/dp/0486284735", 16)
-    for i in range(3):
-        shot(f"page{i}")
-        sh("input swipe 540 1500 540 1100 900")
-        mark("scroll")
-        time.sleep(2.5)
+    shot("page")
+    time.sleep(8)
+    shot("later")
 
 
 def script():
@@ -175,7 +181,7 @@ def play(name="play"):
     x, y = PLAY
     mark("tap play")
     tap(x, y)
-    time.sleep(8)
+    time.sleep(13)
     shot(f"{name}-playing")
     mark("leave")
     sh("input keyevent 3")
@@ -192,8 +198,11 @@ def play(name="play"):
     time.sleep(1.5)
     mark("back")
     sh(f"am start -n {APP}/.MainActivity")
-    time.sleep(5)
+    time.sleep(3)
+    tap(x, 1050)
+    time.sleep(1)
     shot(f"{name}-back")
+    time.sleep(3)
 
 
 def background():
@@ -202,7 +211,7 @@ def background():
 
 
 def youtube():
-    install("https://raw.githubusercontent.com/AdguardTeam/userscripts/47921c64d49d1f7cf2c6d2b2ad7ae64f0ab34d2a/youtubeBackgroundPlay/youtube-background-play.user.js", "Add a script")
+    install("https://raw.githubusercontent.com/AdguardTeam/userscripts/47921c64d49d1f7cf2c6d2b2ad7ae64f0ab34d2a/youtubeBackgroundPlay/youtube-background-play.user.js")
     go("https://m.youtube.com/watch?v=aqz-KE-bpKQ", 14)
     shot("page")
     play("youtube")
