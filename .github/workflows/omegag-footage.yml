@@ -1,0 +1,46 @@
+name: omegag-footage
+on:
+  push:
+    branches: [claude/project-thread-0w99qm]
+permissions:
+  contents: read
+jobs:
+  probe-linux:
+    strategy:
+      fail-fast: false
+      matrix: {os: [ubuntu-24.04, ubuntu-26.04]}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - run: |
+          uname -r; ls -la /dev/kvm /dev/uinput /dev/uhid /dev/dri || true
+          sudo apt-get update -qq; sudo apt-get install -y -qq "linux-modules-extra-$(uname -r)" || true
+          for m in uinput uhid hid_playstation vkms vgem; do sudo modprobe $m && echo "OK $m" || echo "NO $m"; done
+          ls -la /dev/dri /dev/uhid /dev/uinput || true
+          apt-cache policy hyprland | head -4
+          docker run --rm archlinux:latest sh -c 'pacman -Sy >/dev/null; pacman -Si hyprland waybar tmux | grep -E "^(Name|Version)"'
+  probe-windows:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+      - shell: pwsh
+        run: |
+          New-Item -ItemType Directory out | Out-Null
+          Get-CimInstance Win32_OperatingSystem | Select Caption,Version | fl
+          "session $((Get-Process -Id $PID).SessionId) user $env:USERNAME"; query session
+          try { Set-DisplayResolution -Width 1920 -Height 1080 -Force } catch { "res: $_" }
+          wsl --status; wsl --version; wsl -l -v
+          Get-Command wt,ffmpeg,cargo,code,choco -ErrorAction SilentlyContinue | ft Name,Source
+          Invoke-WebRequest https://github.com/nefarius/ViGEmBus/releases/download/v1.22.0/ViGEmBus_1.22.0_x64_x86_arm64.exe -OutFile vigem.exe
+          Get-AuthenticodeSignature vigem.exe | fl Status,SignerCertificate
+          $p = Start-Process .\vigem.exe -ArgumentList '/exenoui','/qn','/norestart' -PassThru; $p.WaitForExit(180000); "vigem exit $($p.ExitCode)"
+          Get-PnpDevice | ? FriendlyName -match 'ViGEm|Virtual Gamepad' | ft Status,FriendlyName
+          choco install ffmpeg -y --no-progress | Select -Last 2
+          Add-Type -AssemblyName System.Windows.Forms,System.Drawing
+          [System.Windows.Forms.Screen]::AllScreens | ft Bounds
+          Start-Process notepad; Start-Sleep 5
+          $b=[System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $bmp=New-Object Drawing.Bitmap $b.Width,$b.Height
+          [Drawing.Graphics]::FromImage($bmp).CopyFromScreen(0,0,0,0,$bmp.Size); $bmp.Save("$pwd\out\desk.png")
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: probe-windows, path: out}
