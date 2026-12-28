@@ -1,5 +1,6 @@
 {
  "name": "omegag-linux", "os": "Linux", "pad": "dualsense", "bars": ["bar_orange", "bar_blue", "bar_pink"], "offset": 2.0, "end_seconds": 4,
+ "names": {"share": "Create"},
  "maps": [
   {"l1": "Previous workspace", "r1": "Next workspace", "options": "Terminal, then starts omp", "triangle": "Types /switch", "circle": "Esc", "cross": "Enter",
    "share": "Types /export", "square": "Types /restart", "r2": "App launcher", "l2": "System menu", "dpad_down": "Arrow keys", "dpad_up": "Arrow keys",
@@ -20,10 +21,11 @@
   "classic": ["PS changes the whole layout", "This profile drives tmux with your own key bindings, found automatically", [0, 1]],
   "custom": ["Put any command on any button", "One line per button in a config file. Hold a button for a second action", [0, 0]]
  },
+ "note": "Real omegaG 3.3.0 on Hyprland. A script plays a virtual DualSense.",
  "end": ["omegaG", ["Your PlayStation controller, mapped to your terminal", "Free and open source for Linux", "github.com/VeigaPunk/omegaG"]],
  "cuts": {
-  "wide": {"shape": "wide", "scenes": ["workspaces", "start-omp", "switch-model", "export", "restart", "launcher", "menu", "cursor", "scroll", "classic", "custom"]},
+  "wide": {"shape": "wide", "scenes": ["workspaces", "start-omp", "switch-model", "export", "restart", "launcher", "menu", "scroll", "cursor", "classic", "custom"]},
   "vertical": {"shape": "vertical", "scenes": [["workspaces", 0, 2.2], ["start-omp", 0, 2.5], ["switch-model", 0, 0.6], ["launcher", 0, 0.6], ["scroll", 0, 2], ["classic", 0.9, 3], ["custom", 0.2, 9]]},
-  "tiktok": {"shape": "vertical", "scenes": ["workspaces", "start-omp", "switch-model", "export", "restart", "launcher", "menu", "cursor", "scroll", "classic", "custom"]}
+  "tiktok": {"shape": "vertical", "scenes": ["workspaces", "start-omp", "switch-model", "export", "restart", "launcher", "menu", "scroll", "cursor", "classic", "custom"]}
  }
 }

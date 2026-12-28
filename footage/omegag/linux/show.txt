@@ -47,24 +47,24 @@ hold dpad_down 700
 wait 500
 tap circle
 wait 800
-mark cursor
+mark scroll
 tap l1
 wait 700
 tap l1
 wait 900
+tilt r 128 230 2800
+wait 300
+tilt r 128 30 1200
+wait 700
+mark cursor
 swipe 300 300 1500 700 500
-wait 200
+wait 250
 swipe 1500 700 600 300 450
-wait 200
+wait 250
 swipe 500 500 1100 650 700
 wait 400
-tilt l 60 170 600
-tilt l 235 110 800
-wait 300
-mark scroll
-tilt r 128 230 2600
-wait 300
-tilt r 128 30 1300
+tilt l 80 160 700
+tilt l 175 100 700
 wait 700
 mark classic
 tap r1

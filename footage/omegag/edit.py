@@ -166,9 +166,11 @@ class Cut:
         if self.tall:
             im = Image.new("RGB", (1080, 320), BG)
             d = ImageDraw.Draw(im)
-            d.text((54, 100), f"omegaG on {self.plan['os']}", font=font(34, "SemiBold"), fill=ACCENT)
-            for i, line in enumerate(wrap(title, font(66), 980)[:2]):
-                d.text((54, 146 + i * 76), line, font=font(66), fill=TEXT)
+            lines = wrap(title, font(66), 980)[:2]
+            y = 222 - 76 * (len(lines) - 1)
+            d.text((54, y - 46), f"omegaG on {self.plan['os']}", font=font(34, "SemiBold"), fill=ACCENT)
+            for i, line in enumerate(lines):
+                d.text((54, y + i * 76), line, font=font(66), fill=TEXT)
         else:
             im = Image.new("RGB", (1568, 160), BG)
             d = ImageDraw.Draw(im)
@@ -211,7 +213,7 @@ class Cut:
     def frame(self, picture, scene, start, t, canvas):
         take = self.take
         done = [a for a in take.actions if start - 0.05 <= a[0] <= t and self.label(a)][::-1]
-        rows = tuple((name_of(a[1]), self.label(a)) for a in done[: 1 if self.tall else 7])
+        rows = tuple((self.plan.get("names", {}).get(a[1]) or name_of(a[1]), self.label(a)) for a in done[: 1 if self.tall else 7])
         hot = bool(done) and t - done[0][0] < 0.5
         pad = self.pad.draw(take.lit(t), take.stick(t, "l"), take.stick(t, "r"), take.finger(t), take.profile(t))
         if self.tall:
@@ -259,6 +261,10 @@ class Cut:
                 d.text((self.w / 2, y), part, font=f, fill=ACCENT if i == len(lines) - 1 else MUTED, anchor="mm")
                 y += 58
             y += 8
+        f, y = font(30, "Medium"), self.h - (430 if self.tall else 70)
+        for part in wrap(self.plan["note"], f, self.w - 160):
+            d.text((self.w / 2, y), part, font=f, fill=MUTED, anchor="mm")
+            y += 40
         return np.asarray(im)
 
     def pictures(self, start, frames):
