@@ -67,6 +67,7 @@ def press(label, wait=25, then=1.0):
     at = find(label, wait)
     if not at:
         shot("missing")
+        print([n[:2] for n in nodes() if n[0] or n[1]])
         raise RuntimeError(f"not on the screen: {label}")
     mark(f"tap {label}")
     tap(*at)
@@ -86,9 +87,10 @@ def go(url, then=9):
 
 
 def fresh():
-    """The start page, with nothing over it."""
-    sh(f"am start -n {APP}/.MainActivity")
-    time.sleep(1)
+    """The start page of an app that was just started, so nothing is left open over it."""
+    sh(f"am force-stop {APP}")
+    sh(f"am start -W -n {APP}/.MainActivity")
+    time.sleep(5)
     press("Menu")
     press("New tab", then=2)
 
@@ -125,7 +127,7 @@ def rose():
     press("Extensions and scripts")
     press("rosebutton.*", then=3)
     shot("panel")
-    for i, (x, y) in enumerate(((300, 420), (540, 700), (800, 520))):
+    for i, (x, y) in enumerate(((330, 640), (700, 960), (420, 520))):
         mark(f"pick {x},{y}")
         tap(x, y)
         time.sleep(4)
@@ -151,7 +153,7 @@ def script():
     press("Add from a link", then=1.5)
     press("Write a script", then=1.5)
     mark("type")
-    type_in("document.body.style.filter = 'invert(1) hue-rotate(180deg)'")
+    type_in("document.body.style.filter = 'hue-rotate(200deg)'")
     mark("typed")
     time.sleep(1)
     press("Continue", then=2)
@@ -206,18 +208,9 @@ def youtube():
     play("youtube")
 
 
-def scout():
-    for i, url in enumerate(SCOUT):
-        go(url, 9)
-        shot(str(i))
-
-
-PAGE = "https://veigapunk.github.io/plazir-15-site/"
+PAGE = "https://ds4cc.com"
 CLIP = "https://commons.m.wikimedia.org/wiki/File:Big_Buck_Bunny_4K.webm"
-PLAY = (540, 600)
-SCOUT = ["https://veigapunk.github.io/plazir-15-site/", "https://ds4cc.com", "https://veigapunk.github.io/kami-kage-fear-of-god/",
-         "https://commons.m.wikimedia.org/wiki/File:Big_Buck_Bunny_4K.webm", "https://peach.blender.org/", "https://example.com",
-         "https://www.gutenberg.org/", "https://news.ycombinator.com/", "https://github.com/VeigaPunk/bloodbrowser"]
+PLAY = (540, 847)
 
 
 def film(run):
@@ -244,7 +237,7 @@ def film(run):
 
 
 OUT.mkdir(parents=True, exist_ok=True)
-SCENES = [scout, search, rose, amazon, script, background, youtube]
+SCENES = [search, rose, amazon, script, background, youtube]
 for scene in SCENES:
     if not sys.argv[2:] or scene.__name__ in sys.argv[2:]:
         film(scene)

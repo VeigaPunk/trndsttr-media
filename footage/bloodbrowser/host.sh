@@ -2,7 +2,7 @@
 # Installs the released APK on the running emulator and films it.   host.sh OUT [SCENE...]
 set -u
 out=$1
-curl -sSfL -o /tmp/blood-browser.apk https://github.com/VeigaPunk/bloodbrowser/raw/dist/blood-browser.apk
+curl -sSfL -o /tmp/blood-browser.apk https://github.com/VeigaPunk/bloodbrowser/releases/download/v0.1.0/blood-browser-0.1.0.apk
 mkdir -p "$out"
 sha256sum /tmp/blood-browser.apk | tee "$out/apk.txt"
 adb install -g /tmp/blood-browser.apk
