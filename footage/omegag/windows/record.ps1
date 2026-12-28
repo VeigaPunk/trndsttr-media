@@ -30,15 +30,21 @@ New-Item -ItemType Directory -Force $wt | Out-Null
 '{ "launchMode": "maximized", "theme": "dark", "warning.confirmCloseAllTabs": false, "profiles": { "defaults": { "font": { "face": "Cascadia Mono", "size": 16 } } } }' | Set-Content "$wt\settings.json"
 (New-Object -ComObject Shell.Application).MinimizeAll(); Start-Sleep 1
 $guide = "file:///$($env:OMEGAG -replace '\\','/')/website/mapping.html"
-Start-Process msedge -ArgumentList '--no-first-run', '--start-maximized', '--force-dark-mode', "--app=$guide"
+Start-Process msedge -ArgumentList '--no-first-run', '--start-maximized', '--force-dark-mode', $guide
 Start-Sleep 8
 Start-Process wt.exe -ArgumentList '--maximized', 'new-tab', '--title', 'tmux', '--suppressApplicationTitle', 'wsl.exe', '-d', 'Ubuntu-24.04', '--', 'tmux', 'attach', '-t', 'work'
 Start-Sleep 6
 
 New-Item -ItemType Directory -Force "$env:APPDATA\ds4cc" | Out-Null
 Copy-Item "$here\config.toml" "$env:APPDATA\ds4cc\config.toml"
-Start-Process "$env:OMEGAG\target\release\ds4cc.exe" -ArgumentList '--verbose' -RedirectStandardError "$out\ds4cc.log" -RedirectStandardOutput "$out\ds4cc.out" -WindowStyle Hidden
+# The installer omegaG's site gives Windows users.
+Invoke-WebRequest https://github.com/VeigaPunk/DS4CC/releases/download/v3.1.0/DS4CC-Setup.exe -OutFile "$env:TEMP\DS4CC-Setup.exe"
+Start-Process "$env:TEMP\DS4CC-Setup.exe" -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/TASKS=desktopicon' -Wait
+Get-Process ds4cc -ErrorAction SilentlyContinue | Stop-Process -Force
+$env:RUST_LOG = 'debug'
+Start-Process "$env:LOCALAPPDATA\DS4CC\ds4cc.exe" -RedirectStandardError "$out\ds4cc.log" -RedirectStandardOutput "$out\ds4cc.out"
 Start-Sleep 8
+Get-Content "$out\ds4cc.log"
 Shot start
 $psi = New-Object Diagnostics.ProcessStartInfo 'ffmpeg', "-y -hide_banner -f gdigrab -framerate 30 -draw_mouse 1 -i desktop -c:v libx264 -preset ultrafast -crf 14 -pix_fmt yuv420p `"$out\windows.mkv`""
 $psi.UseShellExecute = $false; $psi.RedirectStandardInput = $true; $psi.CreateNoWindow = $true

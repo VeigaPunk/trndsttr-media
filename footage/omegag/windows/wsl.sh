@@ -11,6 +11,16 @@ cat > /home/dev/.bashrc <<'R'
 PS1='\[\e[38;5;111m\]\W\[\e[0m\] \$ '
 alias ls='ls --color=auto'
 R
-printf 'git log --oneline --graph --color -22\nls src\nwc -l src/*.rs | sort -n | tail -12\ngit show --stat --color HEAD~2 | head -30\ngit diff --stat HEAD~4\ncat packaging/linux/config.toml | head -30\nls website\ngit branch -a\ngit tag | tail -8\n' > /home/dev/.bash_history
+cat > /home/dev/.bash_history <<'H'
+ls src
+wc -l src/*.rs | sort -n | tail -12
+git branch -a
+git log --format='%h %s' -20
+head -30 packaging/linux/config.toml
+git status -sb
+git log --oneline --graph --color -24
+git diff --stat --color HEAD~4
+ls webs
+H
 chown dev: /home/dev/.bashrc /home/dev/.bash_history
 printf 'syntax on\nset number\ncolorscheme desert\nset background=dark\n' > /home/dev/.vimrc; chown dev: /home/dev/.vimrc

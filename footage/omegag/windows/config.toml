@@ -1,16 +1,4 @@
-# P1 is the shipped classic map with two free buttons filled in.
+# The shipped map, with the two free buttons filled in.
 [buttons]
-share   = "line:git status -sb"
+share   = "super+tab"
 options = "alt+tab"
-
-# P2 drives the Windows desktop.
-[profile_1]
-cross    = "mouse:left"
-circle   = "escape"
-square   = "exec:notepad.exe"
-triangle = "super+tab"
-l1       = "super+left"
-r1       = "super+right"
-l3       = "text:Typed from a DualShock 4."
-options  = "alt+tab"
-r2       = "alt+f4"
