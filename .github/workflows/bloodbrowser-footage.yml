@@ -1,9 +1,6 @@
 name: bloodbrowser-footage
 on:
   workflow_dispatch:
-  push:
-    branches: [claude/project-thread-4bferi]
-    paths: ['footage/bloodbrowser/**', '.github/workflows/bloodbrowser-footage.yml']
 permissions:
   contents: read
 jobs:

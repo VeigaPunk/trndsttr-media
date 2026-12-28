@@ -1,0 +1,14 @@
+{
+  "hook": [["rose.mp4", 43.2, 46.0, 2.5, 420], ["search.mp4", 30.6, 33.6, 2.8, 840]],
+  "install": [["search.mp4", 8.2, 17.6, 3.8, 200], ["search.mp4", 25.0, 31.5, 2.3, 840], ["search.mp4", 31.5, 33.8, 1.3, 840]],
+  "rose": [["rose.mp4", 37.4, 43.0, 2.4, 840], ["rose.mp4", 43.2, 47.4, 4.0, 420], ["rose.mp4", 48.4, 50.0, 1.2, 420], ["rose-report.png", 0, 0, 1.9, 840]],
+  "search": [["search.mp4", 45.4, 50.4, 2.6, 840], ["search-panel.png", 0, 0, 4.2, 780]],
+  "amazon": [["amazon.mp4", 17.0, 23.8, 2.2, 840], ["amazon.mp4", 34.0, 40.5, 4.2, 60]],
+  "script": [["script.mp4", 20.6, 31.6, 3.5, 100], ["script.mp4", 34.5, 37.3, 1.3, 300], ["script.mp4", 37.3, 38.7, 1.1, 0], ["script-result.png", 0, 0, 1.6, 0]],
+  "chromium": [["background.mp4", 15.0, 20.0, 1.7, 840], ["background.mp4", 29.0, 34.5, 2.95, 500]],
+  "background": [["background.mp4", 41.0, 43.2, 1.0, 500], ["background.mp4", 43.2, 48.5, 2.0, 840], ["background.mp4", 49.6, 53.0, 2.6, 0]],
+  "back": [["background.mp4", 62.4, 66.8, 3.2, 600]],
+  "dark": [["search.mp4", 0.3, 4.2, 3.4, 840], ["background.mp4", 5.6, 13.0, 3.0, 300], ["background.mp4", 14.6, 19.3, 2.7, 700], ["background.mp4", 27.8, 29.0, 1.2, 500]],
+  "start": [["search.mp4", 0.3, 5.5, 4.3, 840]],
+  "recolor": [["script.mp4", 20.6, 31.6, 2.2, 100], ["script.mp4", 34.5, 37.3, 0.8, 300], ["script.mp4", 37.3, 38.7, 0.8, 0], ["script-result.png", 0, 0, 1.0, 0]]
+}
