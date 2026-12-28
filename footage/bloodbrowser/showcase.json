@@ -1,0 +1,251 @@
+{
+  "kind": "media-showcase",
+  "schema_version": 1,
+  "name": "Blood Browser",
+  "accent": "#ff5f73",
+  "background": "#111113",
+  "clips": {
+    "hook": "clips/hook.mp4",
+    "install": "clips/install.mp4",
+    "rose": "clips/rose.mp4",
+    "search": "clips/search.mp4",
+    "amazon": "clips/amazon.mp4",
+    "script": "clips/script.mp4",
+    "chromium": "clips/chromium.mp4",
+    "background": "clips/background.mp4",
+    "back": "clips/back.mp4",
+    "dark": "clips/dark.mp4",
+    "start": "clips/start.mp4",
+    "recolor": "clips/recolor.mp4"
+  },
+  "music": "music.wav",
+  "music_gain_db": -4,
+  "end": [
+    "Blood Browser",
+    "Free and open source. Android 11 or newer.",
+    "*github.com/VeigaPunk/bloodbrowser"
+  ],
+  "cuts": {
+    "tiktok": {
+      "platform": "tiktok",
+      "shots": [
+        {
+          "clip": "hook",
+          "voice": "voice/hook.mp3",
+          "say": "This Android browser runs extensions, and it installs them straight from GitHub.",
+          "focus": 0.5
+        },
+        {
+          "clip": "install",
+          "voice": "voice/install.mp3",
+          "say": "It's called Blood Browser. Type the owner and the repository, see what the extension may do, and tap install.",
+          "focus": 0.5
+        },
+        {
+          "clip": "rose",
+          "voice": "voice/rose.mp3",
+          "say": "This one is rosebutton. Tap anything on a page, and you get its color, in hex, RGB, HSL and a lot more.",
+          "focus": 0.5
+        },
+        {
+          "clip": "amazon",
+          "voice": "voice/amazon.mp3",
+          "say": "Extensions can change the page too. Amazing Amazon puts its own search box on a book's page.",
+          "focus": 0.5
+        },
+        {
+          "clip": "script",
+          "voice": "voice/script.mp3",
+          "say": "Or skip the extension. Type one line of JavaScript, install it as a script, and the whole site changes color.",
+          "focus": 0.5
+        },
+        {
+          "clip": "search",
+          "voice": "voice/search.mp3",
+          "say": "Search opens in a panel over the page. Add your own API key, and it answers questions with sources.",
+          "focus": 0.5
+        },
+        {
+          "clip": "chromium",
+          "voice": "voice/chromium.mp3",
+          "say": "For video, the same app hands the page to Android's own Chromium.",
+          "focus": 0.5
+        },
+        {
+          "clip": "background",
+          "voice": "voice/background.mp3",
+          "say": "Now leave the app. The video keeps playing, and you can pause it from your notifications.",
+          "focus": 0.5
+        },
+        {
+          "clip": "back",
+          "seconds": 3,
+          "text": "Back in the app, the film has moved on",
+          "focus": 0.5
+        },
+        {
+          "clip": "dark",
+          "voice": "voice/dark.mp3",
+          "say": "It's dark from the start, free, and open source. It's also version 0.1, so some pages will look wrong. Open those in Chromium from the menu.",
+          "focus": 0.5
+        },
+        {
+          "clip": "start",
+          "voice": "voice/apk.mp3",
+          "say": "The APK is on GitHub, for Android 11 and up.",
+          "focus": 0.5
+        },
+        {
+          "end": true,
+          "seconds": 2
+        }
+      ]
+    },
+    "reel": {
+      "platform": "instagram",
+      "shots": [
+        {
+          "clip": "recolor",
+          "seconds": 3.4,
+          "text": "One line of code recolors the site",
+          "focus": 0.5,
+          "from": 1.0,
+          "to": 4.8
+        },
+        {
+          "clip": "rose",
+          "from": 2.6,
+          "to": 6.4,
+          "seconds": 3.6,
+          "text": "Tap anything, get its color",
+          "focus": 0.5
+        },
+        {
+          "clip": "install",
+          "seconds": 3.8,
+          "text": "Extensions come straight from GitHub",
+          "focus": 0.5
+        },
+        {
+          "clip": "background",
+          "seconds": 4,
+          "text": "Leave the app, the video keeps playing",
+          "focus": 0.5
+        }
+      ]
+    },
+    "short": {
+      "platform": "youtube",
+      "shots": [
+        {
+          "clip": "hook",
+          "voice": "voice/hook.mp3",
+          "say": "This Android browser runs extensions, and it installs them straight from GitHub.",
+          "focus": 0.5
+        },
+        {
+          "clip": "rose",
+          "voice": "voice/rose.mp3",
+          "say": "This one is rosebutton. Tap anything on a page, and you get its color, in hex, RGB, HSL and a lot more.",
+          "focus": 0.5
+        },
+        {
+          "clip": "script",
+          "voice": "voice/script.mp3",
+          "say": "Or skip the extension. Type one line of JavaScript, install it as a script, and the whole site changes color.",
+          "focus": 0.5
+        },
+        {
+          "clip": "start",
+          "voice": "voice/apk.mp3",
+          "say": "The APK is on GitHub, for Android 11 and up.",
+          "focus": 0.5
+        },
+        {
+          "end": true,
+          "seconds": 2
+        }
+      ]
+    },
+    "wide": {
+      "platform": "youtube",
+      "frame": "landscape",
+      "length": [
+        60,
+        120
+      ],
+      "shots": [
+        {
+          "clip": "hook",
+          "voice": "voice/hook.mp3",
+          "say": "This Android browser runs extensions, and it installs them straight from GitHub.",
+          "focus": 0.5
+        },
+        {
+          "clip": "install",
+          "voice": "voice/install.mp3",
+          "say": "It's called Blood Browser. Type the owner and the repository, see what the extension may do, and tap install.",
+          "focus": 0.5
+        },
+        {
+          "clip": "search",
+          "voice": "voice/search.mp3",
+          "say": "Search opens in a panel over the page. Add your own API key, and it answers questions with sources.",
+          "focus": 0.5
+        },
+        {
+          "clip": "rose",
+          "voice": "voice/rose.mp3",
+          "say": "This one is rosebutton. Tap anything on a page, and you get its color, in hex, RGB, HSL and a lot more.",
+          "focus": 0.5
+        },
+        {
+          "clip": "script",
+          "voice": "voice/script.mp3",
+          "say": "Or skip the extension. Type one line of JavaScript, install it as a script, and the whole site changes color.",
+          "focus": 0.5
+        },
+        {
+          "clip": "amazon",
+          "voice": "voice/amazon.mp3",
+          "say": "Extensions can change the page too. Amazing Amazon puts its own search box on a book's page.",
+          "focus": 0.5
+        },
+        {
+          "clip": "chromium",
+          "voice": "voice/chromium.mp3",
+          "say": "For video, the same app hands the page to Android's own Chromium.",
+          "focus": 0.5
+        },
+        {
+          "clip": "background",
+          "voice": "voice/background.mp3",
+          "say": "Now leave the app. The video keeps playing, and you can pause it from your notifications.",
+          "focus": 0.5
+        },
+        {
+          "clip": "back",
+          "seconds": 3,
+          "text": "Back in the app, the film has moved on",
+          "focus": 0.5
+        },
+        {
+          "clip": "dark",
+          "voice": "voice/dark.mp3",
+          "say": "It's dark from the start, free, and open source. It's also version 0.1, so some pages will look wrong. Open those in Chromium from the menu.",
+          "focus": 0.5
+        },
+        {
+          "clip": "start",
+          "voice": "voice/apk.mp3",
+          "say": "The APK is on GitHub, for Android 11 and up.",
+          "focus": 0.5
+        },
+        {
+          "end": true,
+          "seconds": 2
+        }
+      ]
+    }
+  }
+}
