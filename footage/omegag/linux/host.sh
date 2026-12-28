@@ -16,6 +16,7 @@ R
 udevadm control --reload; udevadm trigger; udevadm settle
 chmod 0666 /dev/uinput /dev/dri/* || true
 grep -H DRIVER /sys/class/drm/card?/device/uevent || ls -l /sys/class/drm
+cp "$here/../pad.py" "$here/pad.py"
 mkdir -p "$here/out"; chmod 0777 "$here/out"
 docker run --rm --privileged --net=host -v /dev:/dev -v /run/udev:/run/udev \
   -v "$here:/work" -v /tmp/omegag:/omegag:ro -e "ARCHIVE_DATE=$date" "$image" bash /work/container.sh

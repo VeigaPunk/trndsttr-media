@@ -1,0 +1,30 @@
+name: omegag-footage-windows
+on:
+  push:
+    branches: [claude/project-thread-0w99qm]
+    paths: ["footage/omegag/windows/**", footage/omegag/pad.py, .github/workflows/omegag-footage-windows.yml]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    env:
+      OMEGAG: C:\omegaG
+    steps:
+      - uses: actions/checkout@v5
+      - run: git config --global core.autocrlf false
+      - run: git clone -q --branch v3.3.0 --depth 1 https://github.com/VeigaPunk/omegaG C:\omegaG
+      - run: cargo build --release --locked --manifest-path C:\omegaG\Cargo.toml
+      - name: Virtual controller bus and ffmpeg
+        shell: pwsh
+        run: |
+          Invoke-WebRequest https://github.com/nefarius/ViGEmBus/releases/download/v1.22.0/ViGEmBus_1.22.0_x64_x86_arm64.exe -OutFile $env:TEMP\vigem.exe
+          (Start-Process $env:TEMP\vigem.exe -ArgumentList '/exenoui','/qn','/norestart' -PassThru).WaitForExit(180000)
+          pip install vgamepad
+          choco install ffmpeg -y --no-progress | Select -Last 1
+      - shell: pwsh
+        run: '& footage\omegag\windows\record.ps1'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: windows, path: footage/omegag/windows/out, compression-level: 0}

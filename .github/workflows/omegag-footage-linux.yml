@@ -1,8 +1,8 @@
-name: omegag-footage
+name: omegag-footage-linux
 on:
   push:
     branches: [claude/project-thread-0w99qm]
-    paths: [footage/omegag/**, .github/workflows/omegag-footage.yml]
+    paths: ["footage/omegag/linux/**", footage/omegag/pad.py, .github/workflows/omegag-footage-linux.yml]
 permissions:
   contents: read
 jobs:
