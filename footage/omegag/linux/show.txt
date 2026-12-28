@@ -58,8 +58,8 @@ swipe 1500 700 600 300 450
 wait 200
 swipe 500 500 1100 650 700
 wait 400
-tilt l 190 90 700
-tilt l 70 170 700
+tilt l 60 170 600
+tilt l 235 110 800
 wait 300
 mark scroll
 tilt r 128 230 2600
@@ -71,19 +71,19 @@ tap r1
 wait 900
 tap ps
 wait 1200
-tap square
-wait 1100
-tap square
-wait 1100
-tap l1
-wait 700
-tap l1
-wait 700
-tap r1
-wait 700
 tap r1
 wait 900
+tap r1
+wait 1100
+tap l1
+wait 700
+tap l1
+wait 700
+tap square
+wait 1100
 tap r2
+wait 1000
+tap square
 wait 1100
 mark custom
 tap ps

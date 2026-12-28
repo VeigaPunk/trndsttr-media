@@ -1,0 +1,29 @@
+{
+ "name": "omegag-linux", "os": "Linux", "pad": "dualsense", "bars": ["bar_orange", "bar_blue", "bar_pink"], "offset": 2.0, "end_seconds": 4,
+ "maps": [
+  {"l1": "Previous workspace", "r1": "Next workspace", "options": "Terminal, then starts omp", "triangle": "Types /switch", "circle": "Esc", "cross": "Enter",
+   "share": "Types /export", "square": "Types /restart", "r2": "App launcher", "l2": "System menu", "dpad_down": "Arrow keys", "dpad_up": "Arrow keys",
+   "touch": "Moves the cursor", "stick_l": "Precise cursor", "stick_r": "Scrolls", "ps": "Next profile"},
+  {"l1": "tmux: previous window", "r1": "tmux: next window", "square": "tmux: new window", "r2": "tmux: close window", "ps": "Next profile"},
+  {"square": "git status", "square_long": "Held: commit titles", "triangle": "git log graph", "circle": "clear", "cross": "git diff --stat", "options": "Starts btop", "share": "Types q", "ps": "Next profile"}
+ ],
+ "scenes": {
+  "workspaces": ["Run your Linux desktop from a DualSense", "L1 and R1 walk through five Hyprland workspaces", [0, 0]],
+  "start-omp": ["One button opens your coding agent", "Options opens a tmux terminal, goes to your projects and starts omp", [0, 0]],
+  "switch-model": ["Triangle switches the model", "It types /switch, the D-pad picks, Circle closes", [0, 1]],
+  "export": ["Create exports the session", "It types /export and presses Enter", [0, 0]],
+  "restart": ["Square restarts omp", "It types /restart and presses Enter", [0, 0]],
+  "launcher": ["R2 opens your app launcher", "Arrow keys on the D-pad repeat while you hold them", [0.5, 0.5]],
+  "menu": ["L2 opens your system menu", "Any Super shortcut can sit on a button", [0.5, 0.5]],
+  "cursor": ["The touchpad is a trackpad", "Slow swipes are precise, fast ones travel. The left stick moves the cursor too", [0.5, 0]],
+  "scroll": ["The right stick scrolls", "Push further to scroll faster", [0.5, 0]],
+  "classic": ["PS changes the whole layout", "This profile drives tmux with your own key bindings, found automatically", [0, 1]],
+  "custom": ["Put any command on any button", "One line per button in a config file. Hold a button for a second action", [0, 0]]
+ },
+ "end": ["omegaG", ["Your PlayStation controller, mapped to your terminal", "Free and open source for Linux", "github.com/VeigaPunk/omegaG"]],
+ "cuts": {
+  "wide": {"shape": "wide", "scenes": ["workspaces", "start-omp", "switch-model", "export", "restart", "launcher", "menu", "cursor", "scroll", "classic", "custom"]},
+  "vertical": {"shape": "vertical", "scenes": [["workspaces", 0, 2.2], ["start-omp", 0, 2.5], ["switch-model", 0, 0.6], ["launcher", 0, 0.6], ["scroll", 0, 2], ["classic", 0.9, 3], ["custom", 0.2, 9]]},
+  "tiktok": {"shape": "vertical", "scenes": ["workspaces", "start-omp", "switch-model", "export", "restart", "launcher", "menu", "cursor", "scroll", "classic", "custom"]}
+ }
+}
