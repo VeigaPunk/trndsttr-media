@@ -69,6 +69,8 @@ TikTok's Creator Rewards Program pays only for original videos [over a minute lo
 
 If one vertical cut must serve every platform, up to three minutes still counts as a [YouTube Short](https://support.google.com/youtube/answer/15424877?hl=en) (`documented`, accessed 2026-12-28), but one over a minute is blocked there while it has an active copyright claim. Facebook Reels stop at 90 seconds.
 
+`media showcase` makes these cuts from one set of recordings: see [SHOWCASE.md](SHOWCASE.md).
+
 ## Direct publishing
 
 Renders run one after another, because platforms share them. Then every API upload runs at the same time, so a job takes as long as its slowest platform. Browser handoffs share one window and take turns.

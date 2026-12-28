@@ -28,6 +28,7 @@
   ],
   "max_bytes": 300000000,
   "max_duration_seconds": 900,
+  "cut": {"seconds": [12, 20], "safe": {"top": 210, "bottom": 310, "left": 0, "right": 84}, "source": "https://adaptlypost.com/blog/social-media-safe-zones-2027-complete-guide", "accessed": "2026-12-28", "evidence": "documented", "note": "The free area is a third-party guide's measurement of the app. The length is this repo's choice: Reels of the channel were watched for 0.5 to 7 seconds on average, so a short loop that opens on the result."},
   "metadata": {
     "title_max_chars": 2200,
     "description_max_chars": null,

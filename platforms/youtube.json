@@ -20,6 +20,7 @@
   "audio_codecs": ["aac", "opus", "mp2", "ac3"],
   "max_bytes": 274877906944,
   "max_duration_seconds": 43200,
+  "cut": {"seconds": [25, 35], "safe": {"top": 120, "bottom": 300, "left": 0, "right": 96}, "source": "https://adaptlypost.com/blog/social-media-safe-zones-2027-complete-guide", "accessed": "2026-12-28", "evidence": "documented", "note": "The free area is a third-party guide's measurement of the Shorts player. The length is this repo's choice for a Short; a wide video sets its own length in the spec."},
   "metadata": {"title_max_chars": 100, "description_max_chars": 5000, "tags_max_chars": 500},
   "profiles": {
     "landscape": {"width": 1920, "height": 1080},

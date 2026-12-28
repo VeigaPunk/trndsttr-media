@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 from typing import Any, Sequence
 
-from . import __version__, compose, edit, generate, ledger, media, opentv, release, timeline
+from . import __version__, compose, edit, generate, ledger, media, opentv, release, showcase, timeline
 from .clients.amr import AMRClient
 from .clients.common import PLATFORMS, UploadError, exit_code_for, media_file
 from .platforms import FRAMES, PlatformError, load_platform
@@ -113,6 +113,22 @@ def _add_compose_parser(sub: argparse._SubParsersAction) -> None:
     p.add_argument("--chromium", help="chromium executable (default: first of "
                                       + ", ".join(compose.CHROMIUM_CANDIDATES) + ")")
     p.add_argument("--json", action="store_true", help="JSON output")
+
+
+def _add_showcase_parser(sub: argparse._SubParsersAction) -> None:
+    p = sub.add_parser(
+        "showcase", help="edit one set of recordings into a different video for each platform",
+        description="Read a media-showcase spec and write one MP4 per cut: the app fills the frame, captions stay "
+                    "clear of the platform's own buttons, and a voice line sets the length of its shot. "
+                    "Warns when a cut misses its platform's length or opens on a still.")
+    p.add_argument("spec", type=Path, metavar="SPEC", help="spec JSON; its files resolve beside it")
+    p.add_argument("--out", required=True, type=Path, metavar="DIR", help="output directory, one <cut>.mp4 each")
+    p.add_argument("--only", action="append", metavar="CUT", help="build only this cut; repeatable")
+    p.add_argument("--chromium", help="chromium executable (default: first of "
+                                      + ", ".join(compose.CHROMIUM_CANDIDATES) + ")")
+    p.add_argument("--json", action="store_true", help="JSON output")
+    p.add_argument("--ffmpeg", default="ffmpeg", help="ffmpeg executable")
+    p.add_argument("--ffprobe", default="ffprobe", help="ffprobe executable")
 
 
 def _add_release_parser(sub: argparse._SubParsersAction) -> None:
@@ -384,6 +400,7 @@ def build_parser() -> argparse.ArgumentParser:
     _add_timeline_parser(sub)
     _add_edit_parser(sub)
     _add_compose_parser(sub)
+    _add_showcase_parser(sub)
     _add_generate_parser(sub)
     _add_release_parser(sub)
     _add_opentv_parser(sub)
@@ -600,6 +617,19 @@ def cmd_compose(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_showcase(args: argparse.Namespace) -> int:
+    report = showcase.build(args.spec, args.out, only=args.only, chromium=args.chromium,
+                            ffmpeg=args.ffmpeg, ffprobe=args.ffprobe)
+    if args.json:
+        _emit(report)
+        return 0
+    for cut in report["cuts"]:
+        print(f"{cut['cut']}: {args.out / cut['file']} {cut['seconds']:.1f}s for {cut['platform']}")
+        for warning in cut["warnings"]:
+            print(f"  warning: {warning}")
+    return 0
+
+
 def _background(args: argparse.Namespace) -> Path | str | None:
     background: Path | str | None = args.background
     if background is not None and background != release.AUTO_BACKGROUND:
@@ -805,6 +835,7 @@ COMMANDS = {
     "metadata": cmd_metadata,
     "generate": cmd_generate,
     "compose": cmd_compose,
+    "showcase": cmd_showcase,
     "release": cmd_release,
     "opentv": cmd_opentv,
 }
