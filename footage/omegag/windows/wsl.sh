@@ -24,3 +24,4 @@ ls webs
 H
 chown dev: /home/dev/.bashrc /home/dev/.bash_history
 printf 'syntax on\nset number\ncolorscheme desert\nset background=dark\n' > /home/dev/.vimrc; chown dev: /home/dev/.vimrc
+touch /home/dev/.hushlogin; chown dev: /home/dev/.hushlogin

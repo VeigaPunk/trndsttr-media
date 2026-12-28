@@ -15,6 +15,13 @@ tap r1
 wait 600
 tap r1
 wait 1000
+mark code
+tap r1
+wait 1000
+tilt r 128 225 2300
+wait 300
+tilt r 128 40 1100
+wait 700
 mark new-window
 tap square
 wait 1500
@@ -24,19 +31,19 @@ wait 900
 tap triangle
 wait 900
 tap cross
-wait 1800
-hold dpad_up 1000
-wait 600
-tap r3
-wait 900
+wait 1700
 tap dpad_up
-wait 400
+wait 450
 tap dpad_up
-wait 400
+wait 450
 tap dpad_up
-wait 700
+wait 800
 tap cross
-wait 2600
+wait 2400
+hold dpad_up 1100
+wait 700
+tap r3
+wait 1100
 mark close-window
 tap square
 wait 1200
@@ -76,9 +83,13 @@ wait 1800
 tap options
 wait 1700
 mark last
-tap r1
-wait 800
-tap r1
-wait 800
 tap l1
-wait 1300
+wait 700
+tap l1
+wait 700
+tap l1
+wait 1600
+hold dpad_down 900
+wait 900
+hold dpad_down 600
+wait 1700

@@ -7,6 +7,7 @@
  ],
  "scenes": {
   "windows": ["Run your Windows terminal from a controller", "L1 and R1 flip through tmux windows in WSL", [0, 1]],
+  "code": ["Read code from the couch", "The right stick scrolls vim inside tmux, inside WSL", [0, 0]],
   "new-window": ["Square opens a new tmux window", "It found this setup's own prefix, Ctrl+A, by asking tmux", [0, 1]],
   "history": ["Work the shell from the D-pad", "Up recalls, Triangle completes, Cross runs, R3 clears the line", [0, 0]],
   "close-window": ["R2 closes the window", "The key comes from your tmux bindings too", [0, 1]],
@@ -15,13 +16,13 @@
   "new-tab": ["Buttons send any shortcut", "L3 is Ctrl+T out of the box, a new tab in the browser", [0, 0]],
   "back": ["Back to the terminal", "Alt+Tab, then R1 to the window you want", [0, 1]],
   "taskview": ["Reach Windows itself", "Share is set to Win+Tab here, then the D-pad picks a window", [0.5, 0.5]],
-  "last": ["Map it your way", "Every button is one line in a config file", [0, 1]]
+  "last": ["Map it your way", "Every button is one line in a config file", [0, 0]]
  },
  "note": "Real DS4CC 3.1.0, omegaG's Windows version. A script plays a virtual DualShock 4.",
  "end": ["omegaG", ["Your PlayStation controller, mapped to your terminal", "Free and open source for Windows 10 and 11", "github.com/VeigaPunk/DS4CC"]],
  "cuts": {
-  "wide": {"shape": "wide", "scenes": ["windows", "new-window", "history", "close-window", "browser", "cursor", "new-tab", "back", "taskview", "last"]},
+  "wide": {"shape": "wide", "scenes": ["windows", "code", "new-window", "history", "close-window", "browser", "cursor", "new-tab", "back", "taskview", "last"]},
   "vertical": {"shape": "vertical", "scenes": [["windows", 0, 2.5], "new-window", ["history", 0, 4], ["browser", 0, 2], ["cursor", 0, 0.5], ["taskview", 0, 2]]},
-  "tiktok": {"shape": "vertical", "scenes": ["windows", "new-window", "history", "close-window", "browser", "cursor", "new-tab", "back", "taskview", "last"]}
+  "tiktok": {"shape": "vertical", "scenes": ["windows", "code", "new-window", "history", "close-window", "browser", "cursor", "new-tab", "back", "taskview", "last"]}
  }
 }

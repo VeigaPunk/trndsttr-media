@@ -41,7 +41,12 @@ $p = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize'
 Set-ItemProperty $p AppsUseLightTheme 0; Set-ItemProperty $p SystemUsesLightTheme 0
 New-Item -Force 'HKLM:\SOFTWARE\Policies\Microsoft\Edge' | Out-Null
 Set-ItemProperty 'HKLM:\SOFTWARE\Policies\Microsoft\Edge' HideFirstRunExperience 1 -Type DWord
+# A plain new tab: no news feed in the footage.
+foreach ($n in 'NewTabPageContentEnabled', 'NewTabPageQuickLinksEnabled', 'NewTabPageAppLauncherEnabled') { Set-ItemProperty 'HKLM:\SOFTWARE\Policies\Microsoft\Edge' $n 0 -Type DWord }
 Stop-Process -Name explorer -Force; Start-Sleep 4
+
+New-Item -ItemType Directory -Force "$env:APPDATA\ds4cc" | Out-Null
+Copy-Item "$here\config.toml" "$env:APPDATA\ds4cc\config.toml"
 
 # Linux side: tmux inside WSL.
 wsl --install -d Ubuntu-24.04 --no-launch
@@ -57,8 +62,6 @@ $wt = "$env:LOCALAPPDATA\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalS
 New-Item -ItemType Directory -Force $wt | Out-Null
 '{ "launchMode": "maximized", "theme": "dark", "warning.confirmCloseAllTabs": false, "profiles": { "defaults": { "font": { "face": "Cascadia Mono", "size": 16 } } } }' | Set-Content "$wt\settings.json"
 Start-Sleep 5; [Desk]::Clear(); Start-Sleep 1
-New-Item -ItemType Directory -Force "$env:APPDATA\ds4cc" | Out-Null
-Copy-Item "$here\config.toml" "$env:APPDATA\ds4cc\config.toml"
 # The installer omegaG's site gives Windows users.
 Invoke-WebRequest https://github.com/VeigaPunk/DS4CC/releases/download/v3.1.0/DS4CC-Setup.exe -OutFile "$env:TEMP\DS4CC-Setup.exe"
 Start-Process "$env:TEMP\DS4CC-Setup.exe" -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/TASKS=desktopicon' -Wait
@@ -72,7 +75,7 @@ Start-Sleep 8
 Start-Process wt.exe -ArgumentList '--maximized', 'new-tab', '--title', 'tmux', '--suppressApplicationTitle', 'wsl.exe', '-d', 'Ubuntu-24.04', '--', 'tmux', 'attach', '-t', 'work'
 Start-Sleep 6
 
-Start-Sleep 2
+Stop-Process -Name OpenWith -Force -ErrorAction SilentlyContinue; Start-Sleep 2
 Get-Content "$out\ds4cc.log"
 Shot start
 $psi = New-Object Diagnostics.ProcessStartInfo 'ffmpeg', "-y -hide_banner -f gdigrab -framerate 30 -draw_mouse 1 -i desktop -c:v libx264 -preset ultrafast -crf 14 -pix_fmt yuv420p `"$out\windows.mkv`""

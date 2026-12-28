@@ -1,4 +1,27 @@
-# The shipped map, with the two free buttons filled in.
+# omegaG on Windows: one line per button.
+# A button left out keeps its default.
+
 [buttons]
-share   = "super+tab"
-options = "alt+tab"
+share    = "super+tab"        # Task View
+options  = "alt+tab"          # last window
+l1       = "previous-window"  # tmux, with your own key
+r1       = "next-window"
+square   = "new-window"
+r2       = "kill-window"
+triangle = "tab"
+cross    = "enter"
+circle   = "escape"
+l3       = "ctrl+t"
+r3       = "ctrl+u"
+
+[scroll]
+sensitivity = 1.0
+horizontal  = true
+
+[stick_mouse]
+sensitivity = 8.0
+
+[lightbar]
+r = 255
+g = 140
+b = 0
