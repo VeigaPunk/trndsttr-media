@@ -13,6 +13,7 @@ from test_direct import TARGETS, Clock, platforms
 from test_upload import TOKEN, fake_daemon, fake_vimeo, serve
 from test_youtube import fake_youtube, point_at
 from trndsttr_media import cli, media, publish, upload
+from trndsttr_media.platforms import PlatformError, validate_platform
 
 pytestmark = pytest.mark.skipif(not shutil.which("ffmpeg"), reason="ffmpeg not on PATH")
 
@@ -85,6 +86,47 @@ def test_changed_source_is_encoded_again_but_an_edited_file_is_kept(job, encodes
     code, report = publish.run_job(path)
     assert code == 2 and "refusing to overwrite" in report["platforms"][0]["message"]
     assert output.read_bytes() == b"edited by hand"
+
+
+def make_cut(path, seconds):
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", f"testsrc2=size=90x160:rate=1:duration={seconds}",
+                    "-c:v", "libx264", "-pix_fmt", "yuv420p", str(path)], check=True)
+
+
+def test_tiktok_gets_its_own_longer_cut(job, tmp_path):
+    make_cut(tmp_path / "long.mp4", 61)
+    path = job({"tiktok": {**PACKAGED, "source": "long.mp4"}, "instagram": PACKAGED},
+               clip="0:0.5", chapters=[{"time": "00:00", "title": "Intro"}])
+    code, report = publish.run_job(path)
+    items = by_platform(report)
+    assert code == 0 and not any("warnings" in item for item in items.values())
+    assert {name: item["deliverable"]["file"] for name, item in items.items()} == {
+        "tiktok": "long.tiktok.mp4", "instagram": "master.instagram.mp4"}
+    out = {name: json.loads((tmp_path / "job.out" / item["metadata"]).read_text()) for name, item in items.items()}
+    assert out["tiktok"]["input"]["duration"] == pytest.approx(61, abs=0.1) and out["tiktok"]["chapters"] is None
+    assert out["instagram"]["input"]["duration"] == pytest.approx(0.5, abs=0.1) and out["instagram"]["chapters"]
+
+
+def test_a_tiktok_too_short_to_earn_warns_but_is_ready(job):
+    code, report = publish.run_job(job({"tiktok": PACKAGED, "instagram": PACKAGED}))
+    items = by_platform(report)
+    assert code == 0 and "over 60s" in items["tiktok"]["warnings"][0] and "warnings" not in items["instagram"]
+
+
+@pytest.mark.parametrize("seconds, earns", [(40, False), (60, False), (60.1, True), (None, True)])
+def test_rewards_need_more_than_a_minute(seconds, earns):
+    assert (media.reward_warning(publish.load_platform("tiktok"), seconds) is None) == earns
+    assert media.reward_warning(publish.load_platform("youtube"), seconds) is None
+
+
+@pytest.mark.parametrize("change, message", [
+    ({"over_seconds": None}, "over_seconds is required"), ({"over_seconds": -1}, "over_seconds"),
+    ({"source": "a blog"}, "https URL"), ({"evidence": "heard"}, "evidence")])
+def test_reward_rules_need_a_number_and_a_source(change, message):
+    profile = publish.load_platform("tiktok")
+    profile["rewards"].update(change)
+    with pytest.raises(PlatformError, match=message):
+        validate_platform(profile, "tiktok")
 
 
 def test_live_run_is_idempotent_across_platforms(job, monkeypatch):
@@ -202,6 +244,7 @@ def test_dry_run_sends_nothing_and_prints_the_command(job):
     ({"platforms": {"pornhub": {"target": "me"}}}, "apply only to the api surface"),
     ({"platforms": {"tiktok": {"privacy": "nobody"}}}, "privacy must be one of draft"),
     ({"platforms": {"vimeo": {"synthetic_media": "false"}}}, "must be of type bool"),
+    ({"platforms": {"tiktok": {"source": ""}}}, "source must not be empty"),
     ({"title": " "}, "needs a title"),
     ({"schema_version": 2}, "schema_version 1"),
 ])

@@ -33,6 +33,7 @@ Other platform caps: about 15 Direct Posts per day per creator, shared across al
 | Video stream | Re-encoded | — | H.264 (recommended), H.265, VP8, VP9; 23–60 fps; 360–4096 px per side | documented |
 | Audio stream | — | — | **not documented** | unavailable |
 | Size / duration | — | `video_size`, `chunk_size`, `total_chunk_count` | ≤4GB. API sends ≤10 min. Creator limit is `max_video_post_duration_sec` (3, 5 or 10 min). | documented |
+| Length that earns | — | — | Creator Rewards pay only over 60 s; shorter posts publish with a warning. [Longer cut](../PUBLISH.md#a-longer-cut-for-tiktok) | documented |
 | Chunks | Byte ranges | `Content-Range` | 5–64 MB each, final ≤128 MB; 1–1000 chunks in order; `total_chunk_count = floor(video_size / chunk_size)`; <5 MB sent whole; >64 MB must be chunked | documented |
 | Pull | Verified URL | `source=PULL_FROM_URL`, `video_url` | Domain or URL prefix verified in the app; https; no 3xx; 1 h timeout; best-effort `/v2/post/publish/cancel/` | documented |
 | Caption (title) | Text with #hashtags and @mentions | `post_info.title` | ≤2200 UTF-16 runes | documented |
@@ -170,3 +171,4 @@ Assets from `media generate` carry `<asset>.generation.json`; pass them to `medi
 - https://developers.tiktok.com/doc/content-posting-api-get-started: Content Posting API prerequisites (video or photo only), photo-post example, unaudited-content privacy note (updated 2026-11-26; music source accessed 2026-12-12)
 - https://www.tiktok.com/support/faq_detail?id=7581820704895703564: Features in TikTok Studio, web Upload
 - https://www.tiktok.com/support/faq_detail?id=7581821547946580492: Video length
+- https://newsroom.tiktok.com/introducing-the-new-creator-rewards-program?lang=en: Creator Rewards Program, videos over a minute (accessed 2026-12-28)

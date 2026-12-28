@@ -22,7 +22,7 @@ media publish job.json --execute --yes   # upload; add --ack-disclosure when the
   "platforms": {
     "youtube": {"privacy": "private", "synthetic_media": false},
     "vimeo": {"privacy": "nobody"},
-    "tiktok": {"title": "Caption"},
+    "tiktok": {"title": "Caption", "source": "master-tiktok.mp4"},
     "x": {"title": "Post text", "clip": "0:60"},
     "instagram": {"privacy": "public", "synthetic_media": false},
     "bluesky": {"privacy": "public"},
@@ -36,6 +36,7 @@ Paths resolve beside the job file. The whole file is validated before any work s
 | Key | Where | Meaning |
 | --- | --- | --- |
 | `source` | job | The file to publish |
+| `source` | platform | Another cut for this platform alone. It does not inherit the job's `clip` and `chapters`, whose times belong to the shared cut |
 | `out` | job | Output folder; default `<job name>.out` |
 | `title`, `description`, `tags`, `chapters`, `generated`, `cover`, `frame`, `fit`, `clip`, `normalize` | job or platform | Same meaning as the flags of `media metadata` and `media render`; the platform value wins |
 | `surface` | platform | `api` (default wherever an API exists; tiktok and x switch to it once their token is set or an `api` key is given), `webbridge` (otherwise), `agent-browser`, or `none` to only build the package |
@@ -44,6 +45,17 @@ Paths resolve beside the job file. The whole file is validated before any work s
 | `entry_url`, `selector` | platform, browser surfaces | Same as `media upload webbridge` |
 
 Each platform gets `<source>.<platform>.mp4` with its manifest, `<source>.<platform>.metadata.json`, and a line in `publish.json`. The exit code is 1 if a platform failed, else 2 if its settings are invalid, else 3 if one waits for the operator, else 0.
+
+## A longer cut for TikTok
+
+TikTok's Creator Rewards Program pays only for original videos [over a minute long](https://newsroom.tiktok.com/introducing-the-new-creator-rewards-program?lang=en) (`documented`, accessed 2026-12-28). So the default for TikTok is its own vertical cut of 65 to 90 seconds, given as `platforms.tiktok.source`. Instagram and YouTube Shorts keep the short vertical cut. The range is a working choice; only the minute is TikTok's rule.
+
+- Fill the time with more material: another level, feature or step. Do not loop, slow down or freeze a short cut to reach the minute, because the program pays for original, high-quality content.
+- Film and edit the TikTok cut together with the others, while the raw footage is at hand.
+- A TikTok deliverable of 60 seconds or less still publishes. Its entry in `publish.json` and `media plan` carry a warning, so a short one is a decision and not an accident.
+- A new cut is a new file for the ledger. Swapping `source` after the short cut is live makes a second post.
+
+If one vertical cut must serve every platform, up to three minutes still counts as a [YouTube Short](https://support.google.com/youtube/answer/15424877?hl=en) (`documented`, accessed 2026-12-28), but one over a minute is blocked there while it has an active copyright claim. Facebook Reels stop at 90 seconds.
 
 ## Direct publishing
 

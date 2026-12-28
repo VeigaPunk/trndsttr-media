@@ -297,6 +297,14 @@ def _square_pixels(stream: dict[str, Any]) -> bool:
 # --------------------------------------------------------------------------- plan
 
 
+def reward_warning(platform: dict[str, Any], duration: float | None) -> str | None:
+    """Why a video of this length earns nothing on a platform that pays only for longer ones."""
+    over = (platform.get("rewards") or {}).get("over_seconds")
+    if over is None or duration is None or duration > over:
+        return None
+    return f"{duration:g}s earns no {platform['id']} creator rewards; they need a video over {over:g}s"
+
+
 def parse_clip(text: str) -> dict[str, float]:
     match = re.fullmatch(r"\s*([-+]?\d+(?:\.\d+)?)\s*:\s*([-+]?\d+(?:\.\d+)?)\s*", text or "")
     if not match:
@@ -653,6 +661,8 @@ def plan_media(
         warnings.append(f"input size {size} bytes exceeds {platform['id']} max_bytes {max_bytes}")
     if max_duration is None:
         skipped.append(f"{platform['id']} max_duration_seconds unknown (null); duration not checked")
+    if warning := reward_warning(platform, effective):
+        warnings.append(warning)
 
     return {
         "kind": "media-plan",

@@ -16,4 +16,6 @@ Boundaries that no axis may trade away:
 - No runtime dependencies, no MCP, no private endpoints ([docs/POSTURE.md](docs/POSTURE.md)).
 - Claims carry an evidence label. A step that did not run is not described as done.
 
+When you make videos for the channel, give TikTok its own vertical cut of more than 60 seconds ([docs/PUBLISH.md](docs/PUBLISH.md#a-longer-cut-for-tiktok)).
+
 Compose tests need a Chromium that starts. In a container that runs as root, put a `chromium` wrapper that adds `--no-sandbox` first on `PATH`.
