@@ -18,7 +18,7 @@ swaybg -i ~/wall.png -m fill >/dev/null 2>&1 &
 waybar > /work/out/waybar.log 2>&1 &
 go() { hyprctl dispatch workspace "$1" | grep -q ok || hyprctl dispatch "hl.dsp.focus({ workspace = $1 })"; }
 cd ~/projects/omegaG
-go 1; foot nvim -c 'set number' src/mapper.rs & sleep 2; foot -D ~/projects/omegaG bash -c 'git log --graph --color --stat -30 | head -60; exec bash' & sleep 2
+go 1; foot nvim -c 'set number' src/mapper.rs & sleep 2; foot -D ~/projects/omegaG bash -c 'git log --graph --color --stat --format="%C(yellow)%h%Creset %s" -30 | head -34; exec bash' & sleep 2
 go 2; foot btop & sleep 2
 go 3; chromium --ozone-platform=wayland --no-first-run --no-default-browser-check --password-store=basic --force-dark-mode --app="file://$HOME/projects/omegaG/website/mapping.html" > /dev/null 2>&1 & sleep 7
 go 4; foot -D ~/projects/omegaG bash -c 'tmux -L show -f ~/.config/tmux/tmux.conf new -s work' & sleep 2

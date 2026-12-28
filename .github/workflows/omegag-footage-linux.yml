@@ -11,7 +11,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {name: current, image: "archlinux:latest", date: ""}
           - {name: older, image: "archlinux:base-20260524.0.535079", date: "2026/05/24"}
     runs-on: ubuntu-26.04
     timeout-minutes: 25

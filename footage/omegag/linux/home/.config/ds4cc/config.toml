@@ -2,10 +2,15 @@
 profiles = 3
 profile_lightbar = [[255, 140, 0], [40, 120, 255], [255, 60, 170]]
 
+[buttons]
+# As shipped, with longer waits: the filmed machine draws without a GPU and opens windows slowly.
+options = "macro:+super ~5 +alt ~5 +enter ~11 -super ~5 -alt ~5 -enter ~1200 \"cd projects\" +enter ~5 -enter ~300 \"omp\" +enter ~5 -enter"
+
 [profile_2]
-square   = "line:git status -sb"
-triangle = "line:git log --oneline --graph -14"
-circle   = "line:clear"
-cross    = "line:git diff --stat HEAD~5"
-options  = "line:btop"
-share    = "text:q"
+square      = "line:git status -sb"
+square_long = "line:git log --format=%s -12"
+triangle    = "line:git log --oneline --graph -14"
+circle      = "line:clear"
+cross       = "line:git diff --stat HEAD~5"
+options     = "line:btop"
+share       = "text:q"

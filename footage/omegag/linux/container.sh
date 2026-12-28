@@ -8,7 +8,8 @@ pacman -Syu --noconfirm --needed hyprland waybar foot tmux fuzzel wf-recorder gr
   ttf-jetbrains-mono-nerd inter-font python git neovim btop npm unzip libxkbcommon wtype jq \
   mesa mesa-utils adwaita-cursors chromium procps-ng ffmpeg dbus > /tmp/pacman.log 2>&1 || { tail -30 /tmp/pacman.log; exit 1; }
 pacman -Q hyprland aquamarine mesa waybar tmux
-npm i -g bun@latest @oh-my-pi/pi-coding-agent > /dev/null 2>&1 || true
+npm i -g bun@latest @oh-my-pi/pi-coding-agent > /tmp/npm.log 2>&1 || tail -20 /tmp/npm.log
+(cd "$(npm root -g)/bun" && node install.js)
 omp --version || true
 useradd -m -u 1500 dev
 curl -sfL https://github.com/VeigaPunk/omegaG/releases/download/v3.3.0/ds4cc-3.3.0-linux-x86_64.tar.gz | tar -xz -C /opt
