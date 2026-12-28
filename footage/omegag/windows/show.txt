@@ -1,0 +1,107 @@
+mark windows
+tap r1
+wait 750
+tap r1
+wait 850
+tap r1
+wait 750
+tap r1
+wait 750
+tap l1
+wait 600
+tap l1
+wait 700
+tap r1
+wait 600
+tap r1
+wait 1000
+mark code
+tap r1
+wait 1000
+tilt r 128 225 2300
+wait 300
+tilt r 128 40 1100
+wait 700
+mark new-window
+tap square
+wait 1500
+mark history
+tap dpad_up
+wait 900
+tap triangle
+wait 900
+tap cross
+wait 1700
+tap dpad_up
+wait 450
+tap dpad_up
+wait 450
+tap dpad_up
+wait 800
+tap cross
+wait 2400
+tap dpad_up
+wait 260
+tap dpad_up
+wait 260
+tap dpad_up
+wait 260
+tap dpad_up
+wait 260
+tap dpad_up
+wait 700
+tap cross
+wait 2600
+hold dpad_up 1100
+wait 700
+tap r3
+wait 1100
+mark close-window
+tap square
+wait 1200
+tap r2
+wait 1000
+tap r2
+wait 1300
+mark browser
+tap options
+wait 1800
+tilt r 128 230 3000
+wait 300
+tilt r 128 30 1300
+wait 600
+mark cursor
+tilt l 235 190 600
+tilt l 60 200 600
+tilt l 128 40 500
+wait 700
+mark new-tab
+tap l3
+wait 2200
+mark back
+tap options
+wait 1700
+tap r1
+wait 800
+tap r1
+wait 1100
+mark taskview
+tap share
+wait 2200
+tap dpad_right
+wait 900
+tap cross
+wait 1800
+tap options
+wait 1700
+mark last
+tap l1
+wait 700
+tap l1
+wait 700
+tap l1
+wait 1600
+hold dpad_down 900
+wait 900
+hold dpad_down 600
+wait 1700

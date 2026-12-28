@@ -1,0 +1,33 @@
+name: omegag-footage-windows
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    env:
+      OMEGAG: C:\omegaG
+    steps:
+      - uses: actions/checkout@v5
+      - run: git config --global core.autocrlf false
+      - run: git clone -q --branch v3.3.0 --depth 1 https://github.com/VeigaPunk/omegaG C:\omegaG
+      - name: Virtual controller bus and ffmpeg
+        shell: pwsh
+        run: |
+          Invoke-WebRequest https://github.com/nefarius/ViGEmBus/releases/download/v1.22.0/ViGEmBus_1.22.0_x64_x86_arm64.exe -OutFile $env:TEMP\vigem.exe
+          (Start-Process $env:TEMP\vigem.exe -ArgumentList '/exenoui','/qn','/norestart' -PassThru).WaitForExit(180000)
+          # The package's setup opens a driver installer window, so take its files only.
+          $u = 'https://files.pythonhosted.org/packages/06/a5/990701a89ea8d7528a269c2be1ba71d888de38a762a1b0f8d8eae4c2be62/vgamepad-0.2.0.tar.gz'
+          Invoke-WebRequest $u -OutFile C:\vgamepad.tar.gz
+          if ((Get-FileHash C:\vgamepad.tar.gz).Hash -ne '6ac247e6441e194a0277b46f6f9abc02d7995de5ed8dc495b67eddd214364a88') { throw 'vgamepad changed' }
+          tar -xzf C:\vgamepad.tar.gz -C C:\
+          "PYTHONPATH=C:\vgamepad-0.2.0" >> $env:GITHUB_ENV
+          $env:PYTHONPATH = 'C:\vgamepad-0.2.0'; python -c "import vgamepad; print('vgamepad ok')"
+          choco install ffmpeg -y --no-progress | Select -Last 1
+      - shell: pwsh
+        run: '& footage\omegag\windows\record.ps1'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: windows, path: footage/omegag/windows/out, compression-level: 0}

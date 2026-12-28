@@ -1,0 +1,3 @@
+{ "layer": "top", "height": 34, "modules-left": ["hyprland/workspaces"], "modules-center": ["clock"], "modules-right": ["tray"],
+  "hyprland/workspaces": { "persistent-workspaces": { "*": 5 } },
+  "clock": { "format": "{:%H:%M}" }, "tray": { "icon-size": 22, "spacing": 12 } }

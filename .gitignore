@@ -23,3 +23,5 @@ evidence/*.mov
 evidence/*.mkv
 evidence/*.wav
 evidence/*.srt
+footage/omegag/*/out/
+footage/omegag/linux/pad.py

@@ -1,0 +1,108 @@
+mark workspaces
+tap r1
+wait 800
+tap r1
+wait 900
+tap r1
+wait 800
+tap r1
+wait 700
+tap l1
+wait 600
+tap l1
+wait 700
+tap r1
+wait 500
+tap r1
+wait 900
+mark start-omp
+tap options
+wait 7000
+mark switch-model
+tap triangle
+wait 1800
+hold dpad_down 1300
+wait 900
+tap circle
+wait 1000
+mark export
+tap share
+wait 2600
+mark restart
+tap square
+wait 4500
+mark launcher
+tap r2
+wait 1100
+tap dpad_down
+wait 350
+tap dpad_down
+wait 600
+tap circle
+wait 800
+mark menu
+tap l2
+wait 1000
+hold dpad_down 700
+wait 500
+tap circle
+wait 800
+mark scroll
+tap l1
+wait 700
+tap l1
+wait 900
+tilt r 128 230 2800
+wait 300
+tilt r 128 30 1200
+wait 700
+mark cursor
+swipe 300 300 1500 700 500
+wait 250
+swipe 1500 700 600 300 450
+wait 250
+swipe 500 500 1100 650 700
+wait 400
+tilt l 80 160 700
+tilt l 175 100 700
+wait 700
+mark classic
+tap r1
+wait 900
+tap ps
+wait 1200
+tap r1
+wait 900
+tap r1
+wait 1100
+tap l1
+wait 700
+tap l1
+wait 700
+tap square
+wait 1100
+tap r2
+wait 1000
+tap square
+wait 1100
+mark custom
+tap ps
+wait 1500
+tap square
+wait 2000
+tap circle
+wait 600
+hold square 950
+wait 2200
+tap circle
+wait 600
+tap triangle
+wait 2200
+tap circle
+wait 700
+tap cross
+wait 2200
+tap options
+wait 4500
+tap share
+wait 1200

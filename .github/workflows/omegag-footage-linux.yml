@@ -1,0 +1,21 @@
+name: omegag-footage-linux
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  linux:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: older, image: "archlinux:base-20260524.0.535079", date: "2026/05/24"}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - run: git clone -q --branch v3.3.0 --depth 1 https://github.com/VeigaPunk/omegaG /tmp/omegag
+      - run: sudo bash footage/omegag/linux/host.sh "${{ matrix.image }}" "${{ matrix.date }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "linux-${{ matrix.name }}", path: footage/omegag/linux/out, compression-level: 0}
