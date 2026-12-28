@@ -22,7 +22,7 @@
   "custom": ["Put any command on any button", "One line per button in a config file. Hold a button for a second action", [0, 0]]
  },
  "note": "Real omegaG 3.3.0 on Hyprland. A script plays a virtual DualSense.",
- "end": ["omegaG", ["Your PlayStation controller, mapped to your terminal", "Free and open source for Linux", "github.com/VeigaPunk/omegaG"]],
+ "end": ["omegaG", ["Your PlayStation controller, mapped to your terminal", "Free and open source for Linux", "github.com/VeigaPunk/omegaG", "Activate your rinnegan at ds4cc.com"]],
  "cuts": {
   "wide": {"shape": "wide", "scenes": ["workspaces", "start-omp", "switch-model", "export", "restart", "launcher", "menu", "scroll", "cursor", "classic", "custom"]},
   "vertical": {"shape": "vertical", "scenes": [["workspaces", 0, 3], ["start-omp", 0, 3.4], ["switch-model", 0, 1], ["launcher", 0, 0.8], ["scroll", 1.6, 2], ["classic", 0.9, 4.2], ["custom", 0, 16.2], ["custom", 8, 9.2]]},

@@ -19,7 +19,7 @@
   "last": ["Map it your way", "Every button is one line in a config file", [0, 0]]
  },
  "note": "Real DS4CC 3.1.0, omegaG's Windows version. A script plays a virtual DualShock 4.",
- "end": ["omegaG", ["Your PlayStation controller, mapped to your terminal", "Free and open source for Windows 10 and 11", "github.com/VeigaPunk/DS4CC"]],
+ "end": ["omegaG", ["Your PlayStation controller, mapped to your terminal", "Free and open source for Windows 10 and 11", "github.com/VeigaPunk/DS4CC", "Activate your rinnegan at ds4cc.com"]],
  "cuts": {
   "wide": {"shape": "wide", "scenes": ["windows", "code", "new-window", "history", "close-window", "browser", "cursor", "new-tab", "back", "taskview", "last"]},
   "vertical": {"shape": "vertical", "scenes": [["windows", 0, 3], "new-window", ["history", 0, 10.5], ["browser", 0, 2.5], "cursor", ["taskview", 0, 2], ["last", 3, 0]]},
