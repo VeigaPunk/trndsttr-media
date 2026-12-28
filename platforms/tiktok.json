@@ -17,6 +17,7 @@
   "max_bytes": 4000000000,
   "max_duration_seconds": 600,
   "rewards": {"over_seconds": 60, "source": "https://newsroom.tiktok.com/introducing-the-new-creator-rewards-program?lang=en", "accessed": "2026-12-28", "evidence": "documented", "note": "Creator Rewards Program pays for 'high-quality, original content that is over a minute long'. A shorter video still posts, so this only warns. Account eligibility is separate."},
+  "cut": {"seconds": [65, 90], "safe": {"top": 108, "bottom": 320, "left": 60, "right": 120}, "source": "https://adaptlypost.com/blog/social-media-safe-zones-2027-complete-guide", "accessed": "2026-12-28", "evidence": "documented", "note": "The free area is a third-party guide's measurement of the app; TikTok's own help pages were not used. The length is this repo's choice: over the minute that rewards need."},
   "metadata": {"title_max_chars": 2200, "description_max_chars": null, "tags_max_chars": null},
   "profiles": {
     "landscape": {"width": 1920, "height": 1080},

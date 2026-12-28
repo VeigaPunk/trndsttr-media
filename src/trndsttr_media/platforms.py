@@ -262,6 +262,25 @@ def _validate_generation(gen: Any) -> None:
     _evidence(clip.get("evidence"), "generation.targets.clip.evidence")
 
 
+def _validate_cut(value: Any) -> None:
+    """The length and the area free of the app's own buttons that ``media showcase`` works with."""
+    cut = _object(value, "cut")
+    seconds = cut.get("seconds")
+    if not isinstance(seconds, list) or len(seconds) != 2:
+        raise PlatformError("cut.seconds must be [shortest, longest]")
+    for number in seconds:
+        _positive_or_null(number, "cut.seconds", integer=False)
+    if None in seconds or seconds[0] > seconds[1]:
+        raise PlatformError("cut.seconds must be [shortest, longest]")
+    safe = _object(cut.get("safe"), "cut.safe")
+    if set(safe) != {"top", "bottom", "left", "right"} or any(
+            isinstance(edge, bool) or not isinstance(edge, int) or edge < 0 for edge in safe.values()):
+        raise PlatformError("cut.safe needs top, bottom, left and right in whole pixels")
+    if not isinstance(cut.get("source"), str) or not cut["source"].startswith("https://"):
+        raise PlatformError("cut.source must be an https URL")
+    _evidence(cut.get("evidence"), "cut.evidence")
+
+
 def validate_platform(data: Any, platform_id: str) -> dict[str, Any]:
     if not isinstance(data, dict):
         raise PlatformError(f"platform {platform_id}: profile must be a JSON object")
@@ -304,6 +323,8 @@ def validate_platform(data: Any, platform_id: str) -> dict[str, Any]:
             if not isinstance(rewards.get("source"), str) or not rewards["source"].startswith("https://"):
                 raise PlatformError("rewards.source must be an https URL")
             _evidence(rewards.get("evidence"), "rewards.evidence")
+        if "cut" in data:
+            _validate_cut(data["cut"])
         if "generation" in data:
             _validate_generation(data["generation"])
         if "music" in data:

@@ -27,7 +27,7 @@ A rerun encodes nothing that is current and never sends bytes a platform already
 | --- | --- | --- |
 | Python ≥ 3.11 | everything | No runtime dependencies (`dependencies = []` in `pyproject.toml`) |
 | `ffmpeg` and `ffprobe` on `PATH` | `probe`, `plan`, `render`, `verify`, `loudness`, `metadata`, `compose cover`, `release`, `generate` | Override with `--ffmpeg` / `--ffprobe` |
-| Local Chromium | `media compose cover`, and the cover step of `media release` | First of `chromium`, `google-chrome-stable`, `chromium-browser` on `PATH`, or `--chromium PATH` |
+| Local Chromium | `media showcase`, `media compose cover`, and the cover step of `media release` | First of `chromium`, `google-chrome-stable`, `chromium-browser` on `PATH`, or `--chromium PATH` |
 | `AMR_API_KEY` | `media generate` only | Read from the environment; never printed, never written to a manifest. `compose cover` needs no key, but reads it if set and refuses inputs containing the value |
 | Kimi WebBridge daemon | `media upload webbridge` | Loopback HTTP, default `http://127.0.0.1:10086` |
 | `agent-browser` CLI | `media upload agent-browser` | `--agent-browser PATH`, plus `--executable-path` for the browser binary |
@@ -71,6 +71,7 @@ Every invocation below was read from `PYTHONPATH=src python -m trndsttr_media <v
 | `media timeline SCRIPT [--clip-end SECONDS] [--include-unlabeled-chapters] [--out FILE] [--overwrite] [--json]` | `--out` (JSON) | Parse a compact `[M]M:SS` / `HH:MM:SS` timestamp script into a deterministic `media-timeline` JSON document and optionally write it atomically |
 | `media edit INPUT --platform PLATFORM --out FILE [--timeline FILE] [--style FILE] [--sfx FILE] [--crop X:Y:W:H] [--frame {landscape,portrait,square}] [--fit {contain,cover,stretch}] [--clip START:DURATION] [--poster-at SECONDS] [--poster-out PNG] [--overwrite] [--ffmpeg FFMPEG] [--ffprobe FFPROBE]` | `--out`, `<out>.manifest.json`, optional `--poster-out` | Crop, fit, caption, flash, overlay and mix SFX in one FFmpeg pass and write the deliverable plus `<out>.manifest.json` |
 | `media compose cover --background PATH --title T [--subtitle S] [--template NAME\|PATH] --platform ID --out PATH [--chromium] [--json]` | `--out` + `<out>.generation.json` | Headless Chromium renders an HTML template over the background at the platform cover size |
+| `media showcase SPEC --out DIR [--only CUT]… [--chromium] [--json] [--ffmpeg] [--ffprobe]` | `<out>/<cut>.mp4` per cut | Edit one set of recordings into a different video for each platform ([docs/SHOWCASE.md](docs/SHOWCASE.md)) |
 | `media release --source DIR --platform ID --out DIR [--artist NAME] [--background PATH\|auto] [--cover-dir DIR] [--normalize] [--recursive] [--overwrite] [--json] [--ffmpeg] [--ffprobe]` | `<out>/audio/NN - Title.flac` or `<out>/video/NN - Title.mp4`, `<out>/covers/<slug>.jpg` on the distributor route, plus `release.json`, `release.csv`, `SHA256SUMS` | Build a distributor FLAC package or one static-cover MP4 per track from a folder of audio files |
 | `media generate models [--kind image\|video] [--json]` | — | List enabled AMR models with image or video output |
 | `media generate image --prompt P --model M --out PATH [--platform ID] [--ref PATH]… [--seed N] [--role cover] [--json]` | `--out` + `<out>.generation.json` | AMR image; fits the platform cover target when `--platform` is given |
@@ -344,7 +345,7 @@ Go-Pro allowances (`documented`, accessed 2026-12-11): 10 unlimited items, 14 d 
 | [`catalog/`](catalog/) | [`tools.json`](catalog/tools.json) for 41 candidate tools with verdicts; [`generation.json`](catalog/generation.json) for AMR models, roles, limits and plan allowances |
 | [`evidence/`](evidence/) | Sanitized host observations, fixture and render manifests, live upload and generation records |
 | [`research/`](research/) | Raw research-lane reports behind the profiles and catalog; provenance, not authority |
-| [`src/trndsttr_media/`](src/trndsttr_media/) | The package: `cli.py`, `media.py`, `platforms.py`, `music.py`, `release.py`, `generate.py`, `compose.py`, `upload.py`, `ledger.py`, `publish.py`, `clients/`, `templates/covers/` |
+| [`src/trndsttr_media/`](src/trndsttr_media/) | The package: `cli.py`, `media.py`, `platforms.py`, `music.py`, `release.py`, `generate.py`, `compose.py`, `showcase.py`, `upload.py`, `ledger.py`, `publish.py`, `clients/`, `templates/covers/` |
 | [`tests/`](tests/) | Unit, CLI and subprocess integration tests plus the lavfi fixture generator |
 
 ## Development and testing
@@ -369,7 +370,7 @@ python tests/fixtures/generate.py --out "$TMPDIR/fixtures" [--rgb24] [--overwrit
 - `pytest` writes through `tmp_path`, which follows `TMPDIR`; point it at a scratch directory so nothing lands in the host `/tmp`.
 - `tests/test_integration.py` runs the CLI as a subprocess. `MEDIA_CLI` (shell-split) overrides the prefix, e.g. `MEDIA_CLI=media`; the default is `<current python> -m trndsttr_media`, so the package must be installed or on `PYTHONPATH`. A missing or broken CLI fails those tests loudly instead of skipping them.
 - No test contacts AMR, a platform API or the network: `test_generate.py` points `AMR_BASE_URL` at a loopback `ThreadingHTTPServer` that plays both the router and the signed asset host, and the upload tests use fake runners and fakes.
-- `test_compose.py` skips its render cases when no Chromium is on `PATH`.
+- `test_compose.py` and `test_showcase.py` skip their render cases when no Chromium is on `PATH`.
 - Every external program is run from an argv list with `shell=False`; nothing is interpolated into a shell string.
 - CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs `python scripts/improve.py gate`, which runs the whole suite and fails if any axis is worse than on `main`.
 
