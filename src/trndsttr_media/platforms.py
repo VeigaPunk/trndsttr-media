@@ -296,6 +296,14 @@ def validate_platform(data: Any, platform_id: str) -> dict[str, Any]:
                     raise PlatformError(f"profiles.{frame}.{axis} must be a positive even integer")
         if data.get("default_frame") not in profiles:
             raise PlatformError(f"default_frame {data.get('default_frame')!r} has no entry in profiles")
+        if "rewards" in data:
+            rewards = _object(data["rewards"], "rewards")
+            if rewards.get("over_seconds") is None:
+                raise PlatformError("rewards.over_seconds is required")
+            _positive_or_null(rewards["over_seconds"], "rewards.over_seconds", integer=False)
+            if not isinstance(rewards.get("source"), str) or not rewards["source"].startswith("https://"):
+                raise PlatformError("rewards.source must be an https URL")
+            _evidence(rewards.get("evidence"), "rewards.evidence")
         if "generation" in data:
             _validate_generation(data["generation"])
         if "music" in data:

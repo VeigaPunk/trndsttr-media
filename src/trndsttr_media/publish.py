@@ -30,11 +30,12 @@ SCHEMA_VERSION = 1
 SURFACES = ("api", "webbridge", "agent-browser", "none")
 SHARED = {"title": str, "description": str, "tags": list, "chapters": list, "generated": list, "cover": str,
           "frame": str, "fit": str, "clip": str, "normalize": bool}
-PER_PLATFORM = {**SHARED, "surface": str, "account": str, "privacy": str, "category_id": str,
+PER_PLATFORM = {**SHARED, "source": str, "surface": str, "account": str, "privacy": str, "category_id": str,
                 "synthetic_media": bool, "made_for_kids": bool, "target": str, "token_env": str,
                 "entry_url": str, "selector": str}
 TOP = {**SHARED, "kind": str, "schema_version": int, "source": str, "out": str, "platforms": dict}
 API_ONLY = ("privacy", "category_id", "synthetic_media", "made_for_kids", "target", "token_env")
+TIMED = ("clip", "chapters")  # times in the shared source, wrong for any other cut
 TAGGED = ("youtube", "dailymotion", "peertube")  # their APIs have a tag field
 
 
@@ -76,7 +77,11 @@ def load_job(path: Path, env: Mapping[str, str]) -> dict[str, Any]:
     for name, block in job["platforms"].items():
         if name not in PLATFORMS:
             raise media.MediaError(f"unknown platform {name!r}; available: {', '.join(PLATFORMS)}")
-        target = {**shared, **_check(block, PER_PLATFORM, f"platforms.{name}")}
+        _check(block, PER_PLATFORM, f"platforms.{name}")
+        if not block.get("source", job["source"]):
+            raise media.MediaError(f"platforms.{name}.source must not be empty")
+        inherited = {key: value for key, value in shared.items() if "source" not in block or key not in TIMED}
+        target = {**inherited, **block, "source": base / block.get("source", job["source"])}
         target.setdefault("surface", _default_surface(name, block, env))
         if target["surface"] not in SURFACES:
             raise media.MediaError(f"platforms.{name}.surface must be one of {', '.join(SURFACES)}")
@@ -103,9 +108,9 @@ def _write_if_changed(path: Path, data: Any) -> None:
 def _deliverable(job: dict[str, Any], name: str, target: dict[str, Any], platform: dict[str, Any],
                  donors: list[Path], tools: dict[str, str]) -> tuple[Path, dict[str, Any]]:
     role = (platform.get("music") or {}).get("role")
-    out = job["out"] / f"{job['source'].stem}.{name}{'.flac' if role == 'distributor' else '.mp4'}"
+    out = job["out"] / f"{target['source'].stem}.{name}{'.flac' if role == 'distributor' else '.mp4'}"
     code, report = media.render(
-        job["source"], out, platform, frame=target.get("frame"), fit=target.get("fit", "contain"),
+        target["source"], out, platform, frame=target.get("frame"), fit=target.get("fit", "contain"),
         clip=media.parse_clip(target["clip"]) if "clip" in target else None,
         cover=job["base"] / target["cover"] if "cover" in target else None,
         normalize=target.get("normalize", False), reuse=True, donors=donors, **tools)
@@ -167,6 +172,9 @@ def _prepare(job: dict[str, Any], name: str, target: dict[str, Any], donors: lis
         _write_if_changed(tags, document["tags"])
     result: dict[str, Any] = {"platform": name, "surface": target["surface"], "deliverable": made,
                               "metadata": metadata.name}
+    warning = media.reward_warning(platform, document["input"]["duration"])
+    if warning:
+        result["warnings"] = [warning]
     if target["surface"] == "none":
         return {**result, "success": True, "code": "packaged", "message": "deliverable and metadata are ready"}, None
     return result, _upload_argv(name, target, file, metadata, tags, **flags)

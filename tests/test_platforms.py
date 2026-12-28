@@ -26,7 +26,7 @@ TOP_KEYS = {
 }
 # `music` is optional per the frozen contract: a profile without it stays video-only, and a profile
 # that carries it is validated by MusicBlockTest.
-OPTIONAL_KEYS = {"surfaces", "music"}
+OPTIONAL_KEYS = {"rewards", "surfaces", "music"}
 REQUIRED_KEYS = TOP_KEYS - OPTIONAL_KEYS
 SURFACE_KEYS = {
     "accepted_containers", "video_codecs", "max_bytes", "max_duration_seconds", "min_frame",
