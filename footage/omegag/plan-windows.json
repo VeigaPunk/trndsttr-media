@@ -1,5 +1,5 @@
 {
- "name": "omegag-windows", "os": "Windows", "pad": "ds4", "bars": ["bar_orange"], "offset": 2.0, "end_seconds": 4,
+ "name": "omegag-windows", "os": "Windows", "pad": "ds4", "bars": ["bar_orange"], "offset": 10.2, "end_seconds": 4,
  "maps": [
   {"l1": "tmux: previous window", "r1": "tmux: next window", "square": "tmux: new window", "r2": "tmux: close window", "triangle": "Tab", "cross": "Enter", "circle": "Esc",
    "dpad_up": "Arrow key, repeats", "dpad_right": "Arrow key", "r3": "Clears the line", "l3": "Ctrl+T", "options": "Alt+Tab", "share": "Task View",
@@ -22,7 +22,7 @@
  "end": ["omegaG", ["Your PlayStation controller, mapped to your terminal", "Free and open source for Windows 10 and 11", "github.com/VeigaPunk/DS4CC"]],
  "cuts": {
   "wide": {"shape": "wide", "scenes": ["windows", "code", "new-window", "history", "close-window", "browser", "cursor", "new-tab", "back", "taskview", "last"]},
-  "vertical": {"shape": "vertical", "scenes": [["windows", 0, 2.5], "new-window", ["history", 0, 4], ["browser", 0, 2], ["cursor", 0, 0.5], ["taskview", 0, 2]]},
+  "vertical": {"shape": "vertical", "scenes": [["windows", 0, 3], "new-window", ["history", 0, 10.5], ["browser", 0, 2.5], "cursor", ["taskview", 0, 2], ["last", 3, 0]]},
   "tiktok": {"shape": "vertical", "scenes": ["windows", "code", "new-window", "history", "close-window", "browser", "cursor", "new-tab", "back", "taskview", "last"]}
  }
 }
