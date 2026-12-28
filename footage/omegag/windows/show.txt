@@ -40,6 +40,18 @@ tap dpad_up
 wait 800
 tap cross
 wait 2400
+tap dpad_up
+wait 260
+tap dpad_up
+wait 260
+tap dpad_up
+wait 260
+tap dpad_up
+wait 260
+tap dpad_up
+wait 700
+tap cross
+wait 2600
 hold dpad_up 1100
 wait 700
 tap r3
