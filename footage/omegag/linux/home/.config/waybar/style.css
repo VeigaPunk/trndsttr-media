@@ -1,0 +1,5 @@
+* { font-family: "JetBrainsMono Nerd Font"; font-size: 17px; border: none; border-radius: 0; }
+window#waybar { background: #0b0b0d; color: #f4f4f2; }
+#workspaces button { padding: 0 14px; color: #85857f; }
+#workspaces button.active { background: #4d7cff; color: #ffffff; }
+#tray { padding: 0 16px; }

@@ -1,0 +1,11 @@
+# P1 is the shipped omp map and P2 the shipped classic map. P3 is this file.
+profiles = 3
+profile_lightbar = [[255, 140, 0], [40, 120, 255], [255, 60, 170]]
+
+[profile_2]
+square   = "line:git status -sb"
+triangle = "line:git log --oneline --graph -14"
+circle   = "line:clear"
+cross    = "line:git diff --stat HEAD~5"
+options  = "line:btop"
+share    = "text:q"
