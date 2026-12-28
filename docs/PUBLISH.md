@@ -46,6 +46,18 @@ Paths resolve beside the job file. The whole file is validated before any work s
 
 Each platform gets `<source>.<platform>.mp4` with its manifest, `<source>.<platform>.metadata.json`, and a line in `publish.json`. The exit code is 1 if a platform failed, else 2 if its settings are invalid, else 3 if one waits for the operator, else 0.
 
+## Open on gameplay
+
+The first frame of every cut, wide and vertical, is the game being played or the product being used. The six game showcases of 2026-12-28 each held a menu screen for the first 3 to 4 seconds, and the two most-watched Reels lost most of their viewers in the first 3 (the channel's Metricool figures; a small sample).
+
+- Start in the middle of the action, on the busiest or clearest moment in the footage. A slow first level is as easy to leave as a menu.
+- No title card, logo animation, menu or fade from black at the start. The game's name and the first caption lie over the footage, and the logo and download line go on the end card.
+- Start the game's own sound with the first frame.
+- `media publish` compares the motion of the first 3 seconds with the footage after them. When they move less than half as much, the platform's entry in `publish.json` carries a warning. The video still publishes. The check measures motion only, so an animated title card passes it: look at the first frame yourself.
+- To rescue a finished cut that starts on a menu, skip it with `clip`, such as `"clip": "8:34"`. Clipping also shifts `chapters`, so set those for the new start.
+
+On the published files the check flags all 12 game cuts, whose openings moved 0.01 to 0.36 times as much as the rest (`empirically_tested`, 2026-12-28). It does not flag the Usage Bar cuts, which open on an animated title.
+
 ## A longer cut for TikTok
 
 TikTok's Creator Rewards Program pays only for original videos [over a minute long](https://newsroom.tiktok.com/introducing-the-new-creator-rewards-program?lang=en) (`documented`, accessed 2026-12-28). So the default for TikTok is its own vertical cut of 65 to 90 seconds, given as `platforms.tiktok.source`. Instagram and YouTube Shorts keep the short vertical cut. The range is a working choice; only the minute is TikTok's rule.
