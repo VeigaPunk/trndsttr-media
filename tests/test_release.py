@@ -3,9 +3,12 @@
 from __future__ import annotations
 
 import csv
+import fcntl
 import hashlib
 import io
+import itertools
 import json
+import os
 from pathlib import Path
 from unittest import mock
 
@@ -171,9 +174,8 @@ def test_distributor_package_and_report(tmp_path, background, rendered):
 
     assert patched.call_count == 2
     kwargs = calls[0]["kwargs"]
-    assert kwargs["cover"] == out / "covers" / "alpha.jpg"
+    assert kwargs["cover"].parts[-2:] == ("covers", "alpha.jpg")
     assert kwargs["normalize"] is False
-    assert kwargs["overwrite"] is False
     assert kwargs["ffmpeg"] == "ffmpeg" and kwargs["ffprobe"] == "ffprobe"
     assert calls[0]["input"] == source / "Alpha.mp3"
 
@@ -194,16 +196,16 @@ def test_wrap_package_uses_temp_cover_and_cleans_it(tmp_path, background, render
     assert (out / report["tracks"][0]["deliverable"]).is_file()
 
 
-def test_normalize_and_overwrite_are_forwarded(tmp_path, background, rendered):
+def test_normalize_is_forwarded(tmp_path, background, rendered):
     calls, _ = rendered
     source = make_source(tmp_path, ("One.mp3",))
     code, _ = release.build_release(
         source, distributor_platform(), tmp_path / "package",
-        background=background, normalize=True, overwrite=True,
+        background=background, normalize=True,
     )
     assert code == 0
     kwargs = calls[0]["kwargs"]
-    assert kwargs["normalize"] is True and kwargs["overwrite"] is True
+    assert kwargs["normalize"] is True
 
 
 # ---------------------------------------------------------------- covers
@@ -226,8 +228,9 @@ def test_cover_dir_covers_are_reused_and_copied(tmp_path, background, compose_co
     assert report["tracks"][0]["title"] == "Chill Ol' Fan"
     assert (out / "covers" / "chill-ol-fan.png").read_bytes() == b"artwork"
     assert [call["title"] for call in compose_calls] == ["Other"]
-    assert calls[0]["kwargs"]["cover"] == out / "covers" / "chill-ol-fan.png"
-    assert calls[1]["kwargs"]["cover"] == out / "covers" / "other.jpg"
+    assert calls[0]["kwargs"]["cover"].name == "chill-ol-fan.png"
+    assert calls[1]["kwargs"]["cover"].name == "other.jpg"
+    assert (out / "covers" / "other.jpg").is_file()
 
 
 def test_slug_collisions_share_one_cover(tmp_path, background, compose_cover, rendered):
@@ -243,8 +246,9 @@ def test_slug_collisions_share_one_cover(tmp_path, background, compose_cover, re
     assert code == 0
     assert patched.call_count == 1
     assert len(compose_calls) == 1
-    covers = {call["kwargs"]["cover"] for call in calls}
-    assert covers == {out / "covers" / "fiesta-del-sombrerero-loco.jpg"}
+    covers = {call["kwargs"]["cover"].name for call in calls}
+    assert covers == {"fiesta-del-sombrerero-loco.jpg"}
+    assert [path.name for path in (out / "covers").iterdir()] == ["fiesta-del-sombrerero-loco.jpg"]
     assert len({track["deliverable"] for track in report["tracks"]}) == 2
 
 
@@ -482,3 +486,173 @@ def test_sha256sums_cover_every_package_file(tmp_path, background, rendered):
     for line in lines:
         digest, name = line.split("  ", 1)
         assert digest == hashlib.sha256((out / name).read_bytes()).hexdigest()
+
+
+# ---------------------------------------------------------------- re-runs
+
+
+def snapshot(root: Path) -> dict[str, bytes]:
+    return {path.relative_to(root).as_posix(): path.read_bytes() for path in root.rglob("*") if path.is_file()}
+
+
+def assert_sums_cover(out: Path) -> None:
+    """SHA256SUMS lists every file in the package except itself, with the right digest."""
+    lines = (out / "SHA256SUMS").read_text(encoding="utf-8").splitlines()
+    listed = {name: digest for digest, name in (line.split("  ", 1) for line in lines)}
+    assert listed == {name: hashlib.sha256(data).hexdigest()
+                      for name, data in snapshot(out).items() if name != "SHA256SUMS"}
+
+
+@pytest.fixture
+def sidecars(compose_cover):
+    """Compose covers the way the real one does: refuse leftovers and write a timestamped sidecar."""
+    clock = itertools.count()
+
+    def compose(platform, background, title, out, **kwargs):
+        sidecar = Path(f"{out}.generation.json")
+        assert not out.exists() and not sidecar.exists()
+        out.write_bytes(f"cover:{title}".encode())
+        now = next(clock)
+        sidecar.write_text(json.dumps({"kind": "image", "request": {"background": Path(background).read_bytes().hex()},
+                                       "started_at": now, "finished_at": now}), encoding="utf-8")
+
+    compose_cover[1].side_effect = compose
+
+
+@pytest.fixture
+def package(tmp_path, background, rendered, sidecars):
+    """A finished two-track package: ``(source, out, files)``."""
+    source, out = make_source(tmp_path), tmp_path / "package"
+    code, _ = release.build_release(source, distributor_platform(), out, background=background)
+    assert code == 0
+    assert_sums_cover(out)
+    assert "covers/alpha.jpg.generation.json" in snapshot(out)
+    return source, out, snapshot(out)
+
+
+def test_overwrite_rerun_is_identical(package, background):
+    source, out, before = package
+    code, _ = release.build_release(source, distributor_platform(), out, background=background, overwrite=True)
+    assert code == 0
+    assert snapshot(out) == before
+
+
+def test_overwrite_records_a_changed_cover_source(package, background):
+    source, out, before = package
+    background.write_bytes(b"another png")
+    code, _ = release.build_release(source, distributor_platform(), out, background=background, overwrite=True)
+    assert code == 0
+    sidecar = "covers/alpha.jpg.generation.json"
+    assert snapshot(out)[sidecar] != before[sidecar]
+    assert_sums_cover(out)
+
+
+def test_rerun_without_overwrite_is_refused_before_any_work(package, background, compose_cover, rendered):
+    source, out, before = package
+    compose_cover[1].reset_mock()
+    rendered[1].reset_mock()
+    with pytest.raises(media.MediaError, match="pass --overwrite") as exc:
+        release.build_release(source, distributor_platform(), out, background=background)
+    assert exc.value.exit_code == 2
+    compose_cover[1].assert_not_called()
+    rendered[1].assert_not_called()
+    assert snapshot(out) == before
+
+
+@pytest.mark.parametrize("existing", [
+    "audio/01 - Alpha.flac", "covers/alpha.jpg", "covers/alpha.jpg.generation.json", "SHA256SUMS",
+])
+def test_any_existing_target_is_refused(tmp_path, background, rendered, existing):
+    out = tmp_path / "package"
+    (out / existing).parent.mkdir(parents=True)
+    (out / existing).write_bytes(b"mine")
+    with pytest.raises(media.MediaError, match="refusing to overwrite existing"):
+        release.build_release(make_source(tmp_path), distributor_platform(), out, background=background)
+    assert snapshot(out) == {existing: b"mine"}
+
+
+def test_covers_already_in_the_package_can_be_the_cover_dir(tmp_path, rendered):
+    out = tmp_path / "package"
+    covers = out / "covers"
+    covers.mkdir(parents=True)
+    (covers / "alpha.png").write_bytes(b"artwork")
+    (covers / "alpha.png.generation.json").write_text("{}")
+    code, _ = release.build_release(make_source(tmp_path, ("Alpha.mp3",)), distributor_platform(), out,
+                                    cover_dir=covers)
+    assert code == 0
+    assert (covers / "alpha.png").read_bytes() == b"artwork"
+    assert_sums_cover(out)
+
+
+def test_supplied_cover_replaces_a_composed_one_and_its_sidecar(tmp_path, package, background):
+    source, out, _ = package
+    supplied = tmp_path / "supplied"
+    supplied.mkdir()
+    (supplied / "alpha.jpg").write_bytes(b"artwork")
+    code, _ = release.build_release(source, distributor_platform(), out, background=background,
+                                    cover_dir=supplied, overwrite=True)
+    assert code == 0
+    assert (out / "covers" / "alpha.jpg").read_bytes() == b"artwork"
+    assert not (out / "covers" / "alpha.jpg.generation.json").exists()
+    assert_sums_cover(out)
+
+
+@pytest.mark.parametrize("step", ["compose", "render"])
+def test_failed_overwrite_keeps_the_existing_package(package, background, compose_cover, rendered, step):
+    source, out, before = package
+    (compose_cover if step == "compose" else rendered)[1].side_effect = media.MediaError("boom", exit_code=1)
+    code, report = release.build_release(source, distributor_platform(), out, background=background,
+                                         artist="New", overwrite=True)
+    assert code == 1
+    assert snapshot(out) == before
+    assert report["checks"][-1]["name"] == "package" and report["checks"][-1]["ok"] is False
+    assert all("existing package was left unchanged" in track["error"] for track in report["tracks"])
+
+
+def test_track_that_never_delivered_does_not_block_an_overwrite(tmp_path, background):
+    source, out = make_source(tmp_path, ("Alpha.mp3", "Bad.mp3")), tmp_path / "package"
+
+    def render(input_path, output_path, platform, **kwargs):
+        if Path(input_path).name == "Bad.mp3":
+            raise media.MediaError("ffmpeg exploded", exit_code=1)
+        return render_success(input_path, output_path, platform, **kwargs)
+
+    with mock.patch("trndsttr_media.release.media.render", side_effect=render):
+        for artist in ("Old", "New"):
+            code, _ = release.build_release(source, distributor_platform(), out, background=background,
+                                            artist=artist, overwrite=True)
+            assert code == 1
+            assert json.loads((out / "release.json").read_text(encoding="utf-8"))["artist"] == artist
+    assert_sums_cover(out)
+
+
+def test_interrupted_publish_is_rolled_back(tmp_path, package, background):
+    source, out, before = package
+    (source / "zulu.mp3").write_bytes(b"audio:new")
+    supplied = tmp_path / "supplied"
+    supplied.mkdir()
+    (supplied / "alpha.jpg").write_bytes(b"artwork")
+    replace = os.replace
+
+    def failing(src, dst):
+        if Path(dst) == out / "SHA256SUMS" and Path(src).parent.name == "package":
+            raise KeyboardInterrupt
+        replace(src, dst)
+
+    with mock.patch("trndsttr_media.release.os.replace", side_effect=failing), pytest.raises(KeyboardInterrupt):
+        release.build_release(source, distributor_platform(), out, background=background, artist="New",
+                              cover_dir=supplied, overwrite=True)
+    assert snapshot(out) == before
+
+
+def test_concurrent_run_on_the_same_out_is_refused(package, background):
+    source, out, before = package
+    fd = os.open(out, os.O_RDONLY)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        with pytest.raises(media.MediaError, match="another release run") as exc:
+            release.build_release(source, distributor_platform(), out, background=background, overwrite=True)
+    finally:
+        os.close(fd)
+    assert exc.value.exit_code == 1
+    assert snapshot(out) == before

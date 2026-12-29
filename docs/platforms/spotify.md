@@ -66,7 +66,7 @@ dist/ost-spotify/
   covers/01-song.jpg         # 3000x3000, one per track
   release.json               # kind=media-release, schema_version=1, platform=spotify, tracks[], checks, evidence
   release.csv                # file,title,artist,duration_seconds,isrc,upc,explicit,language,genre
-  SHA256SUMS                 # sha256 of every deliverable
+  SHA256SUMS                 # sha256 of every other package file
 ```
 
 `media upload` surfaces are honest here: `media upload --platform spotify --kind audio …` returns `operator_required` because no Spotify ingest input exists — the deliverable is `media release`, not an upload. Browser, `agent-browser` and Android surfaces have the same answer.

@@ -7,20 +7,28 @@ WAVE_FORMAT_EXTENSIBLE, which distributors reject) or a static-cover video
 (``video/NN - Title.mp4``). Track failures never stop the run: the report always
 records every track, and the caller exits 1 when any track failed.
 
+The package is built in a staging directory under ``--out`` and moved into place
+only when it is complete, ``SHA256SUMS`` last. A run that is refused, fails or is
+interrupted leaves an existing package as it was.
+
 Nothing here uploads or publishes; publication stays operator-only.
 """
 
 from __future__ import annotations
 
+import contextlib
 import csv
+import fcntl
+import filecmp
 import hashlib
 import io
+import json
 import os
 import re
 import shutil
 import tempfile
 from pathlib import Path
-from typing import Any, Callable, Sequence
+from typing import Any, Callable, Iterator, Sequence
 
 from . import compose, media, music
 
@@ -33,6 +41,7 @@ AUTO_BACKGROUND_SIZE = 1920
 _UNSAFE = re.compile(r"[/\\\x00]")
 _SPACES = re.compile(r"\s+")
 _COVER_SUFFIXES = (".jpg", ".jpeg", ".png")
+_RECORDS = ("release.csv", "release.json", "SHA256SUMS")
 _TRUE = frozenset({"1", "true", "yes"})
 
 
@@ -208,20 +217,13 @@ def _auto_background(output: Path, seed_text: str, ffmpeg: str, runner: Callable
         raise media.MediaError("auto background wrote no image", exit_code=1)
 
 
-def _copy_cover(source: Path, destination: Path, overwrite: bool) -> None:
-    if destination.exists() and not overwrite:
-        raise media.MediaError(f"refusing to overwrite existing {destination.name}; pass --overwrite")
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    try:
-        shutil.copyfile(source, destination)
-    except BaseException:
-        destination.unlink(missing_ok=True)
-        raise
+def _sidecar(cover: Path) -> Path:
+    return cover.with_name(cover.name + ".generation.json")
 
 
 def _resolve_covers(entries: Sequence[dict[str, Any]], role: str, platform: dict[str, Any],
                     block: dict[str, Any], cover_dir: Path | None, background: Any,
-                    out: Path, work: Path, overwrite: bool) -> tuple[dict[str, Path], dict[str, str]]:
+                    stage: Path, work: Path) -> tuple[dict[str, Path], dict[str, str]]:
     titles = {entry["slug"]: entry["title"] for entry in entries if entry["error"] is None}
     covers: dict[str, Path] = {}
     errors: dict[str, str] = {}
@@ -230,24 +232,18 @@ def _resolve_covers(entries: Sequence[dict[str, Any]], role: str, platform: dict
         try:
             if found is not None:
                 if role == "distributor":
-                    destination = out / "covers" / f"{slug}{found.suffix.lower()}"
-                    if destination.exists() and destination.resolve() == found.resolve():
-                        covers[slug] = destination
-                    else:
-                        _copy_cover(found, destination, overwrite)
-                        covers[slug] = destination
+                    destination = stage / "covers" / f"{slug}{found.suffix.lower()}"
+                    destination.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copyfile(found, destination)
+                    if _sidecar(found).is_file():
+                        shutil.copyfile(_sidecar(found), _sidecar(destination))
+                    covers[slug] = destination
                 else:
                     covers[slug] = found
                 continue
             suffix = _cover_extension(platform, block)
-            destination = (out / "covers" / f"{slug}{suffix}") if role == "distributor" \
+            destination = (stage / "covers" / f"{slug}{suffix}") if role == "distributor" \
                 else (work / f"cover-{slug}{suffix}")
-            if destination.exists():
-                if not overwrite:
-                    raise media.MediaError(
-                        f"refusing to overwrite existing {destination.name}; pass --overwrite"
-                    )
-                destination.unlink()
             destination.parent.mkdir(parents=True, exist_ok=True)
             compose.compose_cover(platform, background, title, destination)
             covers[slug] = destination
@@ -317,10 +313,90 @@ def _render_failure(manifest: Any) -> str:
     return f"deliverable failed verification ({detail})"
 
 
-def _discard(deliverable: Path, remove: bool) -> None:
-    if remove:
-        deliverable.unlink(missing_ok=True)
-        media.manifest_path(deliverable).unlink(missing_ok=True)
+# --------------------------------------------------------------------------- publish
+
+
+@contextlib.contextmanager
+def _locked(directory: Path) -> Iterator[None]:
+    """Hold an exclusive lock on ``directory`` itself, so no lock file ends up in the package."""
+    fd = os.open(directory, os.O_RDONLY)
+    try:
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise media.MediaError(f"another release run is writing to {directory}", exit_code=1) from None
+        except OSError:
+            pass  # some network filesystems cannot lock a directory; run unlocked there
+        yield
+    finally:
+        os.close(fd)
+
+
+def _refuse_existing(entries: Sequence[dict[str, Any]], role: str, out: Path, cover_dir: Path | None) -> None:
+    """Refuse before any work when the run would replace a file that is already in ``out``."""
+    targets = [out / name for name in _RECORDS]
+    for entry in entries:
+        _, deliverable = _deliverable(out, role, entry["index"], entry["title"])
+        targets += [deliverable, media.manifest_path(deliverable)]
+        if role != "distributor":
+            continue
+        found = _cover_from_dir(cover_dir, entry["slug"])
+        for suffix in _COVER_SUFFIXES if found is None else (found.suffix.lower(),):
+            cover = out / "covers" / f"{entry['slug']}{suffix}"
+            if found is None or not cover.exists() or not cover.samefile(found):
+                targets += [cover, _sidecar(cover)]
+    for target in targets:
+        if os.path.lexists(target):
+            raise media.MediaError(
+                f"refusing to overwrite existing {target.relative_to(out).as_posix()}; pass --overwrite")
+
+
+def _delivered_before(out: Path) -> set[str]:
+    """Sources the package now in ``out`` records as delivered."""
+    try:
+        document = json.loads((out / "release.json").read_text(encoding="utf-8"))
+        return {track["source"] for track in document["tracks"] if track["ok"]}
+    except (OSError, ValueError, KeyError, TypeError):
+        return set()
+
+
+def _keep_provenance(staged: Path, existing: Path) -> None:
+    """Reuse an existing cover sidecar that differs from the new one only in when it was made."""
+    def facts(path: Path) -> dict[str, Any]:
+        document = json.loads(path.read_text(encoding="utf-8"))
+        return {key: value for key, value in document.items() if key not in ("started_at", "finished_at")}
+
+    with contextlib.suppress(OSError, ValueError, AttributeError):
+        if facts(staged) == facts(existing):
+            shutil.copyfile(existing, staged)
+
+
+def _publish(stage: Path, out: Path, files: Sequence[Path], stale: Sequence[Path], backup: Path) -> None:
+    """Move ``files`` from ``stage`` into ``out`` and drop ``stale``; undo everything if a step fails."""
+    moves = [(path, out / path.relative_to(stage)) for path in files]
+    undo: list[tuple[Path, Path | None]] = []
+    try:
+        for staged, target in [*((None, path) for path in stale), *moves]:
+            saved: Path | None = None
+            if os.path.lexists(target):
+                if staged is not None and target.is_file() and filecmp.cmp(staged, target, shallow=False):
+                    continue
+                saved = backup / target.relative_to(out)
+                saved.parent.mkdir(parents=True, exist_ok=True)
+                os.link(target, saved, follow_symlinks=False)
+            undo.append((target, saved))
+            if staged is None:
+                target.unlink(missing_ok=True)
+            else:
+                target.parent.mkdir(parents=True, exist_ok=True)
+                os.replace(staged, target)
+    except BaseException:
+        for target, saved in reversed(undo):
+            if saved is None:
+                target.unlink(missing_ok=True)
+            else:
+                os.replace(saved, target)
+        raise
 
 
 # --------------------------------------------------------------------------- build
@@ -330,10 +406,15 @@ def build_release(source: Path | str, platform: dict[str, Any], out: Path | str,
                   artist: str | None = None, background: Path | str | None = None,
                   cover_dir: Path | str | None = None, normalize: bool = False,
                   recursive: bool = False, overwrite: bool = False,
+                  source_label: Path | str | None = None,
                   ffmpeg: str = "ffmpeg", ffprobe: str = "ffprobe",
                   runner: Callable[..., Any] = media.run_argv) -> tuple[int, dict[str, Any]]:
-    """Build the release package and return ``(exit_code, report)``; exit 1 if any track failed."""
+    """Build the release package and return ``(exit_code, report)``; exit 1 if any track failed.
+
+    ``source_label`` is recorded instead of ``source`` when the audio was unpacked to a temporary path.
+    """
     source, out = Path(source), Path(out)
+    label = source if source_label is None else Path(source_label)
     cover_dir = Path(cover_dir) if cover_dir is not None else None
     if isinstance(background, str) and background != AUTO_BACKGROUND:
         background = Path(background)
@@ -357,9 +438,14 @@ def build_release(source: Path | str, platform: dict[str, Any], out: Path | str,
         raise media.MediaError(f"no audio files found in {source}")
 
     out.mkdir(parents=True, exist_ok=True)
-    work = Path(tempfile.mkdtemp(dir=out, prefix=".release-work-"))
-    try:
+    with _locked(out), tempfile.TemporaryDirectory(
+            dir=out, prefix=".release-work-", ignore_cleanup_errors=True) as tmp:
+        work = Path(tmp)
+        stage = work / "package"
+        stage.mkdir()
         entries = _inspect(files, source, ffprobe, runner)
+        if not overwrite:
+            _refuse_existing(entries, role, out, cover_dir)
         composing = [
             entry["slug"] for entry in entries
             if entry["error"] is None and _cover_from_dir(cover_dir, entry["slug"]) is None
@@ -374,19 +460,19 @@ def build_release(source: Path | str, platform: dict[str, Any], out: Path | str,
         auto_background: Path | None = None
         if composing and background == AUTO_BACKGROUND:
             auto_background = work / "background.png"
-            _auto_background(auto_background, f"{platform.get('id')}|{artist or ''}|{source.name}",
+            _auto_background(auto_background, f"{platform.get('id')}|{artist or ''}|{label.name}",
                              ffmpeg, runner)
         covers, cover_errors = _resolve_covers(
             entries, role, platform, block, cover_dir,
             auto_background if background == AUTO_BACKGROUND else background,
-            out, work, overwrite,
+            stage, work,
         )
 
         tracks: list[dict[str, Any]] = []
         rows: list[list[str]] = []
         package: list[Path] = []
         for entry in entries:
-            relative, deliverable = _deliverable(out, role, entry["index"], entry["title"])
+            relative, deliverable = _deliverable(stage, role, entry["index"], entry["title"])
             record: dict[str, Any] = {
                 "index": entry["index"],
                 "source": entry["source"],
@@ -403,21 +489,18 @@ def build_release(source: Path | str, platform: dict[str, Any], out: Path | str,
                     error = f"cannot hash source: {exc}"
             if error is None and entry["slug"] not in covers:
                 error = cover_errors.get(entry["slug"], "no cover resolved")
-            pre_existing = deliverable.exists()
             if error is None:
                 try:
                     code, manifest = media.render(
                         entry["path"], deliverable, platform,
-                        cover=covers[entry["slug"]], normalize=normalize, overwrite=overwrite,
+                        cover=covers[entry["slug"]], normalize=normalize,
                         ffmpeg=ffmpeg, ffprobe=ffprobe, runner=runner,
                     )
                 except (media.MediaError, OSError) as exc:
                     error = str(exc)
-                    _discard(deliverable, overwrite or not pre_existing)
                 else:
                     if code != 0:
                         error = _render_failure(manifest)
-                        _discard(deliverable, overwrite or not pre_existing)
             if error is None:
                 record["ok"] = True
                 package.append(deliverable)
@@ -430,23 +513,29 @@ def build_release(source: Path | str, platform: dict[str, Any], out: Path | str,
             tracks.append(record)
 
         ok_count = sum(1 for track in tracks if track["ok"])
+        stale: list[Path] = []
         if role == "distributor":
             used = {entry["slug"] for entry, track in zip(entries, tracks) if track["ok"]}
             for slug, cover in covers.items():
                 if slug not in used:
-                    cover.unlink(missing_ok=True)
-                else:
-                    package.append(cover)
+                    continue
+                package.append(cover)
+                sidecar, existing = _sidecar(cover), _sidecar(out / cover.relative_to(stage))
+                if sidecar.is_file():
+                    _keep_provenance(sidecar, existing)
+                    package.append(sidecar)
+                elif existing.is_file():
+                    stale.append(existing)
 
-        csv_path = out / "release.csv"
-        json_path = out / "release.json"
+        csv_path = stage / "release.csv"
+        json_path = stage / "release.json"
         _write_text(csv_path, _csv_text(rows))
         report = {
             "kind": "media-release",
             "schema_version": SCHEMA_VERSION,
             "platform": platform["id"],
             "artist": artist,
-            "source": str(source),
+            "source": str(label),
             "out": str(out),
             "normalize": bool(normalize),
             "tracks": tracks,
@@ -455,7 +544,7 @@ def build_release(source: Path | str, platform: dict[str, Any], out: Path | str,
                  "detail": f"{platform['id']} music.role={role} ingestion={block.get('ingestion')} "
                            f"deliverable={'flac' if role == 'distributor' else 'mp4'}"},
                 {"name": "audio_files", "ok": True,
-                 "detail": f"{len(entries)} audio file(s) under {source.name}"},
+                 "detail": f"{len(entries)} audio file(s) under {label.name}"},
                 {"name": "covers", "ok": not cover_errors,
                  "detail": f"{len(covers)} cover(s) ready"
                            + (f"; {len(cover_errors)} failed" if cover_errors else "")},
@@ -464,9 +553,19 @@ def build_release(source: Path | str, platform: dict[str, Any], out: Path | str,
             ],
             "evidence": "empirically_tested" if ok_count else "unavailable",
         }
+        delivered = _delivered_before(out)
+        lost = [track for track in tracks if not track["ok"]
+                and (track["source"] in delivered or (out / track["deliverable"]).exists())]
+        if lost:
+            for track in lost:
+                track["error"] += "; the existing package was left unchanged"
+            report["checks"].append({
+                "name": "package", "ok": False,
+                "detail": f"not replaced: {len(lost)} track(s) it already delivers failed in this run"})
+            return 1, report
         media.write_json_atomic(json_path, report)
-        package += [json_path, csv_path]
-        _write_text(out / "SHA256SUMS", _checksums(out, package))
+        sums_path = stage / "SHA256SUMS"
+        package += [csv_path, json_path]
+        _write_text(sums_path, _checksums(stage, package))
+        _publish(stage, out, [*package, sums_path], stale, work / "previous")
         return (0 if ok_count == len(tracks) else 1), report
-    finally:
-        shutil.rmtree(work, ignore_errors=True)

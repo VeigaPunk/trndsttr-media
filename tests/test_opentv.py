@@ -588,6 +588,29 @@ def test_release_wrap(capsys, tmp_path, project, files):
     assert (v["width"], v["height"]) == (180, 320)
     assert sorted(p.name for p in covers.iterdir()) == ["track.png"]
 
+    before = {rel: sha(out / rel) for rel in tree(out)}
+    again = run_json(capsys, "opentv", "release", project, "--platform", "wrap", "--asset", "track.wav",
+                     "--out", out, "--cover-dir", covers, "--overwrite", "--json")
+    assert again == report and report["source"] == str(project)
+    assert {rel: sha(out / rel) for rel in tree(out)} == before
+
+
+def test_archive_scratch_never_uses_the_system_temp_dir(capsys, tmp_path, project_zip, files, monkeypatch):
+    covers = tmp_path / "covers"
+    covers.mkdir()
+    shutil.copyfile(files["png"], covers / "track.png")
+    cache = tmp_path / "cache"
+    monkeypatch.delenv("TMPDIR", raising=False)
+    monkeypatch.setenv("XDG_CACHE_HOME", str(cache))
+    monkeypatch.setattr("tempfile.tempdir", str(tmp_path / "no-such-tmp"))  # any default use fails
+    out = tmp_path / "out"
+    run_json(capsys, "opentv", "plan", project_zip, "--platform", "fixture", "--json")
+    run_json(capsys, "opentv", "release", project_zip, "--platform", "wrap", "--asset", "track.wav",
+             "--out", out / "pkg", "--cover-dir", covers, "--json")
+    run_json(capsys, "opentv", "export", project_zip, "--out", out / "exported", "--json")
+    assert sorted(path.name for path in out.iterdir()) == ["exported", "pkg"]
+    assert list((cache / "trndsttr-media").iterdir()) == []
+
 
 # ---------------------------------------------------------------- export
 
