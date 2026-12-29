@@ -17,7 +17,7 @@ jobs:
       matrix:
         lang: [en-US]
         # The default branch builds AltStore PAL, which refuses sources like this one. Viewers install Classic.
-        ref: [classic, develop]
+        ref: [classic]
     runs-on: macos-26
     timeout-minutes: 60
     env:
@@ -32,7 +32,9 @@ jobs:
         run: |
           set -o pipefail
           sed -i '' 's/"DEBUG MARKETPLACE"/DEBUG/;s/= MARKETPLACE;/= "";/' AltStore.xcodeproj/project.pbxproj
-          xcodebuild build -workspace AltStore.xcworkspace -scheme AltStore -configuration Debug -sdk iphonesimulator \
+          # Its bundled corecrypto turns every warning into an error, and newer compilers warn about more.
+          find . \( -name '*.pbxproj' -o -name '*.xcconfig' \) -print0 | xargs -0 sed -i '' -E 's/-Werror(=[a-z-]+)?/-Wno-error/g;s/(GCC_TREAT_WARNINGS_AS_ERRORS *= *)YES/\1NO/'
+          xcodebuild build -IDEBuildingContinueBuildingAfterErrors=YES GCC_TREAT_WARNINGS_AS_ERRORS=NO -workspace AltStore.xcworkspace -scheme AltStore -configuration Debug -sdk iphonesimulator \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath ../dd ARCHS=arm64 ONLY_ACTIVE_ARCH=YES \
             CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO DEVELOPMENT_TEAM= -skipPackagePluginValidation -skipMacroValidation \
             2>&1 | tee ../build.log | grep -E 'error:|BUILD|warning: unre' | head -60
@@ -62,6 +64,7 @@ jobs:
         if: always()
         with: {name: 'altstore-phone-${{ matrix.lang }}-${{ matrix.ref }}', path: take, compression-level: 0}
   mac:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: macos-26
     timeout-minutes: 15
     steps:
@@ -81,6 +84,7 @@ jobs:
         if: always()
         with: {name: altstore-mac, path: take}
   windows:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: windows-latest
     timeout-minutes: 15
     steps:
