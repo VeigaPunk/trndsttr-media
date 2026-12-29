@@ -1,0 +1,94 @@
+# Films the steps of the AltStore install guide: the phone's part in a simulator, the computer's part with the real AltServer.
+name: altstore-footage
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: ["footage/altstore/**", ".github/workflows/altstore-footage.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: altstore-footage
+  cancel-in-progress: true
+jobs:
+  phone:
+    runs-on: macos-26
+    timeout-minutes: 60
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v5
+        with: {path: kit, persist-credentials: false}
+      - uses: actions/checkout@v5
+        with: {repository: altstoreio/AltStore, path: store, submodules: recursive, persist-credentials: false}
+      - name: Build AltStore for the simulator
+        working-directory: store
+        run: |
+          set -o pipefail
+          xcodebuild build -workspace AltStore.xcworkspace -scheme AltStore -configuration Debug -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath ../dd ARCHS=arm64 ONLY_ACTIVE_ARCH=YES \
+            CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO DEVELOPMENT_TEAM= -skipPackagePluginValidation -skipMacroValidation \
+            2>&1 | tee ../build.log | grep -E 'error:|BUILD|warning: unre' | head -60
+          find ../dd/Build/Products -name '*.app' -maxdepth 3
+      - name: Film
+        run: |
+          brew install --quiet xcodegen
+          (cd kit/footage/altstore/ui && xcodegen generate)
+          app=$(find "$PWD/dd/Build/Products" -name AltStore.app -maxdepth 3 | head -1)
+          id=$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$app/Info.plist")
+          for lang in en-US pt-BR; do
+            udid=$(xcrun simctl create "guide-$lang" 'iPhone 17')
+            xcrun simctl boot "$udid"; xcrun simctl bootstatus "$udid" -b > /dev/null
+            xcrun simctl spawn "$udid" defaults write -g AppleLanguages -array "$lang"
+            xcrun simctl spawn "$udid" defaults write -g AppleLocale -string "${lang/-/_}"
+            xcrun simctl shutdown "$udid"; xcrun simctl boot "$udid"; xcrun simctl bootstatus "$udid" -b > /dev/null
+            xcrun simctl install "$udid" "$app"
+            mkdir -p "take/$lang/shots"
+            TEST_RUNNER_SHOTS_DIR="$PWD/take/$lang/shots" TEST_RUNNER_STORE_ID="$id" python3 kit/footage/altstore/record.py "take/$lang" -- \
+              xcodebuild test -project kit/footage/altstore/ui/Guide.xcodeproj -scheme Guide -destination "id=$udid" -derivedDataPath ddui \
+              -collect-test-diagnostics never -parallel-testing-enabled NO > "take/$lang/xcodebuild.log" 2>&1 || tail -30 "take/$lang/xcodebuild.log"
+            xcrun simctl shutdown "$udid"
+          done
+      - run: mkdir -p take && cp build.log take/
+        if: always()
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: altstore-phone, path: take, compression-level: 0}
+  mac:
+    runs-on: macos-26
+    timeout-minutes: 15
+    steps:
+      - name: AltServer in the menu bar
+        run: |
+          mkdir take; curl -fsSL -o a.zip https://cdn.altstore.io/file/altstore/altserver.zip; unzip -q a.zip -d /Applications; ls /Applications | grep -i alt
+          xattr -dr com.apple.quarantine /Applications/AltServer.app
+          open /Applications/AltServer.app; sleep 8; screencapture -x take/1.png
+          (screencapture -v -V 25 take/menu.mov || true) & sleep 4
+          osascript -e 'tell application "System Events" to tell process "AltServer" to get {name, description} of every menu bar item of every menu bar' || true
+          osascript -e 'tell application "System Events" to tell process "AltServer" to click menu bar item 1 of menu bar 2' & sleep 4
+          screencapture -x take/2.png
+          osascript -e 'tell application "System Events" to tell process "AltServer" to get name of every menu item of menu 1 of menu bar item 1 of menu bar 2' || true
+          osascript -e 'tell application "System Events" to tell process "AltServer" to click menu item "Install AltStore" of menu 1 of menu bar item 1 of menu bar 2' & sleep 4
+          screencapture -x take/3.png; wait %1 || true; ls -la take
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: altstore-mac, path: take}
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - name: AltServer in the notification area
+        shell: pwsh
+        run: |
+          mkdir take; Invoke-WebRequest https://cdn.altstore.io/file/altstore/altinstaller.zip -OutFile a.zip; Expand-Archive a.zip setup; Get-ChildItem setup -Recurse | Select-Object FullName
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          function Shot($n) { $b=[System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $i=New-Object System.Drawing.Bitmap $b.Width,$b.Height; [System.Drawing.Graphics]::FromImage($i).CopyFromScreen(0,0,0,0,$i.Size); $i.Save("$PWD\take\$n.png") }
+          $msi=(Get-ChildItem setup -Recurse -Filter *.msi | Select-Object -First 1).FullName
+          Start-Process msiexec -ArgumentList "/i `"$msi`"" ; Start-Sleep 8; Shot installer
+          Get-Process msiexec -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue; Start-Sleep 2
+          Start-Process msiexec -ArgumentList "/i `"$msi`" /qn" -Wait
+          $exe=(Get-ChildItem 'C:\Program Files (x86)','C:\Program Files' -Recurse -Filter AltServer.exe -ErrorAction SilentlyContinue | Select-Object -First 1).FullName; $exe
+          Start-Process $exe; Start-Sleep 8; Shot started
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: altstore-windows, path: take}
