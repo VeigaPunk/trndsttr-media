@@ -2,7 +2,7 @@
 
 Films the released [Blood Browser](https://github.com/VeigaPunk/bloodbrowser) APK on an Android 14 emulator, then cuts the showcase videos.
 
-1. Run the `bloodbrowser-footage` workflow by hand and unpack its artifact into a folder. It holds one recording and a few screenshots per scene, and `events.json`, the time of every tap.
+1. Film it in a [Vercel Sandbox](../SANDBOX.md), or run the `bloodbrowser-footage` workflow by hand, and unpack the take into a folder. It holds one recording and a few screenshots per scene, and `events.json`, the time of every tap.
 2. Make the clips and the soundtrack, and put the voice lines in `voice/`, named as in `showcase.json`:
 
 ```sh
