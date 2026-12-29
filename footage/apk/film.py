@@ -112,9 +112,10 @@ if not press("Open|Abrir", "open file", 12, 3):
     press(f".*{NAME}.*apk.*", "open notification", 6, 3)
 if press("Settings|Configurações|Definições", "settings", 8, 2.5):
     press("Allow from this source|Permitir (desta|dessa|esta) fonte|Autorizar (desta|dessa|esta) fonte", "allow", 8, 2)
-    mark("back")
-    sh("input keyevent BACK")
-    time.sleep(2)
+    if not find("Install|Instalar", 5):  # most phones go on by themselves
+        mark("back")
+        sh("input keyevent BACK")
+        time.sleep(2)
 press("Install|Instalar", "install", 12, 2)
 for label, name in (("More details|Mais detalhes", "play protect details"), ("Install anyway|Instalar mesmo assim", "install anyway"), ("Scan app|Verificar app", "scan")):
     if find(label, 2):
