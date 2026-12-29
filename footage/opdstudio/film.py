@@ -111,7 +111,7 @@ def type_in(text, quiet=False):
         mark("typed")
 
 
-def swipe(up=900, ms=450, x=540, y=1500):
+def swipe(up=900, ms=450, x=1062, y=1500):
     """Moves the page up by so many pixels; a negative number moves it down."""
     sh(f"input swipe {x} {y} {x} {y - up} {ms}")
     time.sleep(0.9)
@@ -181,66 +181,191 @@ def key():
     shot("studio")
 
 
+AREA = (440, 1850)  # the part of a page between the tabs and the bar with the button
+
+
+def reach(label, tries=14, up=600, kind=None):
+    """Scrolls the page until the label is where a finger can reach it."""
+    for _ in range(tries):
+        at = find(label, 1.5, kind)
+        if at and AREA[0] < at["y"] < AREA[1]:
+            return at
+        swipe(-up if at and at["y"] <= AREA[0] else up)
+    return None
+
+
+def top():
+    for _ in range(7):
+        swipe(-1300, ms=160)
+
+
+def pages(name, count=4):
+    for i in range(count):
+        shot(f"{name}-{i}")
+        swipe(850)
+    top()
+
+
+def pick_model(name, look=False):
+    at = reach("Change the model|Choose a model")
+    if not at:
+        raise RuntimeError("no model card")
+    mark("tap Change the model")
+    tap(at["x"], at["y"])
+    time.sleep(2)
+    for i in range(16):
+        if look:
+            shot(f"models-{i}")
+        hit = find(re.escape(name) + "(, .*)?", 1)
+        if hit and hit["y"] < 2260:
+            mark(f"tap {name}")
+            tap(hit["x"], hit["y"])
+            time.sleep(2)
+            return
+        sh("input swipe 540 1900 540 1350 450")
+        time.sleep(0.8)
+    shot("model-missing")
+    back()
+    raise RuntimeError(f"no such model: {name}")
+
+
+def shape(says):
+    first = reach("1 by 1")
+    for _ in range(5):
+        at = find(says, 1)
+        if at and at["x"] < 1000:
+            mark(f"tap {says}")
+            tap(at["x"], at["y"])
+            time.sleep(1)
+            return
+        sh(f"input swipe 900 {first['y']} 350 {first['y']} 350")
+        time.sleep(0.8)
+    raise RuntimeError(f"no such shape: {says}")
+
+
+def more(name):
+    at = reach("More options")
+    if at:
+        tap(at["x"], at["y"])
+        time.sleep(1.5)
+        swipe(500)
+        pages(name, 5)
+
+
+def quote(name):
+    """Opens the price sheet and leaves it without buying."""
+    press("Generate (image|video|audio)", then=2.5)
+    shot(f"{name}-confirm")
+    swipe(500, x=540, y=1900)
+    shot(f"{name}-confirm-more")
+    press("Dismiss", then=1.5)
+
+
+def stage(run):
+    try:
+        run()
+    except Exception:
+        traceback.print_exc()
+        shot(f"{run.__name__}-failed")
+        for _ in range(2):
+            if find("Close sheet|Dismiss|Done", 1):
+                back()
+
+
 def explore():
-    """Not for a video: writes down every form, so the scenes below can be written."""
-    for kind in ("Image", "Video", "Audio"):
-        press(kind, then=2)
-        shot(f"{kind}-top")
-        change = find("Change the model|Choose a model|Change|Choose", 5)
-        if change:
-            tap(change["x"], change["y"])
-            time.sleep(2)
-            for i in range(5):
-                shot(f"{kind}-models-{i}")
-                swipe(700, y=1900)
-            back()
-        for i in range(4):
-            swipe(1000)
-            shot(f"{kind}-page-{i}")
-        more = find("More options", 3)
-        if more:
-            tap(more["x"], more["y"])
-            time.sleep(1.5)
-            for i in range(4):
-                shot(f"{kind}-more-{i}")
-                swipe(1000)
-        for _ in range(8):
-            swipe(-1200, ms=200)
-    press("Image", then=1.5)
-    press("", kind="EditText", then=1)
-    type_in("A paper boat on a neon canal at night")
-    sh("input keyevent 111")
-    time.sleep(1)
-    shot("prompt")
-    press("Generate image", then=2)
-    shot("confirm")
-    if REAL:  # a rehearsal buys nothing
-        press("Dismiss", then=1)
-    else:
+    """Not for a video: makes one cheap picture and writes down every screen on the way."""
+
+    def picture():
+        press("Image", then=1.5)
+        press("", kind="EditText", then=1)
+        type_in("A tiny glowing paper lantern boat drifting down a rain-slick neon canal at night, cinematic")
+        sh("input keyevent 111")
+        time.sleep(1)
+        shape("9 by 16")
+        shot("shape")
+        pick_model("Nano Banana 3", look=True)
+        pages("picture-form", 3)
+        more("picture-more")
+        press("Generate image", then=2.5)
+        shot("picture-confirm")
         press("Confirm", then=0.5)
-        for i in range(6):
-            shot(f"after-{i}")
-            time.sleep(2.5)
-    press("Jobs", then=2)
-    shot("jobs")
-    press("History", then=2)
-    shot("history")
-    press("Library", then=3)
-    shot("library")
-    card = find(".*\\.(png|jpg|jpeg|mp4)", 5)
-    if card:
-        tap(card["x"], card["y"] - 200)
+        for i, wait in enumerate((1, 3, 5, 8, 10, 15, 20, 30)):
+            shot(f"picture-after-{i}")
+            time.sleep(wait)
+        shot("picture-settled")
+        pages("picture-settled-page", 3)
+
+    def job():
+        press("Jobs", then=2)
+        shot("jobs")
+        head = find("Finished recently|Running now", 3)
+        rows = [n for n in nodes() if n["text"] and head and n["y"] > head["y"] + 40 and n["y"] < 2150]
+        tap(rows[0]["x"], rows[0]["y"])
         time.sleep(3)
-        for i in range(4):
+        for i in range(5):
+            shot(f"job-{i}")
+            swipe(850)
+        at = reach("Use as a reference", up=-600) or reach("Use as a reference")
+        tap(at["x"], at["y"])
+        time.sleep(2.5)
+        shot("referenced")
+
+    def seedance():
+        if not find("Generate (image|video|audio)", 1):
+            press("Back to jobs", wait=2, then=1.5) if find("Back to jobs", 1) else None
+            press("Generate", then=2)
+        top()
+        press("Video", then=2)
+        shot("video-top")
+        pages("video-referenced", 3)
+        pick_model("Seedance 2.6 Flash", look=True)
+        pages("seedance-form", 4)
+        more("seedance-more")
+        quote("seedance")
+
+    def kling():
+        top()
+        pick_model("Kling 4.5 Preview")
+        pages("kling-form", 5)
+        quote("kling")
+
+    def music():
+        top()
+        press("Audio", then=2)
+        pick_model("ElevenLabs Music V2", look=True)
+        pages("music-form", 4)
+        more("music-more")
+        top()
+        press("", kind="EditText", then=1)
+        type_in("Dreamy synthwave, slow pulse, warm analog pads, night city rain")
+        sh("input keyevent 111")
+        time.sleep(1)
+        quote("music")
+
+    def library():
+        press("Library", then=3)
+        shot("library")
+        cards = [n for n in nodes() if 500 < n["y"] < 2100 and (n["text"] or n["says"])]
+        tap(cards[0]["x"], cards[0]["y"])
+        time.sleep(3)
+        for i in range(5):
             shot(f"asset-{i}")
-            swipe(1000)
-        share = find("Share or download|Share.*", 3)
-        if share:
-            tap(share["x"], share["y"])
-            time.sleep(2)
-            shot("share")
-            back()
+            swipe(850)
+        share = reach("Share or download", up=-600) or reach("Share or download")
+        tap(share["x"], share["y"])
+        time.sleep(2.5)
+        shot("share")
+        ok = find("Acknowledge|Continue|Share|OK", 2)
+        if ok:
+            tap(ok["x"], ok["y"])
+            time.sleep(3)
+            shot("share-next")
         back()
+        back()
+
+    for run in (picture, job, seedance, kling, music, library):
+        stage(run)
+        rec_cut()
     # Settings is left out: it names the account by the end of its key.
 
 
