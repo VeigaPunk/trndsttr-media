@@ -1,0 +1,29 @@
+name: opdcode-footage
+on:
+  push:
+    branches: [claude/project-thread-hh1gyh]
+    paths: [footage/opdcode/plan.json]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - env:
+          KEY: ${{ secrets.OPD_AMR_KEY }}
+        run: |
+          [ -n "$KEY" ] || { echo "no key"; exit 1; }
+          base=https://amr-link.open-design.ai/v1
+          curl -sS "$base/models" -H "Authorization: Bearer $KEY" -o models.json
+          python3 - <<'PY'
+          import json
+          for m in json.load(open("models.json")).get("data", []):
+              if any(w in m["id"].lower() for w in ("deepseek", "kimi")): print(json.dumps(m)[:700])
+          PY
+          for m in $(python3 -c 'import json;print(*[m["id"] for m in json.load(open("models.json"))["data"] if "v4.1-flash" in m["id"] or "k3.2-flash" in m["id"]])'); do
+            echo "== $m"
+            curl -sS -m 90 -D head.txt -w '\n%{http_code} %{time_total}s\n' "$base/chat/completions" -H "Authorization: Bearer $KEY" -H 'Content-Type: application/json' \
+              -d "{\"model\":\"$m\",\"max_tokens\":200,\"messages\":[{\"role\":\"user\",\"content\":\"Say hi.\"}]}" | cut -c1-700
+            grep -iE 'limit|usage|cost' head.txt || true
+          done
