@@ -135,14 +135,14 @@ pad=1080:1920:(ow-iw)/2:(oh-ih)/2:color=black,setsar=1"
 - 裁剪可能切掉片尾署名/水印；若许可证要求 attribution，裁剪不是删除权利信息的手段。`[rights caveat]`
 - 样本 `1920x1080` 必须裁成 608×1080 再放大；这会损失两侧画面，需人工确认构图/权利。
 
-## 7. 五目标映射与编辑不可供给项
+## 7. 四目标映射与编辑不可供给项
 
-CONTRACT 的五目标：`youtube | vimeo | pornhub | tiktok | x`。本叶只填 **youtube**；其余四目标不可套用 YouTube 的 180 秒/9:16 规则，需各自叶子。
+CONTRACT 的四目标：`youtube | vimeo | tiktok | x`。本叶只填 **youtube**；其余三目标不可套用 YouTube 的 180 秒/9:16 规则，需各自叶子。
 
 | 目标 | 本叶覆盖 |
 |---|---|
 | youtube | Shorts 9:16/1:1、≤180s、API 字段、封面、字幕、权利边界 |
-| vimeo / pornhub / tiktok / x | 未覆盖；由对应叶子提供 |
+| vimeo / tiktok / x | 未覆盖；由对应叶子提供 |
 
 **编辑可以供给**：容器/视频/音频流、裁剪/缩放/补边、裁剪时长、封面图、字幕文件、metadata JSON、privacy 选择。
 

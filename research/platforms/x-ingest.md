@@ -49,11 +49,11 @@ POST /2/media/subtitles
 - 封面：发帖字段 `media.preview_media_id`，文档定义为“asset 用作 preview image 的 media id”。官方**未给封面宽高比、分辨率、最小尺寸**，也无独立 thumbnail 端点；图片限制继承 `tweet_image`：≤5MB，JPG/PNG/GIF/WEBP。上传图片再填 id 为 `[INFERENCE]`，未实测。
 - 元数据：`POST /2/media/metadata`，`alt_text.text` **≤1000 字符**；官方数据字典称 alt text 目前**仅图片**，视频无障碍用字幕。可配 `allow_download_status.allow_download`、`sensitive_media_warning`、`content_expiration.timestamp_sec`。
 
-## 5. 本机样本与五目标映射
+## 5. 本机样本与四目标映射
 
 `empirically_tested`（仅本地 `ffprobe`，无网络）：`141.568000s`、`123967673 bytes`、h264/High、1920×1080、yuv420p、30/1、AAC-LC、48000Hz、2ch、7,005,406 bit/s。时长/大小/帧率/编码/音频合规；1920×1080 与 `1280×1024` 上限冲突。默认账号稳妥输出 1280×720；Premium/verified 可原生 1080p；其余无需重编码。
 
-五目标交付映射（X 列）：
+四目标交付映射（X 列）：
 1. **母版**：保留 1080p；平台变体按账号层级 720p/1080p。
 2. **平台封装**：MP4 + H.264 High + yuv420p + AAC-LC + 30/60fps；文档未要求 faststart，勿臆造。
 3. **字幕**：独立 SRT ≤1MB，按 `subtitles` 上传后关联。

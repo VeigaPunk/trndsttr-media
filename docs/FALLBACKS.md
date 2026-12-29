@@ -11,7 +11,7 @@ Sources accessed 2026-12-09; music-release sources accessed 2026-12-12. Evidence
 | Vimeo API (tus) | `media upload api --platform vimeo` | Vimeo's `Upload-Offset` (PATCH reply and a follow-up HEAD) equals the file size | `documented`; protocol `empirically_tested` against a loopback fake only; no live Vimeo upload has been run |
 | YouTube Data API (resumable) | `media upload api --platform youtube` | YouTube returned a `video_id`; `upload_status` is receipt only, processing stays asynchronous | `documented` (v3 `videos.insert`); token-gated; no live YouTube upload has been run |
 | Direct clients: TikTok, X, Instagram, Facebook, LinkedIn, Bluesky, Mastodon, Telegram, Dailymotion and PeerTube | `media upload api --platform …` | `published`: the platform returned the post's id. `draft_sent`: it holds a draft for the operator | `documented`; protocol `empirically_tested` against a local stand-in only; no live post has been made |
-| Pornhub / Spotify API | `media upload api --platform …` | Never; prints `unavailable` with the documented reason | `unavailable` (Spotify ingestion is distributor-only) |
+| Spotify API | `media upload api --platform …` | Never; prints `unavailable` with the documented reason | `unavailable` (ingestion is distributor-only) |
 | WebBridge | `media upload webbridge status\|inspect\|attach` | The daemon set the file on one `input[type=file]` | `environment_observed` (status, inspect on vimeo.com); attach `empirically_tested` on a loopback page only |
 | agent-browser | `media upload agent-browser status\|inspect\|attach` | agent-browser `upload` returned success | `environment_observed` (status, inspect on vimeo.com) |
 | Android | `media upload android status\|share` | `am start` reported `Status: ok` for ACTION_SEND with a content URI | `environment_observed` (status; YouTube 20.10.41 on the emulator registers no SEND handler) |
@@ -87,8 +87,7 @@ Vimeo and in browsers it sets no platform field;** direct clients with an AI fie
 | `api --platform youtube` | youtube (api surface) | `status.containsSyntheticMedia` is the documented writable field; the client's metadata defaults it to `false`, so the operator confirms YouTube Studio's "AI use" control before publishing. |
 | `api --platform tiktok\|x\|instagram\|facebook\|dailymotion` | that platform (api surface) | `--synthetic-media true\|false` is required and sent (`is_aigc`, `made_with_ai`, `is_ai_generated`, `is_ai_altered`). A declaration acknowledged with `--ack-disclosure` counts as `true`. A TikTok draft has no such field; set it in the app. |
 | `api` on the other direct platforms | that platform (no field) | No field was found; the result warns so the operator says it in the post text. |
-| `api --platform pornhub` | pornhub (web surface) | `unavailable`; operator self-declares in the upload form. |
-| `webbridge` / `agent-browser` | `--platform` | Only the file is attached. The operator sets the control in the page (YouTube Studio "AI use", Vimeo Content checkbox, Pornhub form; X has no documented toggle, so disclose in the post text). |
+| `webbridge` / `agent-browser` | `--platform` | Only the file is attached. The operator sets the control in the page (YouTube Studio "AI use", Vimeo Content checkbox; X has no documented toggle, so disclose in the post text). |
 | `android share` | youtube when `--package` is the YouTube default; otherwise the metadata file's own platform | Share intent only; the operator sets the control in the app (TikTok: More options → AI-generated content). |
 
 The per-platform field table is in [GENERATION.md](GENERATION.md#disclosure-by-platform).
@@ -247,13 +246,6 @@ The official direct CLI is `xurl` (not installed on this host): `xurl media uplo
 `xurl media status --wait MEDIA_ID`. Posting (`/2/tweets`) publishes publicly; only run it on
 explicit operator instruction.
 
-### Pornhub
-
-No public upload API was found in official documentation (`unavailable`). Uploads go through the
-signed-in web uploader, whose exact route is not verified here: browser surfaces require
-`--entry-url https://www.pornhub.com/…` supplied by the operator. Content-owner verification and
-performer consent are operator-only gates.
-
 ## 3. Kimi WebBridge (user's real browser)
 
 Direct HTTP to the local daemon (`GET /status`, `POST /command`, default `http://127.0.0.1:10086`,
@@ -270,8 +262,7 @@ media upload webbridge attach  --platform vimeo --file out.mp4 --execute --yes  
 
 Entry URLs (`--entry-url` may override with https on the same platform hosts only):
 YouTube `https://studio.youtube.com/`, Vimeo `https://vimeo.com/upload`, TikTok
-`https://www.tiktok.com/tiktokstudio/upload`, X `https://x.com/compose/post`, Pornhub none
-(operator-supplied).
+`https://www.tiktok.com/tiktokstudio/upload`, X `https://x.com/compose/post`.
 
 Selector rule: the accessibility `snapshot` does **not** list hidden file inputs (observed on
 vimeo.com: only a "Select files" button appears), so `inspect`/`attach` run one read-only
@@ -370,7 +361,6 @@ writes. **No `media release` build and no music upload was run for this page**, 
 | --- | --- | --- | --- |
 | `distributor` | spotify | `audio/` + 3000x3000 cover + metadata CSV | distributor/label portal only |
 | `wrap_video` | youtube, vimeo, tiktok, x | `video/` MP4: still cover + AAC | the video surfaces of §1–§5 |
-| `unsupported` | pornhub | none | none |
 
 ### 6.1 `media release` — build the package once
 
@@ -542,27 +532,13 @@ Android, `share --file …mp4` hands the file to whichever app registers `video/
 first. X has no documented AI toggle, so disclose in the post text (see the disclosure table above).
 An audio file stops with `invalid_arguments` and the render hint.
 
-### 6.7 Pornhub — unsupported for music
-
-`music.role` is `unsupported` with `ingestion: "none"`: `media plan` fails with "pornhub does not
-accept music deliverables", and `media release --platform pornhub` stops upfront with exit 2 before
-touching the output directory — no `release.json`, no package files. `media upload api --platform
-pornhub` returns `unavailable` (exit 3). An audio file on the browser surfaces (`attach`) or on
-`android share` stops with `invalid_arguments`, exit 2: there is no audio ingest input to set and
-the share target is a video app, so nothing is attached, pushed or sent. `inspect` on the browser
-surfaces still needs an operator-supplied `--entry-url` — the profile has no official upload route —
-and otherwise stops with `operator_required`; login, verification and performer consent stay
-`operator_required`. An album is not a Pornhub deliverable and there is no operator upload step to
-hand off: the honest answer is no deliverable, not a browser or Android handoff. The video fallbacks
-of §1–§5 are unchanged for video files.
-
-### 6.8 Music codes at a glance
+### 6.7 Music codes at a glance
 
 | Code | Exit | Where | Stop means |
 | --- | --- | --- | --- |
-| `invalid_arguments` | 2 | audio on youtube/vimeo/tiktok/x (all surfaces) and on pornhub browser/Android; a video file on spotify (`media plan`/`render`); title/privacy/publish_at violations; bad `--kind` | render or release a wrapped MP4 first (`media render SONG --platform <id> --cover ART --out OUT.mp4`) |
-| `operator_required` | 3 | spotify browser/Android; missing `YOUTUBE_ACCESS_TOKEN`; pornhub browser with no `--entry-url`; login/2FA/CAPTCHA/consent | operator completes the account, portal or page step |
-| `unavailable` | 3 | api on tiktok/x/pornhub/spotify; YouTube transport exception | no implemented or working API path; use the documented route |
+| `invalid_arguments` | 2 | audio on youtube/vimeo/tiktok/x (all surfaces); a video file on spotify (`media plan`/`render`); title/privacy/publish_at violations; bad `--kind` | render or release a wrapped MP4 first (`media render SONG --platform <id> --cover ART --out OUT.mp4`) |
+| `operator_required` | 3 | spotify browser/Android; missing `YOUTUBE_ACCESS_TOKEN`; login/2FA/CAPTCHA/consent | operator completes the account, portal or page step |
+| `unavailable` | 3 | api on tiktok/x/spotify; YouTube transport exception | no implemented or working API path; use the documented route |
 | `auth_failed` | 3 | YouTube API 401 | token invalid or expired; re-consent |
 | `quota_exceeded` | 3 | YouTube API 403 | upload quota exhausted, API not enabled, or forbidden |
 | `selector_required` | 3 | WebBridge/agent-browser `inspect` | zero or several file inputs; operator opens the dialog or passes `--selector` |

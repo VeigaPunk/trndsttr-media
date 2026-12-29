@@ -26,7 +26,7 @@
 - **官方表单 API（documented）**：成功后浏览器跳转 `{redirect_url}?video_uri=/videos/{video_id}`。
 - **关键区分**：上传完成 ≠ 可播放。可能停在 “Optimization Pending”；平台侧成功必须是视频出现在 Library/设置页，而不是打开表单、HTTP 200 或本地进度条走完。若审核/转码失败，`GET /videos/{id}` 的 `status` 可为 `uploading_error` / `transcoding_error`。
 
-## 3. 五目标交付映射（本卡仅 Vimeo 列）
+## 3. 四目标交付映射（本卡仅 Vimeo 列）
 
 | 组件 | Vimeo 约束 |
 |---|---|

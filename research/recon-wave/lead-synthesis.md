@@ -14,7 +14,7 @@ Full findings, in Chinese, can be read at `agent://<id>`.
 | MediaReconLead.S3EditInterchange | Programmatic editing and project interchange | amr |
 | MediaReconLead.S4SubsTtsQc | Subtitles, speech-to-text, alignment, TTS, loudness, posters, QC | amr |
 | MediaReconLead.S5YouTubeAPI | YouTube Data API v3 | commandcode fallback |
-| MediaReconLead.S6VimeoPornhub | Vimeo and Pornhub | amr |
+| MediaReconLead.S6Vimeo | Vimeo | amr |
 | MediaReconLead.S7TikTokX | TikTok Content Posting API and X API v2 | amr |
 | MediaReconLead.S8BrowserAdbHost | Kimi WebBridge, agent-browser, ADB, host readiness | commandcode fallback |
 
@@ -83,7 +83,7 @@ Full findings, in Chinese, can be read at `agent://<id>`.
 - Resumable uploads: a session URI from the `Location` header, 308 with `Range` to resume, 404 means start over.
 - Description limit is 5,000 *characters*, not bytes.
 
-**6. Vimeo and Pornhub.**
+**6. Vimeo.**
 - **Vimeo:**
   - Upload by tus: `POST /me/videos` with `upload.approach=tus`, then `PATCH upload_link` with `Tus-Resumable: 1.0.0` and `Upload-Offset`, then `HEAD` to check progress.
   - Needs scopes `upload` and `edit`.
@@ -93,10 +93,6 @@ Full findings, in Chinese, can be read at `agent://<id>`.
   - Captions must be WebVTT.
   - **Chapters can't be uploaded through the API.**
   - Contradictions in the docs: POST returns 200 vs 201; webhooks don't exist vs are listed.
-- **Pornhub: there is no official upload API.** Tier: unavailable. `developer.pornhub.com` doesn't resolve and `api.pornhub.com` returns "Not Found".
-  - The only public official surface is read-only: `/webmasters/search`, `/categories` and `/tags` (JSON, observed working here), plus the embed database ZIP and RSS feeds.
-  - Uploading is web UI only.
-  - The tool can at most prepare the files and metadata; a person has to publish.
 
 **7. TikTok and X.** Tier: documented.
 - **TikTok:**

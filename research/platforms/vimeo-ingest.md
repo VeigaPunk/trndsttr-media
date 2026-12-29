@@ -70,9 +70,9 @@ HEAD 返回 `Upload-Length` 与 `Upload-Offset`；相等即完成，不等则从
 
 公共、不可嵌入视频在包括 Free 的所有计划上**无限**。`*` 自动迁移到 Core 的旧用户为 2 TB；新购/降级为 500 GB。达到 Managed storage 上限：**仍可上传**，但不能嵌入新上传或把隐私改为非 Public，直到释放/升级；降档超额视频会被冻结（不删除，9 个月内可播放/下载）。4K/HDR/Dolby 支持矩阵对所有档位为 ✅；8K 未列为档位权益，实际受 Spatial/HEVC 设备限制。
 
-## 5. 五目标映射与编辑不可供给项
+## 5. 四目标映射与编辑不可供给项
 
-五目标：`youtube|vimeo|pornhub|tiktok|x`。Vimeo 切片：
+四目标：`youtube|vimeo|tiktok|x`。Vimeo 切片：
 
 - `platforms/vimeo.json`：`accepted_containers:["mp4","mov"]`（首选，非穷举）；`video_codecs:["h264","hevc","prores"]`；`audio_codecs:["aac"]`；`max_bytes:322122547200`；`max_duration_seconds:86400`；`profiles` 1920×1080 / 1080×1920 / 1080×1080 **仅为渲染选项**；`default_frame:"landscape"`；`api.documented:true`，docs_url 用上传 guide。
 - `media probe/plan/render/verify` 负责容器、视频/音频流、画幅、帧率、大小、时长；`media metadata` 只负责 `name`/`description`（Vimeo 标题长度未在本次文档中给出，置 `null`）；tags/chapters/thumbnail/captions 是独立组件，本次未验证。

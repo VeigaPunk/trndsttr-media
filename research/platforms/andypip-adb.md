@@ -5,7 +5,7 @@
 - 宿主：adb `1.0.41 / 37.0.0p1`、emulator `37.3.10.0`、scrcpy `5.0.1`、官方 `android` CLI `1.1.16919734`；Node `v24.23.0`；`appium` 未安装。
 - Guest `emulator-5590`：Android 16/API 36，`BE2A.250530.026.F3`，`userdebug/dev-keys`，`x86_64,arm64-v8a`，`sys.boot_completed=1`，安全补丁 `2025-07-05`（`environment_observed`）。
 - **READY 判定**：ADB 层 READY；UI 层 **NOT READY**。当前 `mWakefulness=Asleep`、`mState=OFF`、`isKeyguardShowing=true`、焦点 `NotificationShade`，且无 scrcpy 进程。唤醒顺序：`adb -s emulator-5590 shell input keyevent KEYCODE_WAKEUP` → `wm dismiss-keyguard` → `bin/andypip surface`（设 PIN 则需人工）。
-- app 面：启用 Chrome、Vending、GMS、Maps、Bluetooth、Nearby Sharing；第三方 Audible、Minerva、`dev.andypip.fold`、Searchapk、bluffharbour。YouTube/YT Music/Photos 已安装但禁用（YouTube `enabled=3`、`stopped=true`），故 share sheet 无 YouTube；无 TikTok/X/Vimeo/Pornhub。
+- app 面：启用 Chrome、Vending、GMS、Maps、Bluetooth、Nearby Sharing；第三方 Audible、Minerva、`dev.andypip.fold`、Searchapk、bluffharbour。YouTube/YT Music/Photos 已安装但禁用（YouTube `enabled=3`、`stopped=true`），故 share sheet 无 YouTube；无 TikTok/X/Vimeo。
 - 矛盾：tower-plan 称 YouTube 已安装——真但被禁用；PLAN 称 Maps 禁用，当前 Maps 可解析且启用；PLAN 早先测得 `google_apis_playstore`，当前指纹是 `google_apis` userdebug/dev-keys。均为 observed drift。
 
 ## SHARE intent 证据
@@ -40,8 +40,8 @@ adb -s emulator-5590 shell am start -W \
 - Appium 备选：npm `appium@4.1.0`、`appium-uiautomator2-driver@10.7.1`（peer `appium ^4.0.0-beta.8`，依赖 `appium-uiautomator2-server@11.7.6`、`io.appium.settings@9.2.17`）；Node 要求 `^22.22.2 || ^24.15.0 || >=26`，本机 24.23.0 满足。`npm install -g appium` → `appium driver install uiautomator2` → `appium`；server `http://127.0.0.1:4723/`。capabilities：`platformName=Android`、`appium:automationName=UiAutomator2`、`appium:udid=emulator-5590`、`appium:appPackage`/`appActivity`（从 `cmd package resolve-activity` 读取，勿猜）。它多一层 Node + driver + server/helper APK，无独有媒体能力：**optional**（既有 WebDriver 回归）/ **reject** 作为主上传路径。本地 `appium` 缺失，未执行；官方文档示例仍写 `9.9.0`，与 npm `10.7.1` 有版本漂移。
 - **无私有端点**：只使用本地 adb 与 Appium `4723`；未抓取/依赖平台 app 内部 HTTP。`andypip-net` 虽有自签 CA/MITM 代理，本次明确未用它做端点发现；项目禁止依赖私有端点。
 
-## 五目标映射与编辑边界
-`CONTRACT.md` 五目标：`youtube|vimeo|pornhub|tiktok|x`。
+## 四目标映射与编辑边界
+`CONTRACT.md` 四目标：`youtube|vimeo|tiktok|x`。
 
 | 目标 | 本 guest | 可用路径 | 编辑不能提供 |
 |---|---|---|---|
@@ -49,7 +49,6 @@ adb -s emulator-5590 shell am start -W \
 | tiktok | 未装 | 安装+登录，app UI；无 SEND 证据 | 受众、duet/stitch、商业披露、音乐权利 |
 | x | 未装 | 安装+登录，app UI | 受众、权利、审核 |
 | vimeo | 未装 | 安装+登录，app UI | 隐私/密码、受众、权利 |
-| pornhub | 未装 | 仅成人机制文档，不做 UI 实测 | 年龄验证、同意、权利、受众 |
 
 编辑只能决定容器/流/时长/尺寸/宽高比/分辨率，或生成封面图、字幕轨、元数据 JSON；**不能提供**同意/权利/年龄验证、受众与隐私声明、账号登录/2FA/CAPTCHA、平台审核/转码结果、标题/封面的编辑选择、字幕撰写/翻译、音乐授权、定时发布与分析。ADB 只能 push、拿 MediaStore URI、开 chooser、点按/截图/logcat，不能断言平台发布成功。
 

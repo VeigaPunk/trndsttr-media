@@ -119,7 +119,7 @@ def count_encodes(scratch: Path) -> tuple[dict[str, float], dict[str, Any]]:
     job = scratch / "job.json"
     job.write_text(json.dumps({
         "kind": publish.KIND, "schema_version": publish.SCHEMA_VERSION, "source": source.name, "title": "probe",
-        "platforms": {name: {"surface": "none"} for name in ("youtube", "vimeo", "pornhub", "tiktok", "x")}}))
+        "platforms": {name: {"surface": "none"} for name in ("youtube", "vimeo", "linkedin", "tiktok", "x")}}))
     encodes: list[Any] = []
     original = media.run_argv
 

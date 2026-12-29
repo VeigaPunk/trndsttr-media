@@ -58,17 +58,16 @@ done
 
 变更动作若失败：先 `get url` + `snapshot` 回读；`outcome_unknown` 时不要盲目重发 `click`/`upload`。外层可加 `timeout 45s agent-browser ...` 进程护栏，触发即视为结果未知。
 
-## 五目标映射
+## 四目标映射
 
 | 目标 | agent-browser 位置（官方入口，未逐页实测） | 编辑/CLI 不能供给 |
 |---|---|---|
 | YouTube | Studio UI 回退：https://studio.youtube.com | made-for-kids 受众、可见性、monetization、权利/同意 |
 | Vimeo | 上传 UI 回退：https://vimeo.com/upload | 隐私/密码、受众、权利 |
-| Pornhub | 仅上传机制文档；不探测、不上传 | 年龄/同意/表演者权利、可见性；未测试 |
 | TikTok | Web 上传回退：https://www.tiktok.com/upload | 受众、音乐/内容权利、CAPTCHA/人审 |
 | X | Compose 媒体回退：https://x.com/compose/post | 受众/敏感媒体、权利、同意 |
 
-共同不能由编辑或 CLI 生成：**同意、受众声明（含 made-for-kids）、权利/所有权、年龄验证、CAPTCHA/人类登录、账号身份、隐私选择、条款接受**。浏览器只能代点，不能替代声明。Pornhub 依 tower 合同仅文档级，不做页面探测/上传。agent-browser 无本地服务 tier；平台侧配额/ToS 未知。
+共同不能由编辑或 CLI 生成：**同意、受众声明（含 made-for-kids）、权利/所有权、年龄验证、CAPTCHA/人类登录、账号身份、隐私选择、条款接受**。浏览器只能代点，不能替代声明。agent-browser 无本地服务 tier；平台侧配额/ToS 未知。
 
 ## 相对 FFmpeg 的能力
 

@@ -192,13 +192,6 @@
         "metadata_sha256": "dc8f0ff3576f478576787ee2e7d1cd4c8071457466a06fce6bddf3ad5463ca91",
         "synthetic_disclosure_field": "Content Disclosures > Made with AI; public page has has_ai_generated_media=true and detection_source=UserDeclared"
       },
-      "pornhub": {
-        "verify_ok": true,
-        "video": {"relative_path": "pornhub/Tidal_Blue_pornhub.mp4", "sha256": "a917955944cde4f384ebeda711a850f3bf8aab9635c1c01521084f9fbae80d97", "bytes": 29853771, "width": 1920, "height": 1080, "fps": 30, "duration_sec": 13.266667, "video_codec": "h264", "audio_codec": "aac"},
-        "cover": {"relative_path": "pornhub/pornhub-thumb-640x360.jpg", "sha256": "415c02eba001856bd2725613bc203d7134375c004eac27867a2761c5959e3f77", "bytes": 20664, "width": 640, "height": 360},
-        "metadata_sha256": "618cbcc5c688e3dea979857c4412126953a51111b51af1532922a4eb51b3380a",
-        "synthetic_disclosure_field": "operator disclosure text in metadata; upload surface requires Model/Content Partner Program"
-      },
       "spotify": {
         "verify_ok": true,
         "audio": {"relative_path": "spotify/audio/01 - Tidal Blue (Calm Ocean at Dusk).flac", "sha256": "d081734b5bc3931bea3bf1730f73fc65689831ef59131f47e75f652a2c111b43", "bytes": 2226400, "codec": "flac", "sample_rate": 44100, "bit_depth": 24, "channels": 2, "duration_sec": 13.262517},
@@ -217,7 +210,6 @@
     "vimeo": {"status": "published", "ok": true, "url": "https://vimeo.com/1256014582", "visibility": "Public", "disclosure": {"field": "Video settings > Content > Includes AI-generated content that appears real + Audio + Visuals", "value": true}, "cover_uploaded": true, "anonymous_verification": {"oembed_http": 200, "public_page_http": 200, "title": "Tidal Blue - Calm Ocean at Dusk (AI-Generated Ambient Short)", "public_badge_observed_by_lane": "Includes AI"}, "notes": "Public visibility, badge, title, description, tags, cover persisted on logged-in readback by publish lane."},
     "tiktok": {"status": "published_public", "ok": true, "url": "https://www.tiktok.com/@joaov6868/video/7720079283498110214", "visibility": "Everyone", "disclosure": {"field": "AI-generated content toggle", "value": true, "modal_action": "Turn on", "public_flags": {"ShowAIGC": true, "aigcLabelType": 1}}, "cover_uploaded": true, "caption_matches_metadata": true, "anonymous_verification": {"oembed_http": 200, "embed_product_id": "7720079283498110214", "page_http": 200, "private_item": false, "is_reviewing": false}, "notes": "TikTok oEmbed returned embed_product_id but null title/author fields on anonymous curl; public page flags and lane's logged-in readback confirmed caption, cover, AI label."},
     "x": {"status": "published", "ok": true, "url": "https://x.com/veigapunk/status/2133374757974180104", "visibility": "Everyone (public)", "disclosure": {"field": "Content Disclosures -> Made with AI", "value": true}, "cover_uploaded": true, "text_matches_metadata": true, "anonymous_verification": {"status_page_http": 200, "syndication_api_http": 200, "has_ai_generated_media": true, "detection_source": "UserDeclared", "syndication_media": "video 1080x1920 duration 13266 ms"}, "notes": "Parent final check: publish.x.com/oEmbed returned 404, while status page and cdn.syndication.twimg.com returned 200 with AI flag and video variants; lane observed oEmbed 200 earlier after posting."},
-    "pornhub": {"status": "operator_required", "ok": false, "url": null, "stop_condition": "operator_required", "blocker": "Logged-in account shows age disclaimer modal and disabledUploads page ('Uploads are only available to members of our Model Program and Content Partner Program'); anonymous /upload 301 redirects to /login; no file input reachable.", "deliverable_ready": true, "notes": "No upload was attempted; deliverable and metadata are ready for an eligible account. Anonymous check re-run by parent: HTTP 301 -> /login."},
     "spotify": {"status": "operator_required", "ok": false, "url": null, "stop_condition": "operator_required", "blocker": "Spotify has no public upload API; artists.spotify.com/providers page exposes distributor handoff only; no file input.", "deliverable_ready": true, "notes": "Release package locally verified. Operator must hand the FLAC/cover/release.csv to a Spotify distributor and complete AI credits disclosures. No publication claimed."}
   },
   "extensions": {
@@ -244,21 +236,21 @@
   },
   "verification": {
     "opdapk": "gateway/tests/test_draft_fallback.py (8) + tests/test_od_routes.py (62) -> 70 passed; ruff clean on changed files; live draft/metadata 200 with deepseek-v4.1-flash; APK 0.1.2 installed on emulator-5590; 21-model UI sweep complete 21/21 accounted (5 success, 16 upstream 402); no com.opdapk crashes in logcat.",
-    "ytchan": "uv run --offline --project .venv pytest tests/ -q -> 480 passed, 2 skipped, 323 subtests passed; ruff check src tests reports 16 style findings (changed test_audio_channels.py clean); all six platform verify.json ok=true with zero failed checks; local deliverables SHA256SUMS verified.",
+    "ytchan": "uv run --offline --project .venv pytest tests/ -q -> 480 passed, 2 skipped, 323 subtests passed; ruff check src tests reports 16 style findings (changed test_audio_channels.py clean); all five platform verify.json ok=true with zero failed checks; local deliverables SHA256SUMS verified.",
     "harmonypip": "HAP built, installed, launched on consumer phone emulator; pairing/status/catalogue/draft/paid image flow observed with screenshots; parent rebuilt from main commit and installed/launched verifying paired layout persisted.",
-    "anonymous_upload_checks": "Parent ran cookieless HTTP checks after publish: YouTube oEmbed 200/watch 200/playability OK/not private/not unlisted; Vimeo oEmbed 200/public 200; TikTok oEmbed 200 (embed_product_id) / page 200 (privateItem=false, isReviewing=false); X status page 200 + syndication 200 with has_ai_generated_media=true; Pornhub /upload 301 to /login; Spotify providers page 200."
+    "anonymous_upload_checks": "Parent ran cookieless HTTP checks after publish: YouTube oEmbed 200/watch 200/playability OK/not private/not unlisted; Vimeo oEmbed 200/public 200; TikTok oEmbed 200 (embed_product_id) / page 200 (privateItem=false, isReviewing=false); X status page 200 + syndication 200 with has_ai_generated_media=true; Spotify providers page 200."
   },
   "limitations": [
     "Upstream AMR media quota was exhausted mid-run: 16/21 swept models and the second recursive reference-edit attempts returned HTTP 402 quota_exceeded. This is an external credit limit, not an APK or gateway defect.",
     "Audio generation models (4) all hit HTTP 402, so they are verified installed-and-selectable/runnable through the Studio UI request path but no audio asset was produced in this demo.",
     "The final showreel uses a locally composed fallback (A1 self-generated image + earlier AMR-generated assets + local ambient audio), because reference image/video edits were blocked by 402.",
-    "Pornhub upload is gated by upload-program eligibility and age modal; Spotify is distributor-only. Neither was uploaded; both have local deliverables ready.",
+    "Spotify is distributor-only. It was not uploaded; its local deliverable is ready.",
     "HarmonyOS consumer client validated on the phone profile only; test-signed HAP; foldable profile untested.",
     "TikTok anonymous oEmbed returned null title/author fields (embed_product_id present); login readback and public page flags provided the stronger confirmation.",
     "X publish.x.com/oEmbed returned 404 during parent final check (200 observed by lane earlier); status page and syndication API confirmed public post and AI disclosure."
   ],
   "not_claimed": [
-    "Pornhub or Spotify publication.",
+    "Spotify publication.",
     "Successful generation from any of the 16 HTTP-402 models or from audio models.",
     "Successful reference image/video edit via A2/V1/V2 attempts.",
     "Production-ready HarmonyOS HAP signing, foldable verification, or store submission.",

@@ -94,9 +94,9 @@ HTTPS、不得 3xx、域名/URL 前缀须在 TT4D 验证；下载任务 **1h 超
 - **字段上限**：视频 `title` 2200 UTF-16；照片 `title` 90 / `description` 4000；`video_cover_timestamp_ms` 非法则回退首帧；`is_aigc` 视频在 `post_info` 内、照片在 body 顶层；`brand_content_toggle`/`brand_organic_toggle` 文档 Required=true，但官方示例全部省略，必须显式传 bool（未实测）。
 - **status**：`PROCESSING_UPLOAD` / `PROCESSING_DOWNLOAD` / `SEND_TO_USER_INBOX` / `PUBLISH_COMPLETE` / `FAILED`（`fail_reason` 如 `file_format_check_failed`、`duration_check_failed`、`frame_rate_check_failed`、`picture_size_check_failed`、`video_pull_failed`、`photo_pull_failed`）。公开帖审核完成后才返回 `publically_available_post_id`。
 
-## 4. 五目标映射与编辑边界
+## 4. 四目标映射与编辑边界
 
-五目标清单本 lane 未下发；下表只填 TikTok 列，父级按同一组件轴并入其余四列。
+四目标清单本 lane 未下发；下表只填 TikTok 列，父级按同一组件轴并入其余三列。
 
 | 组件 | TikTok 供给 | 编辑能否供给 |
 |---|---|---|

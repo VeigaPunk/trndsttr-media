@@ -65,7 +65,7 @@ curl -sS -X POST http://127.0.0.1:10086/command \
 4. **公开帮助页未文档化 `/command` 的 JSON schema**；精确字段来自随 daemon 分发的 `~/.agents/skills/kimi-webbridge/SKILL.md`（v2.0.36）与本机观察。升级可能改字段。
 5. **开源许可证：`unavailable`**。未找到官方开源仓库或 LICENSE；Chrome 商店条目未给开源许可证。维护信号看商店版本；不能按开源项目审计。
 
-## 5. 五目标交付映射
+## 5. 四目标交付映射
 
 容器/视频/音频/时长/大小/比例/分辨率/封面/字幕/元数据由 `media render/verify/metadata` 负责；Kimi 只在平台官方 Web UI 已登录会话中补 **UI fallback**，不改变编码，不推断平台 API。
 
@@ -73,7 +73,6 @@ curl -sS -X POST http://127.0.0.1:10086/command \
 |---|---|---|
 | YouTube | 文件选择、标题/描述/标签、缩略图、字幕、播放列表、可见性/儿童受众控件 | 频道 OAuth、版权/许可、made-for-kids 法律判断、同意 |
 | Vimeo | 上传、标题/描述、缩略图、文本轨、隐私/内容评级 | 账户/团队权限、版权、同意 |
-| Pornhub | 官方上传表单已有字段（标题/标签/分类/缩略图等，以页面为准） | 模特/创作者验证、performer ID、同意证明、权利、审核 |
 | TikTok | 上传、caption、封面、隐私、duet/stitch、披露 | 音乐/素材授权、品牌/AI 披露真实性、同意 |
 | X | 媒体上传、正文、alt text、敏感媒体标记 | 版权、同意、账号保护/受众设置 |
 

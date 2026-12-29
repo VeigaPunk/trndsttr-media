@@ -91,9 +91,9 @@ X API 当前为 **pay-per-usage**，无订阅制。`Post: Create` **$0.015/请�
 
 速率：`POST /2/tweets` 为 **10,000/24h per app、100/15min per user**；`DELETE /2/tweets/:id` 50/15min per user；媒体 INIT/APPEND/FINALIZE 为 180,000/24h per app、**1,875/15min per user**；简单上传 50,000/24h、500/15min；状态查询 100,000/24h、1,000/15min。超限 `429`，读 `x-rate-limit-*`。
 
-## 5. 五目标交付映射
+## 5. 四目标交付映射
 
-五目标为 `youtube|vimeo|pornhub|tiktok|x`；本卡只覆盖 **x**。
+四目标为 `youtube|vimeo|tiktok|x`；本卡只覆盖 **x**。
 
 | 交付组件 | X 原生落点 | 编辑能否提供 |
 |---|---|---|

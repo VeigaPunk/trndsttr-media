@@ -225,7 +225,7 @@ def test_api_metadata_rejects_undocumented_keys(video, tmp_path):
     assert code == 2 and "content_rating" in out["message"]
 
 
-@pytest.mark.parametrize("platform", ["youtube", "pornhub"])
+@pytest.mark.parametrize("platform", ["youtube", "spotify"])
 def test_api_other_platforms_unavailable(video, platform):
     code, out = run(upload.Deps(env={}), "api", "--platform", platform, "--file", str(video))
     assert code == 3 and out["code"] == "unavailable" and out["evidence"] == "unavailable"
@@ -347,7 +347,7 @@ def test_webbridge_login_redirect_stops(video):
 
 
 def test_entry_url_rules(video):
-    code, out = wb_run("http://127.0.0.1:9", "inspect", "--platform", "pornhub")
+    code, out = wb_run("http://127.0.0.1:9", "inspect", "--platform", "telegram")
     assert code == 3 and out["code"] == "operator_required"
     code, out = wb_run("http://127.0.0.1:9", "inspect", "--platform", "vimeo", "--entry-url", "https://evil.example/upload")
     assert code == 2
@@ -635,7 +635,7 @@ def test_kind_and_json_flags_on_every_surface(argv):
     assert args.kind == "audio" and args.json is True
 
 
-@pytest.mark.parametrize("platform", [name for name, url in upload.ENTRY_URLS.items() if url is None and name != "pornhub"])
+@pytest.mark.parametrize("platform", [name for name, url in upload.ENTRY_URLS.items() if url is None])
 def test_platforms_without_an_upload_page_point_at_the_api(video, platform):
     code, out = wb_run("http://127.0.0.1:9", "attach", "--platform", platform, "--file", str(video))
     assert code == 3 and out["code"] == "operator_required" and "use the api surface" in out["message"]

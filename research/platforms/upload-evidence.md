@@ -9,7 +9,6 @@
 | Vimeo | `upload.status=complete` | `transcode.status=complete` 且 `status=available` | `privacy.view=anybody`（前端 Public） |
 | TikTok | `uploaded_bytes == video_size` | `PUBLISH_COMPLETE` | `publicaly_available_post_id` 非空 |
 | X | media finalize 200（会话完成）；`POST /2/tweets` 201 + `data.id` | media `processing_info.state=succeeded` | app-only `GET /2/tweets/{id}` 200 且 attachments 含该媒体 |
-| Pornhub | 上传成功 toast | Video Manager 有条目、转码完成 | 审核后公开视频页 live |
 
 ## YouTube Data API v3
 ```bash
@@ -54,19 +53,9 @@ curl -sS 'https://api.x.com/2/tweets/'"$TWEET_ID"'?tweet.fields=attachments,crea
 `processing_info.state=pending|in_progress|succeeded|failed`；`succeeded` 才可挂帖，`failed` 不可用；finalize 返回 `processing_info` 时按 `check_after_secs` 轮询。`POST /2/tweets` 201 + `CreatePostsResponseData.id` 只是接受；媒体须先 succeeded。GET security 含 `BearerToken`；app-only 文档原文 “access information publicly available on X”。断言 `data.attachments.media_keys` 含上传的 `media_key`（`13_...`；创建帖用 `media_id`，勿混），并查 `includes.media`。app-only 在排除限流/凭证错误后 404/403、而作者 token 可读=非公开。例外：`nullcast=true` 不进公共时间线，`for_super_followers_only`、`share_with_followers`、protected 账号也会让 200 不等于公共可见。
 来源：`https://docs.x.com/x-api/posts/get-post-by-id`（BearerToken、`attachments`、`attachments.media_keys`）；`https://docs.x.com/x-api/media/get-media-upload-status`（processing_info.state）；`https://docs.x.com/x-api/posts/create-post`（201、`CreatePostsResponseData.id`、nullcast）；`https://docs.x.com/fundamentals/authentication/oauth-2-0/overview`（Bearer Token/app-only：publicly available）。
 
-## Pornhub：无 API，仅 UI
-`unavailable`：`https://www.pornhub.com/developers` 本次 404；`developers.pornhub.com` DNS 不解析（environment_observed）。公开文档只有浏览器上传流程，无上传 API。
-- 入口 `https://www.pornhub.com/upload`（本次 200→login）。
-- T：停留至官方所述的 “your video has been uploaded successfully” 通知（How To Upload Videos）。
-- P：`https://www.pornhub.com/video/manage` 的 Video Manager 出现条目（官方；未登录本次 404，登录态边界）；转码 24–48h，先 SD 后 HD，“Once it is finished converting, it will appear on your stream.”
-- Pub：Visibility 选 **Public**（另有 Unlisted）；官方审核文明确完整审核前不能上线，合规内容通常上传后 24h 内发布。成功条件是 Visibility=Public 且公开页 `https://www.pornhub.com/view_video.php?viewkey=<key>` 可访问/出现在频道公开列表，不是 `/upload` 200；Unlisted 也有 URL，不能只凭 URL 200。
-- 人工边界：登录、Model/Studio 验证、共同表演者 ID/Release、CAPTCHA。WebBridge/agent-browser/ADB 仅 fallback，不是 API。
-来源：`https://help.pornhub.com/hc/en-us/articles/4419870696083-How-To-Upload-Videos`（success notification、Visibility、转换时长、Video Manager）；`https://help.pornhub.com/hc/en-us/articles/34927506861843-Verification-Upload-and-Content-Moderation-Process`（Step 3、Step by Step Content Approval Process）；`https://help.pornhub.com/hc/en-us/articles/4419883637907-How-do-I-upload-videos`（upload/progress bar）。
-
 ## 风险与未决
 1. YouTube 字段页只给 `uploadStatus` 枚举名；不能单读 `processed`，须配 `processingDetails`。`terminated` 时该 part 可省略/为空。`privacyStatus=public` 只证明平台声明公开，不证明所有地区/年龄可播放。
 2. Vimeo `transcode.status` 可 null，轮询间隔未文档化；unlisted 也是持链可访问，不能用 200 替代 `privacy.view=anybody`。
 3. TikTok `PUBLISH_COMPLETE` 不等于公开；public id 为空可能是非公开（SELF_ONLY/私密）或审核未完成。
 4. X app-only GET 只证明公开可读；`nullcast`/仅粉丝/受保护账号仍可能 200。`media_key` 与 `media_id` 不同。
-5. Pornhub 24–48h/24h 为典型值非 SLA；登录后状态标签未实测；禁止编造状态端点。
 6. 本子项只读状态，无需转码；未做 live fixture，待真实账号验证。

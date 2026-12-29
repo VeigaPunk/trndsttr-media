@@ -61,7 +61,7 @@ PACKAGED = {"surface": "none"}
 
 
 def test_platforms_share_encodes_and_a_second_run_encodes_nothing(job, encodes):
-    path = job({name: PACKAGED for name in ("youtube", "vimeo", "pornhub", "tiktok", "x")})
+    path = job({name: PACKAGED for name in ("youtube", "vimeo", "linkedin", "tiktok", "x")})
     code, report = publish.run_job(path)
     assert code == 0 and len(encodes) == 2  # one landscape, one portrait
     assert [item["deliverable"]["work"] for item in report["platforms"]] == [
@@ -279,7 +279,7 @@ def test_dry_run_sends_nothing_and_prints_the_command(job):
     ({"platforms": {"myspace": {}}}, "unknown platform"),
     ({"platforms": {"vimeo": {"titel": "x"}}}, "unknown keys: titel"),
     ({"platforms": {"tiktok": {"privacy": "draft", "surface": "webbridge"}}}, "apply only to the api surface"),
-    ({"platforms": {"pornhub": {"target": "me"}}}, "apply only to the api surface"),
+    ({"platforms": {"spotify": {"target": "me"}}}, "apply only to the api surface"),
     ({"platforms": {"tiktok": {"privacy": "nobody"}}}, "privacy must be one of draft"),
     ({"platforms": {"vimeo": {"synthetic_media": "false"}}}, "must be of type bool"),
     ({"platforms": {"tiktok": {"source": ""}}}, "source must not be empty"),

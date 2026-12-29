@@ -612,7 +612,7 @@ Upload results are one JSON object rooted at `{"success", "code", "message"}`. E
 | `invalid_arguments` | 2 | Bad flag value, unknown platform, a video file where only audio is accepted, or an audio file on a wrap platform | Fix the invocation. For audio on YouTube, read the hint and use `media render … --cover … --out ….mp4` |
 | `operator_required` | 3 | A login/consent page, a missing token, a disconnected WebBridge extension, or Spotify audio on a browser/Android surface (no ingest input) | Sign in / set the token / build the distributor package; rerun |
 | `selector_required` | 3 | Zero or several file inputs | Open the upload dialog, `inspect` again, pass `--selector` for the intended input |
-| `unavailable` | 3 | No implemented API for this platform (Spotify audio, TikTok, X, Pornhub), a missing app/device, or the YouTube client could not reach the API | Use the distributor route for Spotify; for YouTube check the device/package or the network, then rerun |
+| `unavailable` | 3 | No implemented API for this platform (Spotify audio, TikTok, X), a missing app/device, or the YouTube client could not reach the API | Use the distributor route for Spotify; for YouTube check the device/package or the network, then rerun |
 | `auth_failed` | 3 | 401/403 credential rejection (not the quota 403) | Mint a fresh token with `youtube.upload`; confirm the account can upload |
 | `insufficient_scope` | 3 | The token lacks the required scope | Re-consent for `youtube.upload` (or the Vimeo scopes) |
 | `rate_limited` | 3 | HTTP 429 | Wait and rerun; there is no automatic retry |

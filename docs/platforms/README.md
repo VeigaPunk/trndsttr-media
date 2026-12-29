@@ -16,7 +16,6 @@ One page per target. Each page maps every native deliverable part: streams, cont
 | Telegram | Bot API `sendVideo` | Bot token is enough; 50 MB | landscape | [telegram.md](telegram.md) |
 | Dailymotion | API v2 upload session + create video | Private API key; token lasts 30 minutes | landscape | [dailymotion.md](dailymotion.md) |
 | PeerTube | `/api/v1/videos/upload-resumable` | Account token of the instance; no review | landscape | [peertube.md](peertube.md) |
-| Pornhub | **None public** | Web uploader only, for verified creators, after moderation | landscape | [pornhub.md](pornhub.md) |
 | Spotify | **None for audio.** Audio reaches Spotify only through a distributor or label; there is no public audio-upload endpoint. | No. This CLI builds a distributor-ready package (WAV audio, 3000x3000 cover, metadata CSV) and stops at the package. | n/a (audio only) | [spotify.md](spotify.md) |
 
 ## Reading rules

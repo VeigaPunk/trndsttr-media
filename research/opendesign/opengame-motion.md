@@ -356,7 +356,7 @@
 **现有 `trndsttr-media` 已覆盖的更好路径**：
 
 - `media render --poster-out --poster-at` 从输出时间线的指定秒抓 PNG，并校验尺寸等于输出尺寸，manifest 记录 `poster.sha256` 与命令（`media.py:587-611`）。这比 `inline-video.ts` 固定首帧更通用。
-- 平台封面约束已记录在 `docs/TOPOLOGY.md:37`（YouTube `thumbnails.set` JPEG/PNG ≤50 MB；Vimeo picture/frame time；TikTok 只能 `video_cover_timestamp_ms`；X 无 API 字段；Pornhub 640×360 或自动选帧）。封面应是“平台字段 + 输出帧/独立图”的问题，不是游戏模板 3:4/16:9 的问题。
+- 平台封面约束已记录在 `docs/TOPOLOGY.md:37`（YouTube `thumbnails.set` JPEG/PNG ≤50 MB；Vimeo picture/frame time；TikTok 只能 `video_cover_timestamp_ms`；X 无 API 字段）。封面应是“平台字段 + 输出帧/独立图”的问题，不是游戏模板 3:4/16:9 的问题。
 
 **判定：不要引入 `opengame-template-cover` 的尺寸/安全区作为视频封面契约。** 若需要设计型封面，走 AMR 图像生成（按平台比例）→ FFmpeg/ImageMagick 缩放裁剪 → `media probe`/`media verify`；若需要帧封面，继续用 `media render --poster-out`。
 
@@ -594,7 +594,7 @@
 - `verifyExport` 的 `full-decode` 对长视频的耗时；是否需要采样/超时策略。
 - `openmotion-media` 的 live catalogue 是否真的返回 `music`/`speech`/`sound-effects`；模型名与参数会变，不能硬编码。
 - `account`（已登录账户，AMR 后端）与 `opendesign`（Cloud Key）的鉴权/计费差异；`account` 的内置音频模型是否仍可用。
-- 平台封面字段：YouTube/Vimeo/TikTok/X/Pornhub 的具体约束以 `platforms/*.json` 为准，不要用游戏封面规则替代。
+- 平台封面字段：YouTube/Vimeo/TikTok/X 的具体约束以 `platforms/*.json` 为准，不要用游戏封面规则替代。
 
 ---
 

@@ -641,4 +641,4 @@ def test_channels_lists_every_platform_and_no_secret(monkeypatch, capsys):
     rows = {row["platform"]: row for row in json.loads(text)}
     assert set(rows) == set(upload.PLATFORMS) and TOKEN not in text
     assert rows["bluesky"]["missing"] == ["BLUESKY_HANDLE"] and not rows["bluesky"]["ready"]
-    assert {name for name, row in rows.items() if not row["direct"]} == {"spotify", "pornhub"}
+    assert {name for name, row in rows.items() if not row["direct"]} == {"spotify"}

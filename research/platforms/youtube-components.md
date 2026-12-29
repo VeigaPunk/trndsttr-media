@@ -1,6 +1,6 @@
-# YouTube 槽报告（五目标之 1/5，2026-12-09）
+# YouTube 槽报告（四目标之 1/4，2026-12-09）
 
-五目标为 `youtube|vimeo|pornhub|tiktok|x`；本叶只覆盖 **youtube**。官方无上传 CLI，走 YouTube Data API v3 + OAuth 2.0 Bearer。父 catalog 可直接落：`metadata.title_max_chars=100`、`description_max_chars=5000`、`tags_max_chars=500`；`max_bytes=274877906944`（256 GiB）；`max_duration_seconds=43200`（verified；unverified 900）；`profiles.landscape=1920x1080`；`api.documented=true`。缩略图、字幕、章节、隐私、受众、许可、分类、播放列表属于 ingest 扩展，不应塞入 `notes` 自由文本。
+四目标为 `youtube|vimeo|tiktok|x`；本叶只覆盖 **youtube**。官方无上传 CLI，走 YouTube Data API v3 + OAuth 2.0 Bearer。父 catalog 可直接落：`metadata.title_max_chars=100`、`description_max_chars=5000`、`tags_max_chars=500`；`max_bytes=274877906944`（256 GiB）；`max_duration_seconds=43200`（verified；unverified 900）；`profiles.landscape=1920x1080`；`api.documented=true`。缩略图、字幕、章节、隐私、受众、许可、分类、播放列表属于 ingest 扩展，不应塞入 `notes` 自由文本。
 
 ## 1. 交付组件与编辑边界
 
@@ -76,9 +76,9 @@ DELETE https://youtube.googleapis.com/youtube/v3/videos?id=VIDEO_ID
 - **Made for kids**：`status.selfDeclaredMadeForKids` 在 insert/update 可写；`status.madeForKids` 只读；读取用 `videos.list?part=status`。这是 COPPA 法定受众声明，不是普通标签；设错可能有法律/账号后果。设为 kids 会关闭评论、个性化广告、Save to playlist 等。YouTube 可用机器学习覆盖设置，错误/滥用时甚至不可改回，只能申诉。
 - **配额/层级**：`videos.insert` 为独立桶，**1 unit/次，100 次/日、100 次/分/project**；其余端点共用 **10,000 units/日**。`thumbnails.set=50`、`captions.insert=400`、`playlists.insert=50`、`playlistItems.insert=50`、`videos.update=50`、`videos.delete=50`、`videoCategories.list=1`。扩配额需 compliance audit；默认配额内上传 public/unlisted 不要求 audit。单一 `youtube.force-ssl` 可覆盖全部；`youtube.upload` 可覆盖上传+封面，但不覆盖字幕。
 
-## 4. 五目标映射与不可由编辑提供
+## 4. 四目标映射与不可由编辑提供
 
-YouTube 槽交付 = **视频母版 + 封面字节 + 字幕文件 + 标题/简介/标签/分类 + 描述内章节 + 隐私/受众/许可/播放列表字段**。其余四目标另叶。编辑/渲染可生成前三类与文本，但**不能生成**：频道所有权与 OAuth 授权、Google 账号/手机验证、COPPA 受众判定与法律责任、版权/音乐/肖像授权及 consent/release、Content ID 状态、缩略图人工审核与每日配额、私有视频邀请（仅 Studio UI）、年龄限制（`contentDetails` 不在可写 parts）、YouTube 的 moderation/rejection 结果。任何“上传成功”必须由平台返回 video id 且 processing 成功，不能以本地 HTTP 200 代替。
+YouTube 槽交付 = **视频母版 + 封面字节 + 字幕文件 + 标题/简介/标签/分类 + 描述内章节 + 隐私/受众/许可/播放列表字段**。其余三目标另叶。编辑/渲染可生成前三类与文本，但**不能生成**：频道所有权与 OAuth 授权、Google 账号/手机验证、COPPA 受众判定与法律责任、版权/音乐/肖像授权及 consent/release、Content ID 状态、缩略图人工审核与每日配额、私有视频邀请（仅 Studio UI）、年龄限制（`contentDetails` 不在可写 parts）、YouTube 的 moderation/rejection 结果。任何“上传成功”必须由平台返回 video id 且 processing 成功，不能以本地 HTTP 200 代替。
 
 ## 5. 矛盾、未知与风险
 

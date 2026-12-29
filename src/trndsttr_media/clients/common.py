@@ -32,7 +32,7 @@ STOP_CODES = frozenset({
     "auth_failed", "insufficient_scope", "rate_limited", "quota_exceeded",
 })
 
-PLATFORMS = ("youtube", "vimeo", "tiktok", "x", "pornhub", "spotify", "instagram", "facebook", "linkedin",
+PLATFORMS = ("youtube", "vimeo", "tiktok", "x", "spotify", "instagram", "facebook", "linkedin",
              "bluesky", "mastodon", "telegram", "dailymotion", "peertube")
 
 # Official browser entry points. ``None`` means no exact upload route was
@@ -42,7 +42,6 @@ ENTRY_URLS: dict[str, str | None] = {
     "vimeo": "https://vimeo.com/upload",
     "tiktok": "https://www.tiktok.com/tiktokstudio/upload",
     "x": "https://x.com/compose/post",
-    "pornhub": None,
     # No upload input: this is Spotify's distributor/label onboarding console.
     "spotify": "https://artists.spotify.com/providers",
     # Published through their APIs; no browser upload route has been verified.
@@ -56,7 +55,6 @@ ALLOWED_HOSTS: dict[str, frozenset[str]] = {
     "vimeo": frozenset({"vimeo.com", "www.vimeo.com"}),
     "tiktok": frozenset({"www.tiktok.com", "tiktok.com"}),
     "x": frozenset({"x.com", "twitter.com"}),
-    "pornhub": frozenset({"www.pornhub.com", "pornhub.com"}),
     "spotify": frozenset({"artists.spotify.com"}),
     "instagram": frozenset({"www.instagram.com", "instagram.com"}),
     "facebook": frozenset({"www.facebook.com", "facebook.com", "business.facebook.com"}),
@@ -145,7 +143,7 @@ def entry_url(platform: str, override: str | None) -> str:
     if override is None:
         url = ENTRY_URLS[platform]
         if url is None:
-            ways = [] if platform == "pornhub" else ["use the api surface"]
+            ways = ["use the api surface"]
             if ALLOWED_HOSTS[platform]:
                 ways.append(f"pass --entry-url with an https URL on {', '.join(sorted(ALLOWED_HOSTS[platform]))}")
             raise UploadError("operator_required", f"no verified upload URL for {platform}; {' or '.join(ways)}",
@@ -205,9 +203,6 @@ def _disclosure_step(platform: str, surface: str, field: str | None, value: Any)
     if platform == "x":
         return (f"The API upload sends {field}={rendered}. A browser handoff has no documented toggle, so disclose "
                 "AI use in the post text there and verify it before publishing.")
-    if platform == "pornhub":
-        return (f"In the Pornhub upload form find '{field}' and select the option for {rendered}; the exact "
-                "label is unpublished, so verify it before publishing.")
     if surface == "api":
         return f"The API upload sends {field}={rendered}; verify the label on the published post."
     return f"Set '{field}' to {rendered} in the platform UI and verify it before publishing."

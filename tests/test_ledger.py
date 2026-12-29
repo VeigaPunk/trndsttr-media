@@ -279,7 +279,7 @@ def test_repo_evidence_seeds_the_ledger_once():
     assert first["added"] >= 13 and second["added"] == 0
     found = {(entry["platform"], entry["remote_id"]) for entry in ledger.Ledger().entries().values()}
     assert {("youtube", "Pd6ME7fgB1I"), ("vimeo", "1256328712"), ("x", "2133406922275700815")} <= found
-    assert not any(platform in ("pornhub", "spotify") for platform, _ in found)
+    assert not any(platform == "spotify" for platform, _ in found)
 
 
 def test_x_evidence_records_the_file_that_was_really_posted():

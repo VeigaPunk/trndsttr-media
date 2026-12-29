@@ -1,4 +1,4 @@
-# X 分块媒体上传侦察（五目标中的 `x` 列）
+# X 分块媒体上传侦察（四目标中的 `x` 列）
 
 访问日期 **2026-12-09**。下列全部为 **documented**（本会话 `curl` 读取 docs.x.com，HTTP 200）；未执行上传、OAuth 授权、表单提交或 UI 探测，因此没有任何 **empirically_tested** 结论。
 
@@ -58,7 +58,7 @@ enum：`tweet_image|tweet_gif|tweet_video|amplify_video|dm_image|dm_gif|dm_video
 
 OAuth 2.0 user context scope `media`（"replaces deprecated alias `media.write`; existing `media.write` tokens continue to work"），也接受 OAuth 1.0a `UserToken`；app-only Bearer 不可用。速率（"Media (8 endpoints)"，列名 Per App | Per User）：initialize/append/finalize `180,000/24hrs | 1,875/15min`；GET status `100,000/24hrs | 1,000/15min`；metadata `50,000/24hrs | 500/15min`；subtitles `10,000/24hrs | 100/15min`（两列窗口不同，语义按页首 per-app/per-user 定义，存疑）。计费页仅列 "Media Metadata $0.005 per request"，上传端点未单列价格。
 
-## 7. 五目标交付映射（`youtube|vimeo|pornhub|tiktok|x`，仅填 `x`）
+## 7. 四目标交付映射（`youtube|vimeo|tiktok|x`，仅填 `x`）
 
 1. **容器/流**：`video/mp4`（推荐 H264 High + AAC-LC、yuv420p）；INIT 也接受 `video/webm`、`video/mp2t`、`video/quicktime`。
 2. **时长/大小/画幅**：0.5 s–20 min / 512 MB，≤1280x1024、≤60 fps。

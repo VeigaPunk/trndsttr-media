@@ -1,4 +1,4 @@
-# Domain 6 侦查结果：Vimeo 官方 API 与 Pornhub 官方 API
+# Domain 6 侦查结果：Vimeo 官方 API
 
 **方法说明（重要）**：`developer.vimeo.com` 现为 Next.js 客户端渲染站点，静态 HTML 只有壳。本报告中的 Vimeo 指南正文与 API 参考，是我从页面自带的 `__NEXT_DATA__`/OpenAPI JSON 块与对应 `chunks/pages/apipages/...js` 中提取的原文（每页正文均可复现），URL 一律给"页面 URL"并在需要处标注"内容取自该页 JS chunk"。全程只做 `GET/HEAD/OPTIONS`，未登录、未上传、未提交表单、未安装任何工具。
 
@@ -8,7 +8,6 @@
 
 - **Vimeo**：上传是官方一等公民。三条通道（`tus` / `post` / `pull`），主推 `tus` 断点续传；`POST /me/videos` 建占位 → `PATCH upload.upload_link` 传字节 → `HEAD` 查 offset → `?fields=transcode.status` 轮询。**tus 不是标准 tus 建链**（没有 `POST /files`），上传链接由 Vimeo 预先生成。
 - **免费账号上传需人工审批**（付费套餐自动批准），最长 5 个工作日；且 tarball 级限制明确：**单文件 ≤ 300 GB、时长 ≤ 24 小时**。
-- **Pornhub：不存在任何官方公开上传 API。** 官方 webmasters 面只提供**只读**资产（嵌入库 CSV 打包、RSS、搜索 JSON），上传只能走网页 UI / Model Program 人工入驻。`developer.pornhub.com` 无 DNS，`api.pornhub.com` 根路径返回 `Not Found`。
 
 ---
 
@@ -75,7 +74,7 @@
 | `type` 枚举：`captions`/`chapters`/`descriptions`/`metadata`/`subtitles`；**chapters 无法通过 API 上传**（官方明确） | 同上 + 指南正文 | documented | 章节只能站内手工建 |
 | 文本轨 `link` 带 `link_expires_time`（ISO 8601），过期需重建资源 | https://developer.vimeo.com/api/reference/responses/text-track | documented | 长流程要检查过期时间 |
 | 每语言每类型只能有 1 条 active 轨 | https://developer.vimeo.com/api/upload/texttracks | documented | 多语言字幕互不冲突，同语言覆盖需 PATCH |
-| 视频文件直链：需 token 具备 `public`、`private`、`video_files` 三个 scope；`play` 链接 24h 过期、`files` 不过期、`download` 24h 过期；所有链接是 302 跳 CDN | https://help.vimeo.com/hc/en-us/articles/12427806914577-About-video-file-download-links-from-the-API | documented | 若要把成品再分发到 Pornhub，这里可取回源文件（但需付费套餐） |
+| 视频文件直链：需 token 具备 `public`、`private`、`video_files` 三个 scope；`play` 链接 24h 过期、`files` 不过期、`download` 24h 过期；所有链接是 302 跳 CDN | https://help.vimeo.com/hc/en-us/articles/12427806914577-About-video-file-download-links-from-the-API | documented | 若要把成品再分发，这里可取回源文件（但需付费套餐） |
 
 ### A4. 认证、scope、应用审批
 
@@ -94,50 +93,15 @@
 
 ---
 
-## B. Pornhub
-
-### B1. 官方存在的东西（全部只读）
-
-| 能力/事实 | 来源 URL | 证据等级 | 与基线/契约的关系 |
-|---|---|---|---|
-| `/webmasters` 页面标题为 **"Embed Videos - Pornhub.com"**，内容只有"嵌入库下载 + RSS"两块，无任何 API/上传文档 | https://www.pornhub.com/webmasters | environment-observed（GET 200，832 KB HTML；正文提取确认） | 该站点的"webmasters"= 嵌入分发，不是开发者门户 |
-| 嵌入库全量打包：`https://www.pornhub.com/files/pornhub.com-db.zip`，`content-type: application/zip`，`content-length: 1,610,552,855`（≈1.6 GB）；页面称内含 .ZIP 里的 .CSV，字段为 video URLs、thumbnail URLs、tags、duration、title、embed codes | https://www.pornhub.com/webmasters （下载链接 `/files/pornhub.com-db.zip`） | environment-observed（仅 HEAD，未下载） | 这是"批量取元数据"的唯一官方全量途径；与上传无关 |
-| 新增视频 RSS / 更新 feed：`https://www.pornhub.com/video/webmasterss`，`content-type: application/xml` | https://www.pornhub.com/webmasters （"RSS for Added Videos"/"Update feed"） | environment-observed（HEAD 200） | 增量发现用 |
-| 删除视频清单：`https://www.pornhub.com/files/deleted.csv`，`content-type: text/csv`，`content-length: 2,049,047,285`（≈2.0 GB） | 同上（"RSS for Deleted Videos"） | environment-observed（仅 HEAD，未下载） | 删除同步用 |
-| 搜索 JSON API（公开、无需 token）：`GET https://www.pornhub.com/webmasters/search`，返回 `{"videos":[...]}`，默认 30 条 | https://www.pornhub.com/webmasters/search | environment-observed（GET 200，`application/json`） | 可做选题/竞品分析；只读 |
-| 已实测可用参数：`search`、`page`、`tags[]`、`stars[]`、`category`、`thumbsize`（如 `thumbsize=large`） | 同上 | environment-observed（逐参数 GET 对比：`search=test`、`page=3`、`tags[]=test`、`stars[]=test`、`category=asian` 均返回 30 条；`category=test` 返回错误对象） | 参数**无官方文档**，只能按行为推断 |
-| `ordering=newest` 与 `ordering=hottest` 返回的首页视频 ID 相同 —— 未观察到可辨别效果 | 同上 | environment-observed（样本量 1，可能巧合） | 不要依赖该参数排序 |
-| 错误体：`{"code":"2001","message":"No Videos found!","example":"https://www.pornhub.com/webmasters/search?page=1&search=sexy&thumbsize=large"}` —— 官方示例 URL 反过来暴露了 `page`/`search`/`thumbsize` 三参数 | 同上（`category=test`、`search=zzzzqqqqnotexist` 实测） | environment-observed | 这是目前最接近"官方参数说明"的东西 |
-| 每条形如：`video_id`、`title`、`url`（`view_video.php?viewkey=`）、`duration`（"17:43"）、`views`、`rating`、`ratings`、`publish_date`、`thumb`/`default_thumb`/`thumbs[]`、`tags[]`、`categories[]`、`pornstars[]`、`segment` | 同上（`jq '.videos[0]|keys'` 实测） | environment-observed | 字段足够驱动选题与元数据生成 |
-| 分类清单：`GET https://www.pornhub.com/webmasters/categories` → `{"categories":[{"id":37,"category":"18-25"},...]}` | https://www.pornhub.com/webmasters/categories | environment-observed（GET 200，8.7 KB JSON） | 用于把 `category` 参数约束到合法值 |
-| 标签清单：`GET https://www.pornhub.com/webmasters/tags?list=a` → `{"warning":"We had to change the response structure due to high amount of tags...","tagsCount":472949,"tags":[...]}`；不带 `list=a` 时返回 `{"code":"3002","message":"No tags found.","example":".../webmasters/tags?list=a"}` | https://www.pornhub.com/webmasters/tags?list=a | environment-observed（GET 200，7.47 MB） | 47 万标签，按首字母分片拉取 |
-| 评分/点赞 GUID 等辅助接口在 HTML 中存在（如 `/api/v1/user/*` 登录相关），但均非内容 API、需登录态 | https://www.pornhub.com/webmasters （页面脚本内 `checkAccountUrl`、`checkPasswordUrl`） | environment-observed | 不碰登录面 |
-
-### B2. 明确不存在的（unavailable 行）
-
-| 能力/事实 | 来源 URL | 证据等级 | 与基线/契约的关系 |
-|---|---|---|---|
-| **不存在任何官方公开的"上传视频"API**（无 endpoint、无 scope、无 token 发放、无文档） | 全站检索结论：https://www.pornhub.com/webmasters （只有嵌入库/RSS）；https://help.pornhub.com/hc/en-us/search?query=API （仅返回透明度报告里提到的 Google Content Safety API）；https://www.pornhub.com/api → 404 HTML；https://www.pornhub.com/api/v1/video/search → 404 HTML | **unavailable** | 本地契约的"发布到 Pornhub"必须降级为人工/半自动（生成素材+元数据+上传清单），不能自动化投递 |
-| `developer.pornhub.com` 不存在（DNS 无法解析，curl exit 000） | `getent hosts developer.pornhub.com` 无结果；`curl https://developer.pornhub.com/` → 000 | **unavailable** | 无开发者门户 |
-| `api.pornhub.com` 存在主机但**根路径与 `/v1/` 均返回纯文本 `Not Found`（9 字节）**，无 API 根、无文档、无版本发现 | https://api.pornhub.com/ ；https://api.pornhub.com/v1/ | **unavailable** | 该域名不是对外 API 入口 |
-| 无任何官方 OAuth / API key / 应用注册流程 | 上述各处均无 app 注册、client_id、token 页面 | **unavailable** | 只能人工操作 |
-| 上传只能走网页 UI（`/upload`、`/upload/video` 均返回 200 HTML，需登录态）；"批量上传 + 定时发布"也是 UI 内功能 | https://www.pornhub.com/upload ；https://help.pornhub.com/hc/en-us/articles/26163716355731-Can-I-Do-Batch-Uploads-and-Scheduled-Releases | documented（帮助中心，2026-10-29 更新） | 批量仍是人工点选，不是 API |
-| 内容合作方入驻为**人工审核流程**（Content Partner Program / Model Program），无技术对接文档；官网流程写的是 "Register → Upload videos → Traffic → Make money" | https://www.pornhub.com/partners/cpp ；https://www.pornhub.com/partners/models ；https://www.pornhub.com/information/partner | documented | 规模化发布需谈 CP 合作，仍非公开 API |
-| 上传流程本身需逐条人工填元数据、共同表演者身份验证、可见性选择（Public/Unlisted）、可选 Shorties 竖版 | https://help.pornhub.com/hc/en-us/articles/4419870696083-How-To-Upload-Videos （2026-12-07 更新） | documented | 自动化只能做到"准备好文件+字段"，最后一步必须人工 |
-
----
-
-## C. 与 FFmpeg 基线 / 本地契约的关系（要点）
+## B. 与 FFmpeg 基线 / 本地契约的关系（要点）
 
 1. **Vimeo 是"直传"模型**：本地 FFmpeg 出片 → tus 推送 → 轮询 `transcode.status`。Vimeo 侧负责转码与多码率，本地不需要为 Vimeo 生成 HLS。
 2. **Vimeo 的硬边界可直接做前置校验**：≤300 GB、≤24 h；`upload.size` 必须精确到字节（string）。
 3. **Vimeo 的字幕/封面也可 API 化**：VTT 由 FFmpeg `-f webvtt` 产出后 PUT；封面可用 `POST pictures` 的 `time` 参数让 Vimeo 截帧，省一次本地抽帧（若要精确构图再用 FFmpeg）。
-4. **Pornhub 无上传 API**，本地契约只能做到"产出符合其要求的 MP4 + 标题/标签/描述清单 + 竖版 Shorties 变体"，发布环节人工。其官方只读搜索 JSON 可用于选题与标签研究，但**无文档、无 SLA、无速率承诺**，需自带节流与缓存。
-5. **Pornhub 的 1.6 GB / 2.0 GB 全量包**不适合每次拉取，适合一次性建库 + RSS/删除 CSV 增量。
 
 ---
 
-## D. 缺口（gaps / unknowns）
+## C. 缺口（gaps / unknowns）
 
 1. **未做真实上传**（只读契约）：tus 全流程、200 vs 201 的实际返回、`upload.upload_link` 的有效期、409 的具体触发条件，均为 documented 而非 empirically-tested。
 2. **Vimeo 文档内部矛盾未解**：① 指南说 tus 的 POST 返回 200，参考说 201；② 帮助中心（2025-05）说"没有转码 webhook"，API 参考（2026）却列出 `video-transcode-complete` 等 webhook；③ 参考说 `upload.size` 非必填，指南说 tus 必填。
@@ -146,10 +110,7 @@
 5. **Vimeo tus 上传链接 TTL 未文档化**：只知 `upload.upload_link` 由 POST 返回，未说明多久失效；长任务需实测。
 6. **Vimeo `privacy.view` 请求体与响应体枚举不一致**（8 vs 13），且 `team`/`users` 语义在新套餐下是否仍可用未验证。
 7. **Vimeo 个人访问令牌的 scope 上限**：文档说在 App 页勾选，但未说明免费号能否勾 `video_files`（该 scope 明写需 Standard+）。
-8. **Pornhub 搜索 JSON 完全无官方文档**：参数集合是我按行为探测（`search`/`page`/`tags[]`/`stars[]`/`category`/`thumbsize`），`ordering` 无效；无速率限制、无 ToS 条款说明、无稳定性承诺。是否允许程序化调用、允许的 QPS，均未知。
-9. **Pornhub 是否存在非公开的 CP/Partner 上传接口**：官方页面只写人工流程，未提及技术对接；无法从不登录的公开面证伪"合作方私下有 API"。
-10. **Pornhub 全量包的实际字段与更新频率**未验证（仅 HEAD，未下载 1.6 GB/2.0 GB 文件）。
-11. **未验证 Vimeo 免费账号审批的实际时长**（官方称最长 5 个工作日）与拒绝率。
-12. **未检查 Vimeo OTT / Livestream 独立 API**（超出本次"上传/媒体/元数据/认证"范围）。
+8. **未验证 Vimeo 免费账号审批的实际时长**（官方称最长 5 个工作日）与拒绝率。
+9. **未检查 Vimeo OTT / Livestream 独立 API**（超出本次"上传/媒体/元数据/认证"范围）。
 
 **工具安装记录**：无（本次仅使用系统自带 `curl`/`jq`/`python3`，未安装或升级任何工具）。
