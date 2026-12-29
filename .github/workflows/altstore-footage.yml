@@ -34,10 +34,16 @@ jobs:
           sed -i '' 's/"DEBUG MARKETPLACE"/DEBUG/;s/= MARKETPLACE;/= "";/' AltStore.xcodeproj/project.pbxproj
           # Its bundled corecrypto turns every warning into an error, and newer compilers warn about more.
           find . \( -name '*.pbxproj' -o -name '*.xcconfig' \) -print0 | xargs -0 sed -i '' -E 's/-Werror(=[a-z-]+)?/-Wno-error/g;s/(GCC_TREAT_WARNINGS_AS_ERRORS *= *)YES/\1NO/'
-          xcodebuild build -IDEBuildingContinueBuildingAfterErrors=YES GCC_TREAT_WARNINGS_AS_ERRORS=NO -workspace AltStore.xcworkspace -scheme AltStore -configuration Debug -sdk iphonesimulator \
+          # These two ship for devices only. AltStore uses them to patch old iPhones, which the guide never does.
+          printf 'void *fragmentzip_open(const char *u) { return 0; }\nint fragmentzip_download_file(void *z, const char *r, const char *s, void *c) { return -1; }\nvoid fragmentzip_close(void *z) {}\n' > ../stub.c
+          xcrun --sdk iphonesimulator clang -target arm64-apple-ios14.0-simulator -c ../stub.c -o ../stub.o
+          echo 'int altstore_guide_no_curl;' > ../curl.c; xcrun --sdk iphonesimulator clang -target arm64-apple-ios14.0-simulator -c ../curl.c -o ../curl.o
+          rm Dependencies/fragmentzip/libfragmentzip.a Dependencies/libcurl/libcurl.a
+          xcrun libtool -static -o Dependencies/fragmentzip/libfragmentzip.a ../stub.o; xcrun libtool -static -o Dependencies/libcurl/libcurl.a ../curl.o
+          xcodebuild build -IDEBuildingContinueBuildingAfterErrors=YES GCC_TREAT_WARNINGS_AS_ERRORS=NO RUN_CLANG_STATIC_ANALYZER=NO COMPILER_INDEX_STORE_ENABLE=NO -workspace AltStore.xcworkspace -scheme AltStore -configuration Debug -sdk iphonesimulator \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath ../dd ARCHS=arm64 ONLY_ACTIVE_ARCH=YES \
             CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO DEVELOPMENT_TEAM= -skipPackagePluginValidation -skipMacroValidation \
-            2>&1 | tee ../build.log | grep -E 'error:|BUILD|warning: unre' | head -60
+            2>&1 | tee ../build.log | grep -E '(^|[^=])error:|^ld: |Undefined|BUILD' | cut -c1-400 | head -60
           find ../dd/Build/Products -name '*.app' -maxdepth 3
       - name: Film
         run: |
