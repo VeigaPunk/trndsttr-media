@@ -34,6 +34,12 @@ done
 adb logcat -c
 adb logcat -v time '*:W' > /tmp/logcat.txt 2>&1 &
 python3 "$here/film.py" "$out"
+# What was made, straight from the app's own storage (a debug build lets adb read it).
+mkdir -p "$out/media"
+for f in $(adb shell run-as com.opdapk find . -type f -size +40k 2>/dev/null | tr -d '\r' | grep -E '/files/[^/]+$' | grep -v -E '\.thumb|thumbnail'); do
+  adb exec-out run-as com.opdapk cat "$f" > "$out/media/$(basename "$f")"
+done
+( cd "$out/media" && for f in *; do [ -f "$f" ] && echo "$(file -b --mime-type "$f") $(stat -c %s "$f") $f"; done ) > "$out/media.txt" 2>&1
 # What the phone complained about, without the key should anything have echoed it.
 tail -n 600 /tmp/logcat.txt | sed "s/${OPD_AMR_KEY}/[key]/g" > "$out/logcat.txt"
 timeout 20 adb logcat -b crash -d 2>&1 | sed "s/${OPD_AMR_KEY}/[key]/g" > "$out/crashes.txt"
