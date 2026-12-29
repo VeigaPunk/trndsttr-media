@@ -27,4 +27,6 @@ for c in "enter" "clock -e hhmm 1000" "battery -e level 100 -e plugged false" "n
   adb shell am broadcast -a com.android.systemui.demo -e command $c >/dev/null
 done
 python3 "$here/film.py" "$out"
+adb logcat -b crash -d > "$out/crashes.txt" 2>&1
+free -m > "$out/host.txt"; sudo dmesg 2>/dev/null | grep -i -E "killed process|out of memory" | tail -5 >> "$out/host.txt"
 true
