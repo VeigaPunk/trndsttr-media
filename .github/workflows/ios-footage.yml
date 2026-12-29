@@ -2,9 +2,6 @@
 name: ios-footage
 on:
   workflow_dispatch:
-  push:
-    branches: ["claude/**"]
-    paths: ["footage/ios/film.py", ".github/workflows/ios-footage.yml"]
 permissions:
   contents: read
 jobs:

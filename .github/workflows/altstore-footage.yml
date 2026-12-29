@@ -2,9 +2,6 @@
 name: altstore-footage
 on:
   workflow_dispatch:
-  push:
-    branches: ["claude/**"]
-    paths: ["footage/altstore/**", ".github/workflows/altstore-footage.yml"]
 permissions:
   contents: read
 concurrency:
@@ -70,7 +67,7 @@ jobs:
             mkdir -p "take/$lang/shots"
             TEST_RUNNER_SHOTS_DIR="$PWD/take/$lang/shots" TEST_RUNNER_STORE_ID="$id" TEST_RUNNER_WAY="${{ matrix.way }}" python3 kit/footage/altstore/record.py "take/$lang" -- \
               xcodebuild test -project kit/footage/altstore/ui/Guide.xcodeproj -scheme Guide -destination "id=$udid" -derivedDataPath ddui \
-              -only-testing:GuideUITests/GuideUITests/test2Source -collect-test-diagnostics never -parallel-testing-enabled NO > "take/$lang/xcodebuild.log" 2>&1 || tail -30 "take/$lang/xcodebuild.log"
+              -collect-test-diagnostics never -parallel-testing-enabled NO > "take/$lang/xcodebuild.log" 2>&1 || tail -30 "take/$lang/xcodebuild.log"
             xcrun simctl shutdown "$udid"
           done
       - run: mkdir -p take && cp build.log take/

@@ -1,9 +1,6 @@
 name: apk-footage
 on:
   workflow_dispatch:
-  push:
-    branches: ["claude/**"]
-    paths: ["footage/apk/**", ".github/workflows/apk-footage.yml"]
 permissions:
   contents: read
 jobs:
