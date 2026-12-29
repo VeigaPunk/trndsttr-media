@@ -44,6 +44,7 @@ def rec(name=None):
     if name:
         scene, part = name, 0
     part += 1
+    clear()
     recorder = subprocess.Popen(["adb", "shell", "screenrecord", "--bit-rate", "16000000", "--time-limit", "175", f"/sdcard/{scene}-{part}.mp4"])
     began = time.time()
     time.sleep(1.2)
@@ -90,7 +91,20 @@ def look(label, exact=False):
                     return (left + right) // 2, (top + bottom) // 2
         except Exception:
             pass
+    clear()
     return None
+
+
+def clear():
+    """Closes the emulator's own "isn't responding" dialogs, which lie over the app."""
+    try:
+        close = d(text="Close app")
+        if close.exists:
+            mark("closed a system dialog")
+            close.click()
+            time.sleep(1)
+    except Exception:
+        pass
 
 
 def wait(label, seconds=20, exact=False):
@@ -220,8 +234,11 @@ def model(name):
 
 
 def key():
-    wait("Watch it get built", 60)
-    time.sleep(2)
+    for _ in range(12):  # a phone that has just started is busy, and its launcher may hang
+        clear()
+        time.sleep(2)
+    if not wait("Watch it get built", 60):
+        raise RuntimeError("the first screen did not come")
     shot("first")
     rec("start")
     time.sleep(4)
@@ -231,6 +248,8 @@ def key():
     mark("first screen")
     stop()
     at = reach("omp pass key")
+    if not at:
+        raise RuntimeError("the key field cannot be reached")
     sh(f"input tap {at[0]} {at[1]}")
     time.sleep(1)
     hide()

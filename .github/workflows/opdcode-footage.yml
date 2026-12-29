@@ -11,7 +11,8 @@ jobs:
     if: "!contains(github.event.head_commit.message, '[iphone only]')"
     strategy:
       fail-fast: false
-      matrix: {lang: [pt, en]}
+      matrix:
+        lang: ${{ fromJSON(contains(github.event.head_commit.message, '[pt only]') && '["pt"]' || contains(github.event.head_commit.message, '[en only]') && '["en"]' || '["pt","en"]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 80
     steps:
@@ -41,7 +42,8 @@ jobs:
     if: "!contains(github.event.head_commit.message, '[android only]')"
     strategy:
       fail-fast: false
-      matrix: {lang: [pt, en]}
+      matrix:
+        lang: ${{ fromJSON(contains(github.event.head_commit.message, '[pt only]') && '["pt"]' || contains(github.event.head_commit.message, '[en only]') && '["en"]' || '["pt","en"]') }}
     runs-on: macos-26
     timeout-minutes: 100
     env:
