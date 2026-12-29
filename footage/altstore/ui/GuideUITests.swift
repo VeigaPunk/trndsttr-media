@@ -100,7 +100,7 @@ final class GuideUITests: XCTestCase {
         store.swipeUp(velocity: .slow); sleep(1); mark("source-apps", store)
         press(store, "View All", "Ver todos", "Ver tudo", wait: 3); mark("all-apps", store)
         store.swipeUp(velocity: .slow); sleep(1); mark("all-apps-more", store)
-        let row = NSPredicate(format: "label MATCHES %@", "(Bluff Harbour|Usage Bar|Search|Cluck Horizon|Margin & Mustard|Exa|Minerva)( by .*|\\n.*)?")
+        let row = NSPredicate(format: "label MATCHES %@", "(Bluff Harbour|Usage Bar|Cluck Horizon|Margin & Mustard|Exa|Minerva)( by .*|\\n.*)?")
         for _ in 0..<3 {
             let hits = store.descendants(matching: .any).matching(row).allElementsBoundByIndex
             if let hit = hits.first(where: { $0.isHittable && $0.frame.minY > 130 }) { hit.tap(); break }
