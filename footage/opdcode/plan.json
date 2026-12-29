@@ -1,11 +1,29 @@
 {
  "film": {
   "android": {
+   "templates": [
+    "pt",
+    "en"
+   ],
    "site refine": [
-    "pt"
+    "pt",
+    "en"
+   ],
+   "app usage": [
+    "pt",
+    "en"
    ]
   },
-  "iphone": {}
+  "iphone": {
+   "test2Game": [
+    "pt",
+    "en"
+   ],
+   "test3Code": [
+    "pt",
+    "en"
+   ]
+  }
  },
  "models": {
   "deepseek": "deepseek-v4.1-flash-1214",

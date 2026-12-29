@@ -1,10 +1,7 @@
-# Films OPD Code, one job for each scene and language named under "film" in footage/opdcode/plan.json.
+# Films OPD Code when run by hand, one job for each scene and language named under "film" in footage/opdcode/plan.json.
 # Every job shows its progress as a commit status and gives its own artifact, so one scene can be judged and filmed again alone.
 name: opdcode-footage
 on:
-  push:
-    branches: [claude/project-thread-hh1gyh]
-    paths: [footage/opdcode/plan.json]
   workflow_dispatch:
 permissions:
   contents: read
