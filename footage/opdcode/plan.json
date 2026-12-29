@@ -1,16 +1,7 @@
 {
  "film": {
-  "android": {
-   "app usage": [
-    "pt",
-    "en"
-   ]
-  },
+  "android": {},
   "iphone": {
-   "test2Game": [
-    "pt",
-    "en"
-   ],
    "test3Code": [
     "pt",
     "en"

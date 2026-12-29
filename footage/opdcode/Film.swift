@@ -124,6 +124,19 @@ final class OpdCodeUITests: ScreenTests {
         return true
     }
 
+    /// The button under the answer when XCTest can name it, the tab next to Chat when it cannot.
+    private func open(_ name: String, tab: String) {
+        let exact = app.buttons.matching(NSPredicate(format: "label == %@", name)).firstMatch
+        let height = app.windows.firstMatch.frame.height
+        if exact.waitForExistence(timeout: 4), exact.frame.midY > 130, exact.frame.midY < height - 90 {
+            mark("tap \(name)")
+            exact.tap()
+        } else {
+            mark("tap \(tab)")
+            app.buttons.matching(NSPredicate(format: "label == %@", tab)).firstMatch.tap()
+        }
+    }
+
     func test1Key() {
         launch()
         see("Watch it get built", 90)
@@ -169,7 +182,7 @@ final class OpdCodeUITests: ScreenTests {
         finish(film: 50)
         shot("game-built")
         rec("play")
-        tap("See the page")
+        open("See the page", tab: "Preview")
         pause(4)
         shot("game-page")
         tap("Full screen")
@@ -201,7 +214,7 @@ final class OpdCodeUITests: ScreenTests {
         shot("code-built")
         rec("run")
         pause(2)
-        tap("Open it")
+        open("Open it", tab: "Run")
         pause(3)
         shot("run-page")
         let run = app.webViews.firstMatch.buttons.firstMatch
