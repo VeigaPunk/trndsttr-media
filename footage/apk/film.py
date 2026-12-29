@@ -26,8 +26,8 @@ def sh(command):
     return adb("shell", command).decode(errors="replace")
 
 
-def mark(what):
-    events.append([round(time.time() - began, 2), what])
+def mark(what, *at):
+    events.append([round(time.time() - began, 2), what, *at])
     print(events[-1], flush=True)
     (OUT / "events.json").write_text(json.dumps(events, indent=1, ensure_ascii=False))
 
@@ -50,7 +50,11 @@ def nodes():
 def find(label, wait=15.0, kind=""):
     end = time.time() + wait
     while True:
-        for text, says, cls, x, y in nodes():
+        seen = nodes()
+        for text, says, cls, x, y in seen:
+            if text in ("Wait", "Aguarde", "Esperar"):  # an emulator's own app that hangs
+                sh(f"input tap {x} {y}")
+        for text, says, cls, x, y in seen:
             if cls.endswith(kind) and any(re.fullmatch(label, s, re.I) for s in (text, says) if s or kind):
                 return x, y
         if time.time() > end:
@@ -65,7 +69,7 @@ def press(label, name, wait=15.0, then=1.5, kind=""):
         print([n for n in nodes() if n[0] or n[1]], flush=True)
         return False
     time.sleep(0.8)
-    mark(name)
+    mark(name, *at)
     sh(f"input tap {at[0]} {at[1]}")
     time.sleep(then)
     shot(name)
@@ -95,7 +99,7 @@ for _ in range(16):
     sh("input swipe 540 1700 540 700 350")
     time.sleep(0.5)
 shot("row")
-mark("tap install on the site" if row else "missing row")
+mark(*("tap install on the site", *row[3:]) if row else ["missing row"])
 if row:
     sh(f"input tap {row[3]} {row[4]}")
 time.sleep(2)
@@ -107,7 +111,7 @@ if not press("Open|Abrir", "open file", 12, 3):
     shot("shade")
     press(f".*{NAME}.*apk.*", "open notification", 6, 3)
 if press("Settings|Configurações|Definições", "settings", 8, 2.5):
-    press("", "allow", 6, 2, kind="Switch")
+    press("Allow from this source|Permitir (desta|dessa|esta) fonte|Autorizar (desta|dessa|esta) fonte", "allow", 8, 2)
     mark("back")
     sh("input keyevent BACK")
     time.sleep(2)
