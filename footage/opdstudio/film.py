@@ -238,10 +238,7 @@ def explore():
             shot("share")
             back()
         back()
-    press("Settings", then=2)
-    for i in range(4):
-        shot(f"settings-{i}")
-        swipe(1000)
+    # Settings is left out: it names the account by the end of its key.
 
 
 SCENES = {f.__name__: f for f in (key, explore)}
