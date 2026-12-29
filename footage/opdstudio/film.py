@@ -30,6 +30,10 @@ def adb(*args, timeout=90):
     return subprocess.run(["adb", *args], capture_output=True, timeout=timeout).stdout
 
 
+def alive():
+    return adb("get-state", timeout=20).strip() == b"device"
+
+
 def sh(command):
     return adb("shell", command).decode(errors="replace")
 
@@ -163,6 +167,9 @@ def key():
     shot("typed", tree=not REAL)
     press("Connect", then=1)
     mark("checking")
+    for _ in range(12):
+        time.sleep(1)
+        print("alive" if alive() else "gone", round(time.time() - began, 1), flush=True)
     if not find("Generate", 60):
         shot("refused", tree=not REAL)
         raise RuntimeError("the key was not accepted")
@@ -204,10 +211,13 @@ def explore():
     shot("prompt")
     press("Generate image", then=2)
     shot("confirm")
-    press("Confirm", then=0.5)
-    for i in range(6):
-        shot(f"after-{i}")
-        time.sleep(2.5)
+    if REAL:  # a rehearsal buys nothing
+        press("Dismiss", then=1)
+    else:
+        press("Confirm", then=0.5)
+        for i in range(6):
+            shot(f"after-{i}")
+            time.sleep(2.5)
     press("Jobs", then=2)
     shot("jobs")
     press("History", then=2)
@@ -257,5 +267,8 @@ sh(f"pm clear {APP}")
 sh(f"pm grant {APP} android.permission.POST_NOTIFICATIONS")
 sh(f"am start -W -n {APP}/.MainActivity")
 for name in PLAN["scenes"]:
+    if not alive():
+        print("the device is gone", flush=True)
+        break
     film(SCENES[name])
 (OUT / "events.json").write_text(json.dumps(events, indent=1))

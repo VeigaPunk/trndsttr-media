@@ -7,12 +7,20 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: opdstudio-footage
+  group: opdstudio-footage-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   film:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {api: 34, gpu: swiftshader_indirect}
+          - {api: 34, gpu: swangle_indirect}
+          - {api: 35, gpu: swiftshader_indirect}
+          - {api: 33, gpu: swiftshader_indirect}
     runs-on: ubuntu-24.04
-    timeout-minutes: 75
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
       - id: plan
@@ -40,7 +48,7 @@ jobs:
           OPD_MODE: ${{ steps.plan.outputs.mode }}
           OPD_AMR_KEY: ${{ steps.plan.outputs.mode == 'real' && secrets.OPD_AMR_KEY || '' }}
         with:
-          api-level: 34
+          api-level: ${{ matrix.api }}
           target: google_apis
           arch: x86_64
           profile: pixel_6
@@ -48,8 +56,8 @@ jobs:
           ram-size: 4096M
           disk-size: 6G
           disable-animations: false
-          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          emulator-options: -no-window -gpu ${{ matrix.gpu }} -no-snapshot -noaudio -no-boot-anim
           script: bash footage/opdstudio/host.sh take
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: opdstudio-take, path: take, compression-level: 0}
+        with: {name: "opdstudio-take-${{ matrix.api }}-${{ matrix.gpu }}", path: take, compression-level: 0}
