@@ -1,9 +1,6 @@
 name: opdstudio-footage
 on:
   workflow_dispatch:
-  push:
-    branches: [claude/project-thread-5nqied]
-    paths: ["footage/opdstudio/**", ".github/workflows/opdstudio-footage.yml"]
 permissions:
   contents: read
 concurrency:
