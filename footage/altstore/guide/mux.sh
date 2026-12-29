@@ -1,6 +1,7 @@
 # mux.sh LANG [tall]: join parts, add the voice, music and loudness
-set -e; cd "$(dirname "$0")"; n=$1${2:+-tall}
-for i in 0 1 2 3; do echo "file '$PWD/o/$n-part$i.mp4'"; done > o/$n.txt
+set -e; cd /tmp/site/tut; n=$1${2:+-tall}
+P="part0 part1 part2 part3"; [ -f o/$n-part0.mp4 ] || P="q0 part2 part3"; [ $1 = pt ] && P="${P/part2 part3/q1}"
+for i in $P part4 part5 part6 part7; do echo "file '$PWD/o/$n-$i.mp4'"; done > o/$n.txt
 ffmpeg -v error -y -f concat -safe 0 -i o/$n.txt -c copy o/$n-silent.mp4
 python3 - $1 $n <<'P'
 import json,subprocess,sys

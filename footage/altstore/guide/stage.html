@@ -25,6 +25,7 @@ li.on{color:#fff}li.on:before{background:#5fd6c8;border-color:#5fd6c8}
 .sw{width:84px;height:50px;border-radius:25px;background:#d9d9de;position:relative}.sw:after{content:"";position:absolute;width:44px;height:44px;border-radius:50%;background:#fff;top:3px;left:calc(3px + 34px*var(--v,0))}
 body.tall{width:1080px;height:1920px}.tall .left{left:76px;top:120px;width:900px}.tall .bars{margin:18px 0 28px}.tall h1{font-size:64px}.tall ul{margin-top:28px;gap:14px}.tall li{font-size:34px}
 .tall .right{left:0;top:592px;transform:scale(.9643);transform-origin:0 0}.tall .pill{position:absolute;right:0;top:-14px;margin:0;padding:12px 20px;font-size:28px}.tall .sub{top:1452px;height:158px;font-size:44px;padding:0 60px}
+.tall .left:not(:has(.step)) .pill{position:static;margin-top:24px}
 </style><div id=s></div><script>
 const S=document.getElementById('s'),Q=new URLSearchParams(location.search),L=Q.get('l'),en=L=='en',T=(a,b)=>en?a:b;
 if(Q.get('tall'))document.body.className='tall';let TL,CL;const cache={};
@@ -32,7 +33,7 @@ const im=u=>{if(!cache[u]){const i=new Image();i.src=u;cache[u]=i.decode().catch
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),e=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2},tw=(t,a,d=.6)=>e((t-a)/d);
 const mix=(a,b,k)=>a+(b-a)*k;
 let W;const at=(w,n=0)=>{w=w.toLowerCase();const m=W.filter(x=>x[0].toLowerCase().replace(/[.,:?]/g,'')==w);if(!m[n])throw Error('word '+w+' '+W.map(x=>x[0]).join(' '));return m[n][1]};
-const frame=(c,t)=>{const k=CL[c];const f=Math.round(cl(t*30,0,k.n-1))+1;return im(`f/${c}/${String(f).padStart(4,'0')}.jpg`)};
+const frame=(c,t)=>{const k=CL[c];const f=Math.round(cl(t*30,0,k.n-1))+1;return im(`f/${k.p||c}/${String(f).padStart(4,'0')}.jpg`)};
 const phone=(html,x,y,w,h=w*2.174)=>`<div class=ph style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:${w*.16}px"><div class=sc style="border-radius:${w*.135}px">${html}</div></div>`;
 const clip=(c,t)=>`<img src="${frame(c,t)}">`;
 const ring=(x,y,t,a)=>{const k=(t-a)/.9;if(k<0||k>1.6)return'';const p=k%.8/.8;return`<div class=ring style="left:${x}px;top:${y}px;width:${mix(120,60,e(p))}px;height:${mix(120,60,e(p))}px;opacity:${1-Math.max(0,(k-1.3)/.3)}"></div>`};

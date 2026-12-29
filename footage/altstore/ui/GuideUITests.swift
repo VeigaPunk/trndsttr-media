@@ -66,18 +66,22 @@ final class GuideUITests: XCTestCase {
         let board = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         store.launch(); sleep(5)
         _ = tapButton(board, ["Allow", "Permitir"], wait: 3); mark("store", store)
-        let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
-        safari.launch(); sleep(2)
-        _ = tapButton(safari, ["Continue", "Continuar"], wait: 2)
-        safari.open(URL(string: "https://veigapunk.dev/")!); sleep(8)
-        for _ in 0..<3 where safari.otherElements["PopoverDismissRegion"].exists || safari.buttons["xmark.circle.fill"].exists {
-            _ = tapButton(safari, ["Close", "Fechar"], wait: 2)
-            if safari.otherElements["PopoverDismissRegion"].exists { safari.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.12)).tap(); sleep(1) }
+        if ProcessInfo.processInfo.environment["WAY"] == "site" {
+            let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
+            safari.launch(); sleep(2)
+            _ = tapButton(safari, ["Continue", "Continuar"], wait: 2)
+            safari.open(URL(string: "https://veigapunk.dev/")!); sleep(8)
+            for _ in 0..<3 where safari.otherElements["PopoverDismissRegion"].exists || safari.buttons["xmark.circle.fill"].exists {
+                _ = tapButton(safari, ["Close", "Fechar"], wait: 2)
+                if safari.otherElements["PopoverDismissRegion"].exists { safari.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.12)).tap(); sleep(1) }
+            }
+            mark("site", safari)
+            safari.swipeUp(velocity: .slow); sleep(1); mark("site-ios", safari)
+            press(safari, "Add to AltStore", wait: 4, swipes: 3); mark("site-add", safari)
+            if !tapButton(safari, ["Open", "Abrir"], wait: 4) { _ = tapButton(board, ["Open", "Abrir"], wait: 3) }
+        } else {
+            store.open(URL(string: "altstore://source?url=https://veigapunk.dev/altstore.json")!); sleep(4)
         }
-        mark("site", safari)
-        safari.swipeUp(velocity: .slow); sleep(1); mark("site-ios", safari)
-        press(safari, "Add to AltStore", wait: 4, swipes: 3); mark("site-add", safari)
-        if !tapButton(safari, ["Open", "Abrir"], wait: 4) { _ = tapButton(board, ["Open", "Abrir"], wait: 3) }
         sleep(4); mark("source", store)
         let confirm = ["Add Source"]
         // iOS 26 shows a plus in the navigation bar where older versions show ADD.

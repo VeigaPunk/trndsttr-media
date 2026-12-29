@@ -18,6 +18,8 @@ jobs:
         lang: [en-US]
         # The default branch builds AltStore PAL, which refuses sources like this one. Viewers install Classic.
         ref: [classic]
+        # "link" opens the source from its link. "site" goes through veigapunk.dev in Safari first.
+        way: [link, site]
     runs-on: macos-26
     timeout-minutes: 60
     env:
@@ -27,7 +29,11 @@ jobs:
         with: {path: kit, persist-credentials: false}
       - uses: actions/checkout@v5
         with: {repository: altstoreio/AltStore, ref: '${{ matrix.ref }}', path: store, submodules: recursive, persist-credentials: false}
+      - uses: actions/cache@v4
+        id: app
+        with: {path: dd/Build/Products, key: 'altstore-sim-${{ matrix.ref }}-1'}
       - name: Build AltStore for the simulator
+        if: steps.app.outputs.cache-hit != 'true'
         working-directory: store
         run: |
           set -o pipefail
@@ -58,8 +64,11 @@ jobs:
             xcrun simctl spawn "$udid" defaults write -g AppleLocale -string "${lang/-/_}"
             xcrun simctl shutdown "$udid"; xcrun simctl boot "$udid"; xcrun simctl bootstatus "$udid" -b > /dev/null
             xcrun simctl install "$udid" "$app"
+            # The first launch on a fresh simulator can take longer than a test waits, so get it over with.
+            xcrun simctl launch "$udid" "$id"; xcrun simctl launch "$udid" com.apple.mobilesafari; sleep 45
+            xcrun simctl terminate "$udid" com.apple.mobilesafari || true
             mkdir -p "take/$lang/shots"
-            TEST_RUNNER_SHOTS_DIR="$PWD/take/$lang/shots" TEST_RUNNER_STORE_ID="$id" python3 kit/footage/altstore/record.py "take/$lang" -- \
+            TEST_RUNNER_SHOTS_DIR="$PWD/take/$lang/shots" TEST_RUNNER_STORE_ID="$id" TEST_RUNNER_WAY="${{ matrix.way }}" python3 kit/footage/altstore/record.py "take/$lang" -- \
               xcodebuild test -project kit/footage/altstore/ui/Guide.xcodeproj -scheme Guide -destination "id=$udid" -derivedDataPath ddui \
               -only-testing:GuideUITests/GuideUITests/test2Source -collect-test-diagnostics never -parallel-testing-enabled NO > "take/$lang/xcodebuild.log" 2>&1 || tail -30 "take/$lang/xcodebuild.log"
             xcrun simctl shutdown "$udid"
@@ -68,7 +77,7 @@ jobs:
         if: always()
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: 'altstore-phone-${{ matrix.lang }}-${{ matrix.ref }}', path: take, compression-level: 0}
+        with: {name: 'altstore-phone-${{ matrix.lang }}-${{ matrix.ref }}-${{ matrix.way }}', path: take, compression-level: 0}
   mac:
     if: github.event_name == 'workflow_dispatch'
     runs-on: macos-26
