@@ -6,11 +6,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-concurrency:
-  group: opdcode-footage-${{ github.ref }}
-  cancel-in-progress: true
 jobs:
   android:
+    if: "!contains(github.event.head_commit.message, '[iphone only]')"
     strategy:
       fail-fast: false
       matrix: {lang: [pt, en]}
@@ -40,6 +38,7 @@ jobs:
         if: always()
         with: {name: "opdcode-android-${{ matrix.lang }}", path: take/take.cms, compression-level: 0}
   iphone:
+    if: "!contains(github.event.head_commit.message, '[android only]')"
     strategy:
       fail-fast: false
       matrix: {lang: [pt, en]}

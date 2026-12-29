@@ -1,4 +1,5 @@
 {
+ "take": 2,
  "models": {"deepseek": "deepseek-v4.1-flash-1214", "kimi": "kimi-k3.2-flash"},
  "pt": {
   "site": "Crie um site completo e bem acabado para o Céu Aberto, passeios noturnos para ver estrelas. Três páginas ligadas por um menu: início, passeios e reserva. Céu estrelado animado em canvas, ilustrações em SVG, simulador de reserva que funciona. Tudo em português. Decida tudo sozinho.",

@@ -224,8 +224,10 @@ def key():
     time.sleep(1)
     d(className="android.widget.EditText").set_text(KEY)
     time.sleep(1.5)
-    sh("input keyevent 111")
-    time.sleep(1)
+    # The button starts below the fold, and stays there while the key field is long.
+    if not reach("Check key and start", up=350):
+        shot("no-button")
+        raise RuntimeError("the button that checks the key cannot be reached")
     rec()
     press("Check key and start", 20, then=0.5)
     if not wait("What should we make?", 60):
@@ -472,10 +474,12 @@ def usage():
     stop()
 
 
+failed = []
 for step in (key, templates, site, refine, habits, usage):
     try:
         step()
     except Exception as e:
+        failed.append(step.__name__)
         print(f"!! {step.__name__}: {e}".replace(KEY, "[key]"), flush=True)
         (OUT / f"error-{step.__name__}.txt").write_text(traceback.format_exc().replace(KEY, "[key]"))
         try:
@@ -486,3 +490,4 @@ for step in (key, templates, site, refine, habits, usage):
         if step is key:
             break
 stop()
+sys.exit("not filmed: " + ", ".join(failed) if failed else 0)
