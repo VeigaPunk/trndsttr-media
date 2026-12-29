@@ -1,0 +1,42 @@
+{
+ "pt": {
+  "hook": "Eu fiz este site inteiro no celular, só descrevendo o que eu queria.",
+  "app": "O OPD Code é um app gratuito para Android e iPhone. Você descreve a ideia, e a inteligência artificial programa.",
+  "plan": "Aqui eu uso o plano OpenDesign Go: oito dólares no primeiro mês, depois dez. O DeepSeek V4.1 Flash e o Kimi K3.2 Flash já estão incluídos.",
+  "site": "Pedi ao DeepSeek um site completo de passeios para ver estrelas. Ele escreve os arquivos, abre a página e confere o resultado.",
+  "result": "Três páginas, céu estrelado, desenhos em SVG e um formulário de reserva que funciona de verdade.",
+  "switch": "No meio do projeto, eu troco para o Kimi e toco em uma sugestão. As versões anteriores ficam guardadas, e dá para voltar atrás.",
+  "habit": "Depois, um app de hábitos feito pelo Kimi, com sequências e gráfico da semana.",
+  "game": "No iPhone, o mesmo app. Pedi um jogo ao Kimi, e já dá para jogar na hora.",
+  "python": "Também roda código de verdade. O DeepSeek escreveu este programa em Python, testou e rodou no próprio celular.",
+  "templates": "São dezesseis templates e vinte e nove sistemas de design para começar.",
+  "files": "E os arquivos são seus: dá para abrir o código, editar e salvar tudo em um zip.",
+  "get": "Baixe para Android ou iPhone em veigapunk.dev. O link do plano está na descrição.",
+  "end": [
+   "OPD Code",
+   "Grátis para Android e iPhone",
+   "*veigapunk.dev",
+   "Link do OpenDesign Go na descrição"
+  ]
+ },
+ "en": {
+  "hook": "I made this whole website on my phone, just by describing what I wanted.",
+  "app": "OPD Code is a free app for Android and iPhone. You describe the idea, and the AI writes the code.",
+  "plan": "I am using the OpenDesign Go plan: eight dollars for the first month, then ten. DeepSeek V4.1 Flash and Kimi K3.2 Flash are both included.",
+  "site": "I asked DeepSeek for a complete site for stargazing tours. It writes the files, opens the page and checks the result.",
+  "result": "Three pages, a starry sky, drawings in SVG, and a booking form that really works.",
+  "switch": "Halfway through, I switch to Kimi and tap a suggestion. Earlier versions are kept, so I can always go back.",
+  "habit": "Next, a habit tracker built by Kimi, with streaks and a chart of the week.",
+  "game": "On iPhone, it is the same app. I asked Kimi for a game, and I can play it right away.",
+  "python": "It runs real code too. DeepSeek wrote this Python program, tested it, and ran it right on the phone.",
+  "templates": "There are sixteen templates and twenty-nine design systems to start from.",
+  "files": "And the files are yours: open the code, edit it, and save everything as a zip.",
+  "get": "Get it for Android or iPhone at veigapunk.dev. The link to the plan is in the description.",
+  "end": [
+   "OPD Code",
+   "Free for Android and iPhone",
+   "*veigapunk.dev",
+   "OpenDesign Go link in the description"
+  ]
+ }
+}

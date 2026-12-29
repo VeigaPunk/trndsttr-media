@@ -1,0 +1,46 @@
+{
+ "film": {
+  "android": {
+   "templates": [
+    "pt",
+    "en"
+   ],
+   "site refine": [
+    "pt",
+    "en"
+   ],
+   "app usage": [
+    "pt",
+    "en"
+   ]
+  },
+  "iphone": {
+   "test2Game": [
+    "pt",
+    "en"
+   ],
+   "test3Code": [
+    "pt",
+    "en"
+   ]
+  }
+ },
+ "models": {
+  "deepseek": "deepseek-v4.1-flash-1214",
+  "kimi": "kimi-k3.2-flash"
+ },
+ "pt": {
+  "site": "Crie um site completo e bem acabado para o Céu Aberto, passeios noturnos para ver estrelas. Três páginas ligadas por um menu: início, passeios e reserva. Céu estrelado animado em canvas, ilustrações em SVG, simulador de reserva que funciona. Tudo em português. Decida tudo sozinho.",
+  "app": "Crie um app de hábitos em português: toque para marcar, sequência de dias, gráfico da semana, botão para adicionar e confete ao completar o dia. Salve no aparelho. Comece com quatro hábitos de exemplo. Decida tudo sozinho.",
+  "game": "Crie um jogo em português: cometas caem sobre uma cidade à noite e eu passo o dedo neles para estourar. Combos, placar, partículas e fases cada vez mais rápidas. Bem bonito. Decida tudo sozinho.",
+  "code": "Um programa em Python que simula 20 mil lançamentos de dois dados, imprime uma tabela e salva um gráfico em SVG. Textos em português.",
+  "refine": "Dê vida à página com pequenas animações que expliquem o que muda."
+ },
+ "en": {
+  "site": "Make a complete, polished website for Open Sky, night tours to see the stars. Three pages joined by a menu: home, tours and booking. An animated starry sky on canvas, SVG drawings, a booking simulator that works. Decide everything yourself.",
+  "app": "Make a habit tracker app: tap to check off, day streaks, a chart of the week, a button to add habits and confetti when the day is complete. Save on the phone. Start with four sample habits. Decide everything yourself.",
+  "game": "Make a game: comets fall on a city at night and I swipe through them to burst them. Combos, score, particles and levels that get faster and faster. Make it beautiful. Decide everything yourself.",
+  "code": "A Python program that simulates 20 thousand rolls of two dice, prints a table and saves a chart as an SVG file.",
+  "refine": "Bring the page to life with a few small animations that explain what changes."
+ }
+}

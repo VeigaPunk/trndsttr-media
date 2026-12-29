@@ -1,0 +1,119 @@
+# Films OPD Code when run by hand, one job for each scene and language named under "film" in footage/opdcode/plan.json.
+# Every job shows its progress as a commit status and gives its own artifact, so one scene can be judged and filmed again alone.
+name: opdcode-footage
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  statuses: write
+env:
+  FILM_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      android: ${{ steps.plan.outputs.android }}
+      iphone: ${{ steps.plan.outputs.iphone }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: plan
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'PY'
+          import json
+          film = json.load(open("footage/opdcode/plan.json"))["film"]
+          for phone in ("android", "iphone"):
+              print(f"{phone}={json.dumps([{'scenes': scenes, 'lang': lang} for scenes, langs in film.get(phone, {}).items() for lang in langs])}")
+          PY
+  android:
+    needs: plan
+    if: needs.plan.outputs.android != '[]'
+    name: Android ${{ matrix.take.scenes }} (${{ matrix.take.lang }})
+    strategy:
+      fail-fast: false
+      matrix: {take: "${{ fromJSON(needs.plan.outputs.android) }}"}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        env:
+          OPD_AMR_KEY: ${{ secrets.OPD_AMR_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+          FILM_NAME: android ${{ matrix.take.scenes }} (${{ matrix.take.lang }})
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          cores: 4
+          ram-size: 4096M
+          disk-size: 6G
+          disable-animations: false
+          emulator-options: -no-window -gpu swangle_indirect -no-snapshot -noaudio -no-boot-anim
+          script: bash footage/opdcode/host.sh take ${{ matrix.take.lang }} ${{ matrix.take.scenes }}
+      - id: name
+        if: always()
+        run: echo "name=$(echo 'android-${{ matrix.take.scenes }}-${{ matrix.take.lang }}' | tr ' ' '-')" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "opdcode-${{ steps.name.outputs.name }}", path: take/take.cms, compression-level: 0}
+  iphone-build:
+    needs: plan
+    if: needs.plan.outputs.iphone != '[]'
+    name: iPhone build
+    runs-on: macos-26
+    timeout-minutes: 45
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
+        with: {repository: VeigaPunk/opendesignapk, ref: v0.3.1, path: opd, persist-credentials: false}
+      # The app does not change between takes, so a build is kept for as long as the filming script stays the same.
+      - uses: actions/cache@v4
+        id: built
+        with:
+          path: iphone.tar
+          key: opdcode-iphone-v0.3.1-${{ hashFiles('footage/opdcode/Film.swift', 'footage/opdcode/ios-build.sh') }}
+      - uses: actions/cache@v4
+        if: steps.built.outputs.cache-hit != 'true'
+        with:
+          path: |
+            ~/.konan
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: opdcode-kotlin-${{ hashFiles('opd/ios/build.gradle.kts', 'opd/ios/*/build.gradle.kts') }}
+      - if: steps.built.outputs.cache-hit != 'true'
+        run: JAVA_HOME="$JAVA_HOME_21_arm64" bash footage/opdcode/ios-build.sh opd iphone.tar
+      - uses: actions/upload-artifact@v4
+        with: {name: iphone-build, path: iphone.tar, retention-days: 3}
+  iphone:
+    needs: [plan, iphone-build]
+    name: iPhone ${{ matrix.take.scenes }} (${{ matrix.take.lang }})
+    strategy:
+      fail-fast: false
+      matrix: {take: "${{ fromJSON(needs.plan.outputs.iphone) }}"}
+    runs-on: macos-26
+    timeout-minutes: 55
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        with: {name: iphone-build}
+      - env:
+          OPD_AMR_KEY: ${{ secrets.OPD_AMR_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+          FILM_NAME: iphone ${{ matrix.take.scenes }} (${{ matrix.take.lang }})
+        run: bash footage/opdcode/ios.sh iphone.tar take ${{ matrix.take.lang }} ${{ matrix.take.scenes }}
+      - id: name
+        if: always()
+        run: echo "name=$(echo 'iphone-${{ matrix.take.scenes }}-${{ matrix.take.lang }}' | tr ' ' '-')" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "opdcode-${{ steps.name.outputs.name }}", path: take/take.cms, compression-level: 0}
