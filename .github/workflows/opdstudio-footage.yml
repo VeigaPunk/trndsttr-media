@@ -1,0 +1,64 @@
+name: opdstudio-footage
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: opdstudio-footage-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  film:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {api: 34, gpu: swangle_indirect}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v5
+      - id: plan
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'PY'
+          import json
+          plan = json.load(open("footage/opdstudio/plan.json"))
+          print(f"mode={plan['mode']}")
+          print(f"app={plan['app']}")
+          PY
+      - uses: actions/checkout@v5
+        if: steps.plan.outputs.app != 'release'
+        with: {repository: VeigaPunk/opendesignapk, ref: "${{ steps.plan.outputs.app }}", path: opd}
+      - uses: actions/setup-java@v5
+        if: steps.plan.outputs.app != 'release'
+        with: {distribution: temurin, java-version: "21"}
+      - uses: gradle/actions/setup-gradle@v5
+        if: steps.plan.outputs.app != 'release'
+      - name: Build the app from source
+        if: steps.plan.outputs.app != 'release'
+        working-directory: opd
+        run: |
+          # Only a rehearsal is pointed at the pretend cloud; otherwise the build talks to Open Design.
+          ./gradlew :app:assembleDebug ${{ steps.plan.outputs.mode == 'mock' && '-PopdCloudUrl=http://127.0.0.1:8899' || '' }} --console=plain -q
+          ./gradlew --stop && pkill -f 'Daemon|kotlin' || true  # the emulator needs the memory
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        env:
+          OPD_MODE: ${{ steps.plan.outputs.mode }}
+          OPD_AMR_KEY: ${{ steps.plan.outputs.mode == 'real' && secrets.OPD_AMR_KEY || '' }}
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          cores: 4
+          ram-size: 4096M
+          disk-size: 6G
+          disable-animations: false
+          emulator-options: -no-window -gpu ${{ matrix.gpu }} -no-snapshot -noaudio -no-boot-anim
+          script: bash footage/opdstudio/host.sh take
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "opdstudio-take-${{ matrix.api }}-${{ matrix.gpu }}", path: take, compression-level: 0}
