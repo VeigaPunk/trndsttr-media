@@ -130,8 +130,18 @@ def swipe(up=700, ms=500, x=1040, y=1500):
     time.sleep(0.8)
 
 
+def hide():
+    """Puts the keyboard away. Text is set through accessibility, so nobody types on it."""
+    for _ in range(3):
+        if "mInputShown=true" not in sh("dumpsys input_method | grep mInputShown"):
+            return
+        sh("input keyevent 4")
+        time.sleep(0.9)
+
+
 def write(text, nth=0):
     """Types into the field in focus the way it looks when a person types: a few letters more each time."""
+    hide()
     mark("type")
     field = d(className="android.widget.EditText", focused=True)
     if not field.exists:
@@ -140,6 +150,7 @@ def write(text, nth=0):
     for end in range(step, len(text) + step, step):
         field.set_text(text[:end])
     mark("typed")
+    hide()
 
 
 def busy():
@@ -155,8 +166,8 @@ def finish(minutes=12):
         if look("Or write your own answer below"):
             shot("question")
             mark("question")
-            d(className="android.widget.EditText").click()
             d(className="android.widget.EditText").set_text(NOBODY)
+            hide()
             time.sleep(0.6)
             press("Answer", 5, exact=True, need=False)
             time.sleep(4)
@@ -222,8 +233,10 @@ def key():
     at = reach("omp pass key")
     sh(f"input tap {at[0]} {at[1]}")
     time.sleep(1)
+    hide()
     d(className="android.widget.EditText").set_text(KEY)
     time.sleep(1.5)
+    hide()
     # The button starts below the fold, and stays there while the key field is long.
     if not reach("Check key and start", up=350):
         shot("no-button")
@@ -289,8 +302,6 @@ def build(name, request, who, look_of=None):
     time.sleep(1)
     press("Describe a page", 15, then=1)
     write(request)
-    time.sleep(1)
-    sh("input keyevent 111")
     time.sleep(1)
     if look_of:
         try:
