@@ -1,0 +1,27 @@
+# Films the iOS apps in an iPhone simulator, by running each repository's own simulator tests under a screen recorder.
+name: ios-footage
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  film:
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [bastion-afterdark, stremapk, boteco-truco, redline-labyrinth, bloodbrowser, opendesignapk, pulse-vault, cluck-horizon,
+              search-ipa, rosebuttonapk, bluff-harbour-ios]
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+        with: {path: kit, persist-credentials: false}
+      - uses: actions/checkout@v5
+        with: {repository: "VeigaPunk/${{ matrix.app }}", path: app, persist-credentials: false}
+      - uses: oven-sh/setup-bun@v2
+      - run: python3 kit/footage/ios/film.py app take
+      - run: cp -R "$RUNNER_TEMP"/shots "$RUNNER_TEMP"/bt/shots take/ 2>/dev/null || true
+        if: always()
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "ios-${{ matrix.app }}", path: take, compression-level: 0}
