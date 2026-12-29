@@ -1,6 +1,34 @@
 {
- "take": 4,
- "models": {"deepseek": "deepseek-v4.1-flash-1214", "kimi": "kimi-k3.2-flash"},
+ "film": {
+  "android": {
+   "templates": [
+    "pt",
+    "en"
+   ],
+   "site refine": [
+    "pt",
+    "en"
+   ],
+   "app usage": [
+    "pt",
+    "en"
+   ]
+  },
+  "iphone": {
+   "test2Game": [
+    "pt",
+    "en"
+   ],
+   "test3Code": [
+    "pt",
+    "en"
+   ]
+  }
+ },
+ "models": {
+  "deepseek": "deepseek-v4.1-flash-1214",
+  "kimi": "kimi-k3.2-flash"
+ },
  "pt": {
   "site": "Crie um site completo e bem acabado para o Céu Aberto, passeios noturnos para ver estrelas. Três páginas ligadas por um menu: início, passeios e reserva. Céu estrelado animado em canvas, ilustrações em SVG, simulador de reserva que funciona. Tudo em português. Decida tudo sozinho.",
   "app": "Crie um app de hábitos em português: toque para marcar, sequência de dias, gráfico da semana, botão para adicionar e confete ao completar o dia. Salve no aparelho. Comece com quatro hábitos de exemplo. Decida tudo sozinho.",

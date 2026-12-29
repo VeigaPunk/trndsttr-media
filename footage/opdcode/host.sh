@@ -1,8 +1,9 @@
 #!/bin/bash
-# Installs the released OPD Code on the running emulator and films it.   host.sh OUT LANG
+# Installs the released OPD Code on the running emulator and films it.   host.sh OUT LANG [SCENE...]
 # Needs the key in OPD_AMR_KEY. The take leaves the runner locked for the holder of take.key.
 set -u
 out=$1 lang=$2
+shift 2
 here=$(dirname "$0")
 mkdir -p "$out"
 [ -n "${OPD_AMR_KEY:-}" ] || { echo "OPD_AMR_KEY is not set: add it as a repository secret"; exit 1; }
@@ -20,7 +21,7 @@ adb logcat -c
 adb logcat -v time '*:W' > /tmp/logcat.txt 2>&1 &
 pip install -q --break-system-packages uiautomator2==3.*
 adb shell am start -W -n com.opdcode/.MainActivity
-timeout 3900 python3 "$here/film.py" "$out" "$lang"
+timeout 2700 python3 "$here/film.py" "$out" "$lang" "$@"
 filmed=$?
 # What was made, from the app's own folder.
 adb root; sleep 4

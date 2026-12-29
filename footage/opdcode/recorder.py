@@ -6,6 +6,8 @@ import sys
 import time
 from pathlib import Path
 
+from tell import tell
+
 udid, folder = sys.argv[1], Path(sys.argv[2])
 current, process, going = "", None, True
 
@@ -17,6 +19,10 @@ def end(*_):
 
 signal.signal(signal.SIGTERM, end)
 while going or current:
+    marks = folder / "marks.tsv"
+    if marks.exists() and marks.read_text().strip():
+        name, _, what = marks.read_text().strip().splitlines()[-1].split("\t", 2)
+        tell(f"{name or 'off camera'}: {what}", every=30)
     want = (folder / "want").read_text().strip() if going and (folder / "want").exists() else ""
     if want != current:
         if process:

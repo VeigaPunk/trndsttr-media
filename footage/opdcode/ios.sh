@@ -1,13 +1,15 @@
 #!/bin/bash
-# Films OPD Code in an iPhone simulator, from its own source.   ios.sh OPD_CHECKOUT OUT LANG
-# Needs a Mac with Xcode, the Kotlin side and Opd.xcodeproj built, and the key in OPD_AMR_KEY.
+# Films OPD Code in an iPhone simulator.   ios.sh BUILD.tar OUT LANG TEST...
+# BUILD.tar comes from ios-build.sh, a TEST is a function of Film.swift. Needs a Mac with Xcode and the key in OPD_AMR_KEY.
 set -u
-ios=$1/ios out=$2 lang=$3
+build=$1 out=$2 lang=$3
+shift 3
 here=$(cd "$(dirname "$0")" && pwd)
 mkdir -p "$out/shots" "$out/rec"
 out=$(cd "$out" && pwd)
 [ -n "${OPD_AMR_KEY:-}" ] || { echo "OPD_AMR_KEY is not set: add it as a repository secret"; exit 1; }
-cp "$here/Film.swift" "$ios/UITests/Code/OpdCodeUITests.swift"
+products=$(mktemp -d)
+tar -C "$products" -xf "$build"
 say() { python3 -c 'import json,sys; p=json.load(open(sys.argv[1])); print(p[sys.argv[2]][sys.argv[3]])' "$here/plan.json" "$1" "$2"; }
 export TEST_RUNNER_SHOTS_DIR=$out/shots TEST_RUNNER_REC_DIR=$out/rec TEST_RUNNER_OPD_AMR_KEY=$OPD_AMR_KEY
 export TEST_RUNNER_GAME="$(say "$lang" game)" TEST_RUNNER_CODE="$(say "$lang" code)" TEST_RUNNER_KIMI="$(say models kimi)" TEST_RUNNER_DEEPSEEK="$(say models deepseek)"
@@ -23,10 +25,14 @@ xcrun simctl spawn "$udid" defaults write com.apple.keyboard.preferences DidShow
 xcrun simctl status_bar "$udid" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularMode notSupported
 python3 "$here/recorder.py" "$udid" "$out/rec" &
 recorder=$!
-( cd "$ios" && xcodebuild test -project Opd.xcodeproj -scheme OpdCode -destination "id=$udid" -derivedDataPath build/dd \
-  -collect-test-diagnostics never -parallel-testing-enabled NO ) > "$out/xcodebuild.log" 2>&1
+only=(-only-testing:OpdCodeUITests/OpdCodeUITests/test1Key)
+for t in "$@"; do only+=("-only-testing:OpdCodeUITests/OpdCodeUITests/$t"); done
+xcodebuild test-without-building -xctestrun "$(ls "$products"/*.xctestrun | head -1)" -destination "id=$udid" "${only[@]}" \
+  -collect-test-diagnostics never -parallel-testing-enabled NO > "$out/xcodebuild.log" 2>&1
+filmed=$?
 kill -TERM $recorder; wait $recorder
 grep -E 'Test Case|error:|\*\* TEST|Executed' "$out/xcodebuild.log" | sed "s/${OPD_AMR_KEY}/[key]/g"
+python3 "$here/tell.py" "$([ $filmed = 0 ] && echo success || echo failure)" "$([ $filmed = 0 ] && echo filmed || echo 'a scene is missing')"
 python3 - "$out" <<'PY'
 import os, pathlib, sys
 key = os.environ["OPD_AMR_KEY"].encode()
@@ -35,3 +41,4 @@ for f in pathlib.Path(sys.argv[1]).rglob("*"):
         f.write_bytes(f.read_bytes().replace(key, b"[key]"))
 PY
 bash "$here/lock.sh" "$out"
+exit $filmed

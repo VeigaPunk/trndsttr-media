@@ -1,4 +1,4 @@
-"""Films OPD Code on a connected Android device or emulator.   python film.py OUT LANG
+"""Films OPD Code on a connected Android device or emulator.   python film.py OUT LANG [SCENE...]
 
 Needs adb, uiautomator2, the app installed, and the key in OPD_AMR_KEY. Gives OUT/<scene>-<part>.mp4
 and OUT/events.json, the second of its recording at which each step happened. Nothing records while
@@ -16,12 +16,15 @@ from pathlib import Path
 
 import uiautomator2 as u2
 
+from tell import tell
+
 APP = "com.opdcode"
 OUT, LANG = Path(sys.argv[1]), sys.argv[2]
 PLAN = json.loads((Path(__file__).parent / "plan.json").read_text())
 SAY, MODELS = PLAN[LANG], PLAN["models"]
 KEY = os.environ["OPD_AMR_KEY"]
 NOBODY = {"pt": "Decida você, com bom gosto.", "en": "You decide, with good taste."}[LANG]
+START = time.time()
 events, scene, part, began, recorder, shots = {}, "setup", 0, time.time(), None, 0
 
 d = u2.connect()
@@ -35,6 +38,7 @@ def sh(command, timeout=60):
 def mark(what):
     events.setdefault(f"{scene}-{part}" if recorder else f"{scene}-off", []).append([round(time.time() - began, 2), what])
     print(f"{scene}-{part} {time.time() - began:6.1f} {what}", flush=True)
+    tell(f"{scene}: {what}, {int(time.time() - START) // 60}:{int(time.time() - START) % 60:02d}")
     (OUT / "events.json").write_text(json.dumps(events, indent=1, ensure_ascii=False))
 
 
@@ -177,6 +181,7 @@ def finish(minutes=12):
     while time.time() < end:
         if recorder and time.time() - began > 150:
             stop()
+        tell(f"{scene}: the model is building, {int(time.time() - START) // 60} min in", every=30)
         if look("Or write your own answer below"):
             shot("question")
             mark("question")
@@ -505,7 +510,8 @@ def usage():
 
 
 failed = []
-for step in (key, templates, site, refine, habits, usage):
+SCENES = {"templates": templates, "site": site, "refine": refine, "app": habits, "usage": usage}
+for step in (key, *(SCENES[name] for name in sys.argv[3:] or SCENES)):
     try:
         step()
     except Exception as e:
@@ -520,4 +526,5 @@ for step in (key, templates, site, refine, habits, usage):
         if step is key:
             break
 stop()
+tell("not filmed: " + ", ".join(failed) if failed else "filmed", "failure" if failed else "success")
 sys.exit("not filmed: " + ", ".join(failed) if failed else 0)
