@@ -12,9 +12,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        app: [bastion-afterdark, stremapk, boteco-truco, redline-labyrinth, bloodbrowser, opendesignapk, usage-bar-apk, bluff-harbour-ios,
-              cluck-horizon, pulse-vault, search-ipa, rosebuttonapk, betterchrome-android, margin-and-mustard, ash-and-laurel, boteco-domino,
-              boteco-sueca, boteco-porrinha, boteco-presidente, bozo-de-boteco, exa-android, minerva-ipa, drex, allience-frontier-vault]
+        app: [bastion-afterdark, stremapk, boteco-truco, redline-labyrinth, bloodbrowser, opendesignapk, pulse-vault, cluck-horizon,
+              search-ipa, rosebuttonapk, bluff-harbour-ios]
     runs-on: macos-26
     timeout-minutes: 60
     steps:
