@@ -1,0 +1,181 @@
+{
+ "kind": "media-showcase",
+ "schema_version": 1,
+ "name": "iPhone apps by VeigaPunk",
+ "accent": "#5fd6c8",
+ "background": "#0d2230",
+ "clips": {
+  "mm": "clips/mm.mp4",
+  "porrinha": "clips/porrinha.mp4",
+  "redline": "clips/redline.mp4",
+  "usage": "clips/usage.mp4",
+  "bastion": "clips/bastion.mp4",
+  "cluck": "clips/cluck.mp4",
+  "bluff": "clips/bluff.mp4"
+ },
+ "music": "music.wav",
+ "music_gain_db": -4,
+ "end": [
+  "25 iPhone apps",
+  "No App Store needed",
+  "*veigapunk.dev"
+ ],
+ "cuts": {
+  "youtube": {
+   "platform": "youtube",
+   "length": [
+    25,
+    37
+   ],
+   "shots": [
+    {
+     "clip": "cluck",
+     "voice": "voice/hook.mp3",
+     "say": "You can run all of these on your iPhone without the App Store.",
+     "from": 3.2,
+     "to": 7.2
+    },
+    {
+     "clip": "mm",
+     "voice": "voice/mm.mp3",
+     "say": "Margin & Mustard. You run a burger company, from the pasture to the counter.",
+     "from": 0.2,
+     "to": 6.4
+    },
+    {
+     "clip": "porrinha",
+     "voice": "voice/porrinha.mp3",
+     "say": "Boteco Porrinha, a guessing game from Brazilian bars. Hide your matchsticks, then call how many are in all the hands.",
+     "from": 0,
+     "to": 12
+    },
+    {
+     "clip": "cluck",
+     "voice": "voice/cluck.mp3",
+     "say": "Cluck Horizon. One parcel, one soup-powered ship, and eight sectors of very angry chickens.",
+     "from": 0,
+     "to": 7.5
+    },
+    {
+     "clip": "usage",
+     "voice": "voice/usage.mp3",
+     "say": "Usage Bar shows how much of each AI plan you've used, and when it resets.",
+     "from": 3.6,
+     "to": 10
+    },
+    {
+     "end": true,
+     "voice": "voice/end.mp3"
+    }
+   ]
+  },
+  "instagram": {
+   "platform": "instagram",
+   "shots": [
+    {
+     "clip": "cluck",
+     "from": 3.2,
+     "to": 6.4,
+     "seconds": 3,
+     "text": "iPhone apps without the App Store"
+    },
+    {
+     "clip": "mm",
+     "from": 2.7,
+     "to": 6.2,
+     "seconds": 3.2,
+     "text": "Run a burger company"
+    },
+    {
+     "clip": "porrinha",
+     "from": 8,
+     "to": 12,
+     "seconds": 3,
+     "text": "Out-guess a Brazilian bar"
+    },
+    {
+     "clip": "usage",
+     "from": 3.6,
+     "to": 8,
+     "seconds": 2.8,
+     "text": "Track your AI plans"
+    },
+    {
+     "end": true,
+     "seconds": 2.6
+    }
+   ]
+  },
+  "tiktok": {
+   "platform": "tiktok",
+   "shots": [
+    {
+     "clip": "cluck",
+     "voice": "voice/hook.mp3",
+     "say": "You can run all of these on your iPhone without the App Store.",
+     "from": 3.2,
+     "to": 7.2
+    },
+    {
+     "clip": "mm",
+     "voice": "voice/mm.mp3",
+     "say": "Margin & Mustard. You run a burger company, from the pasture to the counter.",
+     "from": 0.2,
+     "to": 6.4,
+     "seconds": 6.6
+    },
+    {
+     "clip": "porrinha",
+     "voice": "voice/porrinha.mp3",
+     "say": "Boteco Porrinha, a guessing game from Brazilian bars. Hide your matchsticks, then call how many are in all the hands.",
+     "from": 0,
+     "to": 17,
+     "seconds": 11
+    },
+    {
+     "clip": "bluff",
+     "voice": "voice/bluff.mp3",
+     "say": "Bluff Harbour is liar's dice in a dockside tavern. Play the computer, or send friends a room code.",
+     "from": 0,
+     "to": 12,
+     "seconds": 9.5
+    },
+    {
+     "clip": "cluck",
+     "voice": "voice/cluck.mp3",
+     "say": "Cluck Horizon. One parcel, one soup-powered ship, and eight sectors of very angry chickens.",
+     "from": 0,
+     "to": 7.5,
+     "seconds": 8
+    },
+    {
+     "clip": "redline",
+     "voice": "voice/redline.mp3",
+     "say": "Redline Labyrinth. Read the pattern, find the gap, reach the gate. One touch, and you start over.",
+     "from": 0.7,
+     "to": 5.2
+    },
+    {
+     "clip": "usage",
+     "voice": "voice/usage.mp3",
+     "say": "Usage Bar shows how much of each AI plan you've used, and when it resets.",
+     "from": 3.2,
+     "to": 10,
+     "seconds": 6.4
+    },
+    {
+     "clip": "bastion",
+     "voice": "voice/bastion.mp3",
+     "say": "Bastion Afterdark. Pick your ground and hold it, wave after wave.",
+     "from": 3.1,
+     "to": 7.5,
+     "seconds": 6.2
+    },
+    {
+     "end": true,
+     "voice": "voice/end.mp3"
+    }
+   ]
+  }
+ }
+}

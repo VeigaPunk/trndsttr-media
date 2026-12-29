@@ -12,6 +12,10 @@ concurrency:
   cancel-in-progress: true
 jobs:
   phone:
+    strategy:
+      fail-fast: false
+      matrix:
+        lang: [en-US, pt-BR]
     runs-on: macos-26
     timeout-minutes: 60
     env:
@@ -36,7 +40,7 @@ jobs:
           (cd kit/footage/altstore/ui && xcodegen generate)
           app=$(find "$PWD/dd/Build/Products" -name AltStore.app -maxdepth 3 | head -1)
           id=$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$app/Info.plist")
-          for lang in en-US pt-BR; do
+          for lang in ${{ matrix.lang }}; do
             udid=$(xcrun simctl create "guide-$lang" 'iPhone 17')
             xcrun simctl boot "$udid"; xcrun simctl bootstatus "$udid" -b > /dev/null
             xcrun simctl spawn "$udid" defaults write -g AppleLanguages -array "$lang"
@@ -53,7 +57,7 @@ jobs:
         if: always()
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: altstore-phone, path: take, compression-level: 0}
+        with: {name: 'altstore-phone-${{ matrix.lang }}', path: take, compression-level: 0}
   mac:
     runs-on: macos-26
     timeout-minutes: 15

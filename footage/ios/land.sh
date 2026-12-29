@@ -1,0 +1,2 @@
+# land OUT SRC START DUR CROP(w:h:x:y after rotation)
+ffmpeg -v error -y -i $2 -vf "fps=30,trim=$3:$(echo $3+$4|bc),setpts=PTS-STARTPTS,transpose=2,crop=$5,split[a][b];[a]scale=108:158:force_original_aspect_ratio=increase,crop=108:158,gblur=sigma=9,eq=brightness=-0.12,scale=1080:1580[bg];[b]scale=1080:-2:flags=lanczos[g];[bg][g]overlay=0:(H-h)*0.42" -c:v libx264 -crf 14 -preset veryfast -pix_fmt yuv420p clips/$1.mp4

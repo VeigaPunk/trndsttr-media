@@ -51,33 +51,54 @@ final class GuideUITests: XCTestCase {
         sleep(1); mark("privacy-end", app)
     }
 
+    private func tapButton(_ app: XCUIApplication, _ labels: [String], wait: Double = 6) -> Bool {
+        let query = app.buttons.matching(NSPredicate(format: "label IN[c] %@", labels))
+        let end = Date().addingTimeInterval(wait)
+        repeat {
+            if let hit = query.allElementsBoundByIndex.last(where: { $0.isHittable }) { sleep(1); hit.tap(); sleep(2); return true }
+            usleep(300_000)
+        } while Date() < end
+        return false
+    }
+
     func test2Source() {
         let store = XCUIApplication(bundleIdentifier: ProcessInfo.processInfo.environment["STORE_ID"] ?? "io.altstore.AltStore")
         let board = XCUIApplication(bundleIdentifier: "com.apple.springboard")
-        store.launch(); sleep(5); mark("store-first", store)
-        for word in ["Allow", "Permitir", "Not Now", "Got it"] { press(board, word, wait: 1); press(store, word, wait: 1) }
-        mark("store", store)
+        store.launch(); sleep(5)
+        _ = tapButton(board, ["Allow", "Permitir"], wait: 3); mark("store", store)
         let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
-        safari.launch(); sleep(3)
-        press(safari, "Continue", "Continuar", wait: 2)
-        safari.open(URL(string: "https://veigapunk.dev/")!); sleep(8); mark("site", safari)
-        press(safari, "ios 25", "ios", wait: 3); mark("site-ios", safari)
-        press(safari, "Add to AltStore", swipes: 12); mark("site-add", safari)
-        for word in ["Open", "Abrir"] { press(safari, word, wait: 3); press(board, word, wait: 2) }
+        safari.launch(); sleep(2)
+        _ = tapButton(safari, ["Continue", "Continuar"], wait: 2)
+        safari.open(URL(string: "https://veigapunk.dev/")!); sleep(8)
+        for _ in 0..<3 where safari.otherElements["PopoverDismissRegion"].exists || safari.buttons["xmark.circle.fill"].exists {
+            _ = tapButton(safari, ["Close", "Fechar"], wait: 2)
+            if safari.otherElements["PopoverDismissRegion"].exists { safari.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.12)).tap(); sleep(1) }
+        }
+        mark("site", safari)
+        safari.swipeUp(velocity: .slow); sleep(1); mark("site-ios", safari)
+        press(safari, "Add to AltStore", wait: 4, swipes: 3); mark("site-add", safari)
+        if !tapButton(safari, ["Open", "Abrir"], wait: 4) { _ = tapButton(board, ["Open", "Abrir"], wait: 3) }
         sleep(4); mark("source", store)
-        press(store, "ADD", wait: 6); mark("source-added", store)
-        press(store, "Add Source", wait: 4); mark("source-confirmed", store)
-        sleep(2)
-        press(store, "Browse", wait: 4); mark("browse", store)
-        press(store, "Sources", wait: 4); mark("sources", store)
+        let confirm = ["Add Source", "Adicionar fonte", "Adicionar Fonte"]
+        if !tapButton(store, ["ADD", "ADICIONAR"] + confirm, wait: 6) {
+            store.open(URL(string: "altstore://source?url=https://veigapunk.dev/altstore.json")!); sleep(6); mark("source-link", store)
+            _ = tapButton(store, ["ADD", "ADICIONAR"] + confirm, wait: 8)
+        }
+        mark("source-added", store)
+        _ = tapButton(store, confirm, wait: 4); sleep(2); mark("source-confirmed", store)
+        _ = tapButton(store, ["Close", "Done", "OK", "Fechar"], wait: 1)
+        if !tapButton(store, ["Sources", "Fontes"], wait: 3) { store.tabBars.buttons.element(boundBy: 1).tap(); sleep(2) }
+        mark("sources", store)
         press(store, "VeigaPunk", wait: 4); mark("source-page", store)
         store.swipeUp(velocity: .slow); sleep(1); mark("source-apps", store)
-        press(store, "View All", "All Apps", "Apps", wait: 3); mark("all-apps", store)
+        press(store, "View All", "Ver todos", "Ver tudo", wait: 3); mark("all-apps", store)
         store.swipeUp(velocity: .slow); sleep(1); mark("all-apps-more", store)
-        press(store, "Bastion Afterdark", wait: 3, swipes: 8); mark("app-page", store)
-        press(store, "FREE", "GET", wait: 4); sleep(3); mark("free", store)
-        press(store, "Cancel", "Close", wait: 3)
-        press(store, "My Apps", wait: 4); mark("my-apps", store)
-        press(store, "Settings", wait: 4); mark("store-settings", store)
+        press(store, "Bastion Afterdark", "Margin", "Usage Bar", wait: 3, swipes: 6); mark("app-page", store)
+        if !tapButton(store, ["FREE", "GRÁTIS", "Free", "Grátis"], wait: 2) { press(store, "Download", "Baixar", wait: 2) }
+        sleep(3); mark("free", store)
+        _ = tapButton(store, ["Cancel", "Close", "Cancelar", "Fechar"], wait: 2)
+        store.terminate(); store.launch(); sleep(3)
+        if !tapButton(store, ["My Apps", "Meus apps"], wait: 3) { store.tabBars.buttons.element(boundBy: 3).tap(); sleep(2) }
+        mark("my-apps", store)
     }
 }
