@@ -349,7 +349,7 @@ def build(name, request, who, look_of=None):
         press("Code", 5, then=8, exact=True, need=False)
         shot("code-live")
         press("Chat", 5, then=2, exact=True, need=False)
-    ok = finish()
+    ok = finish(18 if name == "site" else 12)
     rec()
     time.sleep(1)
     shot("built")
@@ -443,7 +443,10 @@ def refine():
         if at:
             sh(f"input swipe 900 {at[1]} 250 {at[1]} 500")
             time.sleep(1)
-    press("Bring it to life", 6, then=1.5, need=False) or press("Refine the design", 6, then=1.5)
+    if not (press("Bring it to life", 6, then=1.5, need=False) or press("Refine the design", 6, then=1.5, need=False)):
+        # No suggestions after a build that was stopped: the same request, typed.
+        press("What should change?", 6, then=1.2)
+        write(SAY["refine"])
     shot("asked")
     press("Send", 8, then=2, exact=True)
     mark("building")
