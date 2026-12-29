@@ -18,26 +18,33 @@ jobs:
           - {api: 34, gpu: swiftshader_indirect}
           - {api: 34, gpu: swangle_indirect}
           - {api: 35, gpu: swiftshader_indirect}
-          - {api: 33, gpu: swiftshader_indirect}
+          - {api: 36, gpu: swiftshader_indirect}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
       - id: plan
-        run: echo "mode=$(python3 -c "import json;print(json.load(open('footage/opdstudio/plan.json'))['mode'])")" >> "$GITHUB_OUTPUT"
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'PY'
+          import json
+          plan = json.load(open("footage/opdstudio/plan.json"))
+          print(f"mode={plan['mode']}")
+          print(f"app={plan['app']}")
+          PY
       - uses: actions/checkout@v5
-        if: steps.plan.outputs.mode == 'mock'
-        with: {repository: VeigaPunk/opendesignapk, ref: 3e26a39779135e99af7805bc0c670470408a2b12, path: opd}
+        if: steps.plan.outputs.app != 'release'
+        with: {repository: VeigaPunk/opendesignapk, ref: "${{ steps.plan.outputs.app }}", path: opd}
       - uses: actions/setup-java@v5
-        if: steps.plan.outputs.mode == 'mock'
+        if: steps.plan.outputs.app != 'release'
         with: {distribution: temurin, java-version: "21"}
       - uses: gradle/actions/setup-gradle@v5
-        if: steps.plan.outputs.mode == 'mock'
-      - name: Build the app against a pretend cloud
-        if: steps.plan.outputs.mode == 'mock'
+        if: steps.plan.outputs.app != 'release'
+      - name: Build the app from source
+        if: steps.plan.outputs.app != 'release'
         working-directory: opd
         run: |
-          ./gradlew :app:assembleDebug -PopdCloudUrl=http://127.0.0.1:8899 --console=plain -q
+          # Only a rehearsal is pointed at the pretend cloud; otherwise the build talks to Open Design.
+          ./gradlew :app:assembleDebug ${{ steps.plan.outputs.mode == 'mock' && '-PopdCloudUrl=http://127.0.0.1:8899' || '' }} --console=plain -q
           ./gradlew --stop && pkill -f 'Daemon|kotlin' || true  # the emulator needs the memory
       - run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules

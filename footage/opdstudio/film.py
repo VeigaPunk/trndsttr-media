@@ -46,6 +46,8 @@ def mark(what):
 def nodes():
     tree = adb("exec-out", "uiautomator", "dump", "/dev/tty").decode(errors="replace")
     found = []
+    if "<node" not in tree:
+        print("no tree:", tree.strip()[:120].replace(KEY or "\0", "[key]"), flush=True)
     for tag in re.findall(r"<node [^>]*>", tree):
         at = dict(re.findall(r'([\w-]+)="([^"]*)"', tag))
         box = list(map(int, re.findall(r"-?\d+", at.get("bounds", ""))[:4]))
@@ -167,9 +169,10 @@ def key():
     shot("typed", tree=not REAL)
     press("Connect", then=1)
     mark("checking")
-    for _ in range(12):
-        time.sleep(1)
+    for i in range(6):
+        time.sleep(2)
         print("alive" if alive() else "gone", round(time.time() - began, 1), flush=True)
+        shot(f"after-connect-{i}", tree=False)
     if not find("Generate", 60):
         shot("refused", tree=not REAL)
         raise RuntimeError("the key was not accepted")
