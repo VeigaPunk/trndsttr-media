@@ -1,14 +1,6 @@
 {
  "film": {
   "android": {
-   "templates": [
-    "pt",
-    "en"
-   ],
-   "site refine": [
-    "pt",
-    "en"
-   ],
    "app usage": [
     "pt",
     "en"

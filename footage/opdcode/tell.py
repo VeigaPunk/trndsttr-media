@@ -12,7 +12,7 @@ import urllib.request
 last = 0.0
 
 
-def tell(text, state="pending", every=12):
+def tell(text, state="pending", every=45):
     """Sends at most one pending update in so many seconds; it never stops the filming."""
     global last
     if not os.environ.get("GITHUB_TOKEN") or (state == "pending" and time.time() - last < every):

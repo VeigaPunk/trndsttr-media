@@ -110,17 +110,40 @@ final class OpdCodeUITests: ScreenTests {
         notices()
     }
 
+    /// Presses the widest button of the page, which starts a game or starts it again. Says whether there was one.
+    @discardableResult private func begin() -> Bool {
+        let page = app.webViews.firstMatch
+        let wide = (page.buttons.allElementsBoundByIndex + page.links.allElementsBoundByIndex).filter { button in
+            let f = button.frame, said = button.label.lowercased()
+            return f.width > 130 && f.height > 28 && f.height < 150 && !["sound", "som", "full screen", "mute", "music", "música"].contains { said.contains($0) }
+        }.max { $0.frame.width * $0.frame.height < $1.frame.width * $1.frame.height }
+        guard let wide else { return false }
+        mark("tap " + wide.label)
+        touch(wide)
+        pause(1.2)
+        return true
+    }
+
     func test1Key() {
         launch()
         see("Watch it get built", 90)
         pause(2)
         rec("start")
-        pause(5)
+        pause(2)
+        scroll(down: true)
+        pause(1.5)
+        scroll(down: false)
+        pause(1.5)
         shot("first")
         stop()
         type(env["OPD_AMR_KEY"]!, into: "omp pass key")
         tap("Check key and start")
-        see("What should we make?", 60)
+        // A simulator that has just started may not have its certificates ready.
+        for _ in 0 ..< 5 where !find("What should we make?").waitForExistence(timeout: 25) {
+            shot("key-again")
+            tap("Check key and start")
+        }
+        see("What should we make?", 30)
         pause(2)
         rec("home")
         pause(2)
@@ -152,20 +175,17 @@ final class OpdCodeUITests: ScreenTests {
         tap("Full screen")
         pause(3)
         shot("game-full")
-        let page = app.webViews.firstMatch
-        for word in ["Jogar", "JOGAR", "Começar", "COMEÇAR", "Iniciar", "INICIAR", "Play", "PLAY", "Start", "START"] {
-            let at = page.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", word)).firstMatch
-            if at.exists, at.frame.height > 0, at.frame.height < 200 { mark("tap " + word); touch(at); break }
-        }
-        pause(1.5)
         let size = app.windows.firstMatch.frame
         func at(_ x: Double, _ y: Double) -> XCUICoordinate { app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: size.width * x, dy: size.height * y)) }
-        at(0.5, 0.55).tap()
+        pause(2.5)
+        begin()
         mark("play")
-        for turn in 0 ..< 34 {
+        for turn in 0 ..< 44 {
             let y = [0.35, 0.5, 0.42, 0.6, 0.3, 0.55][turn % 6], left = turn % 2 == 0
             at(left ? 0.08 : 0.92, y).press(forDuration: 0.01, thenDragTo: at(left ? 0.92 : 0.08, y + (turn % 3 == 0 ? 0.12 : -0.05)), withVelocity: 1400, thenHoldForDuration: 0)
             if turn == 8 || turn == 20 { mark("shot"); shot("playing-\(turn)") }
+            // A lost round asks whether to go again.
+            if turn % 9 == 8 { begin() }
         }
         pause(3)
         shot("game-end")
@@ -181,9 +201,6 @@ final class OpdCodeUITests: ScreenTests {
         shot("code-built")
         rec("run")
         pause(2)
-        scroll(down: false)
-        pause(1)
-        scroll(down: true)
         tap("Open it")
         pause(3)
         shot("run-page")

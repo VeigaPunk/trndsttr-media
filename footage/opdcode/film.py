@@ -164,7 +164,7 @@ def write(text, nth=0):
     field = d(className="android.widget.EditText", focused=True)
     if not field.exists:
         field = d(className="android.widget.EditText", instance=nth)
-    step = max(2, len(text) // 45)
+    step = max(2, len(text) // 14)  # a field takes seconds to set, so a few steps
     for end in range(step, len(text) + step, step):
         field.set_text(text[:end])
     mark("typed")
@@ -181,7 +181,7 @@ def finish(minutes=12):
     while time.time() < end:
         if recorder and time.time() - began > 150:
             stop()
-        tell(f"{scene}: the model is building, {int(time.time() - START) // 60} min in", every=30)
+        tell(f"{scene}: the model is building, {int(time.time() - START) // 60} min in", every=90)
         if look("Or write your own answer below"):
             shot("question")
             mark("question")
@@ -466,27 +466,47 @@ def refine():
     stop()
 
 
+def toggles():
+    """The switches of a page that are still off, top first; a row of days of the week is left alone."""
+    found = []
+    for e in d.xpath('//*[@checkable="true" and @checked="false"]').all():
+        said = e.text or e.info.get("contentDescription") or ""
+        x, y = e.center()
+        if not re.search(r"\d+ (de|of) \d+|\d{1,2} (de )?[A-Za-z]{3,}", said) and 260 < y < 2100:
+            found.append((y, x, said))
+    return sorted(found)
+
+
 def habits():
     build("app", SAY["app"], MODELS["kimi"])
     open_page()
     press("Full screen", 8, then=3, exact=True, need=False)
     shot("app-full")
-    boxes = [e for e in d.xpath('//*[@clickable="true"]').all()]
-    seen = set()
-    for e in boxes[:12]:
-        x, y = e.center()
-        text = (e.text or e.info.get("contentDescription") or "").lower()
-        if (x, y) in seen or y < 200 or any(w in text for w in ("leave", "excluir", "remover", "delete", "remove", "adicionar", "add", "novo", "new")):
-            continue
-        seen.add((x, y))
-        mark(f"tap at {x} {y} {text[:20]}")
-        sh(f"input tap {x} {y}")
-        time.sleep(1.2)
-    shot("app-tapped")
-    time.sleep(2)
+    # Checks every habit off, which is when the app celebrates.
+    for turn in range(14):
+        off = toggles()
+        if not off:
+            if turn > 8 or not d.xpath('//*[@checkable="true"]').exists:
+                break
+            swipe(420, 1400, x=540)
+            off = toggles()
+            if not off:
+                continue
+        y, x, said = off[0]
+        mark(f"check {said[:30]}")
+        sh(f"input tap {min(x, 500)} {y}")
+        time.sleep(1.8)
+    mark("all checked")
+    shot("app-checked")
+    time.sleep(4)
     for _ in range(3):
-        swipe(600, 900, x=540)
+        swipe(650, 1600, x=540)
+        time.sleep(0.8)
     shot("app-end")
+    for _ in range(3):
+        swipe(-700, 1400, x=540)
+        time.sleep(0.6)
+    shot("app-top")
     stop()
 
 

@@ -22,7 +22,7 @@ while going or current:
     marks = folder / "marks.tsv"
     if marks.exists() and marks.read_text().strip():
         name, _, what = marks.read_text().strip().splitlines()[-1].split("\t", 2)
-        tell(f"{name or 'off camera'}: {what}", every=30)
+        tell(f"{name or 'off camera'}: {what}", every=60)
     want = (folder / "want").read_text().strip() if going and (folder / "want").exists() else ""
     if want != current:
         if process:
