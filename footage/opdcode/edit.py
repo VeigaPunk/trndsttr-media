@@ -163,7 +163,7 @@ def groups(words):
         parts = -(-size(row) // 42)
         while parts > 1 and len(row) > 2:
             aim = size(row) / parts
-            cut = min(range(1, len(row)), key=lambda i: abs(size(row[:i]) - aim) - (8 if row[i - 1]["text"][-1] == "," else 0))
+            cut = min(range(1, len(row)), key=lambda i: abs(size(row[:i]) - aim) - (14 if row[i - 1]["text"][-1] == "," else 0))
             made.append(row[:cut])
             row, parts = row[cut:], parts - 1
         made.append(row)
