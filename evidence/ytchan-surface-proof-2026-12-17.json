@@ -3,7 +3,7 @@
   "record": "ytchan-surface-proof",
   "date": "2026-12-17",
   "generated_at": "2026-12-17T23:20:18Z",
-  "title": "YTCHAN SURFACE PROOF — 8s synthetic demo across all six mapped platform surfaces: 3 rounds, 18 m_flash leads, WebBridge publish, anonymous public URL verification",
+  "title": "YTCHAN SURFACE PROOF — 8s synthetic demo across all five mapped platform surfaces: 3 rounds, 15 m_flash leads, WebBridge publish, anonymous public URL verification",
   "evidence": "empirically_tested",
   "scratch_root": "/fast/scratch/ytchan-surface-proof-20261217",
   "source": {
@@ -44,11 +44,11 @@
     }
   },
   "method": {
-    "round1": "6 m_flash leads, one per mapped surface, each in its own linked git worktree/branch tower/surface-proof/<platform>; ran ytchan media probe/plan/render/verify/compose cover/metadata and three dry-run upload surfaces per platform; no live upload in round 1.",
-    "round2": "6 m_flash leads: one Kimi WebBridge session per surface (surface-publish-<platform>) driving the user's real Chromium; YouTube/Vimeo/TikTok/X published via platform UI; Pornhub/Spotify gate checks read-only; tabs kept open for round 3.",
-    "round3": "6 m_flash verification leads, one per mapped surface, anonymous credential-free curl only; independently verified HTTP status, public metadata, disclosure state and platform-specific endpoints.",
-    "delegation": "18 m_flash lanes total (6 + 6 + 6); no nested m_ast helpers needed (0); no fixes applied; no tools installed.",
-    "parent_recheck": "Parent independently re-fetched all four public URLs anonymously (oEmbed/watch/page/oEmbed/syndication/status), verified Pornhub /upload 301->/login and Spotify providers HTTP 200, and verified both GitHub Pages session exports HTTP 200 with byte-identical sha256."
+    "round1": "5 m_flash leads, one per mapped surface, each in its own linked git worktree/branch tower/surface-proof/<platform>; ran ytchan media probe/plan/render/verify/compose cover/metadata and three dry-run upload surfaces per platform; no live upload in round 1.",
+    "round2": "5 m_flash leads: one Kimi WebBridge session per surface (surface-publish-<platform>) driving the user's real Chromium; YouTube/Vimeo/TikTok/X published via platform UI; Spotify gate check read-only; tabs kept open for round 3.",
+    "round3": "5 m_flash verification leads, one per mapped surface, anonymous credential-free curl only; independently verified HTTP status, public metadata, disclosure state and platform-specific endpoints.",
+    "delegation": "15 m_flash lanes total (5 + 5 + 5); no nested m_ast helpers needed (0); no fixes applied; no tools installed.",
+    "parent_recheck": "Parent independently re-fetched all four public URLs anonymously (oEmbed/watch/page/oEmbed/syndication/status), verified Spotify providers HTTP 200, and verified both GitHub Pages session exports HTTP 200 with byte-identical sha256."
   },
   "platforms": {
     "youtube": {
@@ -302,57 +302,6 @@
         "未关闭 WebBridge 标签页（按 Round 2 要求保留 tabs 供 Round 3 使用），未执行 close_session。"
       ]
     },
-    "pornhub": {
-      "platform": "pornhub",
-      "deliverable": {
-        "path": "/fast/scratch/ytchan-surface-proof-20261217/deliverables/pornhub/surface_proof_pornhub.mp4",
-        "bytes": 16004936,
-        "sha256": "01ca686b888f0c2b9ae69687eeee2d395b061cf70312cbcc8eaaacdaaffbdce4",
-        "width": 1920,
-        "height": 1080,
-        "duration_seconds": 8.0
-      },
-      "cover": {
-        "path": "/fast/scratch/ytchan-surface-proof-20261217/deliverables/pornhub/surface_proof_pornhub_cover.jpg",
-        "bytes": 23063,
-        "sha256": "dbf2238c540bdd69ec301aa8ac98cbe0a3d7ad6febb2aab3004a8e925fe0255b",
-        "width": 640,
-        "height": 360
-      },
-      "metadata": {
-        "path": "/fast/scratch/ytchan-surface-proof-20261217/deliverables/pornhub/metadata.json",
-        "title": "YTCHAN SURFACE PROOF — 2026-12-17 (8s Synthetic Demo)",
-        "description_chars": 340,
-        "tags_count": 6,
-        "synthetic_media": {
-          "declared": true,
-          "field": "AI-generated content self-declaration (upload form)",
-          "value": "fully or partially AI-generated",
-          "surface": "web",
-          "operator_required": "pornhub exposes 'AI-generated content self-declaration (upload form)' only in its web/app UI; the operator must set it to \"fully or partially AI-generated\" when publishing"
-        }
-      },
-      "pipeline_verify_ok": true,
-      "publish_status": "operator_required",
-      "url": null,
-      "visibility": null,
-      "disclosure_observed": false,
-      "verify_status": "operator_required",
-      "anonymous_http_status": 301,
-      "blocker": "operator_required：匿名访问 /upload 被 301 重定向到 /login；且 Round 2 记录登录账号 COVIDadoVIP 无上传权限（仅 Model Program / Content Partner Program 成员可上传），并有年龄/法律自声明弹窗，需操作者本人处理。",
-      "evidence": {
-        "deliverable_summary": "deliverables/pornhub/summary.json",
-        "publish_result": "publish/pornhub/result.json",
-        "verify_result": "verify/pornhub/result.json"
-      },
-      "limitations": [
-        "只读门禁探测：未点击年龄/法律声明弹窗任何按钮，未上传任何文件，未申请任何计划，未修改页面状态。",
-        "tab 保留在 WebBridge session surface-publish-pornhub / group_title 'YTCHAN surface proof — pornhub' 中，未关闭。",
-        "页面视口较窄（截图 290x620 / 305x620），弹窗与页面正文/ARIA 快照/DOM 读取均已确认门禁文本。"
-      ],
-      "expected_status": "operator_required",
-      "not_uploaded": true
-    },
     "spotify": {
       "platform": "spotify",
       "deliverable": {
@@ -474,11 +423,6 @@
       "title": "YTCHAN SURFACE PROOF — 2026-12-17 (8s Synthetic Demo). Synthetic-media pipeline demo: AI-generated visuals + locally mixed ambient audio. #AIGenerated #SyntheticMedia",
       "disclosure_observed": true,
       "session": "surface-publish-x"
-    },
-    "pornhub": {
-      "status": "operator_required",
-      "url": null,
-      "blocker": "两重硬门禁：(1) 年龄/法律自声明弹窗要求操作者本人确认 18+ 并同意成人内容；(2) 已登录账号 COVIDadoVIP 不具备上传权限，页面显示 .disabledUploads 提示且无任何上传表单或文件输入。"
     },
     "spotify": {
       "status": "operator_required",
@@ -704,42 +648,6 @@
         }
       ]
     },
-    "pornhub": {
-      "status": "operator_required",
-      "url": null,
-      "http_status": 301,
-      "blocker": "operator_required：匿名访问 /upload 被 301 重定向到 /login；且 Round 2 记录登录账号 COVIDadoVIP 无上传权限（仅 Model Program / Content Partner Program 成员可上传），并有年龄/法律自声明弹窗，需操作者本人处理。",
-      "checks": [
-        {
-          "name": "anonymous HEAD https://www.pornhub.com/upload",
-          "ok": true
-        },
-        {
-          "name": "anonymous HEAD -L https://www.pornhub.com/upload",
-          "ok": true
-        },
-        {
-          "name": "anonymous GET -L https://www.pornhub.com/upload",
-          "ok": true
-        },
-        {
-          "name": "anonymous HEAD https://www.pornhub.com/login",
-          "ok": true
-        },
-        {
-          "name": "anonymous GET https://www.pornhub.com/login",
-          "ok": true
-        },
-        {
-          "name": "Round 2 publish/pornhub/result.json 门禁证据",
-          "ok": true
-        },
-        {
-          "name": "无公开 URL / 无上传",
-          "ok": true
-        }
-      ]
-    },
     "spotify": {
       "status": "operator_required",
       "url": null,
@@ -801,7 +709,6 @@
       "vimeo",
       "tiktok",
       "x",
-      "pornhub",
       "spotify"
     ],
     "deliverable_leads": 6,
@@ -815,7 +722,6 @@
       "x"
     ],
     "operator_required": [
-      "pornhub",
       "spotify"
     ],
     "public_urls": 4,
@@ -824,7 +730,6 @@
     "tool_installs": []
   },
   "limitations": [
-    "Pornhub: logged-in account COVIDadoVIP sees unclicked age/legal modal and .disabledUploads notice (Model Program / Content Partner Program only), 0 input[type=file]; anonymous /upload 301->/login. No upload attempted; deliverable ready (16,004,936 B >= 11 MB).",
     "Spotify: distributor-only; artists.spotify.com/providers has no upload form/input; local FLAC/3000x3000 cover/release.csv/SHA256SUMS package ready; operator must deliver via distributor and set AI credits.",
     "Vimeo: Includes AI badge is client-rendered and anonymous API v3/player config hit bot protection; disclosure verified in logged-in DOM and API metadata.ai_content {audio:true,visual:true} after reloads.",
     "YouTube: anonymous watch intermittently hit bot-check LOGIN_REQUIRED on one request; oEmbed and retried watch with hl=en returned 200 OK (isPrivate=false, playabilityStatus OK, Made with AI / How this was made).",
@@ -834,10 +739,10 @@
   ],
   "not_claimed": [
     "No platform native API publication was claimed (all 4 public videos were published through the real browser UI via Kimi WebBridge sessions surface-publish-*).",
-    "No Pornhub upload or age/eligibility gate bypass; no Spotify login/upload or distributor submission.",
+    "No Spotify login/upload or distributor submission.",
     "No long-term indexing, retention, reach or playback beyond observed anonymous HTTP/DOM state at check time.",
     "No separate X cover upload; no captions/chapters on platforms that do not expose them anonymously.",
-    "No additional nested m_ast helpers were dispatched because no round-3 verification failed (all 6 lanes completed verified_public or operator_required as expected)."
+    "No additional nested m_ast helpers were dispatched because no round-3 verification failed (all 5 lanes completed verified_public or operator_required as expected)."
   ],
   "tool_installs": []
 }

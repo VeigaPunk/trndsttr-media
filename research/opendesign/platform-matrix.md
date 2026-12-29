@@ -1,7 +1,7 @@
-# OpenDesign 侦察：AMR 媒体生成 × 五平台交付矩阵
+# OpenDesign 侦察：AMR 媒体生成 × 四平台交付矩阵
 
 - **日期**：2026-12-11
-- **范围**：YouTube、Vimeo、TikTok、X、Pornhub 的 source / cover / clip / captions / metadata / verify 六个交付面；AI 内容披露字段或 Web control；AMR 模型类型适配建议。
+- **范围**：YouTube、Vimeo、TikTok、X 的 source / cover / clip / captions / metadata / verify 六个交付面；AI 内容披露字段或 Web control；AMR 模型类型适配建议。
 - **方法**：读取工作树的 `platforms/*.json` 与 `docs/platforms/*.md`，再于 2026-12-11 重新抓取官方文档补证。**没有运行任何 live generation、上传、平台 API 调用或 AMR 调用。**
 - **边界**：不修改 `platforms/*.json`，不提交，不访问或打印任何密钥。本文件是唯一写入。
 - **标签**：`documented`（官方页面明确写出，未执行）、`environment_observed`（本机文件/源码/路由被读到）、`empirically_tested`（本报告 0 项）、`unavailable`（无官方原生能力或未文档化）、`operator_required`（需账户、审核、2FA、UI 操作或人工确认）。推断一律另标 **`[推断]`**，不冒充实测。
@@ -14,9 +14,8 @@
 | **Vimeo** | **条件采用** | tus/post/pull 上传、封面、WebVTT 字幕、元数据 API 完整 | API app 的 upload access、Free 账户支持票；AI 披露只有 Web checkbox，无已文档化 API 字段 |
 | **TikTok** | **条件采用（只走 inbox draft 或私有 Direct Post）** | 上传/状态/`is_aigc` 有原生字段 | 未审计 Direct Post 只能 `SELF_ONLY`；公开 Direct Post 的审核用途与本工具不符；公开发布需 operator 在 App 完成 |
 | **X** | **采用（短片 + 文本）** | v2 chunked media + `POST /2/tweets`；`made_with_ai` 有原生字段；SRT 字幕可上传 | 无封面/标题/描述/标签/章节；时长与字节上限取决于发帖账号的 Premium 状态 |
-| **Pornhub** | **不采用 API；只保留 operator Web 路线** | 无公开官方上传 API；只有登录后的 Web uploader，且需 verified creator | 身份/年龄/同意/业务验证、审核、封面人工审核、发布确认全部 `operator_required` |
 
-**一句话**：YouTube 与 X 可以进入 AMR→平台的原生 API 流水线；Vimeo 可以，但 AI 披露要落到 operator UI；TikTok 只能把 AMR 产物作为 inbox 草稿或私有帖；Pornhub 不应被设计成自动发布目标。
+**一句话**：YouTube 与 X 可以进入 AMR→平台的原生 API 流水线；Vimeo 可以，但 AI 披露要落到 operator UI；TikTok 只能把 AMR 产物作为 inbox 草稿或私有帖。
 
 ## 1. 证据口径与已知冲突
 
@@ -36,10 +35,8 @@
 | Vimeo | 文本轨指南说“chapters 不能通过 API 上传”；API reference 另有 chapters resource | 把 chapters 标为“独立 resource，未 live test”，不把它当字幕轨 |
 | TikTok | Web 帮助说 30 分钟/<10 GB；Creator Academy 说 60 分钟/30 GB | 采用更保守的 Web Help 值；运行时要读上传控件报错 |
 | X | Advanced 说尺寸 32×32–1280×1024；同页又说订阅用户可 1080p、推荐 720×1280 | 不把 1080×1920 当已证明可用；默认给 1280×720/720×1280 |
-| Pornhub | 标题 65 vs 100；分类 4 vs 8；最大文件 10 GB vs 50 GB | JSON 取保守值（65/10 GB）；分类按 ≤4 使用；运行时读 live uploader |
-| Pornhub | `platforms/pornhub.json` 的 codec 列表为空；当前 How To Upload 页面说 H.264/H.265 “preferable” | 报告当前页面证据；不修改 JSON，也不把“偏好”写成硬拒绝 |
 
-## 2. 五平台总矩阵（速览）
+## 2. 四平台总矩阵（速览）
 
 > 每格末尾是来源编号；来源表见第 9 节。数值单位与限定词以对应平台章节为准。
 
@@ -49,7 +46,6 @@
 | **Vimeo** | tus / post / pull 三种；300 GB、24 h。[S9] | API 接受 JPEG/PNG；UI 还接受 JPG/JPEG/GIF/BMP/TIFF/PNG（不支持 animated GIF）；建议与视频同尺寸；字节上限未文档化 → `unavailable`。[S10][S12] | MP4/MOV 首选；任意宽高比会正确显示；H.264 ≤4K、H.265 ≤8K；24 h。[S9][S13] | WebVTT only；type=subtitles/captions/descriptions/metadata；每语言一条 active；字节上限未文档化。[S11] | name 128、description 5000；privacy/content_rating/license/locale；tags 独立方法。[S9][S26] | `upload.status=complete`；`transcode.status=complete` + `status=available`；`privacy.view=anybody`。[S27] |
 | **TikTok** | `FILE_UPLOAD` 或 `PULL_FROM_URL`；分片 5–64 MB；≤4 GB。[S16][S17] | **API 只能选帧**：`video_cover_timestamp_ms`；无图片字节/格式/尺寸；Web Studio 可选封面图，但无公开数值规格。[S16][S18] | API：360–4096 px/边、23–60 fps、≤10 min、≤4 GB；Web：720×1280+、≤30 min、<10 GB；App：≤60 min。[S17][S18][S26] | 无字幕/章节字段 → `unavailable`。[S16] | `post_info.title` ≤2200 UTF-16；privacy 必填；disable_*；brand_*；`is_aigc`；无 description/tags/category/schedule。[S16] | `status/fetch`：`PUBLISH_COMPLETE` 或 `FAILED`；公开可见要看 `publicaly_available_post_id` / webhook。[S26] |
 | **X** | v2 chunked：initialize → append（≤8 MB/段）→ finalize；无 pull。[S20] | **无字段 → `unavailable`**。[S21][S26] | 1:3–3:1；≤60 fps；默认 20 min/512 MB，Premium 6 h/16 GB；推荐 1280×720 / 720×1280；尺寸上限存在冲突。[S20] | SRT only，≤1 MB；`media_category=subtitles`，再 `POST /2/media/subtitles`；`language_code` 匹配 `^[A-Z]{2}$`；无章节。[S20][S21] | 正文 280 weighted；`made_with_ai`；`paid_partnership`；无 title/description/tags/category。[S21] | `processing_info.state=succeeded`；`POST /2/tweets` 201；app-only GET 复核 attachments。[S26][S27] |
-| **Pornhub** | 登录 Web uploader 选本地文件；无官方 API；URL upload 仅 Playbook 提及，无协议/认证/超时 → `unavailable`。[S22][S26] | 640×360 px；文字/logo/水印 ≤1/3；无边框；必须表现视频中出现的动作；格式/字节未文档化。[S23] | AVI/WMV/MP4/MPG/MOV；最小 11 MB；最大 10 GB vs 50 GB 冲突；16:9；30–60 fps；1920×1080 推荐；无最大时长文档。[S22][S24] | 无创建者字幕上传；Closed Captioning 是平台策展分类 → `unavailable`。[S25][S26] | title 65 vs 100；categories 4 vs 8；tags 2–16 且提交后不可改；description 长度未文档化；performers ≤7。[S22][S26] | “uploaded successfully” 通知 → Video Manager 出现且转码完成 → 公开页 live；HTTP 200 不算公开成功。[S22][S27] |
 
 ## 3. 平台逐项映射
 
@@ -130,24 +126,6 @@
 
 **X 关键 caveat**：`max_bytes` / `max_duration_seconds` 在 `platforms/x.json` 为 `null`，因为上限取决于发帖账号的 Premium/verified 状态，不是 developer plan。[S20][S26] 尺寸冲突未解决：1920×1080 与 1080×1920 都未证明可上传；保守使用 1280×720/720×1280。[S20]
 
-### 3.5 Pornhub
-
-**访问裁决**：没有公开官方上传 API；`platforms/pornhub.json` 的 `api.documented=false`，`docs_url` 指向官方 Web 上传帮助，而不是 API。[S26] 只有登录后的 Web uploader；需要 verified creator；身份、年龄、同意、业务验证全部 `operator_required`。[S22][S26]
-
-| 交付面 | 原生字段 / 端点 | 文档化约束 | 证据 | AMR 适配（推断） |
-| --- | --- | --- | --- | --- |
-| **source** | Web uploader 的 file picker / drag-and-drop | 选本地文件；URL upload 只在 Playbook §2.1 被提到，没有协议、认证、大小、超时说明 → `unavailable`，不得推断 endpoint。[S26] | S26 · 2026-12-09 转引 | `[推断]` AMR 产物只能由 operator 手动选文件上传；不做自动 endpoint。 |
-| **cover** | 上传页/Video Manager 的 “Upload Custom Thumbnail” | 图片必须是 **640×360 px**；文字/logo/水印 ≤1/3；不允许边框（2022-05 起）；不允许虚假 UI/play button；缩略图动作必须出现在视频中；封面单独审核，可能视频上线后 24–48 h 才通过。[S23] | S23 · documented · 2026-12-11 | `[推断]` image t2i 生成 16:9 母版后精确缩放到 640×360；不要生成带边框/假 play button 的图。 |
-| **cover（格式/字节）** | 同上 | 官方页面只给 640×360 px；**格式与字节上限未文档化** → `unavailable`。[S23] | S23 · documented · 2026-12-11 | `[推断]` 用 JPEG/PNG 小文件是工程选择，不是官方承诺；运行时以 uploader 报错为准。 |
-| **clip** | Web uploader | AVI/WMV/MP4/MPG/MOV；最小 11 MB；最大 10 GB（How To Upload）vs 50 GB（Video Specs）；30–60 fps；bitrate min 1500 kb/s、推荐 8000 kb/s；16:9；1920×1080 推荐；H.264/H.265 “preferable”；**最大时长未文档化**。Shorties 是 9:16 的单独 surface（S26），不是主上传的 16:9 规格。[S22][S24][S26] | S22/S24 · documented · 2026-12-11；Shorties 为 S26 转引 | `[推断]` video t2v/i2v 输出 16:9、1080p、H.264，再控制到 ≥11 MB；不要依赖 10 GB/50 GB 中任一个作为硬保证。 |
-| **captions** | 无创建者上传 | Closed Captioning 是平台策展分类；没有创建者字幕上传说明 → `unavailable`。[S25][S26] | S26 · 2026-12-09 转引 | `[推断]` 不生成字幕交付件；若有字幕需求，只能评估平台侧策展，不能承诺。 |
-| **chapters** | Action Tags | Action Tags 由系统生成/在 Video Manager 操作；没有可编辑 chapter 字段。[S26] | S26 · 2026-12-09 转引 | `[推断]` 不生成章节交付件。 |
-| **metadata** | Web form：title、description、categories、tags、pornstar tags、performers、visibility、schedule、Sponsored content | title 65（Playbook/How to Format）vs 100（Video Titles）；description 可编辑但长度未文档化；categories 4 vs 8；tags 2–16 且提交后不可改（更正只能邮件 Model Support）；pornstar tags ≤4；performers ≤7；visibility Public/Unlisted/Private；schedule 不早于 12 h、不晚于 3 个月；Sponsored content 是付费披露，不是 AI 披露。[S22][S26] | S22 · documented · 2026-12-11；冲突/上限为 S26 转引 | `[推断]` 标题/标签/分类由文本层生成，但必须人工核对 banned-word 与画面一致性；tags 提交后不可改，先审后传。 |
-| **AI 披露** | **无专门字段** | 公开上传页列出的字段中没有 AI disclosure；Community Guidelines 明确适用于 AI-generated content，并禁止未经同意的 likeness/deepfake、真实感篡改语音/行为等；披露只能通过标题/描述文字，且不是原生字段。[S25][S22] | S25/S22 · documented · 2026-12-11 | `[推断]` 按 `unavailable` 处理原生字段；合规判断与文字披露 `operator_required`，不能声称有 checkbox。 |
-| **verify** | Web UI | “your video has been uploaded successfully” 通知；Video Manager 出现且转码完成（24–48 h，SD 先于 HD）；公开页 `view_video.php?viewkey=` 在审核后 live；HTTP 200 不算公开成功（Unlisted 也 200）。[S22][S27] | S22 · documented · 2026-12-11；分层为 S27 转引 | `[推断]` 三层：Transferred / Processed / Public；没有 API 轮询，只能 operator 读 UI。 |
-
-**Pornhub 关键 caveat**：`platforms/pornhub.json` 的 `video_codecs: []` 与当前 How To Upload 页面“H.264/H.265 preferable”不一致；本报告记录当前页面证据，但不修改 JSON。[S22][S26] 最大文件 10 GB vs 50 GB、标题 65 vs 100、分类 4 vs 8 都未解决；工程上取保守值并在运行时读 uploader。[S22][S24][S26]
-
 ## 4. 横向矩阵：cover（尺寸/格式/字节）
 
 | 平台 | 尺寸 | 宽高比 | 格式 | 字节上限 | 证据 |
@@ -156,9 +134,8 @@
 | **Vimeo** | 建议与视频完全相同（例 1280×720） | 跟随视频；任意比例 | API：JPEG/PNG；UI：JPG/JPEG/GIF/BMP/TIFF/PNG；不支持 animated GIF | **未文档化 → `unavailable`** | S10/S12 · documented · 2026-12-11 |
 | **TikTok** | **无图片尺寸**；API 只选帧（ms） | API 无；Web cover 无公开比例 | API 无图片格式；Web 可选 cover image，但格式未文档化 | API 无字节字段；Web 未文档化 | S16/S18 · documented · 2026-12-11 |
 | **X** | 无 cover 字段 | — | — | — | S21/S26 · documented · 2026-12-11 |
-| **Pornhub** | **640×360 px** | 16:9 | **未文档化 → `unavailable`** | **未文档化 → `unavailable`** | S23 · documented · 2026-12-11 |
 
-**结论**：只有 YouTube、Vimeo、Pornhub 有可上传的封面图路径；TikTok 是“选帧”而不是“传图”；X 没有封面。Pornhub 的 640×360 是唯一一个精确到像素的硬要求。
+**结论**：只有 YouTube、Vimeo 有可上传的封面图路径；TikTok 是“选帧”而不是“传图”；X 没有封面。
 
 ## 5. 横向矩阵：clip（容器/编码/宽高比/时长/分辨率/字节）
 
@@ -170,7 +147,6 @@
 | **TikTok Web** | MP4、WebM | 未文档化 | “720×1280 or higher”；方向未写 | ≥720×1280 | ≤30 min | <10 GB |
 | **TikTok App** | 未文档化 | 未文档化 | 未文档化 | 未文档化 | ≤60 min（App 录制 ≤10 min） | 未文档化 |
 | **X** | MP4、MOV、WebM、MPEGTS | H.264 推荐 | 1:3–3:1（must）；16:9/1:1 推荐 | 32×32–1280×1024（与 1080p 说法冲突）；推荐 1280×720/720×1280 | 默认 20 min；Premium 6 h | 默认 512 MB；Premium 16 GB |
-| **Pornhub** | AVI、WMV、MP4、MPG、MOV | H.264/H.265 “preferable” | 16:9 | 1920×1080 推荐 | 未文档化 | min 11 MB；10 GB vs 50 GB |
 
 **结论**：AMR 视频模型常见的 5–30 s、720p 输出不能直接满足任何平台的“长视频”上限；工程上必须做多段拼接、重编码和字节/时长校验。TikTok 与 X 的时长/字节上限是账号或 surface 相关，`null` 不代表无限。
 
@@ -182,9 +158,8 @@
 | **Vimeo** | 独立 text track | **WebVTT only** | 字节上限未文档化；每语言一条 active | `POST {texttracks_uri}` → `PUT {link}` → `PATCH active=true`；type=subtitles/captions/descriptions/metadata | S11 · documented · 2026-12-11 |
 | **TikTok** | **无** | — | — | `post_info` 无 subtitle/caption | S16 · documented · 2026-12-11 |
 | **X** | 独立 subtitle media | **SRT only** | ≤1 MB；1 MB segment；`language_code ^[A-Z]{2}$` | `media_category=subtitles` → `POST /2/media/subtitles` | S20/S21 · documented · 2026-12-11 |
-| **Pornhub** | **无创建者上传** | — | — | Closed Captioning 平台策展 | S25/S26 · documented · 2026-12-09 转引 |
 
-**结论**：YouTube、Vimeo、X 有原生字幕路径；TikTok、Pornhub 没有。AMR 的 `speech` 模型是 TTS（生成语音），不是 ASR（转写/对齐），因此不能把“有 speech 模型”当成“能生成字幕”。
+**结论**：YouTube、Vimeo、X 有原生字幕路径；TikTok 没有。AMR 的 `speech` 模型是 TTS（生成语音），不是 ASR（转写/对齐），因此不能把“有 speech 模型”当成“能生成字幕”。
 
 ## 7. 横向矩阵：metadata
 
@@ -194,9 +169,8 @@
 | **Vimeo** | name ≤128 | description ≤5000 | tags 独立方法；无 category 字段 | privacy、content_rating、license、locale、review_page、hide_from_vimeo | S9/S26 · documented · 2026-12-11 |
 | **TikTok** | title/caption ≤2200 UTF-16（含 hashtags/mentions） | 无独立 description | 无独立 tag/category；hashtags 在 caption 内 | privacy（必填）、disable_duet/stitch/comment、brand_content_toggle/brand_organic_toggle、is_aigc | S16 · documented · 2026-12-11 |
 | **X** | text 280 weighted | 无 | 无 | made_with_ai、paid_partnership、reply_settings、nullcast、community_id、geo、poll | S21 · documented · 2026-12-11 |
-| **Pornhub** | title 65 vs 100 | 有，长度未文档化 | categories 4 vs 8；tags 2–16（提交后不可改）；pornstar tags ≤4 | performers ≤7；visibility；schedule；Sponsored content | S22/S26 · documented · 2026-12-11 |
 
-**结论**：YouTube/Vimeo 的元数据面最宽；TikTok 把“描述/标签”压进 caption；X 只有正文；Pornhub 的标签提交后不可逆、分类数量有冲突，必须先人工核对。
+**结论**：YouTube/Vimeo 的元数据面最宽；TikTok 把“描述/标签”压进 caption；X 只有正文。
 
 ## 8. AI 内容披露矩阵
 
@@ -206,9 +180,8 @@
 | **Vimeo** | Web checkbox：**“Includes AI-generated content that appears real”** + Audio/Visuals | 无已文档化 API 字段；UI 可上传时或之后设置 | 无 API 字段；只能 UI/页面标签复核 | 现实感合成/改写需披露；明显非现实/动画/纯 production assistance 可豁免；未披露可能被主动加标 | S14/S15 · documented · 2026-12-11 |
 | **TikTok** | `post_info.is_aigc`；App “AI-generated content” | bool；true → 描述带 “Creator labeled as AI-generated” | status fetch 不返回该字段；App/描述复核 | 现实感 AI 图像/音频/视频需 label；可用标签、caption、sticker、description；C2PA 可自动加标且不可移除 | S16/S19 · documented · 2026-12-11 |
 | **X** | `made_with_ai` | bool；CreatePostsRequest 描述为 “Disclose that the tweet contains AI-generated media” | 未见读回字段；以 Post 正文/UI 复核 | 本报告未读取 X 的独立 AI 政策页；不评价其政策细节 | S21 · documented · 2026-12-11 |
-| **Pornhub** | **无专门字段** | 无 checkbox/字段；只能标题/描述文字 | 无 API；UI 人工复核 | Community Guidelines 适用于 AI-generated content；禁止未经同意的 likeness/deepfake、真实感篡改语音/行为等 | S25/S22 · documented · 2026-12-11 |
 
-**结论**：五个平台里只有 YouTube、TikTok、X 有可写的原生 AI 披露字段；Vimeo 只有 Web control；Pornhub 没有原生字段。任何“Pornhub 有 AI checkbox”或“Vimeo API 可写 AI 标签”的说法都是发明。
+**结论**：四个平台里只有 YouTube、TikTok、X 有可写的原生 AI 披露字段；Vimeo 只有 Web control。任何“Vimeo API 可写 AI 标签”的说法都是发明。
 
 ## 9. 来源表
 
@@ -237,11 +210,7 @@
 | S19 | https://www.tiktok.com/support/faq_detail?id=7636670084747893268 | 2026-12-11 | TikTok AIGC 定义、标签、App 设置、C2PA | documented |
 | S20 | https://docs.x.com/x-api/media/quickstart/best-practices | 2026-12-11 | X 视频/字幕/图片限制、推荐规格、size/duration | documented |
 | S21 | https://docs.x.com/x-api/posts/create-post | 2026-12-11 | CreatePostsRequest：`made_with_ai`、`paid_partnership`、text、无 cover 字段 | documented |
-| S22 | https://help.pornhub.com/hc/en-us/articles/4419870696083-How-To-Upload-Videos | 2026-12-11 | Pornhub 上传流程、11 MB/10 GB、16:9、1080p、H.264/H.265、8 categories、Sponsored content、schedule | documented |
-| S23 | https://help.pornhub.com/hc/en-us/articles/4419860087955-How-to-Add-a-Custom-Thumbnail | 2026-12-11 | Pornhub 封面 640×360、1/3 规则、无边框、审核 | documented |
-| S24 | https://help.pornhub.com/hc/en-us/articles/4419859542419-Video-Specs | 2026-12-11 | Pornhub 50 GB、30–60 fps、16:9、1080p | documented |
-| S25 | https://help.pornhub.lifestyle/hc/en-us/articles/4419900587155-Community-Guidelines | 2026-12-11 | Pornhub AI-generated content 政策、同意/likeness 限制 | documented |
-| S26 | `platforms/*.json`（工作树；内嵌官方 URL 与 2026-12-09 访问记录） | 2026-12-09（转引） | 平台 profile、冲突、surface、success 分层、Pornhub Playbook/验证细节 | environment_observed |
+| S26 | `platforms/*.json`（工作树；内嵌官方 URL 与 2026-12-09 访问记录） | 2026-12-09（转引） | 平台 profile、冲突、surface、success 分层、验证细节 | environment_observed |
 | S27 | `docs/platforms/*.md`（工作树） | 2026-12-09（转引） | 每平台 lifecycle、deliverables、success evidence、fallback | environment_observed |
 | S28 | `/fast/scratch/opendesign/open-design/apps/daemon/src/media/models.ts` | 2026-12-11 | AMR 媒体模型注册表：image/video/audio、caps、aspects、lengths | environment_observed |
 | S29 | `/fast/scratch/opendesign/open-design/apps/daemon/src/routes/vela.ts:1218` | 2026-12-11 | `/api/amr/models` 实时模型目录路由 | environment_observed |
@@ -255,7 +224,6 @@
 | `platforms/vimeo.json` | `:17-18` 300 GB/24 h；`:35` WebVTT | 复核 Vimeo profile |
 | `platforms/tiktok.json` | `:17-18` 4 GB/600 s；`:28-30` API/Web/App surfaces；`:38` Direct Post 字段与 cover 语义 | 复核 TikTok surface 差异 |
 | `platforms/x.json` | `:17-18` null 上限；`:29` Premium 相关限制；`:34` 无 cover/title/desc 字段 | 复核 X null 的含义 |
-| `platforms/pornhub.json` | `:23-24` 10 GB/null duration；`:32` `api.documented=false`；`:37` 10 vs 50 GB；`:40` 640×360；`:43` 无字幕 | 复核 Pornhub 冲突 |
 | `docs/POSTURE.md` | “Evidence labels” 表 | 本报告标签定义 |
 | `docs/platforms/README.md` | “Reading rules” | null/GB/三层状态口径 |
 
@@ -269,7 +237,6 @@
 | **Vimeo** | image t2i/i2i，16:9 | video t2v/i2v，16:9 | music + speech | **QA 可选**；WebVTT 需外部生成并确认 | API 接受任意比例，但 16:9 最稳 |
 | **TikTok** | image t2i/i2i，9:16 | video t2v/i2v，9:16；≤10 min/≤4 GB | music + speech + sfx | **QA 可选**；平台无字幕字段 | 原生 `is_aigc` 可直接披露 |
 | **X** | **不需要**（无 cover 字段） | video t2v/i2v，16:9/9:16/1:1；≤20 min 默认 | music + speech | **QA 可选**；SRT 需外部生成并确认 | 正文 280；`made_with_ai` 可披露 |
-| **Pornhub** | image t2i/i2i，16:9 母版 → 精确 640×360 | video t2v/i2v，16:9、1080p | music + speech | **QA 可选**；无创建者字幕上传 | 只能 operator Web 上传；无 AI 字段 |
 
 ### 10.1 注册表里可用的示例 id（`environment_observed`，非 entitlement）
 
@@ -280,11 +247,10 @@
 
 ### 10.2 工程后果（`[推断]`）
 
-1. **时长不匹配**：video 模型注册表的可选长度是 3–30 s，而 YouTube 12 h、Vimeo 24 h、TikTok 10 min、X 20 min、Pornhub 无上限。任何“生成一条完整视频”都需要多段生成 + 拼接 + 重编码。
+1. **时长不匹配**：video 模型注册表的可选长度是 3–30 s，而 YouTube 12 h、Vimeo 24 h、TikTok 10 min、X 20 min。任何“生成一条完整视频”都需要多段生成 + 拼接 + 重编码。
 2. **封面不是所有平台都需要**：X 无 cover 字段；TikTok API 只能选帧；给这两个平台生成“封面图”是无效交付。
 3. **生成与理解必须分开**：`speech` 是 TTS，不是 ASR；`/v1/models` 中的音频/视频理解模型可辅助字幕草稿与 QA，但不能被当作已验证的定时 ASR 工件。字幕仍需外部转写/对齐或人工确认，并做本地时间轴校验。
 4. **写实内容默认触发披露**：YouTube `containsSyntheticMedia`、TikTok `is_aigc`、X `made_with_ai` 都应作为生成配置的显式字段，而不是事后补。
-5. **Pornhub 不应进入自动发布链**：无 API、需 verified creator、封面/内容人工审核、tags 不可改；只能把 AMR 产物交给 operator。
 
 ## 11. 采用 verdict 与集成门禁
 
@@ -294,7 +260,6 @@
 | **Vimeo** | **条件采用** | API app upload access；`upload`+`edit` scopes；Free 账户 support ticket；AI 披露由 operator 在 UI 勾选 | 上传成功但未披露 → 标 `operator_required`；不要声称 API 可写 |
 | **TikTok** | **条件采用：inbox draft / 私有 Direct Post** | 未审计 Direct Post 只能 `SELF_ONLY`；posting account 必须 private；5 users/24 h；公开 Direct Post 的 audit 用途不成立 | 公开发布 → `operator_required`；不要把 `PUBLISH_COMPLETE` 当公开 |
 | **X** | **采用（短片+文本）** | OAuth user token；Premium/verified 决定 20 min/512 MB 或 6 h/16 GB；SRT ≤1 MB；无 cover/title/desc | 403 “not allowed to post longer than N minutes” 是账号权限，不是重试能解决 |
-| **Pornhub** | **不采用 API** | verified creator；身份/年龄/同意/业务验证；Web uploader；人工审核 | 任何自动提交都越权；只能 `operator_required` |
 
 ## 12. 未决项与不得发明清单
 
@@ -310,10 +275,6 @@
 | TikTok Direct Post 公开 | `unavailable` | 未审计 SELF_ONLY；audit 用途与本工具不符；公开需 operator。[S26] |
 | X 封面/标题/描述/标签/章节 | `unavailable` | CreatePostsRequest 无这些字段。[S21] |
 | X 1080p 尺寸 | `unavailable` | 32×32–1280×1024 与 1080p 说法冲突；未 live test。[S20] |
-| Pornhub 上传 API | `unavailable` | 无公开官方 API；只有 Web uploader。[S26] |
-| Pornhub 字幕 | `unavailable` | 无创建者上传；Closed Captioning 平台策展。[S25][S26] |
-| Pornhub AI 披露字段 | `unavailable` | 无专门字段；只能文字披露 + 政策合规，`operator_required`。[S22][S25] |
-| Pornhub 缩略图格式/字节 | `unavailable` | 只文档化 640×360 px。[S23] |
 | 所有平台的 wire 实测 | `empirically_tested` = 0 | 本报告没有运行 live generation/upload/API；任何“能发”都只是文档+代码证据。 |
 
 ## 13. 结论
@@ -322,7 +283,6 @@
 2. **Vimeo 的媒体 API 很完整，但 AI 披露卡在 Web UI**；如果产品要求“无 operator 的 AI 披露”，Vimeo 只能标 `operator_required`。
 3. **TikTok 的 honest route 是 inbox draft**；Direct Post 的公开能力在 audit 前不可用，且 audit 很可能拒绝“utility uploader”用途。`is_aigc` 是它最有价值的原生字段。
 4. **X 是短片+文本平台**：没有封面/标题/描述/标签/章节；字幕 SRT ≤1 MB；时长/字节取决于发帖账号的 Premium 状态。不要把 `max_bytes: null` 当无限。
-5. **Pornhub 不是 API 目标**：没有公开官方上传 API、没有创建者字幕、没有 AI 披露字段；640×360 封面是唯一精确规格。任何自动化都必须停在 operator 的浏览器会话里。
 
 ---
 

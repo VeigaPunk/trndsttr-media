@@ -11,7 +11,6 @@
   "plans": {
     "youtube": "passthrough",
     "vimeo": "passthrough",
-    "pornhub": "passthrough (codec/duration checks skipped: undocumented)",
     "tiktok": "transcode portrait 1080x1920 contain (default_frame); landscape source also verified ok for the API surface",
     "x": "transcode portrait 1080x1920 contain (default_frame); size/duration skipped: tier-dependent"
   },

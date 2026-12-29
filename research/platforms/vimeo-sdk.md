@@ -13,7 +13,7 @@
 | 社区 `vimeo-cli@0.0.11` | **reject** | 2016 年 zenahirsch 个人包，非官方，不能作为原生通道 |
 | Vimeo MCP Server | **reject** | 项目明确禁止 MCP；本次未评估、未使用 |
 
-相对 FFmpeg 的独特能力：Vimeo 提供托管播放、服务端转码、隐私/嵌入控制、CC 许可与 `pull` 拉取；FFmpeg 只能生成本地文件。若只需本地转码，没有采用 Vimeo 的理由；作为五平台之一的上传目标，原生路径是 REST+tus。
+相对 FFmpeg 的独特能力：Vimeo 提供托管播放、服务端转码、隐私/嵌入控制、CC 许可与 `pull` 拉取；FFmpeg 只能生成本地文件。若只需本地转码，没有采用 Vimeo 的理由；作为四平台之一的上传目标，原生路径是 REST+tus。
 
 ## 2. 精确原生调用
 
@@ -88,7 +88,7 @@ VIMEO_TOKEN=... python -c "import os,vimeo; print(vimeo.VimeoClient(token=os.env
 
 两者都只支持本地路径（vimeo.js 对非字符串直接报错；PyVimeo 实际 `io.open(filename)`）。SDK 的 tus 在协议层可续传，但**不提供跨进程持久化续传 API**；需要持久化续传时用 REST 保存 `upload_link` 和 `Upload-Offset`，不修改 SDK。
 
-## 4. Vimeo 在五平台交付物中的分片
+## 4. Vimeo 在四平台交付物中的分片
 
 | 交付组件 | Vimeo 原生方式 | 编辑/编码能否提供 |
 |---|---|---|

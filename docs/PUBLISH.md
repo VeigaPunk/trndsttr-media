@@ -94,7 +94,7 @@ These tokens are short-lived, and nothing here renews one. Set `TRNDSTTR_MEDIA_T
 | Dailymotion | `DAILYMOTION_ACCESS_TOKEN` | `DAILYMOTION_PROFILE_ID` | private API key; the token lasts 30 minutes |
 | PeerTube | `PEERTUBE_ACCESS_TOKEN` | `PEERTUBE_CHANNEL` | account on an instance; the token lasts a day |
 
-Limits and sources are on each page in [`platforms/`](platforms/README.md). Pornhub and Spotify have no upload API. Threads is left out because its API fetches videos from a public URL and cannot take a local file.
+Limits and sources are on each page in [`platforms/`](platforms/README.md). Spotify has no upload API. Threads is left out because its API fetches videos from a public URL and cannot take a local file.
 
 Every client has two steps. `upload` moves the bytes; nothing is visible yet, so it may continue or start over. `publish` is the single request that creates the post. The ledger is written before each step. If the answer to `publish` is lost, the next run asks TikTok, Instagram, Facebook, Bluesky or Mastodon what happened. X, LinkedIn, Telegram, Dailymotion and PeerTube offer no safe way to ask, so the run stops with `reconcile_required` instead of risking a second post.
 

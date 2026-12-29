@@ -200,21 +200,21 @@ Sources (`documented`, accessed 2026-12-12):
 
 ## Deliverable components by platform
 
-| Component | YouTube | Vimeo | TikTok | X | Pornhub |
-| --- | --- | --- | --- | --- | --- |
-| Containers | mp4 mov mpeg mpg mpegps avi wmv flv 3gp webm | mp4 mov | mp4 mov webm (API) | mp4 mov webm mpegts | avi wmv mp4 mpg mov |
-| Max size / duration | 256 GiB / 12 h | 300 GB / 24 h | API 4 GB / 10 min (`creator_info` governs); web 10 GB / 30 min | depends on the poster's Premium tier | 10 GB conservative (newer page: 50 GB); min 11 MB |
-| Default frame (editorial) | landscape | landscape | portrait | portrait | landscape |
-| Title limit | 100 | 128 | 2200 (caption) | 280 weighted | 65 conservative (newer page: 100) |
-| Cover | `thumbnails.set` JPEG/PNG ≤50 MB | picture resource or frame time | frame timestamp only (`video_cover_timestamp_ms`) | no API field found | custom 640x360 or auto pick |
-| Captions | `captions.insert` (needs `youtube.force-ssl`) | WebVTT text track | no API field | SRT via `/2/media/subtitles` | no creator upload |
-| Chapters | description timestamps starting `00:00` | chapters resource, ≤80 (not live-tested) | none | none | action tags (automatic) |
-| Audience / rights | `selfDeclaredMadeForKids`, `containsSyntheticMedia`, paid placement (no default) | content rating, license | commercial disclosure, AIGC flag, music confirmation | — | verified creator, performer ID + release |
-| Synthetic-media disclosure | `status.containsSyntheticMedia=true` (API); Studio "AI use" | web only: "Includes AI-generated content that appears real" | `post_info.is_aigc=true` (Direct Post); app toggle for inbox | `made_with_ai=true` per post | upload-form self-declaration (web) |
-| Generated cover target | 3840x2160 jpg/png ≤50 MiB | 1920x1080 jpg/png | 1080x1920 jpg (web/app only) | 1080x1920 jpg/png ≤5 MB (`preview_image` untested) | 640x360, must be a frame of the video or set |
-| Generated clip target | 1920x1080 16:9 | 1920x1080 16:9 | 1080x1920 9:16, ≤600 s | 1080x1920 9:16 | 1920x1080 16:9 |
-| Privacy at upload | `privacyStatus` (omitted ⇒ public) | `privacy.view` | `privacy_level` from `creator_info` (unaudited: `SELF_ONLY`) | post audience settings | Public / Unlisted / Private |
-| Official upload API | yes (resumable) | yes (tus) | yes, audit-gated; inbox draft is the honest route | yes (chunked v2) | **none** |
+| Component | YouTube | Vimeo | TikTok | X |
+| --- | --- | --- | --- | --- |
+| Containers | mp4 mov mpeg mpg mpegps avi wmv flv 3gp webm | mp4 mov | mp4 mov webm (API) | mp4 mov webm mpegts |
+| Max size / duration | 256 GiB / 12 h | 300 GB / 24 h | API 4 GB / 10 min (`creator_info` governs); web 10 GB / 30 min | depends on the poster's Premium tier |
+| Default frame (editorial) | landscape | landscape | portrait | portrait |
+| Title limit | 100 | 128 | 2200 (caption) | 280 weighted |
+| Cover | `thumbnails.set` JPEG/PNG ≤50 MB | picture resource or frame time | frame timestamp only (`video_cover_timestamp_ms`) | no API field found |
+| Captions | `captions.insert` (needs `youtube.force-ssl`) | WebVTT text track | no API field | SRT via `/2/media/subtitles` |
+| Chapters | description timestamps starting `00:00` | chapters resource, ≤80 (not live-tested) | none | none |
+| Audience / rights | `selfDeclaredMadeForKids`, `containsSyntheticMedia`, paid placement (no default) | content rating, license | commercial disclosure, AIGC flag, music confirmation | — |
+| Synthetic-media disclosure | `status.containsSyntheticMedia=true` (API); Studio "AI use" | web only: "Includes AI-generated content that appears real" | `post_info.is_aigc=true` (Direct Post); app toggle for inbox | `made_with_ai=true` per post |
+| Generated cover target | 3840x2160 jpg/png ≤50 MiB | 1920x1080 jpg/png | 1080x1920 jpg (web/app only) | 1080x1920 jpg/png ≤5 MB (`preview_image` untested) |
+| Generated clip target | 1920x1080 16:9 | 1920x1080 16:9 | 1080x1920 9:16, ≤600 s | 1080x1920 9:16 |
+| Privacy at upload | `privacyStatus` (omitted ⇒ public) | `privacy.view` | `privacy_level` from `creator_info` (unaudited: `SELF_ONLY`) | post audience settings |
+| Official upload API | yes (resumable) | yes (tus) | yes, audit-gated; inbox draft is the honest route | yes (chunked v2) |
 
 This table is video deliverables. An audio release uses the `music` block and the [music release path](#music-release-path); it has no video stream unless the profile wraps it.
 
@@ -256,7 +256,6 @@ Rejected for this contract, with reasons in [TOOLING.md](TOOLING.md): MoviePy, L
 | Vimeo | `media upload api --platform vimeo` (tus), tested against a local fake server only | one file input found on the upload page | one file input found on the upload page | app not installed |
 | TikTok | documented `curl` flow; Direct Post unaudited = `SELF_ONLY` | not tried | not tried | app not installed; share handoff only, no post ID |
 | X | documented `curl` flow; official CLI `xurl` (not installed) | not tried | not tried | app not installed |
-| Pornhub | none | not tried | not tried | not applicable |
 | Spotify (music package) | none — distributor and label ingestion only (`unavailable`) | `operator_required` (no ingest input exists) | `operator_required` (no ingest input exists) | `operator_required` (no ingest input exists) |
 
 "Found" means the page was read and the control located without attaching or posting. The only live upload so far is the YouTube video one; no music package or audio asset has been uploaded or delivered. Full commands and stop conditions: [FALLBACKS.md](FALLBACKS.md).

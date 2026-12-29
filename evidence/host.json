@@ -69,7 +69,7 @@
       "version_line": "v20.10.41",
       "observed_by": ["parent"],
       "evidence": "environment_observed",
-      "notes": "Display 540x960. No platform app (YouTube, Vimeo, Pornhub, TikTok, X) installed."
+      "notes": "Display 540x960. No platform app (YouTube, Vimeo, TikTok, X) installed."
     }
   ],
   "android_share_probe": {

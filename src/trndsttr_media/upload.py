@@ -101,7 +101,6 @@ DOCUMENTED_MUSIC_ROLES = {
     "spotify": "distributor",
     "youtube": "wrap_video",
     "vimeo": "wrap_video",
-    "pornhub": "unsupported",
     **{name: "wrap_video" for name in CHANNELS},
 }
 
@@ -114,10 +113,6 @@ API_UNAVAILABLE: dict[str, dict[str, Any]] = {
         "reason": "artist- and label-facing ingestion is distributor-only; build a distributor-ready "
                   "package with `media release` (audio, 3000x3000 cover, metadata CSV)",
         "docs": SPOTIFY_AUDIO_DOCS,
-    },
-    "pornhub": {
-        "reason": "no public upload API is documented; use the operator-driven browser flow",
-        "docs": [],
     },
 }
 
@@ -251,10 +246,10 @@ def add_parser(subparsers: argparse._SubParsersAction[argparse.ArgumentParser]) 
                     "agent-browser or ADB. Dry run unless --execute --yes. See docs/FALLBACKS.md.")
     surfaces = parser.add_subparsers(dest="upload_surface", metavar="SURFACE", required=True)
 
-    api = surfaces.add_parser("api", help="native platform API: every platform but Pornhub and Spotify",
+    api = surfaces.add_parser("api", help="native platform API: every platform but Spotify",
                               description="Native API upload. `media channels` lists the token, target and "
-                                          "privacy values of each platform. Pornhub and Spotify have no upload "
-                                          "API and report 'unavailable'.")
+                                          "privacy values of each platform. Spotify has no upload API "
+                                          "and reports 'unavailable'.")
     api.add_argument("--platform", required=True, choices=PLATFORMS)
     api.add_argument("--file", required=True, help="local media file")
     api.add_argument("--title", help="video title, or the first line of the post")

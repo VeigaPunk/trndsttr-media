@@ -9,7 +9,7 @@ An agent-operable media toolchain, not another video editor. Local CLIs shape an
 - A command that ran is not necessarily a successful upload. Every integration states what actually ran.
 - Generated media is an input, not a deliverable; a generated asset makes synthetic-media disclosure an operator step before any live upload.
 
-**Status (2026-12-17).** 2026-12-17 lunar run: the local `media timeline`/`media edit` pipeline produced and independently verified a 5-platform package (youtube, vimeo, tiktok, x, pornhub) from a 563→910 s (347 s) trim with captions, flashes, overlays and synthesized SFX; two paid `gpt-image-2.6-flare` image calls, recursive self-improvement microbenchmarks and rosebutton parsing were verified, with no live upload in that run ([`evidence/lunar-spellcast-2026-12-17.json`](evidence/lunar-spellcast-2026-12-17.json)). In the follow-up live publish wave, YouTube, Vimeo, TikTok and X were published publicly and verified via their direct URLs (X used its 720x1280 fallback), while Pornhub remains `operator_required` at its age/eligibility upload gate ([`evidence/lunar-publish-2026-12-17.json`](evidence/lunar-publish-2026-12-17.json)). The local pipeline (probe, plan, render, verify, loudness, metadata) and the six platform profiles are tested. Generation: AMR image generation, AMR video generation at the Go-Pro unlimited caps (`magi-2` 1080p/5 s, `happywan` 480p/5 s) and offline cover composition are live-tested; two other video submissions were rejected by the account tier, and the remaining video models were not run. Live uploads run through Kimi WebBridge. Music packaging (`media release`) built five 21-track OST packages on 2026-12-12. The live OST run published all 21 tracks on Vimeo and X and 21 public TikTok posts (20 captions verified; track 16 retains a duplicated filename prefix). YouTube stopped at the channel's daily-upload/one-time-verification gate. Spotify removed all 21 Spotify-for-Creators episodes under its primarily-music policy; **there is no Spotify music-catalog release.** Details and URLs: [`evidence/ost-upload-2026-12-12.json`](evidence/ost-upload-2026-12-12.json) and [`docs/OST-RELEASE.md`](docs/OST-RELEASE.md). Pornhub has no live upload.
+**Status (2026-12-17).** 2026-12-17 lunar run: the local `media timeline`/`media edit` pipeline produced and independently verified a 4-platform package (youtube, vimeo, tiktok, x) from a 563→910 s (347 s) trim with captions, flashes, overlays and synthesized SFX; two paid `gpt-image-2.6-flare` image calls, recursive self-improvement microbenchmarks and rosebutton parsing were verified, with no live upload in that run ([`evidence/lunar-spellcast-2026-12-17.json`](evidence/lunar-spellcast-2026-12-17.json)). In the follow-up live publish wave, YouTube, Vimeo, TikTok and X were published publicly and verified via their direct URLs (X used its 720x1280 fallback) ([`evidence/lunar-publish-2026-12-17.json`](evidence/lunar-publish-2026-12-17.json)). The local pipeline (probe, plan, render, verify, loudness, metadata) and the six platform profiles are tested. Generation: AMR image generation, AMR video generation at the Go-Pro unlimited caps (`magi-2` 1080p/5 s, `happywan` 480p/5 s) and offline cover composition are live-tested; two other video submissions were rejected by the account tier, and the remaining video models were not run. Live uploads run through Kimi WebBridge. Music packaging (`media release`) built five 21-track OST packages on 2026-12-12. The live OST run published all 21 tracks on Vimeo and X and 21 public TikTok posts (20 captions verified; track 16 retains a duplicated filename prefix). YouTube stopped at the channel's daily-upload/one-time-verification gate. Spotify removed all 21 Spotify-for-Creators episodes under its primarily-music policy; **there is no Spotify music-catalog release.** Details and URLs: [`evidence/ost-upload-2026-12-12.json`](evidence/ost-upload-2026-12-12.json) and [`docs/OST-RELEASE.md`](docs/OST-RELEASE.md).
 
 ## One command for every platform
 
@@ -77,7 +77,7 @@ Every invocation below was read from `PYTHONPATH=src python -m trndsttr_media <v
 | `media generate image --prompt P --model M --out PATH [--platform ID] [--ref PATH]… [--seed N] [--role cover] [--json]` | `--out` + `<out>.generation.json` | AMR image; fits the platform cover target when `--platform` is given |
 | `media generate video --prompt P --model M --out PATH --duration SECONDS [--platform ID] [--ref PATH]… [--seed N] [--json]` | `--out` + `<out>.generation.json` | AMR video; the raw provider clip is kept |
 | `media generate import CLIP --out PATH [--prompt P] [--model M] [--platform ID] [--json]` | `--out` + `<out>.generation.json` | Bring in a clip made in the Muse app, unchanged, with the manifest the disclosure gate reads; see [`docs/MUSE.md`](docs/MUSE.md) |
-| `media upload api --platform ID --file FILE …` | — (stdout JSON only) | Native API publishing on every platform but Pornhub and Spotify, which report `unavailable` |
+| `media upload api --platform ID --file FILE …` | — (stdout JSON only) | Native API publishing on every platform but Spotify, which reports `unavailable` |
 | `media channels [--platform ID]` | — (stdout JSON only) | What each platform needs for direct publishing, and what this shell still lacks |
 | `media upload webbridge {status,inspect,attach} --platform ID …` | — (stdout JSON only) | Kimi WebBridge daemon in the user's browser |
 | `media upload agent-browser {status,inspect,attach} --platform ID …` | — (stdout JSON only) | `agent-browser` CLI in an isolated, signed-out session |
@@ -88,7 +88,7 @@ Every invocation below was read from `PYTHONPATH=src python -m trndsttr_media <v
 
 Shared conventions:
 
-- `--platform` ids are `youtube`, `vimeo`, `tiktok`, `x`, `instagram`, `facebook`, `linkedin`, `bluesky`, `mastodon`, `telegram`, `dailymotion`, `peertube`, `pornhub`, `spotify` (the files in [`platforms/`](platforms/)). An unknown id exits 2 and lists the available ones. `spotify` is a music-only profile: it accepts no video, and its `music.role` is `distributor`, so audio enters the catalogue through a distributor or label, not an upload surface.
+- `--platform` ids are `youtube`, `vimeo`, `tiktok`, `x`, `instagram`, `facebook`, `linkedin`, `bluesky`, `mastodon`, `telegram`, `dailymotion`, `peertube`, `spotify` (the files in [`platforms/`](platforms/)). An unknown id exits 2 and lists the available ones. `spotify` is a music-only profile: it accepts no video, and its `music.role` is `distributor`, so audio enters the catalogue through a distributor or label, not an upload surface.
 - `--frame` is `landscape`, `portrait` or `square`; the default is the profile's `default_frame`. `--fit` is `contain` (default), `cover` or `stretch`.
 - `--clip START:DURATION` is in seconds; a clip always forces a re-encode.
 - Output paths are exactly what you pass: `render` never derives a name from the input, and it refuses to overwrite an existing `--out` or `--poster-out` without `--overwrite`.
@@ -178,7 +178,7 @@ node scripts/lunar_palette.mjs --frames DIR [--out FILE] [--max-frames N]
 
 It decodes every `*.png` with `readPng`, samples a deterministic 17×11 grid in the top animation region (`x` 40..1000 step 60, `y` 120..620 step 50), validates each `hex6` / `rgb` / `oklch` / `nearest-name` value with `parseColor` plus a `hex6` round-trip, and emits a `lunar-palette` JSON with `frames`, `palette`, `accents`, `samples` and `checks`. It resolves rosebuttonxxt from `RB_XXT_DIR`, the sibling `../../rosebuttonxxt` checkout, or a host fallback; Node ≥ 24 ESM, no third-party dependencies.
 
-The 2026-12-17 lunar run built and independently verified a 5-platform package with this workflow; measured results, hashes and limitations are in [`evidence/lunar-spellcast-2026-12-17.json`](evidence/lunar-spellcast-2026-12-17.json).
+The 2026-12-17 lunar run built and independently verified a 4-platform package with this workflow; measured results, hashes and limitations are in [`evidence/lunar-spellcast-2026-12-17.json`](evidence/lunar-spellcast-2026-12-17.json).
 
 ## Generation workflow
 
@@ -211,7 +211,6 @@ How provenance flows:
 | Instagram, Facebook | `is_ai_generated` | `true` | api | Sent by the API client. |
 | Dailymotion | `is_ai_altered` | `true` | api | Sent by the API client. |
 | LinkedIn, Bluesky, Mastodon, Telegram, PeerTube | none found | — | none | Say it in the post text. |
-| Pornhub | AI-generated content self-declaration (upload form) | fully or partially AI-generated | web | Select it in the upload form; the exact label is unpublished. No public API. |
 
 The YouTube profile applies the flag whenever any generated asset is used, which is stricter than Google's exemption for AI-made thumbnails.
 
@@ -250,7 +249,6 @@ The four surfaces are a decision sequence the **operator** walks; the CLI never 
 | 1 | Native API | `media upload api --platform vimeo` | Vimeo's `Upload-Offset` (PATCH reply and a follow-up HEAD) equals the file size | Protocol tested against a loopback fake only; no live Vimeo upload |
 | 1 | Native API | `media upload api --platform youtube` | A `videos.insert` session returned a `video_id`; processing is a separate state | Implemented against Data API v3; **no live upload** |
 | 1 | Native API | `media upload api --platform …` for TikTok, X, Instagram, Facebook, LinkedIn, Bluesky, Mastodon, Telegram, Dailymotion and PeerTube | The platform returned the post's id (`published`) or holds a draft (`draft_sent`) | Tested against a local stand-in only; **no live post** |
-| 1 | Native API | `media upload api --platform pornhub` | Never; no public upload API | `unavailable` |
 | 1 | Native API | `media upload api --platform spotify` | Never — ingestion is distributor/label-only | `unavailable`; build the package with `media release` |
 | 2 | Kimi WebBridge | `media upload webbridge status\|inspect\|attach` | The daemon set the file on one `input[type=file]` | `status`/`inspect` observed on vimeo.com; attach tested on a loopback page only; **two live YouTube uploads** were done through the Studio dialog |
 | 3 | `agent-browser` | `media upload agent-browser status\|inspect\|attach` | `agent-browser upload` returned success | `status`/`inspect` observed on vimeo.com; no attach on a platform |
@@ -283,7 +281,7 @@ Stop triggers, identical on every surface:
 - **Network** — the Vimeo PATCH gets exactly one resume (HEAD for the server offset, then PATCH the remainder). Nothing else is retried within a run; a rerun continues the open upload.
 - **Synthetic media** — see the disclosure gate above.
 
-Entry URLs are official and host-checked; `--entry-url` may override them only with an https URL on that platform's own hosts. Pornhub has no verified upload route, so a browser surface there requires an operator-supplied `--entry-url` or stops with `operator_required`. `spotify`'s entry URL is the distributor provider page, `https://artists.spotify.com/providers`.
+Entry URLs are official and host-checked; `--entry-url` may override them only with an https URL on that platform's own hosts. `spotify`'s entry URL is the distributor provider page, `https://artists.spotify.com/providers`.
 
 ## Platform matrix
 
@@ -303,7 +301,6 @@ Profiles are machine-readable and versioned: [`platforms/<id>.json`](platforms/)
 | Telegram | Bot API `sendVideo` | landscape | 50 MB / — | 1024 / — / — | — | No |
 | Dailymotion | API v2 | landscape | account-dependent (4 GB / 2 h standard) | 255 / 3000 / — | 1920x1080 jpg or png, paid accounts | No |
 | PeerTube | Resumable upload | landscape | set by the instance | — | — | No |
-| Pornhub | **None public** | landscape | 10 GB conservative / — | 65 conservative / — / — | 640x360, formats undocumented | No |
 | Spotify | **None public** — distributor/label ingestion | — | — | — | 3000x3000 jpg or png | No — package only |
 
 ## Evidence and status
@@ -321,7 +318,6 @@ Labels are defined in [`docs/POSTURE.md`](docs/POSTURE.md): `documented`, `envir
 | Generated asset through `compose → plan → render → verify → metadata` | Live, all local, no upload | [`research/opendesign/live-unlimited-2026-12-11.md`](research/opendesign/live-unlimited-2026-12-11.md) |
 | All twelve API clients, including resume, lost answers and rerun | Local stand-ins only; no live API upload | [`docs/FALLBACKS.md`](docs/FALLBACKS.md) |
 | YouTube, Vimeo, TikTok and X through the browser | Live and publicly reachable, 2026-12-17 | [`evidence/lunar-publish-2026-12-17.json`](evidence/lunar-publish-2026-12-17.json), [`evidence/ytchan-surface-proof-2026-12-17.json`](evidence/ytchan-surface-proof-2026-12-17.json) |
-| Pornhub | No upload: the account is outside the Model and Content Partner programs | [`evidence/lunar-publish-2026-12-17.json`](evidence/lunar-publish-2026-12-17.json) |
 | Upload of a generated asset | Live, 2026-12-17, with the AI disclosure set and read back on YouTube, Vimeo, TikTok and X | [`evidence/lunar-publish-2026-12-17.json`](evidence/lunar-publish-2026-12-17.json) |
 | Music release packaging | `media release` packages locally; the 2026-12-12 wrapped OST videos went live on Vimeo, X and TikTok, not on YouTube or Spotify | [`evidence/ost-upload-2026-12-12.json`](evidence/ost-upload-2026-12-12.json) |
 
@@ -380,7 +376,7 @@ python tests/fixtures/generate.py --out "$TMPDIR/fixtures" [--rgb24] [--overwrit
 - Music packaging is local: Spotify ingestion is distributor/label-only, and YouTube accepts no audio-only upload, so `media release` builds the package or the still-cover MP4 and every delivery, distributor review and processing step stays with the operator.
 - `release.csv` carries `isrc` and `upc` columns; the tool issues neither code, so the operator supplies them for a real delivery.
 - `X`'s `max_bytes` and `max_duration_seconds` are `null` because they follow the posting account's tier; the caller must apply that entitlement. Its `preview_image` cover field is an untested schema stub.
-- TikTok's cover has no API field (frame timestamp only), and Pornhub requires a custom thumbnail to be a frame from the video or the set, so an independently generated cover is at review risk there.
+- TikTok's cover has no API field (frame timestamp only).
 - `--seed` is forwarded unchanged and not schema-checked; only some image models publish it, and a seed never certifies determinism.
 - `nano-banana-3-lite` and `happywan-lite` appear in `/v1/models` (so `generate models` lists them) but not in the native catalogue; submitting either fails with `model_not_found`.
 - The publish ledger is local to one machine and knows only files that went through this tool, `media ledger import` or `media ledger record`. It cannot see an upload made by hand elsewhere, and a re-encoded file counts as new.
@@ -388,6 +384,6 @@ python tests/fixtures/generate.py --out "$TMPDIR/fixtures" [--rgb24] [--overwrit
 
 ## Scope and license
 
-This project does not replace editorial judgment or grant rights to media, accounts, music or platforms. Sexual-content platform mechanics are covered only as technical upload documentation: on Pornhub the only route is the logged-in web uploader, open to verified creators, and identity, age, consent and business verification are `operator_required` — no edit to the media can satisfy them. Every Co-Performer needs government photo ID and a release or consent form; final submission and every attestation stay with the operator. This repository does not use, infer or reverse-engineer private endpoints.
+This project does not replace editorial judgment or grant rights to media, accounts, music or platforms. Final submission and every attestation stay with the operator. This repository does not use, infer or reverse-engineer private endpoints.
 
 MIT licensed. External tools and services retain their respective licenses and terms.

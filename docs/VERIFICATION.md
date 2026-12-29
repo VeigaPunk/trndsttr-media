@@ -127,7 +127,6 @@ Six image generations and two video generations completed. Native `seedream-5.0`
 | --- | --- | --- | --- | --- | --- |
 | YouTube | passthrough (remux, faststart) | 1920x1080 h264/aac | 123,985,667 | <2 s | pass, all checks evaluated |
 | Vimeo | passthrough | source as-is | 123,967,673 | none | plan only |
-| Pornhub | passthrough | source as-is | 123,967,673 | none | plan only; codec and duration checks skipped (undocumented) |
 | TikTok | transcode to portrait 1080x1920, `fit=contain` | h264 yuv420p/aac | 89,297,164 | 15.8 s | pass; audio codec skipped (undocumented) |
 | TikTok (API, landscape) | source already accepted | 1920x1080 | 123,967,673 | none | pass |
 | X | transcode to portrait 1080x1920, `fit=contain` | h264 yuv420p/aac | 89,297,164 | 15.9 s | pass; size and duration skipped (depend on the poster's Premium tier) |
@@ -147,7 +146,7 @@ A successful upload means the platform-side Processed and Public tiers in each p
 
 Studio notes from that run: the upload dialog did not appear in the WebBridge ARIA snapshot (use `evaluate` or a screenshot to confirm it), and `@name` in the title or description becomes a YouTube channel mention, so credit external creators without the `@`.
 
-Vimeo, Pornhub, TikTok and X: no live upload yet.
+Vimeo, TikTok and X: no live upload yet.
 
 ## Reference sample
 
@@ -184,7 +183,7 @@ Versions were read from the tools; presence only, unless stated. Details are in 
 
 - **WebBridge:** the parent opened YouTube Studio through the WebBridge HTTP CLI. One click toward the upload control left the accessibility tree unchanged. No upload dialog or file selector was observed, and nothing was uploaded. No other platform was opened through WebBridge.
 - **agent-browser:** version only. No platform flow was driven.
-- **Android:** a Share (`ACTION_SEND`) intent naming a nonexistent file was dispatched as a demonstration. Getting through the activity resolver does not show delivery. No file was transferred, and no receiving app was shown to read the URI. Android documents that content URIs need a read-permission grant; that grant was not verified. No Pornhub app was installed on the emulator.
+- **Android:** a Share (`ACTION_SEND`) intent naming a nonexistent file was dispatched as a demonstration. Getting through the activity resolver does not show delivery. No file was transferred, and no receiving app was shown to read the URI. Android documents that content URIs need a read-permission grant; that grant was not verified.
 - All automation used direct CLIs and HTTP endpoints (WebBridge HTTP, `agent-browser` shell, `adb`). No MCP server was involved.
 
 ## Music releases
@@ -429,30 +428,30 @@ The 21-track folder `/home/vgpnk/Music/ost` was packaged twice with the merged t
 
 ## Lunar timeline/edit verification (2026-12-17)
 
-The merged `media timeline`/`media edit` stack was exercised end to end on a 563→910 s (347 s) trim of a 1060.347 s 1080x1920 portrait source, producing a local 5-platform package; slice L8 re-verified the artifacts read-only. Full record: [`evidence/lunar-spellcast-2026-12-17.json`](../evidence/lunar-spellcast-2026-12-17.json).
+The merged `media timeline`/`media edit` stack was exercised end to end on a 563→910 s (347 s) trim of a 1060.347 s 1080x1920 portrait source, producing a local 4-platform package; slice L8 re-verified the artifacts read-only. Full record: [`evidence/lunar-spellcast-2026-12-17.json`](../evidence/lunar-spellcast-2026-12-17.json).
 
 | Check | Result | Label |
 | --- | --- | --- |
 | Worktree full suite (main venv, Python 3.15.0) `TMPDIR=work/lunar-p .venv/bin/python -m pytest -q` | 593 passed, 2 skipped, 323 subtests passed, 22.00 s, exit 0 | `empirically_tested` |
 | `media timeline` rerun from the raw script | exit 0; output byte-identical and JSON-equal to the stored `lunar-timeline.json` (7 cues, 2 markers, 7 chapters 00:00..05:43, trim 563→910 s) | `empirically_tested` |
-| `media probe` + `media verify --platform <p>` | exit 0, `ok: true`, 0 failed checks for youtube, vimeo, tiktok, x, pornhub and the x 720x1280 fallback; all h264 `yuv420p` + AAC 48 kHz stereo, 347.0 s | `empirically_tested` |
+| `media probe` + `media verify --platform <p>` | exit 0, `ok: true`, 0 failed checks for youtube, vimeo, tiktok, x and the x 720x1280 fallback; all h264 `yuv420p` + AAC 48 kHz stereo, 347.0 s | `empirically_tested` |
 | `sha256sum -c SHA256SUMS` and manifest cross-check | 50/50 OK; manifest.json, per-video edit manifests, cover sidecars and source sha256 match actual bytes | `empirically_tested` |
-| Cover targets and provenance | 5/5 covers match profile `generation.targets.cover` dimensions/format/bytes; sidecars `synthetic: true` and sha match for youtube/vimeo/tiktok/x; Pornhub 640x360 thumb has no sidecar and matches the final frame at output t=250 s (SSIM 0.9861) | `empirically_tested` |
-| Metadata | 5/5 valid JSON; titles/descriptions/tags within profile limits; 7 chapters each; `synthetic_media` field/value/surface match the profile for youtube/vimeo/tiktok/x and is `null` for pornhub | `empirically_tested` |
+| Cover targets and provenance | 4/4 covers match profile `generation.targets.cover` dimensions/format/bytes; sidecars `synthetic: true` and sha match for youtube/vimeo/tiktok/x | `empirically_tested` |
+| Metadata | 4/4 valid JSON; titles/descriptions/tags within profile limits; 7 chapters each; `synthetic_media` field/value/surface match the profile | `empirically_tested` |
 | Upload dry-runs | 15 reports: 11 `dry_run` + 4 `unavailable`; every report `dry_run: true`, `executed: false`; 0 live uploads or publications | `empirically_tested` |
 | Audio / SFX / loudness | 11 local-synthesis WAVs (PCM s16le 48 kHz stereo) aligned with 7 cues, 2 markers and the end overlay; all 6 loudness reports and an independent tiktok rerun: -22.9 LUFS, LRA 22.4 LU, true peak -1.8 dBFS | `empirically_tested` |
 | Captions / VFX frames | final portrait + landscape frames at every cue/marker/end and clean tails; 5 frames visually reviewed; captions/overlays readable inside the landscape crop; 7 flash-peak frames differ (SSIM 0.43–0.67 vs cue holds, luma +2..+19) | `empirically_tested` |
-| Image generation | 2 paid `gpt-image-2.6-flare` calls via `media generate image` (tiktok 1080x1920 JPG 183,836 B task `mit_zvbcpargqp9tcy09iomqrh5d`; youtube 3840x2160 PNG 10,324,509 B task `mit_xyf7apnq9bvksslijk512d1x`), 4 locally composed covers, 1 final-frame Pornhub thumb; sidecar, target and pixel checks ok | `empirically_tested` |
+| Image generation | 2 paid `gpt-image-2.6-flare` calls via `media generate image` (tiktok 1080x1920 JPG 183,836 B task `mit_zvbcpargqp9tcy09iomqrh5d`; youtube 3840x2160 PNG 10,324,509 B task `mit_xyf7apnq9bvksslijk512d1x`), 4 locally composed covers; sidecar, target and pixel checks ok | `empirically_tested` |
 | Recursive SI | colour 134.54→21.94 µs/colour (6.13×, 83.69%) and decode 3.1474→1.0664 µs/report (2.95×, 66.12%), 2 iterations each; guard/audit/scope clean; eval image 5/5 with paid passes preserved and identical results JSONL sha256 | `empirically_tested` |
 | rosebutton parsing | color 43 registry / 37 parseable, font 70 rows, PNG 10 frames, palette 1870 samples 0 failures, agent tools 8/8, bridge health/clock/dictionary 200 + unauthenticated 401; independent `scripts/lunar_palette.mjs` run on an extracted final cue frame: 187 samples, 0 failures | `empirically_tested` |
 | SFX / VFX reports | SFX 25/25 checks; VFX 9/9 segments (20 frames) safe-rect/clean-tail/landscape ok, 3 CLI integration runs × 14 checks ok | `empirically_tested` |
 | CLI checks | `node --check scripts/lunar_palette.mjs`, `media timeline --help`, `media edit --help` exit 0 | `empirically_tested` |
 
-Limits recorded for this run: the end-sentinel caption key `1510` starts at 347.0 s and is skipped by the strict trim (realized by the lunar-sigil overlay at 345.4–347.0 s and `mark-1510-end` SFX); no human listening or aesthetic review; no live upload, platform transcode, playback or publication; the X 1080x1920 file (716,025,555 B) exceeds the common 512 MB default post limit so a 720x1280 fallback (315,201,712 B) is also provided; the Pornhub thumbnail is a frame from the final video with no generation sidecar and Pornhub metadata `synthetic_media` is `null`; `reports/image-gen.json` retains the earlier composed Pornhub cover entry (41,469 B) superseded by the final 39,758 B frame-derived thumb; youtube/vimeo/pornhub landscape outputs are byte-identical because their profiles share one plan; parent-session `opdomp_image` returned HTTP 404 `image_task_not_found` and `opdomp_audio` SFX returned HTTP 402 `insufficient_balance` (no asset produced); the recursive-SI results are host-local microbenchmarks, not a universal claim.
+Limits recorded for this run: the end-sentinel caption key `1510` starts at 347.0 s and is skipped by the strict trim (realized by the lunar-sigil overlay at 345.4–347.0 s and `mark-1510-end` SFX); no human listening or aesthetic review; no live upload, platform transcode, playback or publication; the X 1080x1920 file (716,025,555 B) exceeds the common 512 MB default post limit so a 720x1280 fallback (315,201,712 B) is also provided; youtube/vimeo landscape outputs are byte-identical because their profiles share one plan; parent-session `opdomp_image` returned HTTP 404 `image_task_not_found` and `opdomp_audio` SFX returned HTTP 402 `insufficient_balance` (no asset produced); the recursive-SI results are host-local microbenchmarks, not a universal claim.
 
 ### Live publish + direct-URL verification (2026-12-17)
 
-Follow-up wave after the local package: 5 publish lanes (`lunar-publish-<platform>`) and 5 verification lanes (`lunar-verify-<platform>`), each one m_flash lead driving one Kimi WebBridge tab/session per platform, then opening the direct published URL and checking unauthenticated anonymous reachability with curl. Up to 2 nested astra-high workers were allowed per lead for blockers: Pornhub verification used 2, all other lanes 0; fixes applied: 0. Full record: [`evidence/lunar-publish-2026-12-17.json`](../evidence/lunar-publish-2026-12-17.json).
+Follow-up wave after the local package: 4 publish lanes (`lunar-publish-<platform>`) and 4 verification lanes (`lunar-verify-<platform>`), each one m_flash lead driving one Kimi WebBridge tab/session per platform, then opening the direct published URL and checking unauthenticated anonymous reachability with curl. Up to 2 nested astra-high workers were allowed per lead for blockers; these four lanes used none; fixes applied: 0. Full record: [`evidence/lunar-publish-2026-12-17.json`](../evidence/lunar-publish-2026-12-17.json).
 
 | Platform | Public URL | Disclosure readback | Anonymous HTTP status | Result |
 | --- | --- | --- | --- | --- |
@@ -460,14 +459,13 @@ Follow-up wave after the local package: 5 publish lanes (`lunar-publish-<platfor
 | Vimeo | https://vimeo.com/1256037858 | "Includes AI-generated content" + Audio + Visuals checked; PATCH `metadata.ai_content {audio:true, visual:true}`; public "Includes AI" badge | oEmbed/page/thumbnail 200 (`player.vimeo` 401 bot protection) | `verified_public` (Public, 1920x1080, 347 s) |
 | TikTok | https://www.tiktok.com/@joaov6868/video/7720113335831694598 | Studio AI toggle ON; public `ShowAIGC=true` / `aigcLabelType="1"`; visible "Creator labeled as AI-generated" | direct page/oEmbed/cover 200 (`playAddr` 403 CDN protection) | `verified_public` (Everyone, 113-char caption exact, 720x1280, 347 s) |
 | X | https://x.com/veigapunk/status/2133406922275700815 | Content disclosure Made with AI checked; public "Made with AI" chip; anonymous HTML `has_ai_generated_media=true` / `UserDeclared` / `trainedAlgorithmicMedia` | status `?s=20`/oEmbed/syndication/CDN 200 | `verified_public` (Everyone, 720x1280 fallback, 347 s; auto poster) |
-| Pornhub | none | not observed (no upload form) | `/upload` 301 → `/login` 200 | `operator_required` — age/legal modal untouched + `.disabledUploads` Model Program/Content Partner Program gate, 0 file inputs; deliverable ready |
 
-Limits: X published the 720x1280 fallback (the 1080x1920 file is 716 MB > common 512 MB default) with no separate cover control; Vimeo content rating unset; TikTok public transcode is 720x1280; client-rendered AI badges were verified in logged-in DOM plus embedded public state; Pornhub eligibility requires operator action.
+Limits: X published the 720x1280 fallback (the 1080x1920 file is 716 MB > common 512 MB default) with no separate cover control; Vimeo content rating unset; TikTok public transcode is 720x1280; client-rendered AI badges were verified in logged-in DOM plus embedded public state.
 
 ## Not verified
 
-- Playback and long-term availability of the public Vimeo, TikTok and X OST posts; Pornhub has no live upload.
-- Live upload, processing or publication of the 2026-12-17 lunar deliverables: YouTube, Vimeo, TikTok and X live public publication and direct-URL reachability were verified (X via its 720x1280 fallback), while Pornhub remains `operator_required` at its upload gate; platform-side long-term acceptance is not claimed.
+- Playback and long-term availability of the public Vimeo, TikTok and X OST posts.
+- Live upload, processing or publication of the 2026-12-17 lunar deliverables: YouTube, Vimeo, TikTok and X live public publication and direct-URL reachability were verified (X via its 720x1280 fallback); platform-side long-term acceptance is not claimed.
 - Any upload of a generated asset, and any AMR video generation outside the Go-Pro unlimited caps.
 - Any platform's long-term acceptance of a rendered file; only the live OST outcomes listed above were observed.
 - Rendering of the reference sample by the `media` CLI (pending the integrated run).

@@ -115,9 +115,9 @@ POST https://api.vimeo.com/me/videos
 
 API-first fallback：官方 REST/tus → Kimi WebBridge 本地 HTTP CLI → agent-browser CLI → Andypip/ADB。UI 入口 `https://vimeo.com/upload`（`environment_observed`：308 → `/video-uploader`，200）；控件需登录后实测，成功条件为该视频进入媒体库且转码完成；登录/2FA/CAPTCHA 为人工边界。`unavailable`：本会话未调用 API、未上传、未测 UI；Andypip 模拟器未装 Vimeo Android app，ADB 路径不可用。
 
-## 7. 五目标映射与不可编辑组件
+## 7. 四目标映射与不可编辑组件
 
-五目标：`youtube | vimeo | pornhub | tiktok | x`。本报告只覆盖 `vimeo`，对应 `platforms/vimeo.json`、`docs/platforms/vimeo.md`、`upload.py` 的 Vimeo adapter；不能外推到其它四个。编辑/渲染无法提供：OAuth 用户同意与应用审批、上传权限、受众声明（`privacy.view/embed/password/embed_domains`）、权利与分级（`license`、`content_rating`）、账户套餐/配额，以及字幕/缩略图的权利与上传授权。素材本身可编辑，但这些属“人/账户侧声明”，不能由转码或元数据生成。
+四目标：`youtube | vimeo | tiktok | x`。本报告只覆盖 `vimeo`，对应 `platforms/vimeo.json`、`docs/platforms/vimeo.md`、`upload.py` 的 Vimeo adapter；不能外推到其它三个。编辑/渲染无法提供：OAuth 用户同意与应用审批、上传权限、受众声明（`privacy.view/embed/password/embed_domains`）、权利与分级（`license`、`content_rating`）、账户套餐/配额，以及字幕/缩略图的权利与上传授权。素材本身可编辑，但这些属“人/账户侧声明”，不能由转码或元数据生成。
 
 ## 8. 证据、矛盾与来源
 

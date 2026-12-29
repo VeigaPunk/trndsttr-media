@@ -1,6 +1,6 @@
 # X 视频上传侦察（访问日 2026-12-09）
 
-**结论与裁决**：X 有公开原生 API，Trndsttr verdict 为 **`adopt`**（API 原生路径）；ADB 分享仅 **`optional`** 的 UI 兜底，不是 API。X 是五目标 `youtube|vimeo|pornhub|tiktok|x` 中的 `x`，本报告只覆盖 X。
+**结论与裁决**：X 有公开原生 API，Trndsttr verdict 为 **`adopt`**（API 原生路径）；ADB 分享仅 **`optional`** 的 UI 兜底，不是 API。X 是四目标 `youtube|vimeo|tiktok|x` 中的 `x`，本报告只覆盖 X。
 
 ## 1. 官方原生 API（documented）
 
@@ -63,7 +63,7 @@ adb -s emulator-5590 shell am start -a android.intent.action.SEND -t video/mp4 \
 
 用 `content://` 而非 `file://`（Android 7+ 可能 `FileUriExposedException`）；`<id>` 需 MediaStore 已索引，获取未实测。成功条件：X composer 显示视频缩略图，且人工点 Post 后平台出现帖子；分享表打开或 HTTP 200 都不算成功。不得写入 `platform.api`，不得依赖 X Android 内部未公开上传端点。
 
-## 4. 五目标映射与编辑边界
+## 4. 四目标映射与编辑边界
 
 X catalog 建议：`accepted_containers:["mp4"]`（文档另接受 webm/ts/mov）；`video_codecs:["h264"]`；`audio_codecs:["aac"]`；`max_bytes:536870912`（默认；Premium `17179869184`）；`max_duration_seconds:1200`（API 默认；Help 140 冲突，Android Premium 600）；`metadata.description_max_chars:280`（Premium 例外）；`api.documented:true`；`default_frame:"landscape"`；profiles 用 1280x720 / 720x1280 / 720x720（1080p 仅 Premium）。
 

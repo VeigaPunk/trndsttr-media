@@ -102,9 +102,9 @@ POST /2/media/subtitles
 - Premium：2 分 21 秒 <2 h 的 1080p 窗口，118 MiB <16 GB，30 fps/7 Mbps/codec 均符合，**按文档可原样上传**；但 1080p 播放仅订阅者，非 Premium 应交付 1280×720。
 - 非 Premium：精确剪到 ≤140.000 s，并用 720p profile；不要仅因“平台会转码”而盲目重编码。实际非 Premium 1080p 是否被拒/降采样未文档化。
 
-## 8. 五目标交付映射
+## 8. 四目标交付映射
 
-五目标平台：`youtube` / `vimeo` / `pornhub` / `tiktok` / `x`；本报告只填 **x 列**，父级合并。
+四目标平台：`youtube` / `vimeo` / `tiktok` / `x`；本报告只填 **x 列**，父级合并。
 
 建议 `platforms/x.json` 取值：
 

@@ -1,6 +1,6 @@
 # OpenDesign / AMR generation recon synthesis
 
-Date: 2026-12-11 (UTC). Scope: native AMR image/video generation, the OpenDesign daemon and design surfaces, opengame media/motion packages, other `nexu-io` repositories, and adoption into the existing `probe → plan → render → verify → metadata → upload` flow for YouTube, Vimeo, TikTok, X, and Pornhub.
+Date: 2026-12-11 (UTC). Scope: native AMR image/video generation, the OpenDesign daemon and design surfaces, opengame media/motion packages, other `nexu-io` repositories, and adoption into the existing `probe → plan → render → verify → metadata → upload` flow for YouTube, Vimeo, TikTok, and X.
 
 Evidence labels are those in `docs/POSTURE.md`. “Adopt / optional / reject” is an engineering verdict, not a claim that an account is entitled or that publication succeeded.
 
@@ -114,17 +114,6 @@ Licensing: open-design and opengame code are Apache-2.0; `html-ppt` carries MIT;
 | metadata | **Optional** 280-weighted-character text draft; **adopt** `made_with_ai=true` | No title/description/tag fields; official schema says “Disclose that the tweet contains AI-generated media” | `documented` |
 | verify/QA | **Adopt** local checks + media processing + post readback; optional visual QA | `processing_info.state=succeeded`, then post 201/id; media upload alone is not publication | `documented` |
 
-### 4.5 Pornhub — adopt asset preparation only; reject API/publication automation
-
-| Stage | AMR / OpenDesign surface and verdict | Platform constraint / disclosure | Evidence |
-| --- | --- | --- | --- |
-| source | **Adopt** local generation/assembly; **reject** invented upload API; operator Web file picker | No public official upload API; verified creator and rights/consent/age checks required | `unavailable` + `operator_required` |
-| cover/thumbnail | **Adopt** 16:9 GPT/local-HTML master then exact FFmpeg 640×360 | Custom Web thumbnail 640×360; text/logo/watermark ≤1/3, no border/fake UI; format/byte limits `unavailable` | `documented` |
-| clip/B-roll | **Adopt** 16:9 Seedance/MAGI then H.264 assembly; **operator_required** content review | 16:9, 1080p recommended, minimum 11 MB; 10 GB vs 50 GB source conflict; duration limit `unavailable` | `documented` + conflict |
-| captions/subtitle QA | **Optional** understanding QA only; **reject** creator-caption-upload assumption | No creator subtitle upload found; Closed Captioning is curated | `unavailable` |
-| metadata | **Optional** text draft with mandatory human review; **operator_required** textual disclosure | Title 65 conservative vs 100 conflict; tags/categories have source conflicts; no native AI-disclosure field | `documented` + `unavailable` |
-| verify/QA | **Adopt** local ffprobe/decode and operator UI checks; no API status invention | Upload notification → Video Manager processing → review/public page; HTTP 200 is not public success | `documented` + `operator_required` |
-
 ## 5. What opengame contributes
 
 - `@openmotion/multimodal-models`: optional offline comparison data only. Recheck confirmed `generatedAt=2026-11-23T12:30:54.579Z`, 738 endpoints / 241 canonical models / 213 detailed schemas, and 10 persisted OpenDesign entries. It has no generation client and excludes text-output understanding by design. (`environment_observed` + lead `jq` check)
@@ -150,7 +139,7 @@ The official GitHub API enumeration was independently rechecked: page 1 = 26, pa
 | Other 18 public repositories | **reject for this generation slice** (UI, marketing, contribution tooling, IM, games/slides/entertainment, or archived projects) |
 | `nexu-io/vela` | Source `unavailable`/404 publicly; npm Vela binary is `UNLICENSED`; private access or redistribution is `operator_required` |
 
-No public repository implementing publishing to YouTube, Vimeo, TikTok, X, or Pornhub was found in this enumeration. Keep the existing native API → WebBridge → agent-browser → Android fallback sequence. (`documented` enumeration + `unavailable` for a reusable publisher)
+No public repository implementing publishing to YouTube, Vimeo, TikTok, or X was found in this enumeration. Keep the existing native API → WebBridge → agent-browser → Android fallback sequence. (`documented` enumeration + `unavailable` for a reusable publisher)
 
 ## 7. Implementation guardrails for the Backend/Pipeline leads
 
@@ -159,7 +148,7 @@ No public repository implementing publishing to YouTube, Vimeo, TikTok, X, or Po
 3. Stream downloads; never forward Authorization to a cross-origin signed URL; cap JSON bodies; keep signed URLs and credentials out of logs/manifests. (`empirically_tested` + security boundary)
 4. Treat 202/queued/running as acceptance only. Assert terminal state, non-empty output, media signature/ffprobe, then run the existing plan/render/verify flow. (`documented` + image `empirically_tested`)
 5. Record model, prompt/request subset, reference SHA-256, output SHA-256/dimensions/duration, UTC start/finish, task id, and `synthetic:true` in `<asset>.generation.json`. (fixed contract)
-6. Apply disclosure per asset use: YouTube `status.containsSyntheticMedia`, TikTok `post_info.is_aigc`, X `made_with_ai`; Vimeo Web Audio/Visuals; Pornhub operator text/review. Absence of an API field is not a failure to invent around. (`documented` + `operator_required` where applicable)
+6. Apply disclosure per asset use: YouTube `status.containsSyntheticMedia`, TikTok `post_info.is_aigc`, X `made_with_ai`; Vimeo Web Audio/Visuals. Absence of an API field is not a failure to invent around. (`documented` + `operator_required` where applicable)
 7. Do not introduce a second render backend. Hyperframes output, if explicitly authored elsewhere, is merely another source video for `probe → plan → render → verify`. (adoption verdict based on `documented` source)
 8. Keep deep visual/semantic QA optional and labeled. AMR understanding can flag content issues but cannot prove codec, duration, file integrity, disclosure readback, processing, or public availability. (`environment_observed` + `unavailable` for deterministic verification)
 

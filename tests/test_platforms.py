@@ -16,7 +16,7 @@ PLATFORM_DIR = ROOT / "platforms"
 DOCS_DIR = ROOT / "docs" / "platforms"
 
 EXPECTED_IDS = {
-    "youtube", "vimeo", "pornhub", "tiktok", "x", "spotify", "instagram", "facebook", "linkedin", "bluesky", "mastodon",
+    "youtube", "vimeo", "tiktok", "x", "spotify", "instagram", "facebook", "linkedin", "bluesky", "mastodon",
     "telegram", "dailymotion", "peertube",
 }
 TOP_KEYS = {
@@ -397,7 +397,7 @@ class MusicBlockTest(unittest.TestCase):
 
     def test_unsupported_block_accepts_null_cover_and_empty_citations(self):
         block = _music_unsupported()
-        validated = validate_platform(_profile("pornhub", music=block), "pornhub")
+        validated = validate_platform(_profile("vimeo", music=block), "vimeo")
         self.assertEqual(validated["music"], block)
 
     def test_notes_and_sources_may_be_empty(self):

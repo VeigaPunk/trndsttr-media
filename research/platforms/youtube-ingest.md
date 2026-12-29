@@ -43,9 +43,9 @@ Scopes：`youtube`、`youtubepartner`、`youtube.force-ssl`、`youtube.upload`�
 
 状态：`status.uploadStatus` = uploaded/processed/failed/rejected；`failureReason` 含 codec/invalidFile/tooSmall/emptyFile；`rejectionReason` 含 length/copyright 等。更新、删除、缩略图、字幕是独立端点。
 
-## 4. 五目标映射/编辑不可供给
+## 4. 四目标映射/编辑不可供给
 
-五目标 `youtube|vimeo|pornhub|tiktok|x` 中本报告只填 YouTube；其余四支由各自 leaf 提供。映射 `platforms/youtube.json`：`accepted_containers`、`video_codecs`、`audio_codecs`、`max_bytes`、`max_duration_seconds`、`profiles`、`metadata`。
+四目标 `youtube|vimeo|tiktok|x` 中本报告只填 YouTube；其余三支由各自 leaf 提供。映射 `platforms/youtube.json`：`accepted_containers`、`video_codecs`、`audio_codecs`、`max_bytes`、`max_duration_seconds`、`profiles`、`metadata`。
 
 `max_bytes`：API `274877906944`（256 GiB）vs Help `256000000000`（256 GB）；schema 只能一个整数，建议保守存后者并注记，不要把推荐码率当拒绝条件。`max_duration_seconds`：`43200`（已验证），notes 注 `900`（未验证）。`profiles` 1920x1080、1080x1920、1080x1080 是渲染选项，非平台硬上限。metadata：title 100、description 5000、tags 总长 500 字符。
 

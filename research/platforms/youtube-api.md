@@ -2,9 +2,9 @@
 
 **证据标签**：`documented` 为官方文档；`environment_observed` 为本轮抓取（insert 页 200、YouTube 专用 resumable 指南 404、Discovery `revision=20261208`）；`empirically_tested`：无，未调用 API、未上传、未提交表单；`unavailable`：YouTube 专用 raw resumable 页、频道日上传上限数值、insert 页的 codec/container 清单。
 
-## 1. 五目标映射与可落库字段
+## 1. 四目标映射与可落库字段
 
-五目标为 `youtube|vimeo|pornhub|tiktok|x`（`/fast/scratch/trndsttr-media/CONTRACT.md`），本项只负责 `youtube`。当前文档版本：YouTube Data API **v3**，insert 页 `Last updated 2026-12-03 UTC`，Discovery revision `20261208`。
+四目标为 `youtube|vimeo|tiktok|x`（`/fast/scratch/trndsttr-media/CONTRACT.md`），本项只负责 `youtube`。当前文档版本：YouTube Data API **v3**，insert 页 `Last updated 2026-12-03 UTC`，Discovery revision `20261208`。
 
 可写入 `platforms/youtube.json` 的确定值：
 

@@ -288,7 +288,6 @@
     "x": "1080x1920 (run portrait)"
   },
   "excluded_platforms": {
-    "pornhub": "no verified upload route; not an appropriate host for this demo",
     "spotify": "music-only profile"
   },
   "verification": "each item checked from an unauthenticated client: YouTube oEmbed + channel RSS, Vimeo oEmbed 200, TikTok permalink/oEmbed 200, X status + syndication 200",

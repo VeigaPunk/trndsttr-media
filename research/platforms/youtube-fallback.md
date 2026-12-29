@@ -5,8 +5,8 @@
 - 本轮未上传、未提交表单、未读凭据；上传生命周期全部为 `documented`，无 `empirically_tested` 上传。`yt-dlp` 版本/`--help` 为 `environment_observed`。
 - trndsttr：官方 API `adopt`；官方 API 的第三方 CLI 包装 `optional`；`yt-dlp`/`youtubei` 内部路径 `reject`。不猜测、不依赖 App/Studio 私有上传端点。
 
-## 1. 五目标矩阵的 YouTube 行
-CONTRACT.md 五目标：`youtube|vimeo|pornhub|tiktok|x`。本项只填 `youtube`：
+## 1. 四目标矩阵的 YouTube 行
+CONTRACT.md 四目标：`youtube|vimeo|tiktok|x`。本项只填 `youtube`：
 
 ```json
 {
@@ -37,7 +37,7 @@ CONTRACT.md 五目标：`youtube|vimeo|pornhub|tiktok|x`。本项只填 `youtube
 - `max_duration_seconds=43200` 来自 Help 的“256 GB 或 12h 取小”，不是 `videos.insert` reference 的字段；默认未验证账号仅 15min（900s）。
 - Help 原表把 `HEVC/H.265` 列在“格式”项中；上表按原表保留，不把它当容器分类。
 - 样本 141.568s、123,967,673B、H.264 High/yuv420p/30fps + AAC-LC/48k stereo（tower-plan `environment_observed`）已在原生 MP4 内，**无需转码**；仅容器不支持、>256GiB、>12h 或改画幅才转。
-- 竖屏 141.568s 会因 ≤180s 自动成为 Short，不是普通视频；五目标矩阵若为 TikTok 渲染竖屏副本，YouTube 行必须接受这一语义差异。
+- 竖屏 141.568s 会因 ≤180s 自动成为 Short，不是普通视频；四目标矩阵若为 TikTok 渲染竖屏副本，YouTube 行必须接受这一语义差异。
 
 ## 2. Android 官方上传/分享面
 - 上传：YouTube app → `Create` → `Video` → 选文件 → `NEXT` → 标题/隐私/受众 → 上传；Studio app → `Create` → 选文件 → 详情 → `Next` → 受众 → `Upload video`。

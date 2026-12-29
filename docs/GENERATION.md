@@ -139,7 +139,6 @@ From `generation.disclosure` in each profile (all `documented`). The upload gate
 | Instagram, Facebook | `is_ai_generated` | `true` | api | Sent by the API client. |
 | Dailymotion | `is_ai_altered` | `true` | api | Sent by the API client. |
 | LinkedIn, Bluesky, Mastodon, Telegram, PeerTube | none found | — | none | Say it in the post text. |
-| Pornhub | AI-generated content self-declaration (upload form) | "fully or partially AI-generated" | web | Select it in the upload form; the exact label is unpublished. No public API. |
 
 The YouTube profile applies the flag whenever any generated asset is used, which is stricter than Google's exemption for AI-made thumbnails.
 
@@ -170,7 +169,7 @@ Licensing: OpenDesign and opengame code are Apache-2.0; image templates CC-BY-4.
 - **Schema conflicts.** GPT-2.6 quality enum/default, MAGI-2 duration default (5 vs 4), HappyWan duration default (−1 vs 5) and a malformed `wan-2.7` capability default resolution `"p"` disagree between prose, `input_schema` and `capabilities`. The client sends explicit duration and resolution values and never forwards defaults.
 - **Seed is not universal.** Only some image models publish `seed`; none of the inspected video schemas do. `--seed` is forwarded unchanged and the CLI does not check the schema for it, so an unsupported seed is left to the provider to reject ([INFERENCE]: an HTTP 400 `invalid_request`, per the documented image errors; not tested). A seed never certifies determinism.
 - **Licensing and terms: `operator_required`.** Code licences do not cover AMR service terms, generated-content rights, brand reuse from design systems, or Vela redistribution.
-- **Cover slots differ.** TikTok's API takes only `video_cover_timestamp_ms`; X's `preview_image` is an untested schema stub; Pornhub requires a frame from the video or set, so an independent generated cover risks review rejection.
+- **Cover slots differ.** TikTok's API takes only `video_cover_timestamp_ms`; X's `preview_image` is an untested schema stub.
 - **No upload of a generated asset has been made.** The disclosure gate is tested offline only.
 
 Live records: [`evidence/generation-2026-12-11.json`](../evidence/generation-2026-12-11.json), [`evidence/generation-unlimited-2026-12-11.json`](../evidence/generation-unlimited-2026-12-11.json), [live-unlimited-2026-12-11.md](../research/opendesign/live-unlimited-2026-12-11.md). Verification counts: [VERIFICATION.md](VERIFICATION.md#generation-stage).

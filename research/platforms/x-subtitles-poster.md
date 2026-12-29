@@ -88,9 +88,9 @@ curl -sS -X POST https://api.x.com/2/media/metadata \
 7. **文档版本漂移**：主站 OpenAPI `2.175`，Enterprise 镜像同一路径为 `2.166`；企业页示例可能滞后。
 8. **UI 与 API 不同步**：字幕上传 UI 明确 web-only；缩略图 UI 已扩到 iOS（X Creators 2026-07-21），但 API 文档未同步说明封面字段，不能把 UI 能力当 API 契约。
 
-## 5. 五目标交付映射
+## 5. 四目标交付映射
 
-五目标 id：`youtube|vimeo|pornhub|tiktok|x`。X 行可直接落 `platforms/x.json`：
+四目标 id：`youtube|vimeo|tiktok|x`。X 行可直接落 `platforms/x.json`：
 
 - `accepted_containers`: `mp4`、`mov`（API `media_type` 另列 `video/webm`、`video/mp2t`，但推荐 MP4/MOV）
 - `video_codecs`: `h264`；`audio_codecs`: `aac`
