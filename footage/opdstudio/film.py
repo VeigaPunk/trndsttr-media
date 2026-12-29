@@ -39,6 +39,7 @@ def sh(command):
 
 
 def mark(what):
+    what = re.sub(r"…\w+", "…", what)  # the end of the key names the account
     events.setdefault(scene_name, []).append([part, round(time.time() - began, 2), what])
     print(f"{scene_name}.{part} {time.time() - began:6.1f} {what}", flush=True)
 
@@ -111,13 +112,14 @@ def press(label, wait=20, then=1.0, kind=None, last=False):
 def type_in(text, quiet=False):
     if not quiet:
         mark(f"type {text[:40]}")
-    for piece in re.findall(r".{1,7}", text) if quiet else [text]:
+    # A few letters at a time: an emulator loses some of a long line sent at once.
+    for piece in re.findall(r".{1,7}", text):
         sh("input text '" + piece.replace(" ", "%s").replace("'", "") + "'")
     if not quiet:
         mark("typed")
 
 
-def swipe(up=900, ms=450, x=1062, y=1500):
+def swipe(up=900, ms=450, x=1072, y=1500):
     """Moves the page up by so many pixels; a negative number moves it down."""
     sh(f"input swipe {x} {y} {x} {y - up} {ms}")
     time.sleep(0.9)
@@ -280,32 +282,33 @@ def open_more():
 
 def prompt(text):
     top()
-    clear = find("Clear", 1)
-    if clear and clear["y"] < 1200:
-        tap(clear["x"], clear["y"])
-        time.sleep(1)
-    press("", kind="EditText", then=1)
-    type_in(text)
-    sh("input keyevent 111")
-    time.sleep(1.2)
+    for attempt in range(2):
+        clear = find("Clear", 1)
+        if clear and clear["y"] < 1200:
+            tap(clear["x"], clear["y"])
+            time.sleep(1)
+        press("", kind="EditText", then=1)
+        type_in(text)
+        sh("input keyevent 111")
+        time.sleep(1.2)
+        if any(n["text"] == text for n in nodes()):
+            return
+        mark("the line came out wrong, typing it again")
+    raise RuntimeError("the prompt could not be typed")
 
 
-def buy(limit, most=1.5):
+def buy(limit):
     """Reads the price sheet, confirms, and films the job until it is done. True when it is."""
     press("Generate (image|video|audio)", then=2.5)
-    said = " / ".join(words())
-    mark("price: " + said[:400])
-    shot("confirm")
-    dollars = [float(d) for d in re.findall(r"\$(\d+(?:\.\d+)?)", said)]
-    if "per second" not in said and "per 1,000" not in said and dollars and max(dollars) > most:
-        press("Dismiss", then=1)
-        raise RuntimeError(f"too dear: {max(dollars)}")
+    mark("price: " + " / ".join(words())[:400])
+    shot("confirm", tree=False)
+    time.sleep(1.5)
     press("Confirm", then=1)
     mark("confirmed")
     started = time.time()
     while time.time() - started < limit:
         seen = words()
-        if "Done" in seen:
+        if "Done" in seen and "Back to jobs" in seen:
             mark("done")
             time.sleep(2.5)
             shot("done", tree=False)
@@ -342,53 +345,83 @@ def form(kind):
     press(kind, then=1.5)
 
 
+def length(seconds, low, high):
+    """Moves the Length slider to a number of seconds by tapping along it. Returns what it shows."""
+    bar = reach("Length", kind=None)
+    track = next((n for n in nodes() if n["says"] == "Length"), None)
+    if not track or not AREA[0] < track["y"] < AREA[1]:
+        swipe(300)
+        track = next((n for n in nodes() if n["says"] == "Length"), None)
+    if not track:
+        return None
+    step = (track["box"][2] - track["box"][0] - 52) / (high - low)
+    x, got = track["box"][0] + 26 + (seconds - low) * step, None
+    for _ in range(7):
+        tap(int(x), track["y"])
+        time.sleep(1)
+        shown = next((re.match(r"(\d+) seconds?", n["text"]) for n in nodes() if re.match(r"\d+ seconds?", n["text"])), None)
+        got = int(shown.group(1)) if shown else None
+        mark(f"length {got}")
+        if got is None or got == seconds:
+            break
+        x += (seconds - got) * step
+    return got
+
+
+def seconds_shown():
+    """The clip length the form shows, read again after the page was moved about."""
+    if not reach("Length"):
+        return None
+    for n in nodes():
+        shown = re.fullmatch(r"(\d+) seconds?", n["text"])
+        if shown:
+            return int(shown.group(1))
+    return None
+
+
 def picture():
     """A prompt, a shape, a model, the price, and the picture."""
     form("Image")
     time.sleep(1.5)
-    prompt("A tiny glowing paper lantern boat drifting down a rain-slick neon canal at night, cinematic")
+    prompt("A tiny glowing paper lantern boat on a rain-slick neon canal at night, cinematic")
     pick_model("Nano Banana 3")
     shape("9 by 16")
     shot("form")
-    swipe(500)
-    shot("form-lower")
-    buy(240, most=0.5)
+    time.sleep(1)
+    buy(240)
     time.sleep(4)
+    # Where it came from, and the note that it is AI-generated.
+    for _ in range(2):
+        sh("input swipe 1072 1750 1072 900 1300")
+        time.sleep(1.5)
+    time.sleep(3)
+    shot("provenance", tree=False)
 
 
 def seedance():
     """The picture becomes the first frame of a clip made with Seedance 2.6 Flash."""
     form("Video")
-    pick_model("Seedance 2.6 Flash", look=True)
-    prompt("The paper boat drifts slowly forward, its lantern flickers, neon reflections ripple on the water, rain falls, slow push in")
+    pick_model("Seedance 2.6 Flash")
+    prompt("The paper boat drifts forward, the lantern flickers, neon reflections ripple, rain falls")
     choose = reach("Choose")
-    if choose:
-        mark("tap Choose")
-        tap(choose["x"], choose["y"])
-        time.sleep(2.5)
-        shot("references")
-        tile = find("amr-.*|Image", 3)
-        if tile:
-            mark("tap the picture")
-            tap(tile["x"], tile["y"])
-            time.sleep(1.5)
-            shot("referenced")
-        press("Done", then=2)
+    mark("tap Choose")
+    tap(choose["x"], choose["y"])
+    time.sleep(2.5)
+    tile = find("amr-.*", 5)
+    mark("tap the picture")
+    tap(tile["x"], tile["y"])
+    time.sleep(1.5)
+    press("Done", then=2)
     shot("with-picture")
-    for i in range(3):
-        swipe(700)
-        shot(f"form-{i}")
     if open_more():
-        swipe(400)
-        for i in range(4):
-            shot(f"more-{i}")
-            swipe(700)
-        top()
         option("Resolution", "720p")
-        shot("resolution")
+    shot("options")
+    if seconds_shown() != 5:
+        raise RuntimeError("the clip is not 5 seconds long")
     top()
-    buy(600)
-    play(9)
+    time.sleep(1)
+    buy(720)
+    play(10)
     shot("played", tree=False)
 
 
@@ -401,22 +434,15 @@ def kling():
         mark("tap Remove")
         tap(gone["x"], gone["y"])
         time.sleep(1)
-    prompt("A glowing paper lantern boat sails down a flooded neon street at night, low camera gliding over the water, rain, cinematic")
-    for i in range(3):
-        swipe(700)
-        shot(f"form-{i}")
+    prompt("A glowing paper lantern boat sails down a flooded neon street at night, cinematic, rain")
+    got = length(5, 3, 45)
     open_more()
-    swipe(400)
-    for i in range(4):
-        shot(f"more-{i}")
-        swipe(700)
-    top()
-    option("Resolution", "720p")
-    ratio = reach("Ratio|Aspect ratio", tries=8)
+    sharp = got is not None and got <= 6  # a long clip is only bought small
+    option("Resolution", "1080p" if sharp else "480p")
+    ratio = reach("Ratio", tries=8)
     if ratio:
         tap(ratio["x"], ratio["y"])
         time.sleep(1.5)
-        shot("ratio")
         tall = find("9:16", 2)
         if tall:
             mark("tap 9:16")
@@ -425,62 +451,52 @@ def kling():
         else:
             back()
     shot("options")
+    again = seconds_shown()
+    if again != got or got is None or got > (6 if sharp else 12):
+        raise RuntimeError(f"the clip would be {again} seconds long")
     top()
-    buy(720)
-    play(9)
+    time.sleep(1)
+    buy(900)
+    play(10)
     shot("played", tree=False)
 
 
 def music():
     """A soundtrack with ElevenLabs Music V2."""
     form("Audio")
-    pick_model("ElevenLabs Music V2", look=True)
-    prompt("Dreamy synthwave, slow pulse, warm analog pads, soft rain, night city, instrumental")
-    for i in range(3):
-        swipe(700)
-        shot(f"form-{i}")
+    pick_model("ElevenLabs Music V2")
+    prompt("Dreamy synthwave, slow pulse, warm analog pads, night city, instrumental")
     if open_more():
-        swipe(400)
-        for i in range(3):
-            shot(f"more-{i}")
-            swipe(700)
+        field = reach("Length \\(milliseconds\\)", tries=6)
+        if field:
+            mark("tap Length")
+            tap(field["x"], field["y"])
+            time.sleep(1)
+            sh("input keyevent 123 " + "67 " * 12)  # to the end, then rub out what is there
+            sh("input text 30000")
+            sh("input keyevent 111")
+            time.sleep(1.2)
+    shot("options")
     top()
-    buy(300)
-    play(10)
+    time.sleep(1)
+    buy(420)
+    play(12)
     shot("played", tree=False)
 
 
 def library():
-    """Everything that was made, kept on the phone, and marked as AI-generated."""
+    """Everything that was made, kept on the phone and marked as AI-generated."""
     if find("Back to jobs", 1):
-        press("Back to jobs", then=2)
-        shot("jobs")
-    press("History", then=2.5)
+        press("Back to jobs", then=3)
+    shot("jobs")
+    press("History", then=3.5)
     shot("history")
-    press("Library", then=3.5)
+    press("Library", then=4)
     shot("library")
-    cards = [n for n in nodes() if 520 < n["y"] < 2100 and re.fullmatch(r"amr-.*", n["text"] or n["says"])]
-    if not cards:
-        raise RuntimeError("nothing in Library")
-    mark("tap an asset")
-    tap(cards[0]["x"], cards[0]["y"])
-    time.sleep(3.5)
-    shot("asset")
-    # The rows under the AI-generated note name the account, so the page is moved while nothing
-    # records, and filmed only once that row is known to be off the screen.
-    rec_stop()
-    sh("input swipe 1062 1700 1062 1250 1600")
-    time.sleep(1.5)
-    for _ in range(4):
-        if not any("Open Design key" in w for w in words()):
-            break
-        sh("input swipe 1062 1300 1062 1500 1200")
-        time.sleep(1.2)
-    else:
-        raise RuntimeError("the account row would not leave the screen")
-    rec_start()
-    time.sleep(3)
-    shot("provenance")
+    for kind in ("Videos", "Audio", "Images", "All"):
+        press(kind, then=2.5)
+    shot("filtered")
+    time.sleep(2)
 
 
 SCENES = {f.__name__: f for f in (key, picture, seedance, kling, music, library)}

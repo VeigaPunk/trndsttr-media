@@ -44,4 +44,10 @@ done
 tail -n 600 /tmp/logcat.txt | sed "s/${OPD_AMR_KEY}/[key]/g" > "$out/logcat.txt"
 timeout 20 adb logcat -b crash -d 2>&1 | sed "s/${OPD_AMR_KEY}/[key]/g" > "$out/crashes.txt"
 { free -m; pgrep -a qemu | cut -c1-80; ls -la /tmp/android-runner 2>&1; sudo dmesg 2>/dev/null | tail -40; } > "$out/host.txt" 2>&1
+# The take shows the end of the key in places, and this repository's artifacts are public, so it
+# leaves the runner locked with the key itself:
+#   openssl enc -d -aes-256-cbc -pbkdf2 -pass env:OPD_AMR_KEY -in take.tar.enc | tar -x
+tar -C "$out" -cf /tmp/take.tar . && openssl enc -aes-256-cbc -pbkdf2 -salt -pass env:OPD_AMR_KEY -in /tmp/take.tar -out /tmp/take.tar.enc \
+  && find "$out" -mindepth 1 -delete && mv /tmp/take.tar.enc "$out/"
+rm -f /tmp/take.tar
 true
