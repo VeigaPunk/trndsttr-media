@@ -79,10 +79,17 @@ final class GuideUITests: XCTestCase {
         press(safari, "Add to AltStore", wait: 4, swipes: 3); mark("site-add", safari)
         if !tapButton(safari, ["Open", "Abrir"], wait: 4) { _ = tapButton(board, ["Open", "Abrir"], wait: 3) }
         sleep(4); mark("source", store)
-        let confirm = ["Add Source", "Adicionar fonte", "Adicionar Fonte"]
-        if !tapButton(store, ["ADD", "ADICIONAR"] + confirm, wait: 6) {
+        let confirm = ["Add Source"]
+        // iOS 26 shows a plus in the navigation bar where older versions show ADD.
+        func add() -> Bool {
+            if tapButton(store, ["ADD", "plus"], wait: 5) { return true }
+            let bar = store.navigationBars.buttons.allElementsBoundByIndex.filter { $0.isHittable }
+            guard bar.count > 1, let last = bar.last else { return false }
+            last.tap(); sleep(2); return true
+        }
+        if !add() {
             store.open(URL(string: "altstore://source?url=https://veigapunk.dev/altstore.json")!); sleep(6); mark("source-link", store)
-            _ = tapButton(store, ["ADD", "ADICIONAR"] + confirm, wait: 8)
+            _ = add()
         }
         mark("source-added", store)
         _ = tapButton(store, confirm, wait: 4); sleep(2); mark("source-confirmed", store)
@@ -93,8 +100,15 @@ final class GuideUITests: XCTestCase {
         store.swipeUp(velocity: .slow); sleep(1); mark("source-apps", store)
         press(store, "View All", "Ver todos", "Ver tudo", wait: 3); mark("all-apps", store)
         store.swipeUp(velocity: .slow); sleep(1); mark("all-apps-more", store)
-        press(store, "Bastion Afterdark", "Margin", "Usage Bar", wait: 3, swipes: 6); mark("app-page", store)
-        if !tapButton(store, ["FREE", "GRÁTIS", "Free", "Grátis"], wait: 2) { press(store, "Download", "Baixar", wait: 2) }
+        let row = NSPredicate(format: "label MATCHES %@", "(Bluff Harbour|Usage Bar|Search|Cluck Horizon|Margin & Mustard|Exa|Minerva)( by .*|\\n.*)?")
+        for _ in 0..<3 {
+            let hits = store.descendants(matching: .any).matching(row).allElementsBoundByIndex
+            if let hit = hits.first(where: { $0.isHittable && $0.frame.minY > 130 }) { hit.tap(); break }
+            store.swipeDown(velocity: .slow)
+        }
+        sleep(2); mark("app-page", store)
+        let install = store.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Install ' OR label IN[c] {'FREE', 'GET'}")).allElementsBoundByIndex
+        install.first(where: { $0.isHittable })?.tap()
         sleep(3); mark("free", store)
         _ = tapButton(store, ["Cancel", "Close", "Cancelar", "Fechar"], wait: 2)
         store.terminate(); store.launch(); sleep(3)

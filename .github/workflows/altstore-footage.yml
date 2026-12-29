@@ -15,7 +15,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        lang: [en-US, pt-BR]
+        lang: [en-US]
+        # The default branch builds AltStore PAL, which refuses sources like this one. Viewers install Classic.
+        ref: [classic, develop]
     runs-on: macos-26
     timeout-minutes: 60
     env:
@@ -24,11 +26,12 @@ jobs:
       - uses: actions/checkout@v5
         with: {path: kit, persist-credentials: false}
       - uses: actions/checkout@v5
-        with: {repository: altstoreio/AltStore, path: store, submodules: recursive, persist-credentials: false}
+        with: {repository: altstoreio/AltStore, ref: '${{ matrix.ref }}', path: store, submodules: recursive, persist-credentials: false}
       - name: Build AltStore for the simulator
         working-directory: store
         run: |
           set -o pipefail
+          sed -i '' 's/"DEBUG MARKETPLACE"/DEBUG/;s/= MARKETPLACE;/= "";/' AltStore.xcodeproj/project.pbxproj
           xcodebuild build -workspace AltStore.xcworkspace -scheme AltStore -configuration Debug -sdk iphonesimulator \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath ../dd ARCHS=arm64 ONLY_ACTIVE_ARCH=YES \
             CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO DEVELOPMENT_TEAM= -skipPackagePluginValidation -skipMacroValidation \
@@ -50,14 +53,14 @@ jobs:
             mkdir -p "take/$lang/shots"
             TEST_RUNNER_SHOTS_DIR="$PWD/take/$lang/shots" TEST_RUNNER_STORE_ID="$id" python3 kit/footage/altstore/record.py "take/$lang" -- \
               xcodebuild test -project kit/footage/altstore/ui/Guide.xcodeproj -scheme Guide -destination "id=$udid" -derivedDataPath ddui \
-              -collect-test-diagnostics never -parallel-testing-enabled NO > "take/$lang/xcodebuild.log" 2>&1 || tail -30 "take/$lang/xcodebuild.log"
+              -only-testing:GuideUITests/GuideUITests/test2Source -collect-test-diagnostics never -parallel-testing-enabled NO > "take/$lang/xcodebuild.log" 2>&1 || tail -30 "take/$lang/xcodebuild.log"
             xcrun simctl shutdown "$udid"
           done
       - run: mkdir -p take && cp build.log take/
         if: always()
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: 'altstore-phone-${{ matrix.lang }}', path: take, compression-level: 0}
+        with: {name: 'altstore-phone-${{ matrix.lang }}-${{ matrix.ref }}', path: take, compression-level: 0}
   mac:
     runs-on: macos-26
     timeout-minutes: 15
