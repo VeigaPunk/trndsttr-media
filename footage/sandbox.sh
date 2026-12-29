@@ -8,6 +8,7 @@ shift
 here=$(cd "$(dirname "$0")" && pwd)
 [ -f "$here/$kit/host.sh" ] || { echo "no Android kit called $kit"; exit 2; }
 cd "$here/.." || exit 1
+exec > >(tee /tmp/film.log) 2>&1
 
 # The viewer link lets anyone control the phone, so it goes to a file and not to the log.
 umask 077
@@ -18,6 +19,7 @@ sed -n 's/^LIVE_URL=//p' /tmp/phone.txt > /tmp/live-url.txt
 adb shell wm size 1080x2400
 adb shell wm density 420
 adb shell cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.gestural
+adb shell settings put secure immersive_mode_confirmations confirmed  # no "Viewing full screen" card over a game
 sleep 3
 echo "phone ready after $(($(date +%s) - began)) s"
 
@@ -26,7 +28,7 @@ name=$(python3 -c 'import secrets; print(secrets.token_hex(16))')
 out=/tmp/www/$name/take
 mkdir -p "$out"
 : > /tmp/www/index.html
-(cd /tmp/www && setsid python3 -m http.server 8090 > /dev/null 2>&1 &)
+setsid python3 -m http.server 8090 --directory /tmp/www > /dev/null 2>&1 < /dev/null &
 
 bash "footage/$kit/host.sh" "$out" "$@"
 status=$?
