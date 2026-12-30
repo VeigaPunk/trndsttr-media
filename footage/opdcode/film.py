@@ -320,7 +320,7 @@ def templates():
     stop()
 
 
-def build(name, request, who, look_of=None):
+def build(name, request, who, look_of=None, minutes=12):
     home()
     rec(name)
     time.sleep(1)
@@ -345,15 +345,89 @@ def build(name, request, who, look_of=None):
     mark("building")
     shot("building")
     time.sleep(35)
-    if name == "site":
+    if name in ("site", "snake"):
         press("Code", 5, then=8, exact=True, need=False)
         shot("code-live")
         press("Chat", 5, then=2, exact=True, need=False)
-    ok = finish(18 if name == "site" else 12)
+    ok = finish(18 if name == "site" else minutes)
     rec()
     time.sleep(1)
     shot("built")
     return ok
+
+
+def leave():
+    """Out of the full screen and back to the chat."""
+    for _ in range(6):
+        if look("Leave full screen", exact=True):
+            press("Leave full screen", 3, exact=True)
+        if look("Chat", exact=True):
+            break
+        sh("input keyevent 4")
+        time.sleep(1.2)
+    press("Chat", 5, then=1.5, exact=True, need=False)
+
+
+def try_game(name):
+    """A first look at a game inside the app: opens it, starts it and steers around in squares."""
+    time.sleep(3)  # the line with the tokens of this request
+    shot("summary-" + name)
+    open_page()
+    press("Full screen", 8, then=3, exact=True, need=False)
+    shot("title-" + name)
+    for label in SAY["play"]:
+        at = look(label, exact=True)
+        if at:
+            mark(f"tap {label}")
+            sh(f"input tap {at[0]} {at[1]}")
+            break
+    else:
+        mark("tap the middle")
+        sh("input tap 540 1200")
+    time.sleep(1.5)
+    shot("play-" + name)
+    for dx, dy in [(0, -1), (1, 0), (0, 1), (-1, 0)] * 4:
+        sh(f"input swipe 540 1300 {540 + dx * 330} {1300 + dy * 330} 90")
+        time.sleep(0.35)
+    shot("played-" + name)
+    stop()
+
+
+def snake():
+    """The whole game from one request, by DeepSeek."""
+    build("snake", SAY["snake"], MODELS["deepseek"], minutes=30)
+    try_game("snake")
+
+
+def polish(name, request, pick):
+    """The same game again in the same chat, now with Kimi."""
+    leave()
+    rec(name)
+    if pick:
+        at = look("Model", exact=True)
+        mark("tap model")
+        sh(f"input tap {at[0]} {at[1]}")
+        time.sleep(1.2)
+        model(MODELS["kimi"])
+        shot("kimi")
+    press("What should change?", 8, then=1.2)
+    write(request)
+    shot("asked")
+    press("Send", 8, then=2, exact=True)
+    allow()
+    mark("building")
+    time.sleep(30)
+    finish(30)
+    rec()
+    try_game(name)
+
+
+def polish1():
+    polish("polish1", SAY["polish1"], True)
+
+
+def polish2():
+    polish("polish2", SAY["polish2"], False)
 
 
 def open_page():
@@ -533,7 +607,7 @@ def usage():
 
 
 failed = []
-SCENES = {"templates": templates, "site": site, "refine": refine, "app": habits, "usage": usage}
+SCENES = {"snake": snake, "polish1": polish1, "polish2": polish2, "templates": templates, "site": site, "refine": refine, "app": habits, "usage": usage}
 for step in (key, *(SCENES[name] for name in sys.argv[3:] or SCENES)):
     try:
         step()
