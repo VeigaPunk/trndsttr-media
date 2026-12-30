@@ -272,7 +272,11 @@ def make(name):
     if want.get("options"):
         options(want["options"])
         shot("options")
-    press("Generate (image|video|audio)", then=2.5)
+    press("Generate (image|video|audio)", then=1)
+    if not find("Confirm generation", 20):
+        shot("no-price")
+        raise RuntimeError("no price sheet")
+    time.sleep(1.5)
     said = " / ".join(t for n in nodes() for t in n["says"])
     mark("price: " + said[:500])
     shot("price")
