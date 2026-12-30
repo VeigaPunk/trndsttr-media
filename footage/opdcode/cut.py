@@ -12,7 +12,7 @@ FRAME is tall (1080x1920) or wide (1920x1080). STORY.json holds, for each langua
                                                         the phone; `from` and `to` are seconds, or a mark of the take
 
 `share` weighs the pieces of a shot against each other. The voice sets how long a shot is, and phone footage is sped up
-to fit, which the picture says. Gameplay brings its own effects from PLAYS/LANG-<play>.wav.
+to fit, which the picture says. Gameplay brings its own effects from PLAYS/LANG-<play>-FRAME.wav, or PLAYS/LANG-<play>.wav for both frames.
 """
 import argparse
 import json
@@ -84,8 +84,11 @@ class Cut:
         if isinstance(begin, list):  # a card that goes on from the shots named
             begin = sum(self.spans[shot] for shot in begin)
         source = self.plays(name)
-        if (self.a.plays / f"{self.a.lang}-{name}.wav").exists() and not piece.get("mute"):
-            self.sounds.append((self.a.plays / f"{self.a.lang}-{name}.wav", begin, seconds, start, piece.get("gain", 0)))
+        sound = source.with_suffix(".wav")  # the player's run can differ between the frames, and its sounds with it
+        if not sound.exists():
+            sound = self.a.plays / f"{self.a.lang}-{name}.wav"
+        if sound.exists() and not piece.get("mute"):
+            self.sounds.append((sound, begin, seconds, start, piece.get("gain", 0)))
         if "wipe" in piece:
             when = piece.get("share_old", 0.45) * seconds
             return self.encode(seconds, "-ss", begin, "-i", source, "-ss", piece.get("at", 0), "-i", self.plays(piece["wipe"]), graph=(

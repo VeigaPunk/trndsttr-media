@@ -35,6 +35,8 @@ python cut.py runner.json pt tall OUT.mp4 --voice VOICE --take TAKE --plays PLAY
 
 `card/cost.js` holds `window.COST = {lang, game, pct, runs, rows, many, models: [{name, tokens, minutes, pct}]}`, with `rows` and `many` the seconds at which those parts come in. The wide frame is `--width 960 --height 540 --scale 2`.
 
+Record the sounds while nothing else is running: they keep the pace of a real clock, and `play.js` says how late a run got. More than about 150 ms is heard. The same seed gives the same run in both frames, so one `pt-hero.wav` serves both; when a run does differ, `pt-hero-wide.wav` is used for the wide one.
+
 Say with the video that the phone runs in a cloud sandbox and is driven by a script, that waiting is sped up, that the smooth gameplay is the same game files played in a browser by an automated player, and that the voice is AI generated.
 
 ## The game on its own

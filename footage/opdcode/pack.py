@@ -119,7 +119,8 @@ def fonts(out, page, fetch=get):
         sys.exit("Google Fonts sent no letters this knows")
     (out / "vendor/fonts/fonts.css").write_text("\n".join(sheet) + "\n")
     page = SHEET.sub('<link rel="stylesheet" href="vendor/fonts/fonts.css">', page, count=1)
-    return HINT.sub("", page)
+    page = SHEET.sub(lambda again: "" if again[1] == found[1] else again[0], page)  # the same sheet, for a page with no script
+    return HINT.sub("", re.sub(r"[ \t]*<noscript>\s*</noscript>\n?", "", page))
 
 
 def left(out):

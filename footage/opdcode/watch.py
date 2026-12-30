@@ -1,8 +1,10 @@
 """Copy a game made in the takes and let the capture read its state.   python watch.py GAME_DIR COPY expressa|nove
 
 bot.js plays by looking at the obstacles, and play.js records the music and the effects apart. Both need a way in that
-the games do not have, so a few lines go at the end of the copy's js/main.js. The rules, the speed and the pictures stay
-as the model wrote them. This fits the two games of runner.json only: each has names of its own.
+the games do not have, so a few lines go at the end of the copy's js/main.js. The sound code also gets a random source of
+its own: music keeps the real clock, so with a shared one it would take numbers from the game at moments that differ from
+run to run, and the recorded effects would belong to another run than the picture. The rules, the speed and the pictures
+stay as the model wrote them. This fits the two games of runner.json only: each has names of its own.
 """
 import re
 import shutil
@@ -31,6 +33,8 @@ def main(source, copy, game):
         if found != 1:
             raise SystemExit(f"{path}: `game = new Game(` found {found} times")
     path.write_text(code + (NOVE if game == "nove" else EXPRESSA))
+    sound = Path(copy) / "js/audio.js"
+    sound.write_text(sound.read_text().replace("Math.random()", "(window.__chance || Math.random)()"))
 
 
 if __name__ == "__main__":

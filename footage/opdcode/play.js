@@ -23,6 +23,7 @@ const fps = Number(opt.fps), step = 1000 / fps, scale = +opt.scale || (opt.sound
 
 const clock = seed => {
   let s = seed >>> 0;
+  window.__chance = Math.random; // for the sound code, which runs on the real clock and would change the run (see watch.py)
   Math.random = () => { s = (s + 0x6d2b79f5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   const real = { raf: window.requestAnimationFrame.bind(window) };
   let now = 0, id = 1;
