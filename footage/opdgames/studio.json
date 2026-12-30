@@ -56,15 +56,15 @@
  "poeira-music": {
   "kind": "Audio",
   "model": "ElevenLabs Music V2",
-  "at_most": 2.0,
+  "at_most": 0.5,
   "wait": 420,
-  "prompt": "30 second instrumental, 1982 home console chip sounds playing a fast Brazilian baiao, accordion-like square wave lead, triangle and zabumba groove, starts tiny like a TV speaker, opens into a big cinematic chase with drums and electric bass, ends on one warm chord"
+  "prompt": "One minute instrumental, no vocals, 1982 home console chip sounds playing a fast Brazilian baiao, accordion-like square wave lead, triangle and zabumba groove, starts tiny like a TV speaker, opens into a big cinematic chase with drums and electric bass, ends on one warm chord"
  },
  "feira-music": {
   "kind": "Audio",
   "model": "ElevenLabs Music V2",
-  "at_most": 2.0,
+  "at_most": 0.5,
   "wait": 420,
-  "prompt": "30 second instrumental, tense silence with one shaker, then explosive Brazilian street percussion, surdo, caixa, agogo bells, punchy brass stabs and funk bass, playful and competitive, big final hit"
+  "prompt": "One minute instrumental, no vocals, tense silence with one shaker, then explosive Brazilian street percussion, surdo, caixa, agogo bells, punchy brass stabs and funk bass, playful and competitive, big final hit"
  }
 }
