@@ -157,11 +157,10 @@ def key():
 def add(name):
     """A screenshot of the finished game goes from the phone's files into the library."""
     press("Library", then=1.5, inside=(2150, 2400))
-    if not find("Add a file", 1.5):
-        shot("library")
-    press("Add a file", then=2)
-    press("Show roots", then=1.2)
-    press("Downloads", then=1.5)
+    press("Add a file|Upload files", then=2)
+    if not find(re.escape(name), 1.5):
+        press("Show roots", then=1.2)
+        press("Downloads", then=1.5)
     press(re.escape(name), then=1)
     if not find("Added to the library", 40):
         raise RuntimeError("the file was not added")
