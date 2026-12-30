@@ -611,7 +611,8 @@ def usage():
 
 failed = []
 SCENES = {"runner": runner, "art": art, "feel": feel, "final": final, "templates": templates, "site": site, "refine": refine, "app": habits, "usage": usage}
-for step in (key, *(SCENES[name] for name in sys.argv[3:] or SCENES)):
+first = () if os.environ.get("FILM_GO_ON") else (key,)  # going on from an open chat, with the key already in
+for step in (*first, *(SCENES[name] for name in sys.argv[3:] or SCENES)):
     try:
         step()
     except Exception as e:

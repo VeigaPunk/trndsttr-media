@@ -332,7 +332,7 @@ def library():
 failed = 0
 for step in sys.argv[3:]:
     what, _, name = step.partition(":")
-    scene, part = step.replace(":", "-").replace(".png", ""), 0
+    scene, part = step.replace(":", "-").replace(".jpg", "").replace(".png", ""), 0
     try:
         if what != "key":
             rec()
