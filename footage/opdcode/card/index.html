@@ -1,0 +1,69 @@
+<!doctype html>
+<!-- What a run cost, drawn from cost.js, which cost.py writes with --card. Film it with play.js. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cost</title>
+<style>
+  :root { --ink: #fff6e6; --dim: #c9b7c8; --go: #ffd12f; --deep: #38d5c4; --kimi: #ff6a3d; --night: #190b2b; }
+  * { box-sizing: border-box; margin: 0 }
+  body { height: 100vh; overflow: hidden; color: var(--ink); font: 600 17px/1.3 "Inter Display", Inter, sans-serif;
+    background: radial-gradient(120% 70% at 50% 108%, #ff7a3d 0, #a42a5a 34%, #3b1250 64%, var(--night) 100%); }
+  main { position: absolute; inset: 0; display: grid; align-content: start; gap: 15px; padding: 152px 28px 0 }
+  small { display: block; font-size: 16px; color: var(--dim); font-weight: 600 }
+  .big { font: 800 92px/0.92 "Archivo SemiExpanded ExtraBold", Archivo, sans-serif; color: var(--go); letter-spacing: -3px; font-variant-numeric: tabular-nums }
+  .big + p { font: 800 22px/1.18 "Archivo ExtraBold", Archivo, sans-serif; margin-top: 8px }
+  .week { height: 22px; border-radius: 13px; background: #ffffff24; overflow: hidden; position: relative }
+  .week i { position: absolute; inset: 0 auto 0 0; background: var(--go); border-radius: 13px }
+  .days { display: flex; justify-content: space-between; margin-top: 5px; font-size: 13px; color: var(--dim) }
+  .rows { display: grid; gap: 8px }
+  .row { display: grid; grid-template-columns: 14px 1fr auto; gap: 12px; align-items: center; background: #1206208c; border-radius: 16px; padding: 9px 14px }
+  .row b { font: 800 17px/1.2 "Archivo ExtraBold", Archivo, sans-serif }
+  .row span { font-size: 15px; color: var(--dim) }
+  .row u { text-decoration: none; font: 800 22px/1 "Archivo ExtraBold", Archivo, sans-serif; font-variant-numeric: tabular-nums }
+  .dot { width: 14px; height: 14px; border-radius: 4px }
+  .many { display: flex; flex-wrap: wrap; gap: 6px }
+  .many i { width: 25px; height: 25px; border-radius: 7px; background: var(--go); display: grid; place-items: center }
+  .many i::after { content: ""; border: solid transparent; border-width: 6px 0 6px 10px; border-left-color: var(--night); margin-left: 3px }
+  .note { font-size: 12px; color: #e8d7d9 }
+  @media (min-width: 700px) {
+    main { grid-template-columns: 1fr 1fr; gap: 22px 48px; padding: 72px 62px 0 }
+    .big { font-size: 118px } .big + p { font-size: 26px } .row { padding: 13px 16px } .row b { font-size: 19px } .many i { width: 28px; height: 28px } .note { font-size: 13px }
+    .rows, .games { grid-column: 2 } .top { grid-row: span 2 }
+    .note { grid-column: 1 / -1 }
+  }
+</style>
+<main>
+  <section class="top"><small id="kicker"></small><div class="big" id="pct"></div><p id="of"></p>
+    <div style="margin-top:16px"><div class="week"><i id="fill"></i></div><div class="days" id="days"></div></div></section>
+  <section class="rows" id="rows"></section>
+  <section class="games"><small id="many-says"></small><div class="many" id="many" style="margin-top:9px"></div></section>
+  <p class="note" id="note"></p>
+</main>
+<script src="cost.js"></script>
+<script>
+  const c = window.COST, pt = c.lang === "pt", el = id => document.getElementById(id);
+  const num = (n, d = 1) => n.toLocaleString(pt ? "pt-BR" : "en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const T = pt
+    ? { kicker: `${c.game} · custo estimado`, of: "de uma semana do plano OpenDesign Go", days: ["seg", "ter", "qua", "qui", "sex", "sáb", "dom"], min: "min", tok: "mi de tokens",
+        many: `Cabem uns ${c.runs} jogos assim por semana`, note: "Estimativa: tokens medidos no app, preços de tabela do OpenDesign, US$ 15 de uso por semana no Go (US$ 10 por mês)." }
+    : { kicker: `${c.game} · estimated cost`, of: "of one week on the OpenDesign Go plan", days: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], min: "min", tok: "M tokens",
+        many: `Room for about ${c.runs} games like this a week`, note: "Estimate: tokens counted in the app, OpenDesign list prices, $15 of usage a week on Go ($10 a month)." };
+  el("kicker").textContent = T.kicker; el("of").textContent = T.of; el("note").textContent = T.note; el("many-says").textContent = T.many;
+  el("days").innerHTML = T.days.map(d => `<span>${d}</span>`).join("");
+  el("rows").innerHTML = c.models.map((m, i) => `<div class="row"><i class="dot" style="background:var(--${i ? "kimi" : "deep"})"></i><div><b>${m.name}</b><br><span>${num(m.tokens)} ${T.tok} · ${Math.round(m.minutes)} ${T.min}</span></div><u></u></div>`).join("");
+  el("many").innerHTML = "<i></i>".repeat(c.runs);
+  const ease = x => 1 - Math.pow(1 - Math.min(Math.max(x, 0), 1), 3), began = performance.now();
+  (function draw() {
+    const t = (performance.now() - began) / 1000, up = ease((t - 0.2) / 1.6);
+    el("pct").textContent = "~" + num(c.pct * up, c.digits ?? 0) + "%";
+    el("fill").style.width = c.pct * up + "%";
+    document.querySelectorAll(".row").forEach((r, i) => {
+      const v = ease((t - c.rows - i * 0.35) / 0.6);
+      r.style.opacity = v; r.style.transform = `translateY(${(1 - v) * 26}px)`;
+      r.querySelector("u").textContent = num(c.models[i].pct * v) + "%";
+    });
+    const g = ease((t - c.many) / 0.5); el("many-says").style.opacity = g;
+    document.querySelectorAll(".many i").forEach((d, i) => { const v = ease((t - c.many - 0.1 - i * 0.06) / 0.3); d.style.opacity = v; d.style.transform = `scale(${0.4 + 0.6 * v})`; });
+    requestAnimationFrame(draw);
+  })();
+</script>

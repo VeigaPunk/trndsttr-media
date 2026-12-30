@@ -1,5 +1,7 @@
 """Films OPD Code on a connected Android device or emulator.   python film.py OUT LANG [SCENE...]
 
+A scene called `join:NAME` goes on with the build that is already running in the app, as scene NAME, in the same OUT.
+
 Needs adb, uiautomator2, the app installed, and the key in OPD_AMR_KEY. Gives OUT/<scene>-<part>.mp4
 and OUT/events.json, the second of its recording at which each step happened. Nothing records while
 the key is entered, and it is never printed or written to a file.
@@ -25,7 +27,13 @@ SAY, MODELS = PLAN[LANG], PLAN["models"]
 KEY = os.environ["OPD_AMR_KEY"]
 NOBODY = {"pt": "Decida você, com bom gosto.", "en": "You decide, with good taste."}[LANG]
 START = time.time()
+# With a scene to join, or FILM_AGAIN set, the app is already set up and OUT has earlier recordings.
+JOINED = "FILM_AGAIN" in os.environ or any(name.startswith("join:") for name in sys.argv[3:])
 events, scene, part, began, recorder, shots = {}, "setup", 0, time.time(), None, 0
+
+if JOINED and (OUT / "events.json").exists():
+    events = json.loads((OUT / "events.json").read_text())
+    shots = len(list((OUT / "shots").glob("*.png")))
 
 d = u2.connect()
 d.jsonrpc.setConfigurator({"waitForIdleTimeout": 0, "waitForSelectorTimeout": 0, "actionAcknowledgmentTimeout": 100, "scrollAcknowledgmentTimeout": 200})
@@ -374,6 +382,14 @@ def try_game(name):
     shot("summary-" + name)
     open_page()
     press("Full screen", 8, then=6, exact=True, need=False)
+    spots = SAY.get("spots", {})  # where the buttons are, for a game that does not name them to the phone
+    if LANG != "en":  # the phone is in English, and so are its games at first
+        if look(LANG.upper(), exact=True):
+            press(LANG.upper(), 3, then=2, exact=True, need=False)
+        elif "lang" in spots:
+            mark("tap the language")
+            sh("input tap {} {}".format(*spots["lang"]))
+            time.sleep(2)
     shot("title-" + name)
     for label in SAY["play"]:
         at = look(label, exact=True)
@@ -382,8 +398,8 @@ def try_game(name):
             sh(f"input tap {at[0]} {at[1]}")
             break
     else:
-        mark("tap the middle")
-        sh("input tap 540 1200")
+        mark("tap play")
+        sh("input tap {} {}".format(*spots.get("play", [540, 1200])))
     time.sleep(1.5)
     shot("play-" + name)
     for x, y, dx, dy, ms in SAY.get("moves") or [(540, 1300, dx * 330, dy * 330, 90) for dx, dy in [(0, -1), (1, 0), (0, -1), (-1, 0), (-1, 0), (0, 1), (1, 0), (0, -1)] * 2]:
@@ -421,6 +437,15 @@ def polish(name):
     try_game(name)
 
 
+def join(name):
+    """The build of `name` that is under way: waits for its end and films the result."""
+    global scene, part
+    scene, part = name, max([int(p.stem.rsplit("-", 1)[1]) for p in OUT.glob(f"{name}-*.mp4")], default=0)
+    finish(35)
+    rec()
+    try_game(name)
+
+
 def art():
     polish("art")
 
@@ -430,6 +455,10 @@ def play():
     leave()
     rec("play")
     try_game("play")
+
+
+def fix():
+    polish("fix")
 
 
 def feel():
@@ -617,9 +646,18 @@ def usage():
 
 
 failed = []
-SCENES = {"runner": runner, "art": art, "play": play, "feel": feel, "final": final, "templates": templates, "site": site, "refine": refine, "app": habits, "usage": usage}
-first = () if os.environ.get("FILM_GO_ON") else (key,)  # going on from an open chat, with the key already in
-for step in (*first, *(SCENES[name] for name in sys.argv[3:] or SCENES)):
+SCENES = {"runner": runner, "art": art, "play": play, "fix": fix, "feel": feel, "final": final, "templates": templates, "site": site, "refine": refine, "app": habits, "usage": usage}
+def joining(name):
+    def step():
+        join(name)
+    step.__name__ = f"join-{name}"
+    return step
+
+
+asked = sys.argv[3:] or [name for name in SCENES if name not in ("fix", "play")]
+steps = [joining(name[5:]) if name.startswith("join:") else SCENES[name] for name in asked]
+going = JOINED or os.environ.get("FILM_GO_ON")  # an open chat goes on, with the key already in
+for step in steps if going else (key, *steps):
     try:
         step()
     except Exception as e:
