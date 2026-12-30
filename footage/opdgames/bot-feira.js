@@ -42,10 +42,10 @@ const think = () => {
   let mx = to.x - me.x, mz = to.z - me.z; const m = Math.hypot(mx, mz) || 1; mx /= m; mz /= m;
   if (far(goal, me) < 0.5) { mx = Math.cos(w.time * 2) * 0.5; mz = Math.sin(w.time * 2) * 0.5; }
   const hit = near && far(near, me) < range * 1.02;
-  return { state: "playing", mx, mz, ax: hit ? (near.x - me.x) / far(near, me) : 0, az: hit ? (near.z - me.z) / far(near, me) : 0, hit: !!hit, sup: me.superCharge >= 100 && near && far(near, me) < range * 0.95, time: w.time, score: w.score, over: w.over, hp: me.hp, kills: me.kills };
+  return { state: "playing", x: +me.x.toFixed(1), z: +me.z.toFixed(1), near: near && [+near.x.toFixed(1), +near.z.toFixed(1)], in: [w.input.mx, w.input.mz].map(v => +(v || 0).toFixed(2)), go: [goal.x, goal.z].map(v => +v.toFixed(1)), mx, mz, ax: hit ? (near.x - me.x) / far(near, me) : 0, az: hit ? (near.z - me.z) / far(near, me) : 0, hit: !!hit, sup: me.superCharge >= 100 && near && far(near, me) < range * 0.95, time: w.time, score: w.score, over: w.over, hp: me.hp, kills: me.kills };
 };
 module.exports = async g => {
-  const s = g.state, page = g.page, send = (type, touchPoints) => g.cdp.send("Input.dispatchTouchEvent", { type, touchPoints });
+  const s = g.state, page = g.page;
   const click = q => page.evaluate(q => { const e = typeof q === "string" && document.querySelector(q); if (e) e.click(); return !!e; }, q);
   if (!s.begun) {
     if (!(await page.evaluate(() => !!window.__ff))) return;
@@ -64,16 +64,22 @@ module.exports = async g => {
     return;
   }
   const look = await page.evaluate(think);
-  if (g.frame % (g.fps * 5) === 0) console.log(JSON.stringify(look));
-  if (look.state !== "playing" || look.dead) { if (s.down) { await send("touchEnd", []); s.down = 0; } return; }
-  const L = { x: g.page.viewportSize().width * 0.24, y: g.page.viewportSize().height * 0.78 }, R = { x: g.page.viewportSize().width * 0.74, y: L.y };
-  s.m ??= [0, 0]; s.m = [s.m[0] + (look.mx - s.m[0]) * 0.35, s.m[1] + (look.mz - s.m[1]) * 0.35];
-  const points = [{ x: L.x + s.m[0] * 50, y: L.y + s.m[1] * 50, id: 1 }];
-  if (!s.down) { await send("touchStart", [{ ...L, id: 1 }]); s.down = 1; s.aim = false; }
-  const aimed = { x: R.x + look.ax * 48, y: R.y + look.az * 48, id: 2 };
-  if (look.hit && !s.aim) { await send("touchStart", [points[0], { ...R, id: 2 }]); s.aim = true; s.shot = g.frame; }
-  if (s.aim) points.push(aimed);
-  await send("touchMove", points);
-  if (s.aim && (!look.hit || g.frame - s.shot > 9)) { await send("touchEnd", [points[0]]); s.aim = false; }  // let go, and press again for the next shot
+  if (g.frame % (g.fps * +(process.env.TELL || 5)) === 0) console.log(JSON.stringify(look));
+  // Two thumbs. Touches sent through the browser drop the left one when the right one lets go, so the pads get their own events.
+  const { width: w, height: h } = page.viewportSize(), L = [w * 0.24, h * 0.78], R = [w * 0.74, h * 0.78], todo = [];
+  const pad = (side, type, x, y) => todo.push([side, type, x, y]);
+  if (look.state !== "playing" || look.dead) {
+    if (s.down) pad("L", "pointerup", ...L); if (s.aim) pad("R", "pointerup", ...R);
+    s.down = s.aim = false;
+  } else {
+    s.m ??= [0, 0]; s.m = [s.m[0] + (look.mx - s.m[0]) * 0.35, s.m[1] + (look.mz - s.m[1]) * 0.35];
+    if (!s.down) { pad("L", "pointerdown", ...L); s.down = true; }
+    pad("L", "pointermove", L[0] + s.m[0] * 50, L[1] + s.m[1] * 50);
+    if (look.hit && !s.aim) { pad("R", "pointerdown", ...R); s.aim = true; s.shot = g.frame; }
+    if (s.aim) pad("R", "pointermove", R[0] + look.ax * 48, R[1] + look.az * 48);
+    if (s.aim && (!look.hit || g.frame - s.shot > 9)) { pad("R", "pointerup", ...R); s.aim = false; }  // let go, and press again for the next shot
+  }
+  if (todo.length) await page.evaluate(todo => { for (const [side, type, x, y] of todo) document.getElementById("zone" + side).dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, pointerId: side === "L" ? 21 : 22, pointerType: "touch", clientX: x, clientY: y })); }, todo);
+  if (look.state !== "playing" || look.dead) return;
   if (look.sup && g.frame - (s.sup || -99) > 30) { s.sup = g.frame; await page.evaluate(() => { const b = document.getElementById("super-btn"); b.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, cancelable: true })); b.dispatchEvent(new PointerEvent("pointerup", { bubbles: true })); }); }
 };
