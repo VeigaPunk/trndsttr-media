@@ -2,7 +2,7 @@
 
 Needs the app installed on a phone with adb and the key in OPD_AMR_KEY. PLAN names each generation: its kind, model,
 prompt, reference pictures and the most it may cost. Nothing is bought when the price on the sheet is above that.
-Scenes: key, add:NAME (a file of the phone's Downloads goes into the library), make:NAME, library.
+Scenes: key, add:NAME (a file of the phone's Downloads goes into the library), make:NAME (NOWAIT=1 leaves it to the app), watch:KIND, library.
 Gives OUT/<scene>-<part>.mp4 and OUT/events.json. The key is entered while nothing records.
 """
 import json
@@ -271,7 +271,7 @@ def make(name):
     if want.get("options"):
         options(want["options"])
         shot("options")
-    press("Generate (image|video|audio)", then=1)
+    press("Generate " + want["kind"].lower(), then=1, inside=(1800, 2150))  # an option can be called "Generate audio"
     if not find("Confirm generation", 20):
         shot("no-price")
         raise RuntimeError("no price sheet")
@@ -292,6 +292,10 @@ def make(name):
     time.sleep(1.5)
     press("Confirm", then=1)
     mark("confirmed")
+    if os.environ.get("NOWAIT"):  # watch:KIND shows the result later
+        time.sleep(12)
+        shot("sent")
+        return
     end, first = time.time() + want.get("wait", 900), True
     while time.time() < end:
         said = [t for n in nodes() for t in n["says"]]
@@ -320,6 +324,21 @@ def make(name):
         shot("played")
 
 
+def watch(kind):
+    """The newest finished video or audio, played from the list of jobs."""
+    press("Studio", then=1, inside=(2150, 2400))
+    if find("Back to jobs", 0.8):
+        press("Back to jobs", then=1)
+    press("Jobs", then=1.5, inside=(230, 350))
+    shot("jobs")
+    press(kind + " generation", 8, then=2)
+    at = find("Play", 8)
+    sh(f"input tap {at['x']} {at['y']}" if at else "input tap 540 1000")
+    mark("tap Play")
+    time.sleep(10)
+    shot("watched")
+
+
 def library():
     if find("Back to jobs", 1):
         press("Back to jobs", then=1)
@@ -335,7 +354,7 @@ for step in sys.argv[3:]:
     try:
         if what != "key":
             rec()
-        {"key": key, "add": add, "make": make, "library": library}[what](*([name] if name else []))
+        {"key": key, "add": add, "make": make, "watch": watch, "library": library}[what](*([name] if name else []))
     except Exception as e:
         failed += 1
         print(f"!! {step}: {e}".replace(KEY, "[key]"), flush=True)
