@@ -26,7 +26,7 @@
   "kind": "Video",
   "model": "Kling 4.5 Preview",
   "pictures": [
-   "ART"
+   "amr-nano-banana-3-c46bd305-.*"
   ],
   "seconds": 30,
   "options": {
@@ -41,7 +41,7 @@
   "kind": "Video",
   "model": "Seedance 2.6",
   "pictures": [
-   "ART"
+   "amr-nano-banana-3-68689fbe-.*"
   ],
   "seconds": 30,
   "options": {
@@ -50,7 +50,7 @@
   },
   "at_most": 10.0,
   "wait": 1800,
-  "prompt": "Thirty second game trailer in the stylized 3D look of the first frame, same characters and market throughout, fast hard cuts, playful and epic, no text, no captions, no logos. Sound: street market noise, then fast Brazilian percussion and brass, big impacts.\n0-4 s: silence, six market vendors stare at each other across the wet cobblestones, a golden fruit crate glows between them, a coconut slowly rolls past.\n4-9 s: the bell rings, everybody charges. The coconut bowler hurls a coconut that smashes a stall into flying fruit and planks.\n9-14 s: the cook swings a flaming wok in a ring of fire; the guard in the top hat slides through under it with a green umbrella and parries with three quick thrusts.\n14-19 s: the florist slams the ground and thorn vines burst from the cobblestones; the kite kid is lifted high by a kite and dives; the juice robot sprays a jet of orange juice.\n19-25 s: slow motion, the golden crate spins in the air above all six, hands reaching. Then full speed: the guard in the top hat catches it on the umbrella and runs for the stall.\n25-30 s: the crate lands on the stall, confetti, string lights switch on at dusk, the three winners strike a proud pose, the losers laugh covered in fruit.",
+  "prompt": "Thirty second game trailer in the stylized 3D look of the first frame, same characters and market throughout, fast hard cuts, playful and epic, no text, no captions, no logos. Sound: street market noise, then fast Brazilian percussion and brass, big impacts.\n0-4 s: silence, six market vendors stare at each other across the wet cobblestones, a golden fruit crate glows between them, a coconut slowly rolls past.\n4-9 s: the bell rings, everybody charges. The coconut bowler hurls a coconut that smashes a stall into flying fruit and planks.\n9-14 s: the cook swings a flaming wok in a ring of fire; the guard in the top hat slides through under it with his umbrella and parries with three quick thrusts.\n14-19 s: the florist slams the ground and thorn vines burst from the cobblestones; the kite kid is lifted high by a kite and dives; the juice robot sprays a jet of orange juice.\n19-25 s: slow motion, the golden crate spins in the air above all six, hands reaching. Then full speed: the guard in the top hat catches it on the umbrella and runs for the stall.\n25-30 s: the crate lands on the stall, confetti, string lights switch on at dusk, the three winners strike a proud pose, the losers laugh covered in fruit.",
   "million_tokens": 0.648
  },
  "poeira-music": {
