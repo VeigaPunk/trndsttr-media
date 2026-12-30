@@ -10,7 +10,9 @@ story.json lists the shots in order. A shot has a voice line, which sets its len
 --media holds the footage and the music, --voice has <line>.mp3 and <line>.json (word timings), see voice.py.
 """
 import argparse
+import base64
 import html
+import io
 import json
 import re
 import subprocess
@@ -50,7 +52,7 @@ font-weight:700;letter-spacing:-.01em;padding:11px 20px 12px 18px;border-radius:
 .title b{font-weight:900;letter-spacing:-.035em;line-height:.92}.title span{font-size:40px;font-weight:700}
 .end{position:absolute;inset:0;background:#0b0e11;display:flex;flex-direction:column;justify-content:center;gap:30px}
 .end b{font-weight:900;letter-spacing:-.03em;line-height:1.02}.end i{font-style:normal;color:var(--a);font-weight:800}
-.end span,.end i{font-size:46px;line-height:1.25}""" % (W, H)
+.end span,.end i{font-size:46px;line-height:1.25}.pair{display:flex;gap:26px}.pair img{border-radius:26px;object-fit:cover;object-position:50%% 30%%}""" % (W, H)
 
 
 def run(command):
@@ -97,6 +99,15 @@ pages, work = [], Path(tempfile.mkdtemp(prefix="cut-", dir=args.out.resolve().pa
 def page(body, accent):
     pages.append(f'<!doctype html><meta charset=utf-8><style>{CSS}</style><body style="--a:{accent}">{body}')
     return work / f"p{len(pages) - 1}.png"
+
+
+def small(path, tile):
+    with Image.open(path) as picture:
+        picture = picture.convert("RGB")
+        picture.thumbnail((tile[0] * 2, tile[1] * 3))
+        out = io.BytesIO()
+        picture.save(out, "JPEG", quality=90)
+    return out.getvalue()
 
 
 def box(place):
@@ -189,8 +200,12 @@ for shot in shots:
     if shot.get("end"):
         first, *rest = lines["end"]
         side = 110 if wide else 70
-        body = f'<div class=end style="padding:0 {side}px"><b style="font-size:{104 if wide else 100}px">{html.escape(first)}</b>' + "".join(
-            f"<i>{html.escape(r[1:])}</i>" if r[0] == "*" else f"<span>{html.escape(r)}</span>" for r in rest) + "</div>"
+        tile = (400, 711) if wide else (457, 700)
+        pair = "".join('<img width=%d height=%d src="data:image/jpeg;base64,%s">' % (*tile, base64.b64encode(small(args.media / p, tile)).decode()) for p in shot.get("pair", []))
+        told = f'<b style="font-size:{104 if wide else 100}px">{html.escape(first).replace(" + ", "<br>+ ")}</b>' + "".join(
+            f"<i>{html.escape(r[1:])}</i>" if r[0] == "*" else f"<span>{html.escape(r)}</span>" for r in rest)
+        row = "flex-direction:row;align-items:center;justify-content:flex-start;gap:100px" if wide else ""
+        body = f'<div class=end style="padding:0 {side}px;{row}">' + (f"<div class=pair>{pair}</div>" if pair else "") + f'<div style="display:flex;flex-direction:column;gap:30px">{told}</div></div>'
         shot["track"] = [(page(body, accent), shot["seconds"])]
     else:
         shot["track"] = captions(shot, shot["words"], shot["seconds"], accent)
