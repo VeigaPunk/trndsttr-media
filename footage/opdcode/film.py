@@ -425,6 +425,13 @@ def art():
     polish("art")
 
 
+def play():
+    """The game as it is now, opened and played in the app."""
+    leave()
+    rec("play")
+    try_game("play")
+
+
 def feel():
     polish("feel")
 
@@ -610,7 +617,7 @@ def usage():
 
 
 failed = []
-SCENES = {"runner": runner, "art": art, "feel": feel, "final": final, "templates": templates, "site": site, "refine": refine, "app": habits, "usage": usage}
+SCENES = {"runner": runner, "art": art, "play": play, "feel": feel, "final": final, "templates": templates, "site": site, "refine": refine, "app": habits, "usage": usage}
 first = () if os.environ.get("FILM_GO_ON") else (key,)  # going on from an open chat, with the key already in
 for step in (*first, *(SCENES[name] for name in sys.argv[3:] or SCENES)):
     try:

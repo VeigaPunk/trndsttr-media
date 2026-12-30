@@ -1,12 +1,14 @@
-"""Lets a long build run past the time limit of ../opdcode/film.py.   python patience.py &
+"""Lets a long build run past the time limit of ../opdcode/film.py.
 
-Once the film has recorded the start of a build, this pauses film.py, answers the app's own "Continue" and "Try again",
-and wakes film.py when the app has nothing left to do. Ends with film.py.
+  python patience.py &       while film.py runs: pauses it during a build, answers the app's own "Continue" and
+                             "Try again", and wakes it when the app has nothing left to do. Ends with film.py.
+  python patience.py --wait  does the same for a build that nobody films, and ends with the build.
 """
 import os
 import re
 import signal
 import subprocess
+import sys
 import time
 
 import uiautomator2 as u2
@@ -29,15 +31,9 @@ def tap(label):
         at.click()
 
 
-while film():
-    marks = open("/tmp/film.log").read().split("\n")
-    last = [m for m in marks if re.match(r"(runner|art|feel|final)-1 ", m)][-1:]
-    if not last or not last[0].endswith(" stop") or marks[-2] != last[0]:
-        time.sleep(2)
-        continue
-    pid, quiet, began = film(), 0, time.time()
-    os.kill(pid, signal.SIGSTOP)
-    print(time.strftime("%H:%M:%S"), "paused after", last[0], flush=True)
+def calm():
+    """Returns when the model has stopped working."""
+    quiet, began = 0, time.time()
     while quiet < 6:
         try:
             said = see()
@@ -61,5 +57,19 @@ while film():
                 quiet += 1
         time.sleep(2)
     print(time.strftime("%H:%M:%S"), f"quiet after {(time.time() - began) / 60:.1f} min", flush=True)
+
+
+if "--wait" in sys.argv:
+    calm()
+while film():
+    marks = open("/tmp/film.log").read().split("\n")
+    last = [m for m in marks if re.match(r"(runner|art|feel|final)-1 ", m)][-1:]
+    if not last or not last[0].endswith(" stop") or marks[-2] != last[0]:
+        time.sleep(2)
+        continue
+    pid = film()
+    os.kill(pid, signal.SIGSTOP)
+    print(time.strftime("%H:%M:%S"), "paused after", last[0], flush=True)
+    calm()
     os.kill(pid, signal.SIGCONT)
     time.sleep(25)
