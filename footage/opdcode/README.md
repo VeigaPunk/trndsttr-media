@@ -36,3 +36,7 @@ python cut.py runner.json pt tall OUT.mp4 --voice VOICE --take TAKE --plays PLAY
 `card/cost.js` holds `window.COST = {lang, game, pct, runs, rows, many, models: [{name, tokens, minutes, pct}]}`, with `rows` and `many` the seconds at which those parts come in. The wide frame is `--width 960 --height 540 --scale 2`.
 
 Say with the video that the phone runs in a cloud sandbox and is driven by a script, that waiting is sped up, that the smooth gameplay is the same game files played in a browser by an automated player, and that the voice is AI generated.
+
+## The game on its own
+
+`python pack.py GAME OUT` makes a copy that plays with no network: three.js and the Google Fonts letters go into `vendor/`, and the model's test files stay out. It is what goes into a game's own repository and its Android app.
