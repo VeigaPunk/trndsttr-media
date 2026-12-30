@@ -491,11 +491,11 @@
       "app": "runner-2",
       "from": [
        "tap RUN",
-       -1.5
+       -0.4
       ],
       "to": [
        "tap RUN",
-       6
+       3.2
       ],
       "focus": 0.35,
       "share": 1.4
@@ -607,11 +607,11 @@
       "app": "feel-2",
       "from": [
        "tap RUN",
-       1.3
+       1.5
       ],
       "to": [
        "tap RUN",
-       6
+       3.5
       ],
       "focus": 0,
       "share": 1.1
@@ -633,11 +633,11 @@
       "app": "fix-2",
       "from": [
        "tap RUN",
-       1.3
+       1.5
       ],
       "to": [
        "tap RUN",
-       5
+       3.3
       ],
       "focus": 0,
       "share": 1

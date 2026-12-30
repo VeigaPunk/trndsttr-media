@@ -34,6 +34,11 @@ def length(path):
                                 capture_output=True, text=True, check=True).stdout.strip())
 
 
+def loudness(path):
+    said = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(path), "-af", "ebur128=framelog=quiet", "-f", "null", "-"], capture_output=True, text=True).stderr
+    return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", said)[-1])
+
+
 class Cut:
     def __init__(self, args):
         self.a, self.w, self.h = args, *FRAMES[args.frame]
@@ -249,6 +254,8 @@ class Cut:
         words, listed = self.work / "words.ass", self.work / "files.txt"
         self.ass(words)
         listed.write_text("".join(f"file '{path.resolve()}'\n" for path in files))
+        # Every sound is brought to a loudness of its own first; the voice then holds the other two down while it speaks.
+        level = {path: target - loudness(path) for path, target in [(self.a.music, -21 + self.a.music_gain), *((v, -16) for v, _ in voices), *((s[0], -21 + self.a.fx_gain) for s in self.sounds)]}
         inputs, chains = ["-f", "concat", "-safe", 0, "-i", listed, "-stream_loop", -1, "-i", self.a.music], []
         for path, start in voices:
             inputs += ["-i", path]
@@ -256,18 +263,18 @@ class Cut:
             inputs += ["-ss", f"{begin:.3f}", "-t", f"{seconds:.3f}", "-i", path]
         n = 2
         for path, start in voices:
-            chains.append(f"[{n}:a]aresample=48000,aformat=channel_layouts=stereo,adelay={round(start * 1000)}:all=1[v{n}]")
+            chains.append(f"[{n}:a]aresample=48000,volume={level[path]:.2f}dB,aformat=channel_layouts=stereo,adelay={round(start * 1000)}:all=1[v{n}]")
             n += 1
         chains.append("".join(f"[v{i}]" for i in range(2, n)) + f"amix=inputs={n - 2}:normalize=0,apad,atrim=duration={total:.3f},asplit=3[voice][key1][key2]")
         first = n
-        for _, _, seconds, start, gain in self.sounds:
-            chains.append(f"[{n}:a]aresample=48000,volume={gain + self.a.fx_gain}dB,afade=t=in:d=0.04,afade=t=out:st={max(seconds - 0.12, 0):.3f}:d=0.12,adelay={round(start * 1000)}:all=1[v{n}]")
+        for path, _, seconds, start, gain in self.sounds:
+            chains.append(f"[{n}:a]aresample=48000,volume={gain + level[path]:.2f}dB,afade=t=in:d=0.04,afade=t=out:st={max(seconds - 0.12, 0):.3f}:d=0.12,adelay={round(start * 1000)}:all=1[v{n}]")
             n += 1
         chains.append("".join(f"[v{i}]" for i in range(first, n)) + f"amix=inputs={n - first}:normalize=0,apad,atrim=duration={total:.3f}[fx]"
                       if n > first else f"anullsrc=r=48000:cl=stereo,atrim=duration={total:.3f}[fx]")
-        chains += [f"[1:a]aresample=48000,volume={self.a.music_gain}dB,atrim=duration={total:.3f},afade=t=out:st={total - 1.2:.3f}:d=1.2[song]",
-                   "[song][key1]sidechaincompress=threshold=0.03:ratio=5:attack=15:release=350[low]",
-                   "[fx][key2]sidechaincompress=threshold=0.05:ratio=2.5:attack=10:release=250[fxlow]",
+        chains += [f"[1:a]aresample=48000,volume={level[self.a.music]:.2f}dB,atrim=duration={total:.3f},afade=t=out:st={total - 1.2:.3f}:d=1.2[song]",
+                   "[song][key1]sidechaincompress=threshold=0.03:ratio=3:attack=15:release=350[low]",
+                   "[fx][key2]sidechaincompress=threshold=0.05:ratio=2:attack=10:release=250[fxlow]",
                    "[voice][low][fxlow]amix=inputs=3:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]",
                    f"[0:v]ass={words}{':fontsdir=' + str(self.a.fonts) if self.a.fonts else ''},format=yuv420p[v]"]
         run("ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", ";".join(chains), "-map", "[v]", "-map", "[a]", "-t", f"{total:.3f}",
