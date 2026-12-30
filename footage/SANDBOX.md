@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | `bloodbrowser` | yes | All six scenes filmed there (`environment_observed`, 2026-12-29) |
 | `opdcode` (Android) | yes | The 3D runner was built and filmed there (`environment_observed`, 2026-12-30). It reads `OPD_AMR_KEY` from the project's environment variables, saved as Config: a Secret cannot be read back |
-| `opdstudio` (Android) | not tried | It needs `OPD_AMR_KEY` too |
+| `opdstudio` (Android) | yes | [`opdgames/studio.py`](opdgames/studio.py) made key art, music and two 30-second ads there (`environment_observed`, 2026-12-30). It needs `OPD_AMR_KEY` too |
 | `apk` | no | It films Chrome, and the image has no Chrome or Google Play services |
 | `omegag` (Linux) | not tried | It needs Docker inside the sandbox |
 | `ios`, `altstore`, `opdcode` (iPhone) | no | The iPhone simulator runs on macOS only |
@@ -35,6 +35,7 @@ An agent with the Vercel connector does the same with `create_sandboxes_v4`, `ru
 - The last line of the log is the path of `take.tar` on port 8090, with its SHA-256. The port is public and the random folder name is the only lock, so download the take and stop the sandbox at once.
 - `/tmp/live-url.txt` holds the link to watch the phone. Whoever has it also controls the phone. Give it to the operator only, and never write it in a log, a commit or a pull request.
 - Pass `--non-persistent`, or every stop saves a snapshot that is billed.
+- Metricool cannot fetch a finished video from port 8090: downloads of 48 MB and more timed out. Upload the file to Buffer (100 MB at most) and give Metricool the address that Buffer returns.
 
 ## Figures
 
