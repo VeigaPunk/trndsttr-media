@@ -1,22 +1,25 @@
 // Play a web game frame by frame on a clock of its own, and save every frame.
 //
-//   NODE_PATH=$(npm root -g) node play.js GAME_DIR OUT.mp4 --bot BOT.js [--seconds 20] [--fps 30] [--skip 0] [--lang pt-BR]
+//   NODE_PATH=$(npm root -g) node play.js GAME_DIR OUT.mp4 --bot BOT.js [--seconds 20] [--fps 30] [--skip 0] [--lang pt-BR] [--seed 7]
 //
 // The phones the takes are filmed on have no graphics card, so a 3D game stutters there. Here the same files run in a
 // browser whose clock only moves when a frame has been saved: the game is as smooth as on a real phone, however long
 // each frame takes to draw. BOT.js plays: it exports `async (game) => {}`, called before each frame with
-// { t, frame, page, swipe(dx, dy), tap(x, y), done() }. `--skip` runs that many seconds without saving them.
+// { t, frame, page, swipe(dx, dy), tap(x, y), done() }. `--skip` runs that many seconds without saving them. The same
+// `--seed` gives the same run again, and `--every 30` saves one frame in 30, for a quick look at a long run.
 const { chromium } = require("playwright");
 const { spawn } = require("child_process");
 const { once } = require("events");
 const http = require("http"), fs = require("fs"), path = require("path");
 
 const [dir, out, ...rest] = process.argv.slice(2);
-const opt = { seconds: 20, fps: 30, skip: 0, lang: "pt-BR", width: 412, height: 892, bot: null, keep: "" };
+const opt = { seconds: 20, fps: 30, skip: 0, every: 1, lang: "pt-BR", width: 412, height: 892, bot: null, seed: 7 };
 for (let i = 0; i < rest.length; i += 2) opt[rest[i].slice(2)] = rest[i + 1];
-const fps = Number(opt.fps), step = 1000 / fps, scale = 1080 / opt.width;
+const fps = Number(opt.fps), step = 1000 / fps, scale = +opt.scale || 1080 / opt.width;
 
-const clock = () => {
+const clock = seed => {
+  let s = seed >>> 0;
+  Math.random = () => { s = (s + 0x6d2b79f5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   const real = { raf: window.requestAnimationFrame.bind(window) };
   let now = 0, id = 1;
   const start = 1767225600000, frames = new Map(), timers = new Map(), RealDate = Date;
@@ -66,7 +69,7 @@ const clock = () => {
   await once(server, "listening");
   const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--mute-audio", "--autoplay-policy=no-user-gesture-required"] });
   const context = await browser.newContext({ viewport: { width: +opt.width, height: +opt.height }, deviceScaleFactor: scale, isMobile: true, hasTouch: true, locale: opt.lang, ignoreHTTPSErrors: false });
-  await context.addInitScript(clock);
+  await context.addInitScript(clock, +opt.seed);
   const page = await context.newPage(), cdp = await context.newCDPSession(page);
   const seen = new Set();
   page.on("console", m => { if (["error", "warning"].includes(m.type()) && !seen.has(m.text())) { seen.add(m.text()); console.log("page:", m.text().slice(0, 300)); } });
@@ -93,7 +96,7 @@ const clock = () => {
   for (; frame < total && !over; frame++) {
     await bot(game);
     await page.evaluate(ms => window.__step(ms), step);
-    if (frame / fps < +opt.skip) continue;
+    if (frame / fps < +opt.skip || frame % +opt.every) continue;
     const { data } = await cdp.send("Page.captureScreenshot", { format: "jpeg", quality: 96, optimizeForSpeed: true });
     if (!ff.stdin.write(Buffer.from(data, "base64"))) await once(ff.stdin, "drain");
     if (frame % (fps * 5) === 0) console.log(`${(frame / fps).toFixed(0)} s, ${((Date.now() - began) / (frame + 1)).toFixed(0)} ms a frame`);

@@ -27,7 +27,8 @@ SAY, MODELS = PLAN[LANG], PLAN["models"]
 KEY = os.environ["OPD_AMR_KEY"]
 NOBODY = {"pt": "Decida você, com bom gosto.", "en": "You decide, with good taste."}[LANG]
 START = time.time()
-JOINED = any(name.startswith("join:") for name in sys.argv[3:])  # the app is set up, and OUT has earlier recordings
+# With a scene to join, or FILM_AGAIN set, the app is already set up and OUT has earlier recordings.
+JOINED = "FILM_AGAIN" in os.environ or any(name.startswith("join:") for name in sys.argv[3:])
 events, scene, part, began, recorder, shots = {}, "setup", 0, time.time(), None, 0
 
 if JOINED and (OUT / "events.json").exists():
