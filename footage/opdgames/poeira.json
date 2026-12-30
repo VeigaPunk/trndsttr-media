@@ -1,0 +1,86 @@
+{
+ "models": {
+  "deepseek": "deepseek-v4.1-flash-1214",
+  "kimi": "kimi-k3.2-flash"
+ },
+ "pt": {
+  "play": [
+   "Jogar",
+   "JOGAR",
+   "Correr",
+   "CORRER",
+   "Começar",
+   "COMEÇAR",
+   "Iniciar",
+   "INICIAR",
+   "Play",
+   "PLAY",
+   "Start",
+   "START",
+   "Start run",
+   "Race",
+   "RACE",
+   "Fight",
+   "FIGHT",
+   "Brawl",
+   "Tap to play",
+   "Tap to start",
+   "PRESS START"
+  ],
+  "moves": [
+   [
+    860,
+    1900,
+    0,
+    0,
+    1500
+   ],
+   [
+    250,
+    1900,
+    120,
+    0,
+    700
+   ],
+   [
+    860,
+    1900,
+    0,
+    0,
+    1200
+   ],
+   [
+    250,
+    1900,
+    -120,
+    0,
+    700
+   ],
+   [
+    860,
+    1900,
+    0,
+    0,
+    1500
+   ],
+   [
+    250,
+    1900,
+    120,
+    0,
+    500
+   ],
+   [
+    860,
+    1900,
+    0,
+    0,
+    1500
+   ]
+  ],
+  "runner": "Crie Poeira 82, um jogo de corrida para celular com cara de videogame de 1982. Um buggy do correio cruza o sertão fugindo de uma tempestade de areia. Vejo o carro por trás e a estrada faz curvas até o horizonte. Tela de 160 por 192 pontos largos, paleta curta, sprites feitos em código, sons de chip. Acelero, freio e viro. Ultrapassar enche o tanque; bater me atrasa e a tempestade encosta. Cada etapa passa por manhã, sol forte, poeira, pôr do sol, noite só com faróis e chuva. Entrego cartas nas cidades antes do prazo: dez etapas, depois sem fim. Embaixo da tela, um controle retrô com alavanca e botão para os polegares; teclado também. Abertura, pausa, fim de jogo, recorde salvo, filtro de TV antiga que liga e desliga. Português e inglês, com um botão. Nome, arte e sons originais, nada de jogos existentes. Canvas 2D, em arquivos separados, fluido em celular comum. Teste e corrija. Decida tudo sozinho.",
+  "art": "Agora a direção de arte, com as regras de 1982: pontos largos, poucas cores por linha, silhuetas fortes. Refaça ou recrie o que achar melhor: buggy com rodas girando e inclinação nas curvas, seis tipos de carro e caminhão, mandacarus, casas, igrejinha, placas, serras em camadas, céu em faixas para cada clima, chuva, faróis na noite, parede de poeira atrás. Faça o console em volta da tela parecer um objeto real dos anos 80, com madeira, botões e luz. Letras próprias em pontos. Abertura de cair o queixo. Mantenha fluido. Teste e corrija todo erro. Decida tudo sozinho.",
+  "feel": "Agora a jogabilidade. Direção rápida e com peso, sensação de velocidade, curvas que puxam para fora, ultrapassagem raspando que vale mais, batida com tranco e recuperação rápida, trânsito sempre possível de passar, começo fácil e dificuldade que cresce por etapa. Motor que muda de tom, sons de chip para tudo, uma música curta na abertura e na chegada. Entrega de carta com festa. A tempestade precisa dar medo. Teste e corrija todo erro. Decida tudo sozinho.",
+  "final": "Última revisão, como um jogador exigente. Ache os dez pontos mais fracos do jogo e corrija todos, refazendo o que for preciso. Confira celular pequeno, os dois idiomas, polegares sem tapar a pista, pausa, reinício, recorde, todos os climas, as dez etapas e uma corrida longa sem travar. Decida tudo sozinho."
+ }
+}

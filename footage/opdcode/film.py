@@ -20,7 +20,7 @@ from tell import tell
 
 APP = "com.opdcode"
 OUT, LANG = Path(sys.argv[1]), sys.argv[2]
-PLAN = json.loads((Path(__file__).parent / "plan.json").read_text())
+PLAN = json.loads(Path(os.environ.get("FILM_PLAN") or Path(__file__).parent / "plan.json").read_text())
 SAY, MODELS = PLAN[LANG], PLAN["models"]
 KEY = os.environ["OPD_AMR_KEY"]
 NOBODY = {"pt": "Decida você, com bom gosto.", "en": "You decide, with good taste."}[LANG]
@@ -386,8 +386,8 @@ def try_game(name):
         sh("input tap 540 1200")
     time.sleep(1.5)
     shot("play-" + name)
-    for dx, dy in [(0, -1), (1, 0), (0, -1), (-1, 0), (-1, 0), (0, 1), (1, 0), (0, -1)] * 2:
-        sh(f"input swipe 540 1300 {540 + dx * 330} {1300 + dy * 330} 90")
+    for x, y, dx, dy, ms in SAY.get("moves") or [(540, 1300, dx * 330, dy * 330, 90) for dx, dy in [(0, -1), (1, 0), (0, -1), (-1, 0), (-1, 0), (0, 1), (1, 0), (0, -1)] * 2]:
+        sh(f"input swipe {x} {y} {x + dx} {y + dy} {ms}")
         time.sleep(0.35)
     shot("played-" + name)
     stop()
