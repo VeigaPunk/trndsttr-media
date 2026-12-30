@@ -1,5 +1,5 @@
 #!/bin/bash
-# Plays the finished games for the film, a few takes at a time.
+# Plays the finished games for the film, a few takes at a time, and records their sound (the same in both languages).
 #   NODE_PATH=$(npm root -g) shoot.sh poeira|feira GAME_DIR OUT_DIR [TAKE...]     makes OUT_DIR/<game>-<take>-<pt|en>.mp4
 set -u
 here=$(cd "$(dirname "$0")" && pwd)
@@ -16,4 +16,6 @@ mkdir -p "$out"
 [ $# -gt 0 ] || set -- "${!takes[@]}"
 for take; do for lang in pt en; do
   echo "env GAME_LANG=$lang ${takes[$take]} node $here/../opdcode/play.js $dir $out/$game-$take-$lang.mp4 --bot $here/bot-$game.js --height 732 --seconds ${seconds[$take]} --skip ${SKIP:-0} --lang $([ $lang = pt ] && echo pt-BR || echo en-US)"
+  [ $lang = pt ] && echo "env GAME_LANG=$lang ${takes[$take]} node $here/../opdcode/play.js $dir $out/$game-$take-$lang.wav --sound yes --bot $here/bot-$game.js --height 732 --seconds ${seconds[$take]} --skip ${SKIP:-0} --lang pt-BR"
 done; done | xargs -P "${JOBS:-3}" -I{} bash -c '{} > /dev/null 2>&1 || echo "failed: {}"'
+for sound in "$out/$game"-*-pt.wav; do ln -sf "$(basename "$sound")" "${sound/-pt.wav/-en.wav}"; done

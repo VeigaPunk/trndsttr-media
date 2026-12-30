@@ -271,6 +271,20 @@ for shot in shots:
         cut[-RATE // 3:] *= fade(RATE // 3)[::-1]
         where = int(shot["clock"] * RATE)
         own[where:where + len(cut)] += cut
+    part, weight = shot["clock"], sum(p[3] for p in shot.get("film", []))
+    for name, start, _, share, _ in shot.get("film", []):  # a game brings its own sounds, recorded next to its picture
+        long, heard = shot["seconds"] * share / weight, (args.media / name.replace("LANG", args.lang)).with_suffix(".wav")
+        if heard.exists():
+            cut = sound(heard)[int(start * RATE):int((start + long) * RATE)].copy()
+            level = float(np.sqrt((cut ** 2).mean())) if len(cut) else 0
+            if level > 1e-4:
+                cut *= 0.06 / max(level, 0.02) * 10 ** (story.get("game_gain", 0) / 20)
+                edge = min(RATE // 40, len(cut) // 2)
+                cut[:edge] *= fade(edge)
+                cut[-edge:] *= fade(edge)[::-1]
+                where = int(part * RATE)
+                own[where:where + len(cut)] += cut[:size - where]
+        part += long
 runs = []
 for shot in shots:
     if runs and runs[-1][0] == shot.get("bed") and not shot.get("restart"):
