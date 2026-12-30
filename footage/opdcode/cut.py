@@ -138,8 +138,8 @@ class Cut:
         put = f"{{\\pos({spot[0]},{spot[1]}){extra}}}" if spot or extra else ""
         self.lines.append(f"Dialogue: 0,{stamp(start)},{stamp(end)},{style},,0,0,0,,{put}{text}")
 
-    def captions(self, shot, words, start, app):
-        """A few words at a time, the one being said in the accent colour."""
+    def captions(self, shot, words, start, app, room):
+        """A few words at a time, the one being said in the accent colour. They are gone when the layout changes, at `room`."""
         wide_app = app == "app" and not self.tall
         limit, rows = (19, 2) if self.tall else (17, 3) if wide_app else (40, 1)
         def lines_of(group):
@@ -163,7 +163,7 @@ class Cut:
                 last.insert(0, before.pop())
         spot = (self.w // 2, 300 if app else 530) if self.tall else (500, 540) if wide_app else (self.w // 2, 1000)
         for index, group in enumerate(groups):
-            until = groups[index + 1][0]["start"] if index + 1 < len(groups) else group[-1]["end"] + 0.25
+            until = groups[index + 1][0]["start"] if index + 1 < len(groups) else min(group[-1]["end"] + 0.25, room)
             for n, word in enumerate(group):
                 begin, stop = word["start"], group[n + 1]["start"] if n + 1 < len(group) else until
                 if n == 0 and index == 0:
@@ -231,7 +231,7 @@ class Cut:
                 for a, b, app in self.joined(spans):
                     mine = [w for w in words if a <= w["start"] + LEAD < b]
                     if mine:
-                        self.captions(shot, mine, begun + LEAD, app)
+                        self.captions(shot, mine, begun + LEAD, app, b - LEAD)
             for text, style, spot in shot.get("text", {}).get(self.a.frame, []):
                 self.say(begun + 0.1, begun + seconds, style, text, spot, "\\fad(180,0)")
             voices.append((voice, begun + LEAD))

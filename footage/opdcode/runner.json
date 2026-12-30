@@ -183,7 +183,7 @@
      {
       "play": "art",
       "from": 0.5,
-      "share": 0.75
+      "share": 0.9
      },
      {
       "app": "fix-1",
@@ -248,7 +248,7 @@
      {
       "play": "feel",
       "from": 0.4,
-      "share": 2.4
+      "share": 2.08
      }
     ]
    },
