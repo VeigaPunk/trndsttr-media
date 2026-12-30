@@ -13,6 +13,6 @@ Films OPD Code while it makes a game, films OPD Studio while it makes the ad, an
 | Cut the film | `python3 edit.py pt OUT.mp4 --media DIR --voice DIR --frame portrait` |
 | Draw the covers | `cover.js` |
 
-`edit.py` prints when each shot starts, which gives the chapters. `--only ad1 --plain` cuts one ad alone, without captions.
+`edit.py` prints when each shot starts, which gives the chapters. `--only ad1 --plain` cuts one ad alone, without the chips that name the model.
 
 `story.json` says which clip each shot shows and from which second, so new takes need new times. `lines.json` holds the narration.
