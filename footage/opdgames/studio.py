@@ -276,8 +276,10 @@ def make(name):
     said = " / ".join(t for n in nodes() for t in n["says"])
     mark("price: " + said[:500])
     shot("price")
-    quote = re.search(r"Estimate / \$(\d+(?:\.\d+)?)([^/]*)", said)
-    cost = float(quote.group(1)) * (want["million_tokens"] if "tokens" in quote.group(2) else 1) if quote else None
+    quote = re.search(r"Estimate(?: range)? / ([^/]*)", said)  # one price, or the lowest and the highest
+    cost = max(map(float, re.findall(r"\$(\d+(?:\.\d+)?)", quote.group(1))), default=None) if quote else None
+    if cost and "tokens" in quote.group(1):
+        cost *= want["million_tokens"]
     if cost is None or cost > want["at_most"]:
         raise RuntimeError(f"it would cost {cost}, at most {want['at_most']}: not bought")
     mark(f"cost {cost:.2f}")
