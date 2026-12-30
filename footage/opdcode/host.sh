@@ -21,11 +21,15 @@ adb logcat -c
 adb logcat -v time '*:W' > /tmp/logcat.txt 2>&1 &
 pip install -q --break-system-packages uiautomator2==3.*
 adb shell am start -W -n com.opdcode/.MainActivity
-timeout 2700 python3 "$here/film.py" "$out" "$lang" "$@"
+timeout 9600 python3 "$here/film.py" "$out" "$lang" "$@"
 filmed=$?
 # What was made, from the app's own folder.
 adb root; sleep 4
 adb exec-out tar -C /data/data/com.opdcode -cf - files --exclude='*key*' --exclude='*python*' 2>/dev/null > "$out/files.tar"
+if ! tar -tf "$out/files.tar" 2>/dev/null | grep -q chat.json; then
+  # The phone in a Vercel Sandbox has no root shell, but its files can be read from the machine it runs on.
+  sudo -n tar -C "/proc/$(pgrep -xo com.opdcode)/root/data/data/com.opdcode" --exclude='*key*' --exclude='*python*' -cf - files > "$out/files.tar"
+fi
 tail -n 800 /tmp/logcat.txt | sed "s/${OPD_AMR_KEY}/[key]/g" > "$out/logcat.txt"
 adb logcat -b crash -d 2>&1 | sed "s/${OPD_AMR_KEY}/[key]/g" > "$out/crashes.txt"
 bash "$here/lock.sh" "$out"

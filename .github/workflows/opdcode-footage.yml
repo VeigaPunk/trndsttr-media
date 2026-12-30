@@ -33,7 +33,7 @@ jobs:
       fail-fast: false
       matrix: {take: "${{ fromJSON(needs.plan.outputs.android) }}"}
     runs-on: ubuntu-24.04
-    timeout-minutes: 55
+    timeout-minutes: 175
     steps:
       - uses: actions/checkout@v5
       - run: |

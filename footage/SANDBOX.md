@@ -7,13 +7,14 @@
 | Kit | Vercel Sandbox | Why |
 | --- | --- | --- |
 | `bloodbrowser` | yes | All six scenes filmed there (`environment_observed`, 2026-12-29) |
-| `opdcode`, `opdstudio` (Android) | not tried | They need `OPD_AMR_KEY`, which only exists as a GitHub secret |
+| `opdcode` (Android) | yes | The 3D runner was built and filmed there (`environment_observed`, 2026-12-30). It reads `OPD_AMR_KEY` from the project's environment variables, saved as Config: a Secret cannot be read back |
+| `opdstudio` (Android) | not tried | It needs `OPD_AMR_KEY` too |
 | `apk` | no | It films Chrome, and the image has no Chrome or Google Play services |
 | `omegag` (Linux) | not tried | It needs Docker inside the sandbox |
 | `ios`, `altstore`, `opdcode` (iPhone) | no | The iPhone simulator runs on macOS only |
 | `omegag` (Windows) | no | Sandboxes are Linux |
 
-An app needs `arm64-v8a` code, or no native code at all. The phone has no GPU: pages and menus are smoother than on the GitHub emulator, but full-screen canvas games are not smooth. See the figures below before you film a game there.
+An app needs `arm64-v8a` code, or no native code at all. The phone has no GPU: pages and menus are smoother than on the GitHub emulator, but full-screen canvas games are not smooth. Film the app there, and get smooth gameplay from the same game files with [`opdcode/play.js`](opdcode/play.js), which draws one frame at a time.
 
 ## Film a kit
 

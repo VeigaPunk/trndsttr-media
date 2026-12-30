@@ -1,5 +1,7 @@
 """Films OPD Code on a connected Android device or emulator.   python film.py OUT LANG [SCENE...]
 
+A scene called `join:NAME` goes on with the build that is already running in the app, as scene NAME, in the same OUT.
+
 Needs adb, uiautomator2, the app installed, and the key in OPD_AMR_KEY. Gives OUT/<scene>-<part>.mp4
 and OUT/events.json, the second of its recording at which each step happened. Nothing records while
 the key is entered, and it is never printed or written to a file.
@@ -25,7 +27,13 @@ SAY, MODELS = PLAN[LANG], PLAN["models"]
 KEY = os.environ["OPD_AMR_KEY"]
 NOBODY = {"pt": "Decida você, com bom gosto.", "en": "You decide, with good taste."}[LANG]
 START = time.time()
+# With a scene to join, or FILM_AGAIN set, the app is already set up and OUT has earlier recordings.
+JOINED = "FILM_AGAIN" in os.environ or any(name.startswith("join:") for name in sys.argv[3:])
 events, scene, part, began, recorder, shots = {}, "setup", 0, time.time(), None, 0
+
+if JOINED and (OUT / "events.json").exists():
+    events = json.loads((OUT / "events.json").read_text())
+    shots = len(list((OUT / "shots").glob("*.png")))
 
 d = u2.connect()
 d.jsonrpc.setConfigurator({"waitForIdleTimeout": 0, "waitForSelectorTimeout": 0, "actionAcknowledgmentTimeout": 100, "scrollAcknowledgmentTimeout": 200})
@@ -320,7 +328,7 @@ def templates():
     stop()
 
 
-def build(name, request, who, look_of=None):
+def build(name, request, who, look_of=None, minutes=12):
     home()
     rec(name)
     time.sleep(1)
@@ -345,15 +353,113 @@ def build(name, request, who, look_of=None):
     mark("building")
     shot("building")
     time.sleep(35)
-    if name == "site":
+    if name in ("site", "runner"):
         press("Code", 5, then=8, exact=True, need=False)
         shot("code-live")
         press("Chat", 5, then=2, exact=True, need=False)
-    ok = finish(18 if name == "site" else 12)
+    ok = finish(18 if name == "site" else minutes)
     rec()
     time.sleep(1)
     shot("built")
     return ok
+
+
+def leave():
+    """Out of the full screen and back to the chat."""
+    for _ in range(6):
+        if look("Leave full screen", exact=True):
+            press("Leave full screen", 3, exact=True)
+        if look("Chat", exact=True):
+            break
+        sh("input keyevent 4")
+        time.sleep(1.2)
+    press("Chat", 5, then=1.5, exact=True, need=False)
+
+
+def try_game(name):
+    """A first look at a game inside the app: opens it, starts it and swipes the way a runner is played."""
+    time.sleep(4)  # the line with the tokens of this request
+    shot("summary-" + name)
+    open_page()
+    press("Full screen", 8, then=6, exact=True, need=False)
+    spots = SAY.get("spots", {})  # where the buttons are, for a game that does not name them to the phone
+    if LANG != "en":  # the phone is in English, and so are its games at first
+        if look(LANG.upper(), exact=True):
+            press(LANG.upper(), 3, then=2, exact=True, need=False)
+        elif "lang" in spots:
+            mark("tap the language")
+            sh("input tap {} {}".format(*spots["lang"]))
+            time.sleep(2)
+    shot("title-" + name)
+    for label in SAY["play"]:
+        at = look(label, exact=True)
+        if at:
+            mark(f"tap {label}")
+            sh(f"input tap {at[0]} {at[1]}")
+            break
+    else:
+        mark("tap play")
+        sh("input tap {} {}".format(*spots.get("play", [540, 1200])))
+    time.sleep(1.5)
+    shot("play-" + name)
+    for dx, dy in [(0, -1), (1, 0), (0, -1), (-1, 0), (-1, 0), (0, 1), (1, 0), (0, -1)] * 2:
+        sh(f"input swipe 540 1300 {540 + dx * 330} {1300 + dy * 330} 90")
+        time.sleep(0.35)
+    shot("played-" + name)
+    stop()
+
+
+def runner():
+    """The whole game from one request, by DeepSeek."""
+    build("runner", SAY["runner"], MODELS["deepseek"], minutes=35)
+    try_game("runner")
+
+
+def polish(name):
+    """The same game again in the same chat, now with Kimi."""
+    leave()
+    rec(name)
+    at = look("Model", exact=True)
+    mark("tap model")
+    sh(f"input tap {at[0]} {at[1]}")
+    time.sleep(1.2)
+    model(MODELS["kimi"])
+    shot("kimi")
+    press("What should change?", 8, then=1.2)
+    write(SAY[name])
+    shot("asked")
+    press("Send", 8, then=2, exact=True)
+    allow()
+    mark("building")
+    time.sleep(30)
+    finish(35)
+    rec()
+    try_game(name)
+
+
+def join(name):
+    """The build of `name` that is under way: waits for its end and films the result."""
+    global scene, part
+    scene, part = name, max([int(p.stem.rsplit("-", 1)[1]) for p in OUT.glob(f"{name}-*.mp4")], default=0)
+    finish(35)
+    rec()
+    try_game(name)
+
+
+def art():
+    polish("art")
+
+
+def fix():
+    polish("fix")
+
+
+def feel():
+    polish("feel")
+
+
+def final():
+    polish("final")
 
 
 def open_page():
@@ -533,8 +639,17 @@ def usage():
 
 
 failed = []
-SCENES = {"templates": templates, "site": site, "refine": refine, "app": habits, "usage": usage}
-for step in (key, *(SCENES[name] for name in sys.argv[3:] or SCENES)):
+SCENES = {"runner": runner, "art": art, "fix": fix, "feel": feel, "final": final, "templates": templates, "site": site, "refine": refine, "app": habits, "usage": usage}
+def joining(name):
+    def step():
+        join(name)
+    step.__name__ = f"join-{name}"
+    return step
+
+
+asked = sys.argv[3:] or [name for name in SCENES if name not in ("fix",)]
+steps = [joining(name[5:]) if name.startswith("join:") else SCENES[name] for name in asked]
+for step in steps if JOINED else (key, *steps):
     try:
         step()
     except Exception as e:
