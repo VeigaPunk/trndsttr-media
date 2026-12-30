@@ -382,8 +382,14 @@ def try_game(name):
     shot("summary-" + name)
     open_page()
     press("Full screen", 8, then=6, exact=True, need=False)
-    if LANG != "en" and look(LANG.upper(), exact=True):  # the phone is in English, and so are its games at first
-        press(LANG.upper(), 3, then=2, exact=True, need=False)
+    spots = SAY.get("spots", {})  # where the buttons are, for a game that does not name them to the phone
+    if LANG != "en":  # the phone is in English, and so are its games at first
+        if look(LANG.upper(), exact=True):
+            press(LANG.upper(), 3, then=2, exact=True, need=False)
+        elif "lang" in spots:
+            mark("tap the language")
+            sh("input tap {} {}".format(*spots["lang"]))
+            time.sleep(2)
     shot("title-" + name)
     for label in SAY["play"]:
         at = look(label, exact=True)
@@ -392,8 +398,8 @@ def try_game(name):
             sh(f"input tap {at[0]} {at[1]}")
             break
     else:
-        mark("tap the middle")
-        sh("input tap 540 1200")
+        mark("tap play")
+        sh("input tap {} {}".format(*spots.get("play", [540, 1200])))
     time.sleep(1.5)
     shot("play-" + name)
     for dx, dy in [(0, -1), (1, 0), (0, -1), (-1, 0), (-1, 0), (0, 1), (1, 0), (0, -1)] * 2:

@@ -18,6 +18,7 @@
   "game": "Crie um jogo em português: cometas caem sobre uma cidade à noite e eu passo o dedo neles para estourar. Combos, placar, partículas e fases cada vez mais rápidas. Bem bonito. Decida tudo sozinho.",
   "code": "Um programa em Python que simula 20 mil lançamentos de dois dados, imprime uma tabela e salva um gráfico em SVG. Textos em português.",
   "refine": "Dê vida à página com pequenas animações que expliquem o que muda.",
+  "spots": {"lang": [125, 170], "play": [540, 1487]},
   "play": [
    "Jogar",
    "JOGAR",

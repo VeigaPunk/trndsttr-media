@@ -1,0 +1,791 @@
+{
+ "pt": {
+  "accent": "2FD1FF",
+  "shots": [
+   {
+    "name": "hook",
+    "say": "Eu fiz este jogo 3D inteiro no celular, só escrevendo o que eu queria.",
+    "show": [
+     {
+      "play": "hero",
+      "from": 0
+     }
+    ]
+   },
+   {
+    "name": "trip",
+    "say": "Ele começa no Rio, no pôr do sol, e vai até Nova York, à noite.",
+    "show": [
+     {
+      "play": "hero",
+      "from": 5.2
+     },
+     {
+      "play": "night",
+      "from": 0
+     }
+    ]
+   },
+   {
+    "name": "ask",
+    "say": "No OPD Code, escrevi o pedido e escolhi o DeepSeek V4.1 Flash.",
+    "step": "1 · O pedido",
+    "show": [
+     {
+      "app": "runner-1",
+      "from": [
+       "^type",
+       0
+      ],
+      "to": [
+       "^typed",
+       1.5
+      ],
+      "focus": 0,
+      "share": 1.7
+     },
+     {
+      "app": "runner-1",
+      "from": [
+       "tap deepseek",
+       -3
+      ],
+      "to": [
+       "tap Build it",
+       0.4
+      ],
+      "focus": 0,
+      "share": 1
+     }
+    ]
+   },
+   {
+    "name": "deepseek",
+    "say": "Treze minutos depois, ele já tinha escrito tudo: trens, moedas, poderes, missões e loja.",
+    "step": "2 · DeepSeek V4.1 Flash",
+    "show": [
+     {
+      "app": "runner-1",
+      "from": [
+       "tap Chat",
+       3
+      ],
+      "to": [
+       "stop",
+       -0.5
+      ],
+      "focus": 0.6,
+      "share": 1.5
+     },
+     {
+      "app": "runner-2",
+      "from": [
+       "tap See the page",
+       -3
+      ],
+      "to": [
+       "tap See the page",
+       0.6
+      ],
+      "focus": 0.75,
+      "share": 0.8
+     },
+     {
+      "app": "runner-2",
+      "from": [
+       "tap Full screen",
+       2
+      ],
+      "to": [
+       "tap the middle",
+       -6
+      ],
+      "focus": 0,
+      "share": 0.9
+     },
+     {
+      "app": "runner-2",
+      "from": [
+       "tap the middle",
+       2
+      ],
+      "to": [
+       "tap the middle",
+       5
+      ],
+      "focus": 0,
+      "share": 0.8
+     }
+    ]
+   },
+   {
+    "name": "bug",
+    "say": "Só que a cidade saiu toda preta.",
+    "show": [
+     {
+      "play": "old",
+      "from": 1.2
+     }
+    ]
+   },
+   {
+    "name": "art",
+    "say": "Na mesma conversa, troquei para o Kimi K3.2 Flash e pedi para refazer toda a arte.",
+    "step": "3 · Kimi K3.2 Flash: arte",
+    "show": [
+     {
+      "app": "art-1",
+      "from": [
+       "tap Search models",
+       1
+      ],
+      "to": [
+       "tap kimi",
+       1.2
+      ],
+      "focus": 0,
+      "share": 1.1
+     },
+     {
+      "app": "art-1",
+      "from": [
+       "type",
+       0.2,
+       1
+      ],
+      "to": [
+       "tap Send",
+       0.6
+      ],
+      "focus": 0.9,
+      "share": 1
+     },
+     {
+      "app": "art-1",
+      "from": [
+       "building",
+       20
+      ],
+      "to": [
+       "stop",
+       -0.5
+      ],
+      "focus": 0.6,
+      "share": 1.3
+     }
+    ]
+   },
+   {
+    "name": "fix",
+    "say": "Continuava preto. Aí contei o que eu via na tela, e ele achou o erro: os números da luz tinham virado cores.",
+    "step": "4 · Kimi: o defeito",
+    "show": [
+     {
+      "play": "art",
+      "from": 0.5,
+      "share": 0.75
+     },
+     {
+      "app": "fix-1",
+      "from": [
+       "tap Send",
+       1.5
+      ],
+      "to": [
+       "building",
+       3
+      ],
+      "focus": 0.75,
+      "share": 1.1
+     },
+     {
+      "app": "fix-1",
+      "from": [
+       "building",
+       60
+      ],
+      "to": [
+       "building",
+       100
+      ],
+      "focus": 0.55,
+      "share": 1.7
+     }
+    ]
+   },
+   {
+    "name": "after",
+    "say": "Antes… e depois.",
+    "show": [
+     {
+      "play": "old",
+      "from": 3,
+      "wipe": "hero",
+      "at": 3,
+      "share_old": 0.45
+     }
+    ],
+    "more": 0.5
+   },
+   {
+    "name": "feel",
+    "say": "Aí pedi uma jogabilidade melhor: movimentos rápidos, câmera que reage, quase batidas e sons novos.",
+    "step": "5 · Kimi: jogabilidade",
+    "show": [
+     {
+      "app": "feel-1",
+      "from": [
+       "tap Send",
+       0.5
+      ],
+      "to": [
+       "building",
+       8
+      ],
+      "focus": 0.75,
+      "share": 0.9
+     },
+     {
+      "play": "hero",
+      "from": 8,
+      "share": 2.4
+     }
+    ]
+   },
+   {
+    "name": "final",
+    "say": "Por último, uma revisão exigente: achar os dez pontos mais fracos e corrigir todos.",
+    "step": "6 · Kimi: revisão final",
+    "show": [
+     {
+      "app": "final-1",
+      "from": [
+       "tap Send",
+       0.5
+      ],
+      "to": [
+       "stop",
+       -0.5
+      ],
+      "focus": 0.65,
+      "share": 1.5
+     },
+     {
+      "play": "night",
+      "from": 5,
+      "share": 1.3
+     }
+    ]
+   },
+   {
+    "name": "cost",
+    "say": "",
+    "show": [
+     {
+      "card": "cost",
+      "from": 0
+     }
+    ]
+   },
+   {
+    "name": "tokens",
+    "say": "",
+    "show": [
+     {
+      "card": "cost",
+      "from": [
+       "cost"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "games",
+    "say": "",
+    "show": [
+     {
+      "card": "cost",
+      "from": [
+       "cost",
+       "tokens"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "get",
+    "say": "",
+    "show": [
+     {
+      "play": "night",
+      "from": 8,
+      "dim": true
+     }
+    ],
+    "captions": false,
+    "text": {
+     "tall": [
+      [
+       "OPD Code",
+       "Big",
+       [
+        540,
+        640
+       ]
+      ],
+      [
+       "Grátis para Android e iPhone",
+       "Small",
+       [
+        540,
+        765
+       ]
+      ],
+      [
+       "{\\c&H2FD1FF&}veigapunk.dev",
+       "Big",
+       [
+        540,
+        915
+       ]
+      ],
+      [
+       "Jogo: Rota Expressa",
+       "Small",
+       [
+        540,
+        1040
+       ]
+      ]
+     ],
+     "wide": [
+      [
+       "OPD Code",
+       "Big",
+       [
+        960,
+        330
+       ]
+      ],
+      [
+       "Grátis para Android e iPhone",
+       "Small",
+       [
+        960,
+        450
+       ]
+      ],
+      [
+       "{\\c&H2FD1FF&}veigapunk.dev",
+       "Big",
+       [
+        960,
+        600
+       ]
+      ],
+      [
+       "Jogo: Rota Expressa",
+       "Small",
+       [
+        960,
+        720
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "en": {
+  "accent": "2FD1FF",
+  "shots": [
+   {
+    "name": "hook",
+    "say": "I made this whole 3D game on my phone, just by typing what I wanted.",
+    "show": [
+     {
+      "play": "hero",
+      "from": 0
+     }
+    ]
+   },
+   {
+    "name": "trip",
+    "say": "You start in Rio at sunset, and run all the way to New York at night.",
+    "show": [
+     {
+      "play": "hero",
+      "from": 4.6
+     },
+     {
+      "play": "night",
+      "from": 0
+     }
+    ]
+   },
+   {
+    "name": "ask",
+    "say": "In OPD Code, I typed the request and picked DeepSeek V4.1 Flash.",
+    "step": "1 · The request",
+    "show": [
+     {
+      "app": "runner-1",
+      "from": [
+       "^type",
+       0
+      ],
+      "to": [
+       "^typed",
+       1.5
+      ],
+      "focus": 0,
+      "share": 1.7
+     },
+     {
+      "app": "runner-1",
+      "from": [
+       "tap deepseek",
+       -3
+      ],
+      "to": [
+       "tap Build it",
+       0.4
+      ],
+      "focus": 0,
+      "share": 1
+     }
+    ]
+   },
+   {
+    "name": "deepseek",
+    "say": "Twelve minutes later, it was playable: trains, coins, power-ups, missions and a shop.",
+    "step": "2 · DeepSeek V4.1 Flash",
+    "show": [
+     {
+      "app": "runner-1",
+      "from": [
+       "tap Chat",
+       3
+      ],
+      "to": [
+       "stop",
+       -0.5
+      ],
+      "focus": 0.6,
+      "share": 1.5
+     },
+     {
+      "app": "runner-2",
+      "from": [
+       "tap See the page",
+       -3
+      ],
+      "to": [
+       "tap See the page",
+       0.6
+      ],
+      "focus": 0.75,
+      "share": 0.8
+     },
+     {
+      "app": "runner-2",
+      "from": [
+       "tap RUN",
+       -1.5
+      ],
+      "to": [
+       "tap RUN",
+       6
+      ],
+      "focus": 0.35,
+      "share": 1.4
+     }
+    ]
+   },
+   {
+    "name": "plain",
+    "say": "But it looked plain.",
+    "show": [
+     {
+      "play": "old",
+      "from": 0.8
+     }
+    ]
+   },
+   {
+    "name": "art",
+    "say": "So, in the same chat, I switched to Kimi K3.2 Flash and asked it to remake all the art.",
+    "step": "3 · Kimi K3.2 Flash: art",
+    "show": [
+     {
+      "app": "art-1",
+      "from": [
+       "tap Search models",
+       1
+      ],
+      "to": [
+       "tap kimi",
+       1.2
+      ],
+      "focus": 0,
+      "share": 1.1
+     },
+     {
+      "app": "art-1",
+      "from": [
+       "type",
+       0.2,
+       1
+      ],
+      "to": [
+       "tap Send",
+       0.6
+      ],
+      "focus": 0.9,
+      "share": 1
+     },
+     {
+      "app": "art-1",
+      "from": [
+       "building",
+       20
+      ],
+      "to": [
+       "stop",
+       -0.5
+      ],
+      "focus": 0.6,
+      "share": 1.3
+     }
+    ]
+   },
+   {
+    "name": "after",
+    "say": "Before… and after.",
+    "show": [
+     {
+      "play": "old",
+      "from": 1.5,
+      "wipe": "hero",
+      "at": 3,
+      "share_old": 0.45
+     }
+    ],
+    "more": 0.5
+   },
+   {
+    "name": "feel",
+    "say": "Then I asked for better game feel: faster moves, a camera that reacts, close calls and new sounds.",
+    "step": "4 · Kimi: game feel",
+    "show": [
+     {
+      "app": "feel-1",
+      "from": [
+       "tap Send",
+       0.5
+      ],
+      "to": [
+       "building",
+       8
+      ],
+      "focus": 0.75,
+      "share": 0.9
+     },
+     {
+      "play": "hero",
+      "from": 8,
+      "share": 2.4
+     }
+    ]
+   },
+   {
+    "name": "fix",
+    "say": "When I played it, the score was missing. I just told it what I saw, and it found the bug.",
+    "step": "5 · Kimi: the bug",
+    "show": [
+     {
+      "app": "feel-2",
+      "from": [
+       "tap RUN",
+       1.3
+      ],
+      "to": [
+       "tap RUN",
+       6
+      ],
+      "focus": 0,
+      "share": 1.1
+     },
+     {
+      "app": "fix-1",
+      "from": [
+       "tap Send",
+       1.5
+      ],
+      "to": [
+       "building",
+       6
+      ],
+      "focus": 0.75,
+      "share": 1
+     },
+     {
+      "app": "fix-2",
+      "from": [
+       "tap RUN",
+       1.3
+      ],
+      "to": [
+       "tap RUN",
+       5
+      ],
+      "focus": 0,
+      "share": 1
+     }
+    ]
+   },
+   {
+    "name": "final",
+    "say": "Last, a demanding review: find the ten weakest points, and fix them all.",
+    "step": "6 · Kimi: last review",
+    "show": [
+     {
+      "app": "final-1",
+      "from": [
+       "tap Send",
+       0.5
+      ],
+      "to": [
+       "stop",
+       -0.5
+      ],
+      "focus": 0.65,
+      "share": 1.5
+     },
+     {
+      "play": "night",
+      "from": 5,
+      "share": 1.3
+     }
+    ]
+   },
+   {
+    "name": "cost",
+    "say": "",
+    "show": [
+     {
+      "card": "cost",
+      "from": 0
+     }
+    ]
+   },
+   {
+    "name": "tokens",
+    "say": "",
+    "show": [
+     {
+      "card": "cost",
+      "from": [
+       "cost"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "games",
+    "say": "",
+    "show": [
+     {
+      "card": "cost",
+      "from": [
+       "cost",
+       "tokens"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "get",
+    "say": "",
+    "show": [
+     {
+      "play": "night",
+      "from": 8,
+      "dim": true
+     }
+    ],
+    "captions": false,
+    "text": {
+     "tall": [
+      [
+       "OPD Code",
+       "Big",
+       [
+        540,
+        640
+       ]
+      ],
+      [
+       "Free for Android and iPhone",
+       "Small",
+       [
+        540,
+        765
+       ]
+      ],
+      [
+       "{\\c&H2FD1FF&}veigapunk.dev",
+       "Big",
+       [
+        540,
+        915
+       ]
+      ],
+      [
+       "Game: Rota Nove",
+       "Small",
+       [
+        540,
+        1040
+       ]
+      ]
+     ],
+     "wide": [
+      [
+       "OPD Code",
+       "Big",
+       [
+        960,
+        330
+       ]
+      ],
+      [
+       "Free for Android and iPhone",
+       "Small",
+       [
+        960,
+        450
+       ]
+      ],
+      [
+       "{\\c&H2FD1FF&}veigapunk.dev",
+       "Big",
+       [
+        960,
+        600
+       ]
+      ],
+      [
+       "Game: Rota Nove",
+       "Small",
+       [
+        960,
+        720
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ }
+}

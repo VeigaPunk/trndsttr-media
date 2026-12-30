@@ -7,15 +7,19 @@
 // each frame takes to draw. BOT.js plays: it exports `async (game) => {}`, called before each frame with
 // { t, frame, page, swipe(dx, dy), tap(x, y), done() }. `--skip` runs that many seconds without saving them. The same
 // `--seed` gives the same run again, and `--every 30` saves one frame in 30, for a quick look at a long run.
+//
+// With `--sound yes`, OUT is the sound of that run (a .wav) instead: the same steps, at the pace of a real clock, with
+// next to no picture. The game plays the same way, so the sound fits the video frame for frame.
+// `--stem` sets window.__stem, for a copy of a game that can leave its music or its effects out.
 const { chromium } = require("playwright");
 const { spawn } = require("child_process");
 const { once } = require("events");
 const http = require("http"), fs = require("fs"), path = require("path");
 
 const [dir, out, ...rest] = process.argv.slice(2);
-const opt = { seconds: 20, fps: 30, skip: 0, every: 1, lang: "pt-BR", width: 412, height: 892, bot: null, seed: 7 };
+const opt = { seconds: 20, fps: 30, skip: 0, every: 1, lang: "pt-BR", width: 412, height: 892, bot: null, seed: 7, sound: "", stem: "" };
 for (let i = 0; i < rest.length; i += 2) opt[rest[i].slice(2)] = rest[i + 1];
-const fps = Number(opt.fps), step = 1000 / fps, scale = +opt.scale || 1080 / opt.width;
+const fps = Number(opt.fps), step = 1000 / fps, scale = +opt.scale || (opt.sound ? 0.15 : 1080 / opt.width);
 
 const clock = seed => {
   let s = seed >>> 0;
@@ -33,8 +37,23 @@ const clock = seed => {
   };
   window.setTimeout = later(false); window.setInterval = later(true);
   window.clearTimeout = window.clearInterval = i => timers.delete(i);
+  const connect = AudioNode.prototype.connect;
+  AudioNode.prototype.connect = function (to, ...a) {
+    if (to instanceof AudioDestinationNode && window.__sound) {
+      if (!window.__tap || window.__tap.context !== this.context) {
+        window.__tap = this.context.createMediaStreamDestination();
+        const recorder = window.__recorder = new MediaRecorder(window.__tap.stream, { audioBitsPerSecond: 256000 }), parts = [];
+        recorder.ondataavailable = e => parts.push(e.data);
+        window.__heard = () => new Promise(ok => { recorder.onstop = async () => { const b = new Uint8Array(await new Blob(parts).arrayBuffer()); let t = ""; for (let i = 0; i < b.length; i += 32768) t += String.fromCharCode(...b.subarray(i, i + 32768)); ok(btoa(t)); }; recorder.stop(); });
+        window.__began = now;
+        recorder.start();
+      }
+      connect.call(this, window.__tap);
+    }
+    return connect.call(this, to, ...a);
+  };
   const held = new WeakSet();
-  window.__step = ms => {
+  window.__step = (ms, quick) => {
     const goal = now + ms;
     for (;;) {
       let next = null;
@@ -54,7 +73,7 @@ const clock = seed => {
       const end = a.effect ? a.effect.getComputedTiming().endTime : 0, at = (+a.currentTime || 0) + ms * (a.playbackRate || 1);
       if (Number.isFinite(end) && at >= end) a.finish(); else a.currentTime = at;
     }
-    return new Promise(ok => real.raf(() => ok(now)));
+    return quick ? now : new Promise(ok => real.raf(() => ok(now)));
   };
 };
 
@@ -70,6 +89,7 @@ const clock = seed => {
   const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--mute-audio", "--autoplay-policy=no-user-gesture-required"] });
   const context = await browser.newContext({ viewport: { width: +opt.width, height: +opt.height }, deviceScaleFactor: scale, isMobile: true, hasTouch: true, locale: opt.lang, ignoreHTTPSErrors: false });
   await context.addInitScript(clock, +opt.seed);
+  if (opt.sound) await context.addInitScript(stem => { window.__sound = true; window.__stem = stem; }, opt.stem);
   const page = await context.newPage(), cdp = await context.newCDPSession(page);
   const seen = new Set();
   page.on("console", m => { if (["error", "warning"].includes(m.type()) && !seen.has(m.text())) { seen.add(m.text()); console.log("page:", m.text().slice(0, 300)); } });
@@ -91,12 +111,32 @@ const clock = seed => {
     async shot(file) { await page.screenshot({ path: file }); },
   };
   const bot = opt.bot ? require(path.resolve(opt.bot)) : async () => {};
-  const ff = spawn("ffmpeg", ["-v", "error", "-y", "-f", "image2pipe", "-c:v", "mjpeg", "-framerate", String(fps), "-i", "-", "-vf", "scale=1080:trunc(ow/a/2)*2:flags=lanczos,setsar=1", "-c:v", "libx264", "-crf", "14", "-preset", "veryfast", "-pix_fmt", "yuv420p", out], { stdio: ["pipe", "inherit", "inherit"] });
-  const total = Math.round((+opt.skip + +opt.seconds) * fps), began = Date.now();
+  const total = Math.round((+opt.skip + +opt.seconds) * fps);
+  if (opt.sound) {
+    let began = Date.now(), late = 0;
+    for (; frame < total && !over; frame++) {
+      await bot(game);
+      await page.evaluate(ms => window.__step(ms, true), step);
+      const wait = began + (frame + 1) * step - Date.now();
+      if (wait > 1) await new Promise(ok => setTimeout(ok, wait)); else late = Math.max(late, -wait);
+    }
+    const heard = await page.evaluate(async () => ({ from: window.__began, data: await window.__heard() }));
+    fs.writeFileSync(out + ".webm", Buffer.from(heard.data, "base64"));
+    const from = +opt.skip * 1000 - heard.from; // the recording starts when the game first makes a sound
+    const af = from >= 0 ? `atrim=start=${from / 1000},asetpts=PTS-STARTPTS` : `adelay=${Math.round(-from)}:all=1`;
+    const cut = spawn("ffmpeg", ["-v", "error", "-y", "-i", out + ".webm", "-af", `aresample=48000:async=1000,${af},apad`, "-t", String((frame - opt.skip * fps) / fps), "-ac", "2", out], { stdio: "inherit" });
+    await once(cut, "close"); fs.unlinkSync(out + ".webm");
+    await browser.close(); server.close();
+    console.log(`${out}: ${(frame / fps).toFixed(1)} s, at most ${late.toFixed(0)} ms late`);
+    return;
+  }
+  const ff = spawn("ffmpeg", ["-v", "error", "-y", "-f", "image2pipe", "-c:v", "mjpeg", "-framerate", String(fps), "-i", "-", "-vf", `scale=${Math.round(opt.width * scale / 2) * 2}:-2:flags=lanczos,setsar=1`, "-c:v", "libx264", "-crf", "14", "-preset", "veryfast", "-pix_fmt", "yuv420p", out], { stdio: ["pipe", "inherit", "inherit"] });
+  const began = Date.now();
   for (; frame < total && !over; frame++) {
     await bot(game);
-    await page.evaluate(ms => window.__step(ms), step);
-    if (frame / fps < +opt.skip || frame % +opt.every) continue;
+    const saved = frame / fps >= +opt.skip && frame % +opt.every === 0;
+    await page.evaluate(([ms, quick]) => window.__step(ms, quick), [step, !saved]);
+    if (!saved) continue;
     const { data } = await cdp.send("Page.captureScreenshot", { format: "jpeg", quality: 96, optimizeForSpeed: true });
     if (!ff.stdin.write(Buffer.from(data, "base64"))) await once(ff.stdin, "drain");
     if (frame % (fps * 5) === 0) console.log(`${(frame / fps).toFixed(0)} s, ${((Date.now() - began) / (frame + 1)).toFixed(0)} ms a frame`);
