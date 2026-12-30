@@ -34,7 +34,7 @@
   },
   "at_most": 8.0,
   "wait": 1800,
-  "prompt": ""
+  "prompt": "Thirty second cinematic trailer, one continuous story with hard cuts, warm 35 mm film look, no text, no captions, no logos.\n0-4 s: the living room of the first frame, 1982. The boy leans in and presses the red button. Dust pours out of the TV screen.\n4-7 s: the camera flies into the glowing screen; square pixels break apart and turn into a real desert road.\n7-13 s: a small red open mail buggy races through the dry sertao of Brazil, low camera at the wheels, tall cactus rushing by, letters fluttering out of a leather bag, a wall of red sand as tall as a mountain rolling up behind.\n13-19 s: the buggy swerves between old painted trucks, scraping past, sparks, engine roaring, sunset burning orange.\n19-24 s: night and rain, only two headlights on the wet road, lightning shows the storm right behind.\n24-28 s: dawn, the buggy slides to a stop in front of a tiny white chapel, the young driver with goggles hands a letter to a smiling old woman, the storm fades.\n28-30 s: back in the living room, the boy smiles at the TV, one letter lies on the floor in the dust."
  },
  "feira-ad": {
   "kind": "Video",
@@ -50,7 +50,21 @@
   },
   "at_most": 10.0,
   "wait": 1800,
-  "prompt": "",
+  "prompt": "Thirty second game trailer in the stylized 3D look of the first frame, same characters and market throughout, fast hard cuts, playful and epic, no text, no captions, no logos. Sound: street market noise, then fast Brazilian percussion and brass, big impacts.\n0-4 s: silence, six market vendors stare at each other across the wet cobblestones, a golden fruit crate glows between them, a coconut slowly rolls past.\n4-9 s: the bell rings, everybody charges. The coconut bowler hurls a coconut that smashes a stall into flying fruit and planks.\n9-14 s: the cook swings a flaming wok in a ring of fire; the woman with the umbrella slides through under it and parries with three quick thrusts.\n14-19 s: the florist slams the ground and thorn vines burst from the cobblestones; the kite kid is lifted high by a kite and dives; the juice robot sprays a jet of orange juice.\n19-25 s: slow motion, the golden crate spins in the air above all six, hands reaching. Then full speed: the umbrella fencer catches it and runs for the stall.\n25-30 s: the crate lands on the stall, confetti, string lights switch on at dusk, the three winners strike a proud pose, the losers laugh covered in fruit.",
   "million_tokens": 0.648
+ },
+ "poeira-music": {
+  "kind": "Audio",
+  "model": "ElevenLabs Music V2",
+  "at_most": 2.0,
+  "wait": 420,
+  "prompt": "30 second instrumental, 1982 home console chip sounds playing a fast Brazilian baiao, accordion-like square wave lead, triangle and zabumba groove, starts tiny like a TV speaker, opens into a big cinematic chase with drums and electric bass, ends on one warm chord"
+ },
+ "feira-music": {
+  "kind": "Audio",
+  "model": "ElevenLabs Music V2",
+  "at_most": 2.0,
+  "wait": 420,
+  "prompt": "30 second instrumental, tense silence with one shaker, then explosive Brazilian street percussion, surdo, caixa, agogo bells, punchy brass stabs and funk bass, playful and competitive, big final hit"
  }
 }
