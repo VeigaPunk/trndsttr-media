@@ -28,7 +28,10 @@
    "Iniciar",
    "INICIAR",
    "Play",
-   "PLAY"
+   "PLAY",
+   "Run",
+   "RUN",
+   "Start"
   ],
   "runner": "Crie um jogo de corrida infinita em 3D para celular, com three.js do cdn.jsdelivr.net. Um entregador corre em três pistas: deslizo para os lados para trocar de pista, para cima para pular, para baixo para rolar. A corrida vai do Rio de Janeiro ao pôr do sol até Nova York à noite, e volta. Trens, barreiras e rampas para desviar ou correr por cima. Moedas em arco, ímã, escudo, pontos em dobro, mochila a jato, missões, combo, cada vez mais rápido. Câmera viva, sombras, névoa, partículas, sons e música feitos em código. Telas de início, pausa e fim, recorde salvo, personagens para comprar com moedas. Português e inglês, com um botão. Nome, personagens e arte originais, nada de jogos existentes. Fluido em celular comum. Decida tudo sozinho.",
   "art": "Agora a direção de arte. Refaça ou recrie qualquer recurso que achar melhor: personagem e animação de corrida, trens, obstáculos, moedas, prédios, Pão de Açúcar, praia, pontes e arranha-céus, céu, luz, materiais, ícones, letras e telas. Quero cara de jogo de loja, com cores fortes e silhuetas claras, reconhecendo o Rio e Nova York na hora. Mantenha fluido. Teste e corrija todo erro. Decida tudo sozinho.",

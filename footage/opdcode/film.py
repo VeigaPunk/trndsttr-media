@@ -382,6 +382,8 @@ def try_game(name):
     shot("summary-" + name)
     open_page()
     press("Full screen", 8, then=6, exact=True, need=False)
+    if LANG != "en" and look(LANG.upper(), exact=True):  # the phone is in English, and so are its games at first
+        press(LANG.upper(), 3, then=2, exact=True, need=False)
     shot("title-" + name)
     for label in SAY["play"]:
         at = look(label, exact=True)
