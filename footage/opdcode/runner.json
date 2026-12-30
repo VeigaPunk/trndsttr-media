@@ -671,7 +671,7 @@
    },
    {
     "name": "cost",
-    "say": "",
+    "say": "And the cost? By OpenDesign's prices, about 6% of one week on the Go plan, which is $10 a month.",
     "show": [
      {
       "card": "cost",
@@ -681,7 +681,7 @@
    },
    {
     "name": "tokens",
-    "say": "",
+    "say": "That is 39 million tokens, across two models, in about an hour and three quarters of work.",
     "show": [
      {
       "card": "cost",
@@ -693,7 +693,7 @@
    },
    {
     "name": "games",
-    "say": "",
+    "say": "So a week on the entry plan could make about 15 games like this one.",
     "show": [
      {
       "card": "cost",
@@ -706,7 +706,7 @@
    },
    {
     "name": "get",
-    "say": "",
+    "say": "OPD Code is free for Android and iPhone. Get it at veigapunk.dev.",
     "show": [
      {
       "play": "night",

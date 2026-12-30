@@ -118,7 +118,7 @@ const clock = seed => {
       await bot(game);
       await page.evaluate(ms => window.__step(ms, true), step);
       const wait = began + (frame + 1) * step - Date.now();
-      if (wait > 1) await new Promise(ok => setTimeout(ok, wait)); else late = Math.max(late, -wait);
+      if (wait > 1) await new Promise(ok => setTimeout(ok, wait)); else if (frame >= opt.skip * fps) late = Math.max(late, -wait);
     }
     const heard = await page.evaluate(async () => ({ from: window.__began, data: await window.__heard() }));
     fs.writeFileSync(out + ".webm", Buffer.from(heard.data, "base64"));
