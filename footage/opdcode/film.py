@@ -1,5 +1,7 @@
 """Films OPD Code on a connected Android device or emulator.   python film.py OUT LANG [SCENE...]
 
+A scene called `join:NAME` goes on with the build that is already running in the app, as scene NAME, in the same OUT.
+
 Needs adb, uiautomator2, the app installed, and the key in OPD_AMR_KEY. Gives OUT/<scene>-<part>.mp4
 and OUT/events.json, the second of its recording at which each step happened. Nothing records while
 the key is entered, and it is never printed or written to a file.
@@ -25,7 +27,12 @@ SAY, MODELS = PLAN[LANG], PLAN["models"]
 KEY = os.environ["OPD_AMR_KEY"]
 NOBODY = {"pt": "Decida você, com bom gosto.", "en": "You decide, with good taste."}[LANG]
 START = time.time()
+JOINED = any(name.startswith("join:") for name in sys.argv[3:])  # the app is set up, and OUT has earlier recordings
 events, scene, part, began, recorder, shots = {}, "setup", 0, time.time(), None, 0
+
+if JOINED and (OUT / "events.json").exists():
+    events = json.loads((OUT / "events.json").read_text())
+    shots = len(list((OUT / "shots").glob("*.png")))
 
 d = u2.connect()
 d.jsonrpc.setConfigurator({"waitForIdleTimeout": 0, "waitForSelectorTimeout": 0, "actionAcknowledgmentTimeout": 100, "scrollAcknowledgmentTimeout": 200})
@@ -421,8 +428,21 @@ def polish(name):
     try_game(name)
 
 
+def join(name):
+    """The build of `name` that is under way: waits for its end and films the result."""
+    global scene, part
+    scene, part = name, max([int(p.stem.rsplit("-", 1)[1]) for p in OUT.glob(f"{name}-*.mp4")], default=0)
+    finish(35)
+    rec()
+    try_game(name)
+
+
 def art():
     polish("art")
+
+
+def fix():
+    polish("fix")
 
 
 def feel():
@@ -610,8 +630,17 @@ def usage():
 
 
 failed = []
-SCENES = {"runner": runner, "art": art, "feel": feel, "final": final, "templates": templates, "site": site, "refine": refine, "app": habits, "usage": usage}
-for step in (key, *(SCENES[name] for name in sys.argv[3:] or SCENES)):
+SCENES = {"runner": runner, "art": art, "fix": fix, "feel": feel, "final": final, "templates": templates, "site": site, "refine": refine, "app": habits, "usage": usage}
+def joining(name):
+    def step():
+        join(name)
+    step.__name__ = f"join-{name}"
+    return step
+
+
+asked = sys.argv[3:] or [name for name in SCENES if name not in ("fix",)]
+steps = [joining(name[5:]) if name.startswith("join:") else SCENES[name] for name in asked]
+for step in steps if JOINED else (key, *steps):
     try:
         step()
     except Exception as e:
