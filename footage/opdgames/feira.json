@@ -1,0 +1,121 @@
+{
+ "models": {
+  "deepseek": "deepseek-v4.1-flash-1214",
+  "kimi": "kimi-k3.2-flash"
+ },
+ "en": {
+  "play": [
+   "Jogar",
+   "JOGAR",
+   "Correr",
+   "CORRER",
+   "Começar",
+   "COMEÇAR",
+   "Iniciar",
+   "INICIAR",
+   "Play",
+   "PLAY",
+   "Start",
+   "START",
+   "Start run",
+   "Race",
+   "RACE",
+   "Fight",
+   "FIGHT",
+   "Brawl",
+   "Tap to play",
+   "Tap to start",
+   "PRESS START"
+  ],
+  "moves": [
+   [
+    260,
+    1750,
+    150,
+    -150,
+    900
+   ],
+   [
+    830,
+    1750,
+    120,
+    -160,
+    500
+   ],
+   [
+    260,
+    1750,
+    -150,
+    -150,
+    900
+   ],
+   [
+    830,
+    1750,
+    0,
+    -180,
+    500
+   ],
+   [
+    260,
+    1750,
+    150,
+    0,
+    900
+   ],
+   [
+    830,
+    1750,
+    -120,
+    -120,
+    500
+   ],
+   [
+    260,
+    1750,
+    150,
+    -150,
+    900
+   ],
+   [
+    830,
+    1750,
+    120,
+    -160,
+    500
+   ],
+   [
+    260,
+    1750,
+    -150,
+    -150,
+    900
+   ],
+   [
+    830,
+    1750,
+    0,
+    -180,
+    500
+   ],
+   [
+    260,
+    1750,
+    150,
+    0,
+    900
+   ],
+   [
+    830,
+    1750,
+    -120,
+    -120,
+    500
+   ]
+  ],
+  "runner": "Make Feira Furiosa, a 3v3 arena brawler for the phone, held upright, seen from above in 3D with three.js from cdn.jsdelivr.net. Street market vendors fight with what they sell: a coconut bowler, a pastry cook with a hot wok, an umbrella fencer, a florist who grows thorn vines, a kite flyer and a juice robot. Each has its own health, speed, main attack with ammo that reloads, a super that charges by hitting, and a passive. Left thumb moves, right thumb aims and fires, a tap aims by itself, another button for the super. Two modes: Golden Crate, carry the crate to your stall, first to three; and Last Stall Standing, eight vendors alone while the rain closes in. Three arenas with stalls that break, awnings to hide under, puddles and walls. Smart bots as allies and rivals, three difficulty levels. Menu, vendor select with a 3D preview, upgrades bought with coins, pause, results, saved progress. Sounds and music made in code. English and Portuguese with a switch. Original name, characters, art and interface, nothing from existing games. Smooth on an ordinary phone. Test it and fix every bug. Decide everything yourself.",
+  "art": "Now the art direction. Remake or recreate any asset you see fit: the six vendors with clear silhouettes, faces, clothes and run, attack, hit and win animations; painted wooden stalls, fruit piles, striped awnings, string lights, wet cobblestones, banners. Think of a Brazilian street market at golden hour, hand painted signs, bold flat color with warm light and long shadows. Give it its own look: no style borrowed from an existing brawler. Team colors readable at a glance, a clean HUD, its own lettering and icons, a title screen that sells the game. Keep it smooth. Test it and fix every bug. Decide everything yourself.",
+  "feel": "I played it. It looks great, but the ground is too dark: make it a bright golden afternoon. Bring the camera closer so the vendors look bigger, keep my vendor in the middle and never under the buttons, and keep the bunting from crossing in front of people. The 3D vendor on the choosing screen does not show up, and the sound button is blank. Now the game feel. Movement that answers at once, attacks with wind-up, recoil, hit flash, short hit stop and knockback, camera shake in small doses, clear aim previews, damage numbers, stalls that burst into fruit and planks, supers that feel huge and different for each vendor. Bots that dodge, retreat, heal, pass the crate and play the objective, and fair balance between the six. Rich sounds for every weapon and music that rises near the end. Remake the sounds if it helps. Test it and fix every bug. Decide everything yourself.",
+  "final": "It looks great now, and it feels good. Last review, as a demanding player. I already saw these: I won a crate match 3 to 0 in twenty seconds without one knockout, so the rivals must fight for the crate and a match should last; in Last Stall Standing everybody jumps on me in the first seconds; and names pile up when vendors stand together. Find the other weakest points of the game, up to ten, and fix them all, remaking whatever you need. Check a small phone, both languages, both modes from start to result, all six vendors, three arenas, upgrades, pause, restart, saved progress, bots that get stuck, and a long match without stutter. Decide everything yourself."
+ }
+}

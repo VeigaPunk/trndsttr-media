@@ -1,0 +1,46 @@
+{
+ "pt": {
+  "hook": "Dois jogos e dois comerciais, feitos do zero num celular Android. Só com dois apps.",
+  "ask": "Primeiro, o OPD Code. Você descreve um jogo de corrida com cara de 1982, e o DeepSeek V4.1 Flash escreve o jogo inteiro.",
+  "first": "Doze minutos depois, a primeira versão já corre.",
+  "polish": "Na mesma conversa, troque para o Kimi K3.2 Flash e peça o acabamento. Foram três passadas: arte, jogabilidade e revisão final.",
+  "poeira": "Este é o Poeira 82. Você leva cartas pelo sertão, ultrapassa para encher o tanque e foge da tempestade, em dez etapas.",
+  "ask2": "Agora um bem mais difícil: um jogo de arena em 3D, três contra três.",
+  "before": "O DeepSeek monta as regras, os adversários e as três arenas. O Kimi refaz a arte e o ritmo da luta.",
+  "feira": "Este é o Feira Furiosa. Seis feirantes brigam com o que vendem, em dois modos: levar o caixote dourado, ou ser a última barraca de pé.",
+  "studio": "Falta a divulgação. No OPD Studio, entra uma foto do jogo de verdade, e o Nano Banana 3 cria a primeira cena.",
+  "kling": "Para o Poeira 82, o Kling 4.5 faz trinta segundos em 1080p. O preço aparece antes de gerar.",
+  "ad1": "Mil novecentos e oitenta e dois. Uma tempestade engole o sertão. E a última carta precisa chegar. Acelere. Não olhe para trás. Poeira 82.",
+  "seedance": "Para o Feira Furiosa, o Seedance 2.6 faz a cena e o som.",
+  "ad2": "Seis feirantes. Um caixote dourado. E ninguém aceita devolução. Escolha sua barraca. Feira Furiosa. Hoje, a feira pega fogo.",
+  "get": "Os dois apps são grátis em veigapunk.dev. O link do Open Design está na descrição.",
+  "end": [
+   "OPD Code + OPD Studio",
+   "Do jogo ao comercial, no celular.",
+   "*veigapunk.dev",
+   "Link do Open Design na descrição"
+  ]
+ },
+ "en": {
+  "hook": "Two games and two ads, made from scratch on an Android phone. With just two apps.",
+  "ask": "First, OPD Code. You describe a racing game that looks like 1982, and DeepSeek V4.1 Flash writes the whole thing.",
+  "first": "Twelve minutes later, the first version already drives.",
+  "polish": "In the same chat, switch to Kimi K3.2 Flash and ask for the polish. It took three passes: art, game feel, and a final review.",
+  "poeira": "This is Poeira 82. You carry the mail across the desert, overtake to fill the tank, and outrun the storm, for ten stages.",
+  "ask2": "Now a much harder one: an arena brawler in 3D, three against three.",
+  "before": "DeepSeek builds the rules, the opponents and three arenas. Kimi remakes the art and the rhythm of the fight.",
+  "feira": "This is Feira Furiosa. Six market vendors fight with what they sell, in two modes: carry the golden crate, or be the last stall standing.",
+  "studio": "Now it needs marketing. In OPD Studio, add a picture of the real game, and Nano Banana 3 makes the opening shot.",
+  "kling": "For Poeira 82, Kling 4.5 makes thirty seconds in 1080p. The price shows before you generate.",
+  "ad1": "Nineteen eighty-two. A storm is swallowing the desert. And the last letter has to get through. Hit the gas. Don't look back. Poeira 82.",
+  "seedance": "For Feira Furiosa, Seedance 2.6 makes the scene and the sound.",
+  "ad2": "Six vendors. One golden crate. And absolutely no refunds. Pick your stall. Feira Furiosa. Today, the market fights back.",
+  "get": "Both apps are free at veigapunk.dev. The Open Design link is in the description.",
+  "end": [
+   "OPD Code + OPD Studio",
+   "From game to ad, on a phone.",
+   "*veigapunk.dev",
+   "Open Design link in the description"
+  ]
+ }
+}

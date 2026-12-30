@@ -22,7 +22,7 @@ from tell import tell
 
 APP = "com.opdcode"
 OUT, LANG = Path(sys.argv[1]), sys.argv[2]
-PLAN = json.loads((Path(__file__).parent / "plan.json").read_text())
+PLAN = json.loads(Path(os.environ.get("FILM_PLAN") or Path(__file__).parent / "plan.json").read_text())
 SAY, MODELS = PLAN[LANG], PLAN["models"]
 KEY = os.environ["OPD_AMR_KEY"]
 NOBODY = {"pt": "Decida você, com bom gosto.", "en": "You decide, with good taste."}[LANG]
@@ -402,8 +402,8 @@ def try_game(name):
         sh("input tap {} {}".format(*spots.get("play", [540, 1200])))
     time.sleep(1.5)
     shot("play-" + name)
-    for dx, dy in [(0, -1), (1, 0), (0, -1), (-1, 0), (-1, 0), (0, 1), (1, 0), (0, -1)] * 2:
-        sh(f"input swipe 540 1300 {540 + dx * 330} {1300 + dy * 330} 90")
+    for x, y, dx, dy, ms in SAY.get("moves") or [(540, 1300, dx * 330, dy * 330, 90) for dx, dy in [(0, -1), (1, 0), (0, -1), (-1, 0), (-1, 0), (0, 1), (1, 0), (0, -1)] * 2]:
+        sh(f"input swipe {x} {y} {x + dx} {y + dy} {ms}")
         time.sleep(0.35)
     shot("played-" + name)
     stop()
@@ -448,6 +448,13 @@ def join(name):
 
 def art():
     polish("art")
+
+
+def play():
+    """The game as it is now, opened and played in the app."""
+    leave()
+    rec("play")
+    try_game("play")
 
 
 def fix():
@@ -639,7 +646,7 @@ def usage():
 
 
 failed = []
-SCENES = {"runner": runner, "art": art, "fix": fix, "feel": feel, "final": final, "templates": templates, "site": site, "refine": refine, "app": habits, "usage": usage}
+SCENES = {"runner": runner, "art": art, "play": play, "fix": fix, "feel": feel, "final": final, "templates": templates, "site": site, "refine": refine, "app": habits, "usage": usage}
 def joining(name):
     def step():
         join(name)
@@ -647,9 +654,10 @@ def joining(name):
     return step
 
 
-asked = sys.argv[3:] or [name for name in SCENES if name not in ("fix",)]
+asked = sys.argv[3:] or [name for name in SCENES if name not in ("fix", "play")]
 steps = [joining(name[5:]) if name.startswith("join:") else SCENES[name] for name in asked]
-for step in steps if JOINED else (key, *steps):
+going = JOINED or os.environ.get("FILM_GO_ON")  # an open chat goes on, with the key already in
+for step in steps if going else (key, *steps):
     try:
         step()
     except Exception as e:

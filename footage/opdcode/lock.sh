@@ -5,5 +5,5 @@ set -eu
 here=$(cd "$(dirname "$0")" && pwd)
 tar -C "$1" -cf /tmp/take.tar .
 rm -rf "${1:?}"/*
-openssl cms -encrypt -binary -stream -aes256 -outform DER -in /tmp/take.tar -out "$1/take.cms" "$here/take.pem"
+openssl cms -encrypt -binary -stream -aes256 -outform DER -in /tmp/take.tar -out "$1/take.cms" "${TAKE_PEM:-$here/take.pem}"
 rm /tmp/take.tar

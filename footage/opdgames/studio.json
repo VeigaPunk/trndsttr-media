@@ -1,0 +1,70 @@
+{
+ "poeira-art": {
+  "kind": "Image",
+  "model": "Nano Banana 3",
+  "shape": "9 by 16",
+  "at_most": 0.5,
+  "wait": 300,
+  "pictures": [
+   "poeira-82.jpg"
+  ],
+  "prompt": "Vertical film still, 1982. A Brazilian living room at dusk. A boy seen from behind sits on the floor and holds a joystick with one red button, in front of the wooden TV console of the reference picture. Its screen shows exactly the pixel racing game of the reference: yellow buggy, dark road, orange sunset. Reddish dust blows in through the open window and glows in the light of the screen. Warm lamp, crochet doily on the TV, 35 mm film grain. No text, no logos."
+ },
+ "feira-art": {
+  "kind": "Image",
+  "model": "Nano Banana 3",
+  "shape": "9 by 16",
+  "at_most": 0.5,
+  "wait": 300,
+  "pictures": [
+   "feira-menu.jpg",
+   "feira-luta.jpg"
+  ],
+  "prompt": "Vertical key art for the game in the reference pictures, with exactly its six characters, their hats, clothes and colors, and its market. Golden hour on a wet cobblestone street market in Brazil: striped awnings, string lights, bunting, piles of fruit. Three vendors face three rivals across the golden crate. Left: the coconut bowler in a straw hat, the cook with a flaming wok, the guard with a top hat and an umbrella used as a sword. Right: the florist with thorn vines, the kite kid, the juice robot. Stylized 3D animation, bold silhouettes, long shadows, bright and warm. No text, no logos."
+ },
+ "poeira-ad": {
+  "kind": "Video",
+  "model": "Kling 4.5 Preview",
+  "pictures": [
+   "amr-nano-banana-3-c46bd305-.*"
+  ],
+  "seconds": 30,
+  "options": {
+   "Resolution": "1080p",
+   "Watermark": "Off"
+  },
+  "at_most": 8.0,
+  "wait": 1800,
+  "prompt": "Thirty second cinematic trailer, one continuous story with hard cuts, warm 35 mm film look, no text, no captions, no logos.\n0-4 s: the living room of the first frame, 1982. The boy leans in and presses the red button. Dust pours out of the TV screen.\n4-7 s: the camera flies into the glowing screen; square pixels break apart and turn into a real desert road.\n7-13 s: a small open yellow mail buggy, the one from the game, races through the dry sertao of Brazil, low camera at the wheels, tall cactus rushing by, letters fluttering out of a leather bag, a wall of red sand as tall as a mountain rolling up behind.\n13-19 s: the buggy swerves between old painted trucks, scraping past, sparks, engine roaring, sunset burning orange.\n19-24 s: night and rain, only two headlights on the wet road, lightning shows the storm right behind.\n24-28 s: dawn, the buggy slides to a stop in front of a tiny white chapel, the young driver with goggles hands a letter to a smiling old woman, the storm fades.\n28-30 s: back in the living room, the boy smiles at the TV, one letter lies on the floor in the dust."
+ },
+ "feira-ad": {
+  "kind": "Video",
+  "model": "Seedance 2.6",
+  "pictures": [
+   "amr-nano-banana-3-68689fbe-.*"
+  ],
+  "seconds": 30,
+  "options": {
+   "Resolution": "720p",
+   "Generate audio": "On"
+  },
+  "at_most": 10.0,
+  "wait": 1800,
+  "prompt": "Thirty second game trailer in the stylized 3D look of the first frame, same characters and market throughout, fast hard cuts, playful and epic, no text, no captions, no logos. Sound: street market noise, then fast Brazilian percussion and brass, big impacts.\n0-4 s: silence, six market vendors stare at each other across the wet cobblestones, a golden fruit crate glows between them, a coconut slowly rolls past.\n4-9 s: the bell rings, everybody charges. The coconut bowler hurls a coconut that smashes a stall into flying fruit and planks.\n9-14 s: the cook swings a flaming wok in a ring of fire; the guard in the top hat slides through under it with his umbrella and parries with three quick thrusts.\n14-19 s: the florist slams the ground and thorn vines burst from the cobblestones; the kite kid is lifted high by a kite and dives; the juice robot sprays a jet of orange juice.\n19-25 s: slow motion, the golden crate spins in the air above all six, hands reaching. Then full speed: the guard in the top hat catches it on the umbrella and runs for the stall.\n25-30 s: the crate lands on the stall, confetti, string lights switch on at dusk, the three winners strike a proud pose, the losers laugh covered in fruit.",
+  "million_tokens": 0.648
+ },
+ "poeira-music": {
+  "kind": "Audio",
+  "model": "ElevenLabs Music V2",
+  "at_most": 0.5,
+  "wait": 420,
+  "prompt": "One minute instrumental, no vocals, 1982 home console chip sounds playing a fast Brazilian baiao, accordion-like square wave lead, triangle and zabumba groove, starts tiny like a TV speaker, opens into a big cinematic chase with drums and electric bass, ends on one warm chord"
+ },
+ "feira-music": {
+  "kind": "Audio",
+  "model": "ElevenLabs Music V2",
+  "at_most": 0.5,
+  "wait": 420,
+  "prompt": "One minute instrumental, no vocals, tense silence with one shaker, then explosive Brazilian street percussion, surdo, caixa, agogo bells, punchy brass stabs and funk bass, playful and competitive, big final hit"
+ }
+}
