@@ -96,3 +96,12 @@ def test_an_address_left_on_the_web_stops_it(game, tmp_path):
 def test_it_never_writes_over_a_folder_with_files(game, tmp_path):
     with pytest.raises(SystemExit, match="not empty"):
         pack.pack(game, game, fetch)
+
+
+def test_a_second_link_to_the_same_letters_goes(game, tmp_path):
+    index = game / "index.html"
+    link = '<link href="https://fonts.googleapis.com/css2?family=Bungee&amp;display=swap" rel="stylesheet">'
+    index.write_text(index.read_text().replace("</head>", f"<noscript>{link}</noscript>\n</head>"))
+    pack.pack(game, tmp_path / "out", fetch)
+    page = (tmp_path / "out/index.html").read_text()
+    assert "googleapis" not in page and "noscript" not in page and page.count("vendor/fonts/fonts.css") == 1

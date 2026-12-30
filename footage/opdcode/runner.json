@@ -22,7 +22,7 @@
      },
      {
       "play": "night",
-      "from": 0
+      "from": 0.7
      }
     ]
    },
@@ -183,7 +183,7 @@
      {
       "play": "art",
       "from": 0.5,
-      "share": 0.75
+      "share": 0.9
      },
      {
       "app": "fix-1",
@@ -246,9 +246,9 @@
       "share": 0.9
      },
      {
-      "play": "hero",
-      "from": 8,
-      "share": 2.4
+      "play": "feel",
+      "from": 0.4,
+      "share": 2.08
      }
     ]
    },
@@ -272,14 +272,14 @@
      },
      {
       "play": "night",
-      "from": 5,
+      "from": 5.5,
       "share": 1.3
      }
     ]
    },
    {
     "name": "cost",
-    "say": "",
+    "say": "E quanto custou? Pelos preços do OpenDesign, uns 10% de uma semana do plano Go, que custa 10 dólares por mês.",
     "show": [
      {
       "card": "cost",
@@ -289,7 +289,7 @@
    },
    {
     "name": "tokens",
-    "say": "",
+    "say": "Foram 48 milhões de tokens, com dois modelos, em pouco mais de duas horas de trabalho.",
     "show": [
      {
       "card": "cost",
@@ -301,7 +301,7 @@
    },
    {
     "name": "games",
-    "say": "",
+    "say": "Ou seja: uma semana do plano de entrada daria para uns 10 jogos como este.",
     "show": [
      {
       "card": "cost",
@@ -314,11 +314,11 @@
    },
    {
     "name": "get",
-    "say": "",
+    "say": "O OPD Code é grátis para Android e iPhone. Baixe em veigapunk.dev.",
     "show": [
      {
       "play": "night",
-      "from": 8,
+      "from": 10,
       "dim": true
      }
     ],
@@ -419,7 +419,7 @@
      },
      {
       "play": "night",
-      "from": 0
+      "from": 1.4
      }
     ]
    },
@@ -664,14 +664,14 @@
      },
      {
       "play": "night",
-      "from": 5,
+      "from": 6.5,
       "share": 1.3
      }
     ]
    },
    {
     "name": "cost",
-    "say": "",
+    "say": "And the cost? By OpenDesign's prices, about 6% of one week on the Go plan, which is $10 a month.",
     "show": [
      {
       "card": "cost",
@@ -681,7 +681,7 @@
    },
    {
     "name": "tokens",
-    "say": "",
+    "say": "That is 39 million tokens, across two models, in about an hour and three quarters of work.",
     "show": [
      {
       "card": "cost",
@@ -693,7 +693,7 @@
    },
    {
     "name": "games",
-    "say": "",
+    "say": "So a week on the entry plan could make about 15 games like this one.",
     "show": [
      {
       "card": "cost",
@@ -706,11 +706,11 @@
    },
    {
     "name": "get",
-    "say": "",
+    "say": "OPD Code is free for Android and iPhone. Get it at veigapunk.dev.",
     "show": [
      {
       "play": "night",
-      "from": 8,
+      "from": 10,
       "dim": true
      }
     ],

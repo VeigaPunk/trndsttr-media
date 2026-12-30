@@ -12,7 +12,7 @@ FRAME is tall (1080x1920) or wide (1920x1080). STORY.json holds, for each langua
                                                         the phone; `from` and `to` are seconds, or a mark of the take
 
 `share` weighs the pieces of a shot against each other. The voice sets how long a shot is, and phone footage is sped up
-to fit, which the picture says. Gameplay brings its own effects from PLAYS/LANG-<play>.wav.
+to fit, which the picture says. Gameplay brings its own effects from PLAYS/LANG-<play>-FRAME.wav, or PLAYS/LANG-<play>.wav for both frames.
 """
 import argparse
 import json
@@ -84,8 +84,11 @@ class Cut:
         if isinstance(begin, list):  # a card that goes on from the shots named
             begin = sum(self.spans[shot] for shot in begin)
         source = self.plays(name)
-        if (self.a.plays / f"{self.a.lang}-{name}.wav").exists() and not piece.get("mute"):
-            self.sounds.append((self.a.plays / f"{self.a.lang}-{name}.wav", begin, seconds, start, piece.get("gain", 0)))
+        sound = source.with_suffix(".wav")  # the player's run can differ between the frames, and its sounds with it
+        if not sound.exists():
+            sound = self.a.plays / f"{self.a.lang}-{name}.wav"
+        if sound.exists() and not piece.get("mute"):
+            self.sounds.append((sound, begin, seconds, start, piece.get("gain", 0)))
         if "wipe" in piece:
             when = piece.get("share_old", 0.45) * seconds
             return self.encode(seconds, "-ss", begin, "-i", source, "-ss", piece.get("at", 0), "-i", self.plays(piece["wipe"]), graph=(
@@ -135,8 +138,8 @@ class Cut:
         put = f"{{\\pos({spot[0]},{spot[1]}){extra}}}" if spot or extra else ""
         self.lines.append(f"Dialogue: 0,{stamp(start)},{stamp(end)},{style},,0,0,0,,{put}{text}")
 
-    def captions(self, shot, words, start, app):
-        """A few words at a time, the one being said in the accent colour."""
+    def captions(self, shot, words, start, app, room):
+        """A few words at a time, the one being said in the accent colour. They are gone when the layout changes, at `room`."""
         wide_app = app == "app" and not self.tall
         limit, rows = (19, 2) if self.tall else (17, 3) if wide_app else (40, 1)
         def lines_of(group):
@@ -160,7 +163,7 @@ class Cut:
                 last.insert(0, before.pop())
         spot = (self.w // 2, 300 if app else 530) if self.tall else (500, 540) if wide_app else (self.w // 2, 1000)
         for index, group in enumerate(groups):
-            until = groups[index + 1][0]["start"] if index + 1 < len(groups) else group[-1]["end"] + 0.25
+            until = groups[index + 1][0]["start"] if index + 1 < len(groups) else min(group[-1]["end"] + 0.25, room)
             for n, word in enumerate(group):
                 begin, stop = word["start"], group[n + 1]["start"] if n + 1 < len(group) else until
                 if n == 0 and index == 0:
@@ -228,7 +231,7 @@ class Cut:
                 for a, b, app in self.joined(spans):
                     mine = [w for w in words if a <= w["start"] + LEAD < b]
                     if mine:
-                        self.captions(shot, mine, begun + LEAD, app)
+                        self.captions(shot, mine, begun + LEAD, app, b - LEAD)
             for text, style, spot in shot.get("text", {}).get(self.a.frame, []):
                 self.say(begun + 0.1, begun + seconds, style, text, spot, "\\fad(180,0)")
             voices.append((voice, begun + LEAD))
