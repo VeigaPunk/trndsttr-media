@@ -9,8 +9,8 @@ if [ "$game" = poeira ]; then
   takes=([title]="TITLE=6" [day]="STAGE=1 PROG=0.06" [sun]="STAGE=5 PROG=0.55" [dust]="STAGE=6 PROG=0.36" [night]="STAGE=7 PROG=0.7" [rain]="STAGE=4 PROG=0.86" [home]="STAGE=2 PROG=0.965")
   seconds=([title]=5 [day]=9 [sun]=9 [dust]=9 [night]=9 [rain]=9 [home]=12)
 else
-  takes=([menu]="MENU=5" [vendors]="SETUP=6" [crate]="MODE=crate ARENA=0 VENDOR=0" [storm]="MODE=storm ARENA=1 VENDOR=2" [rain]="MODE=crate ARENA=2 VENDOR=4")
-  seconds=([menu]=4 [vendors]=6 [crate]=16 [storm]=16 [rain]=14)
+  takes=([menu]="MENU=5" [vendors]="SETUP=6" [crate]="MODE=crate ARENA=0 VENDOR=0" [storm]="MODE=storm ARENA=1 VENDOR=5" [rain]="MODE=crate ARENA=2 VENDOR=4")
+  seconds=([menu]=4 [vendors]=6 [crate]=33 [storm]=16 [rain]=14)
 fi
 mkdir -p "$out"
 [ $# -gt 0 ] || set -- "${!takes[@]}"

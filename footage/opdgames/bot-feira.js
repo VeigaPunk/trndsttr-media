@@ -60,6 +60,8 @@ module.exports = async g => {
       const m = document.querySelector(`[data-mode="${mode}"]`); if (m) m.click();
       const a = document.querySelector(`[data-arena="${arena}"]`); if (a) a.click();
     }, { v: process.env.VENDOR || "0", mode: process.env.MODE || "crate", arena: process.env.ARENA || "0" });
+    // With time to spare on that screen, it shows one vendor after the other.
+    if (process.env.SETUP && (g.frame - s.setup) % g.fps === 0) await page.evaluate(n => { const all = document.querySelectorAll("#vendor-strip > *"); all[n % all.length].click(); }, (g.frame - s.setup) / g.fps);
     if (g.frame > s.setup + 6 + g.fps * +(process.env.SETUP || 0.1)) { await click("#btn-fight"); s.begun = g.frame; }
     return;
   }

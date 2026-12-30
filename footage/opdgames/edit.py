@@ -140,7 +140,9 @@ def captions(shot, words, seconds, accent):
             stop = row[n + 1]["start"] if n + 1 < len(row) else rows[index + 1][0]["start"] if index + 1 < len(rows) and rows[index + 1][0]["start"] - word["end"] < 0.6 else word["end"] + 0.35
             if title and word["start"] >= title["at"]:
                 continue
-            put(f'<div class="w {look} {"wide" if wide else ""}" style="{box(WORDS[look])};font-size:{size}px"><div>{text}</div></div>', stop)
+            x, y, w, h = WORDS[look]
+            shade = f'<div style="position:absolute;{box((0, y - 60, W, h + 120))};background:radial-gradient(closest-side,#000c 30%,#0000)"></div>' if shot.get("shade") and not wide else ""  # behind words that fall on a page full of text
+            put(f'{shade}<div class="w {look} {"wide" if wide else ""}" style="{box(WORDS[look])};font-size:{size}px"><div>{text}</div></div>', stop)
     if title:
         put("", title["at"])
         x, y, w, h = PANEL["full"]
