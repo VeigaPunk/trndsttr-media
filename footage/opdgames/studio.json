@@ -45,8 +45,7 @@
   "seconds": 30,
   "options": {
    "Resolution": "720p",
-   "Generate audio": "On",
-   "Watermark": "Off"
+   "Generate audio": "On"
   },
   "at_most": 10.0,
   "wait": 1800,

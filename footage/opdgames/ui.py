@@ -17,10 +17,10 @@ sh = lambda c: subprocess.run(["adb", "shell", c], capture_output=True).stdout.d
 def nodes():
     for tag in re.findall(r"<node [^>]*>", d.dump_hierarchy()):
         at = dict(re.findall(r'([\w-]+)="([^"]*)"', tag))
-        box = list(map(int, re.findall(r"-?\d+", at["bounds"])[:4]))
-        said = " | ".join(t for t in (at["text"], at["content-desc"]) if t)
-        if said or at["class"].endswith(("EditText", "SeekBar")):
-            yield box, at["class"].split(".")[-1], said.replace(key, "[key]"), at
+        box = list(map(int, re.findall(r"-?\d+", at.get("bounds", "[0,0][0,0]"))[:4]))
+        said = " | ".join(t for t in (at.get("text", ""), at.get("content-desc", "")) if t)
+        if said or at.get("class", "").endswith(("EditText", "SeekBar")):
+            yield box, at.get("class", "").split(".")[-1], said.replace(key, "[key]"), at
 
 
 for step in sys.argv[1:]:
@@ -49,5 +49,5 @@ for step in sys.argv[1:]:
         time.sleep(float(rest))
     time.sleep(1.2)
 for box, kind, said, at in nodes():
-    print(box, kind, said[:160], "ON" if "true" in (at["checked"], at["selected"]) else "")
+    print(box, kind, said[:160], "ON" if "true" in (at.get("checked"), at.get("selected")) else "")
 open(os.environ.get("OUT", "/tmp") + "/ui.png", "wb").write(subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True).stdout)
