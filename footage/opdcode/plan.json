@@ -1,7 +1,7 @@
 {
  "film": {
   "android": {
-   "snake polish1 polish2 usage": [
+   "runner art feel final usage": [
     "pt",
     "en"
    ]
@@ -21,6 +21,8 @@
   "play": [
    "Jogar",
    "JOGAR",
+   "Correr",
+   "CORRER",
    "Começar",
    "COMEÇAR",
    "Iniciar",
@@ -28,9 +30,10 @@
    "Play",
    "PLAY"
   ],
-  "snake": "Crie o jogo da cobrinha para celular: deslizo o dedo para guiar a cobra, ela come frutas, cresce e não pode bater em si mesma. Placar, recorde salvo, fases mais rápidas, fruta especial, sons, partículas, tela inicial e de fim. Português e inglês, com um botão para trocar. Nome e visual originais, tela cheia. Decida tudo sozinho.",
-  "polish1": "Dê um acabamento completo até parecer um jogo pronto para lançar. Refaça ou recrie qualquer recurso que achar melhor: cobra, frutas, tabuleiro, fundo, ícones, letras e sons. Movimento suave entre as casas, efeitos caprichados, telas claras nos dois idiomas. Teste e corrija todo erro. Decida tudo sozinho.",
-  "polish2": "Agora revise como um jogador exigente e um diretor de arte. Ache os dez pontos mais fracos e corrija todos. Confira celulares pequenos, os dois idiomas, pausa, recomeço e velocidade. Decida tudo sozinho."
+  "runner": "Crie um jogo de corrida infinita em 3D para celular, com three.js do cdn.jsdelivr.net. Um entregador corre em três pistas: deslizo para os lados para trocar de pista, para cima para pular, para baixo para rolar. A corrida vai do Rio de Janeiro ao pôr do sol até Nova York à noite, e volta. Trens, barreiras e rampas para desviar ou correr por cima. Moedas em arco, ímã, escudo, pontos em dobro, mochila a jato, missões, combo, cada vez mais rápido. Câmera viva, sombras, névoa, partículas, sons e música feitos em código. Telas de início, pausa e fim, recorde salvo, personagens para comprar com moedas. Português e inglês, com um botão. Nome, personagens e arte originais, nada de jogos existentes. Fluido em celular comum. Decida tudo sozinho.",
+  "art": "Agora a direção de arte. Refaça ou recrie qualquer recurso que achar melhor: personagem e animação de corrida, trens, obstáculos, moedas, prédios, Pão de Açúcar, praia, pontes e arranha-céus, céu, luz, materiais, ícones, letras e telas. Quero cara de jogo de loja, com cores fortes e silhuetas claras, reconhecendo o Rio e Nova York na hora. Mantenha fluido. Teste e corrija todo erro. Decida tudo sozinho.",
+  "feel": "Agora a jogabilidade. Pulo, rolagem e troca de pista rápidos e com peso, câmera que reage, quase-batidas que dão pontos, colisões justas, obstáculos sempre possíveis de passar, começo fácil e ritmo que cresce. Moedas, poderes e batida com efeitos e sons caprichados. Refaça sons e música se ajudar. Teste e corrija todo erro. Decida tudo sozinho.",
+  "final": "Última revisão, como um jogador exigente. Ache os dez pontos mais fracos do jogo e corrija todos, refazendo o que for preciso. Confira celular pequeno, os dois idiomas, pausa, reinício, loja, recorde e uma corrida longa sem travar. Decida tudo sozinho."
  },
  "en": {
   "site": "Make a complete, polished website for Open Sky, night tours to see the stars. Three pages joined by a menu: home, tours and booking. An animated starry sky on canvas, SVG drawings, a booking simulator that works. Decide everything yourself.",
@@ -41,15 +44,19 @@
   "play": [
    "Play",
    "PLAY",
+   "Run",
+   "RUN",
    "Start",
    "START",
+   "Start run",
+   "Start running",
    "Play now",
-   "Start game",
    "Tap to play",
    "Jogar"
   ],
-  "snake": "Make Snake, the classic phone game: I swipe to steer the snake, it eats fruit, grows and must not hit itself. Score, saved best score, levels that speed up, a special fruit, sounds, particles, start and game over screens. English and Portuguese with a switch. Original name and look, full screen. Decide everything yourself.",
-  "polish1": "Polish this until it feels like a finished game, ready to launch. Remake or recreate any asset you see fit: snake, fruit, board, background, icons, type and sounds. Smooth movement between cells, rich effects, clear screens in both languages. Test it and fix every bug. Decide everything yourself.",
-  "polish2": "Now review it as a demanding player and an art director. Find the ten weakest points and fix them all. Check small phones, both languages, pause, restart and speed. Decide everything yourself."
+  "runner": "Make a 3D endless runner for the phone, with three.js from cdn.jsdelivr.net. A courier runs on three lanes: I swipe sideways to change lane, up to jump, down to slide. The run goes from Rio de Janeiro at sunset to New York at night, and back. Trains, barriers and ramps to dodge or run on top of. Coins in arcs, magnet, shield, double score, jetpack, missions, combo, faster and faster. A lively camera, shadows, fog, particles, sounds and music made in code. Start, pause and game over screens, saved best score, characters to buy with coins. English and Portuguese with a switch. Original name, characters and art, nothing from existing games. Smooth on an ordinary phone. Decide everything yourself.",
+  "art": "Now the art direction. Remake or recreate any asset you see fit: the character and its run animation, trains, obstacles, coins, buildings, Sugarloaf, the beach, bridges and skyscrapers, sky, light, materials, icons, type and screens. It should look like a store release, with strong colors and clear silhouettes, and Rio and New York must be recognizable at once. Keep it smooth. Test it and fix every bug. Decide everything yourself.",
+  "feel": "Now the game feel. Jump, slide and lane change fast and with weight, a camera that reacts, near misses that score, fair collisions, obstacles that can always be passed, an easy start and a rhythm that builds. Rich effects and sounds for coins, powers and crashes. Remake the sounds and music if it helps. Test it and fix every bug. Decide everything yourself.",
+  "final": "Last review, as a demanding player. Find the ten weakest points of the game and fix them all, remaking whatever you need. Check a small phone, both languages, pause, restart, shop, best score and a long run without stutter. Decide everything yourself."
  }
 }

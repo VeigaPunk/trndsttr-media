@@ -21,7 +21,7 @@ adb logcat -c
 adb logcat -v time '*:W' > /tmp/logcat.txt 2>&1 &
 pip install -q --break-system-packages uiautomator2==3.*
 adb shell am start -W -n com.opdcode/.MainActivity
-timeout 6600 python3 "$here/film.py" "$out" "$lang" "$@"
+timeout 9600 python3 "$here/film.py" "$out" "$lang" "$@"
 filmed=$?
 # What was made, from the app's own folder.
 adb root; sleep 4
