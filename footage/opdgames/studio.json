@@ -1,0 +1,55 @@
+{
+ "poeira-art": {
+  "kind": "Image",
+  "model": "Nano Banana 3",
+  "shape": "9 by 16",
+  "at_most": 0.5,
+  "wait": 300,
+  "pictures": [
+   "poeira-82.png"
+  ],
+  "prompt": "Vertical film still, 1982. A Brazilian living room at dusk. A boy seen from behind sits on the floor, holding a joystick with one red button, in front of an old wooden tube TV. The TV shows exactly the pixel racing game of the reference picture. Reddish dust blows in through the open window and glows in the light of the screen. Warm lamp, crochet doily on the TV, 35 mm film grain. No text, no logos."
+ },
+ "feira-art": {
+  "kind": "Image",
+  "model": "Nano Banana 3",
+  "shape": "9 by 16",
+  "at_most": 0.5,
+  "wait": 300,
+  "pictures": [
+   "feira-furiosa.png"
+  ],
+  "prompt": "Vertical key art for the game in the reference picture, keeping its characters, colors and market. Golden hour on a wet cobblestone street market in Brazil, wooden stalls, striped awnings, string lights, piles of fruit. Three vendors face three rivals across a golden fruit crate: coconut bowler, cook with a flaming wok, woman fencing with an umbrella; florist with thorn vines, kid with a kite, juice robot. Stylized 3D animation, bold silhouettes, long shadows. No text, no logos."
+ },
+ "poeira-ad": {
+  "kind": "Video",
+  "model": "Kling 4.5 Preview",
+  "pictures": [
+   "ART"
+  ],
+  "seconds": 30,
+  "options": {
+   "Resolution": "1080p",
+   "Watermark": "Off"
+  },
+  "at_most": 8.0,
+  "wait": 1800,
+  "prompt": ""
+ },
+ "feira-ad": {
+  "kind": "Video",
+  "model": "Seedance 2.6",
+  "pictures": [
+   "ART"
+  ],
+  "seconds": 30,
+  "options": {
+   "Resolution": "720p",
+   "Generate audio": "On",
+   "Watermark": "Off"
+  },
+  "at_most": 10.0,
+  "wait": 1800,
+  "prompt": ""
+ }
+}
