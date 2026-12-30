@@ -50,6 +50,7 @@
   },
   "at_most": 10.0,
   "wait": 1800,
-  "prompt": ""
+  "prompt": "",
+  "million_tokens": 0.648
  }
 }

@@ -256,7 +256,13 @@ def make(name):
             press(picture, 8, then=0.9)
         press("Done", then=1.5)
     if want.get("shape"):
-        at = reach(re.escape(want["shape"]))
+        row = reach("1 by 1|Let the model choose the shape")
+        for _ in range(6):  # the shapes are a row that scrolls sideways
+            at = find(re.escape(want["shape"]), 0.6)
+            if at and at["x"] < 1000:
+                break
+            sh(f"input swipe 900 {row['y']} 380 {row['y']} 350")
+            time.sleep(0.8)
         mark("tap shape")
         sh(f"input tap {at['x']} {at['y']}")
         time.sleep(1)
@@ -270,9 +276,11 @@ def make(name):
     said = " / ".join(t for n in nodes() for t in n["says"])
     mark("price: " + said[:500])
     shot("price")
-    prices = [float(p) for p in re.findall(r"\$(\d+(?:\.\d+)?)", said)]
-    if not prices or max(prices) > want["at_most"]:
-        raise RuntimeError(f"price {prices}, at most {want['at_most']}: not bought")
+    quote = re.search(r"Estimate / \$(\d+(?:\.\d+)?)([^/]*)", said)
+    cost = float(quote.group(1)) * (want["million_tokens"] if "tokens" in quote.group(2) else 1) if quote else None
+    if cost is None or cost > want["at_most"]:
+        raise RuntimeError(f"it would cost {cost}, at most {want['at_most']}: not bought")
+    mark(f"cost {cost:.2f}")
     if os.environ.get("DRY"):
         sh("input keyevent 4")
         return
