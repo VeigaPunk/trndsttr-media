@@ -46,5 +46,12 @@
   "at_most": 0.5,
   "wait": 300,
   "prompt": "Editorial beauty photograph for one consistent series: soft north window light, pale pearl grey and deep abalone green surroundings, natural skin texture, 85 mm lens, shallow depth of field, quiet luxury, no text, no logos, no watermark. A young man with a freshly cut textured copper-red crop, seen in three-quarter view, a hairdresser's hand with a comb finishing the top. Deep abalone green background."
+ },
+ "music": {
+  "kind": "Audio",
+  "model": "ElevenLabs Music V2",
+  "at_most": 1.0,
+  "wait": 600,
+  "prompt": "Three minute instrumental, no vocals, 108 bpm, modern warm Brazilian electronic groove for a design studio film: nylon guitar chops, soft Rhodes chords, round bass, light shaker, tamborim and finger snaps, clean and airy so that a narrator stays clear, a small lift every thirty seconds, a brighter section from 2:10, ends on one warm chord"
  }
 }

@@ -1,0 +1,36 @@
+# Builds the iPhone version of an app in footage/opdapps/apps, films it in the simulator and gives the IPA and the takes.
+# It runs when an app, its film script or the wrapper changes on a branch.
+name: opdapps
+on:
+  push:
+    paths: ["footage/opdapps/apps/**", ".github/workflows/opdapps.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: opdapps-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  apps:
+    runs-on: ubuntu-24.04
+    outputs:
+      apps: ${{ steps.list.outputs.apps }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: list
+        run: echo "apps=$(ls footage/opdapps/apps | python3 -c 'import json,sys; print(json.dumps(sys.stdin.read().split()))')" >> "$GITHUB_OUTPUT"
+  iphone:
+    needs: apps
+    strategy:
+      fail-fast: false
+      matrix: {app: "${{ fromJSON(needs.apps.outputs.apps) }}"}
+    runs-on: macos-26
+    timeout-minutes: 45
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v5
+      - run: bash footage/opdapps/iphone.sh "footage/opdapps/apps/${{ matrix.app }}" out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "iphone-${{ matrix.app }}", path: out, compression-level: 0}

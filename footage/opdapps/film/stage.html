@@ -1,0 +1,167 @@
+<!doctype html><meta charset="utf-8"><title>Stage</title>
+<style>
+@font-face{font-family:Grotesk;src:url(fonts/grotesk.woff2);font-weight:400 900}
+@font-face{font-family:Mono;src:url(fonts/mono.woff2);font-weight:400 700}
+*{box-sizing:border-box;margin:0}
+html,body{overflow:hidden;background:#000}
+body{font-family:Grotesk;font-feature-settings:"ss01";-webkit-font-smoothing:antialiased}
+#stage{position:relative;overflow:hidden;color:var(--ink)}
+.ground{position:absolute;inset:0;transition:none}
+.slot{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.phone{border-radius:58px;background:#0d0f12;padding:13px;box-shadow:0 0 0 2px #3a3f46,0 2px 3px rgba(10,14,20,.35),0 46px 90px -18px rgba(10,14,20,.42),0 18px 36px -10px rgba(10,14,20,.28)}
+.phone .screen{border-radius:46px;overflow:hidden;width:100%;height:100%;background:#fff}
+.iphone{border-radius:76px;padding:14px;box-shadow:0 0 0 2px #8c8f94,0 0 0 5px #3b3d41,0 46px 90px -18px rgba(10,14,20,.42),0 18px 36px -10px rgba(10,14,20,.28)}
+.iphone .screen{border-radius:63px}
+.screen canvas,.view canvas{display:block;width:100%;height:100%}
+.browser{border-radius:18px;background:#fff;overflow:hidden;box-shadow:0 0 0 1px rgba(10,14,20,.16),0 50px 100px -24px rgba(10,14,20,.42),0 16px 34px -10px rgba(10,14,20,.22)}
+.bar{height:50px;display:flex;align-items:center;gap:9px;padding:0 20px;background:#eceef0;border-bottom:1px solid #d6d9dd}
+.bar i{width:13px;height:13px;border-radius:50%;background:#c3c7cc}
+.bar b{margin:0 auto;padding:6px 26px;border-radius:9px;background:#fff;font:500 17px Grotesk;color:#30363d;min-width:460px;text-align:center;transform:translateX(-30px)}
+.view{height:calc(100% - 50px);overflow:hidden;background:#fff}
+.term{border-radius:18px;background:#10151b;color:#cfd8e1;font:500 19px/1.62 Mono;padding:0 30px 26px;overflow:hidden;box-shadow:0 50px 100px -24px rgba(10,14,20,.5),0 16px 34px -10px rgba(10,14,20,.3)}
+.term header{height:54px;display:flex;align-items:center;gap:9px;margin:0 -30px 18px;padding:0 20px;border-bottom:1px solid #222a33;font:600 16px Grotesk;color:#8b98a6}
+.term header i{width:13px;height:13px;border-radius:50%;background:#2c3641}
+.term header span{margin-left:14px}
+.term .lines{height:calc(100% - 72px);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.term .lines.short{justify-content:flex-start}
+.term p{white-space:pre;overflow:hidden;text-overflow:ellipsis;flex:none}
+.term .cmd{color:#fff}.term .cmd::first-letter{color:var(--accent-soft)}
+.term .good{color:#7fe0a7}.term .dim{color:#74818e}
+.photo{overflow:hidden;border-radius:10px;background:#dfe3e2;box-shadow:0 34px 70px -20px rgba(10,14,20,.45)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.note{border-radius:22px;background:var(--card);color:var(--ink);padding:38px 42px;font:500 27px/1.42 Grotesk;box-shadow:0 40px 90px -26px rgba(10,14,20,.34);overflow:hidden}
+.note small{display:block;font:700 19px Grotesk;color:var(--accent);margin-bottom:16px}
+.table{width:100%;border-collapse:collapse;font:500 30px/1.2 Grotesk}
+.table td{padding:20px 0;border-top:2px solid var(--line)}.table tr:first-child td{border-top:0}.table td:last-child{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+#says{position:absolute;font-weight:800;letter-spacing:-.022em;text-wrap:balance}
+#says span{transition:none}
+#rail{position:absolute;display:flex;gap:0;font:700 21px Grotesk;white-space:nowrap}
+#rail div{position:relative;padding-top:18px;margin-right:26px;opacity:.38}
+#rail div::before{content:"";position:absolute;left:0;top:0;height:5px;width:calc(100% + 14px);background:currentColor;opacity:.3;border-radius:3px}
+#rail div::after{content:"";position:absolute;left:0;top:0;height:5px;width:calc((100% + 14px)*var(--p,0));background:var(--accent);border-radius:3px}
+#rail .on,#rail .was{opacity:1}
+#chip{position:absolute;display:flex;align-items:center;gap:16px;font:700 25px Grotesk}
+#chip em{font-style:normal;font-variant-numeric:tabular-nums;padding:9px 17px;border-radius:9px;background:var(--ink);color:var(--paper)}
+#brand{position:absolute;display:flex;align-items:center;gap:18px;font:800 34px Grotesk;letter-spacing:-.015em}
+#brand img{width:62px;height:62px;border-radius:15px;box-shadow:0 0 0 1px rgba(10,14,20,.12)}
+#foot{position:absolute;font:600 18px Grotesk;opacity:.62}
+</style>
+<div id="stage"><div class="ground" id="g0"></div><div class="ground" id="g1"></div><div id="slots"></div><div id="brand"></div><div id="rail"></div><div id="says"></div><div id="chip"></div><div id="foot"></div></div>
+<script>
+// Draws one frame of the film. render.js calls ready(film) once and then draw(t) for every frame.
+let film, W, H, tall, nodes = new Map(), pictures = new Map();
+const $ = s => document.querySelector(s), clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = x => { x = clamp(x); return 1 - Math.pow(1 - x, 4) };
+const mix = (a, b, x) => a + (b - a) * x;
+async function picture(src) {
+  if (!pictures.has(src)) {
+    const p = new Image(); p.src = src; pictures.set(src, p.decode().then(() => p));
+    if (pictures.size > 90) pictures.delete(pictures.keys().next().value);
+  }
+  return pictures.get(src);
+}
+window.ready = async f => {
+  film = f; W = f.width; H = f.height; tall = H > W;
+  const s = $('#stage'); s.style.width = W + 'px'; s.style.height = H + 'px';
+  $('#says').style.cssText = tall ? 'left:60px;right:60px;text-align:center;font-size:76px;line-height:1.06' : 'left:110px;width:800px;font-size:68px;line-height:1.1';
+  $('#brand').style.cssText = tall ? 'left:64px;top:150px' : 'left:110px;top:92px';
+  $('#rail').style.cssText = tall ? 'left:64px;top:252px;font-size:22px' : 'left:110px;bottom:92px';
+  $('#chip').style.cssText = tall ? 'right:64px;top:160px;font-size:26px' : 'left:110px;top:190px';
+  $('#foot').style.cssText = tall ? 'left:64px;top:1700px;font-size:20px' : 'right:44px;bottom:26px';
+  await document.fonts.load('800 60px Grotesk'); await document.fonts.load('500 20px Mono');
+};
+function paint(el, name) {
+  const t = film.themes[name];
+  if (el.dataset.name === name) return;
+  el.dataset.name = name; el.style.background = t.ground; el.innerHTML = t.svg || '';
+}
+function make(slot) {
+  const el = document.createElement('div'); el.className = 'slot ' + (slot.kind === 'iphone' ? 'phone iphone' : slot.kind);
+  const [w, h] = slot.size; el.style.width = w + 'px'; el.style.height = h + 'px';
+  if (/phone/.test(slot.kind)) el.innerHTML = '<div class="screen"><canvas></canvas></div>';
+  if (slot.kind === 'browser') el.innerHTML = `<div class="bar"><i></i><i></i><i></i><b></b></div><div class="view"><canvas></canvas></div>`;
+  if (slot.kind === 'term') el.innerHTML = '<header><i></i><i></i><i></i><span></span></header><div class="lines"></div>';
+  if (slot.kind === 'photo') el.innerHTML = '<img>';
+  $('#slots').append(el); return el;
+}
+// Where a slot is at time t: moving from its place in the shot before, or coming in from below.
+function place(slot, shot, t) {
+  const x = ease((t - shot.t0 - (slot.delay || 0)) / .8), to = slot.place, from = slot.from || [to[0], to[1] + 130, to[2] * .97, (to[3] || 0)];
+  const p = to.map((v, i) => mix(from[i] ?? v, v, x));
+  if (slot.push) { // a slow push towards a point of the slot
+    const y = clamp((t - shot.t0) / (shot.t1 - shot.t0)), k = mix(1, slot.push[2], y * y * (3 - 2 * y)), [w, h] = slot.size;
+    p[0] -= (k - 1) * w * p[2] * slot.push[0]; p[1] -= (k - 1) * h * p[2] * slot.push[1]; p[2] *= k;
+  }
+  return { p, seen: slot.from ? 1 : clamp((t - shot.t0 - (slot.delay || 0)) / .3) };
+}
+async function fill(el, slot, shot, t) {
+  if (slot.frames) {
+    const n = clamp(Math.floor((t - shot.t0 - (slot.delay || 0)) * film.fps + .001), 0, slot.count - 1);
+    const p = await picture(`${slot.frames}/${String(n + 1).padStart(5, '0')}.jpg`), c = el.querySelector('canvas');
+    if (c.width !== p.naturalWidth || c.height !== p.naturalHeight) { c.width = p.naturalWidth; c.height = p.naturalHeight }
+    if (el.dataset.shown !== p.src) { c.getContext('2d').drawImage(p, 0, 0); el.dataset.shown = p.src }
+  }
+  if (slot.kind === 'browser' && slot.url) el.querySelector('b').textContent = slot.url;
+  if (slot.kind === 'photo') { const i = el.firstChild; if (i.getAttribute('src') !== slot.src) { i.src = slot.src; await i.decode() } }
+  if (slot.html && el.dataset.html !== slot.html) { el.innerHTML = slot.html; el.dataset.html = slot.html }
+  if (slot.kind === 'term') {
+    el.querySelector('span').textContent = slot.title || '';
+    const now = slot.start + (t - shot.t0) * slot.speed, said = slot.lines.filter(l => l[0] <= now), box = el.querySelector('.lines'), key = said.length + slot.title;
+    const last = said[said.length - 1], typing = last && last[1].startsWith('$') ? Math.max(2, Math.floor((now - last[0]) / slot.speed * 45)) : 1e4;
+    if (box.dataset.key !== key + ':' + Math.min(typing, last ? last[1].length : 0)) {
+      box.dataset.key = key + ':' + Math.min(typing, last ? last[1].length : 0);
+      box.className = 'lines' + (said.length < slot.fits ? ' short' : '');
+      box.replaceChildren(...said.slice(-slot.fits).map((l, i, all) => {
+        const p = document.createElement('p'), text = i === all.length - 1 ? l[1].slice(0, typing) : l[1];
+        p.textContent = text; p.className = /^\$/.test(l[1]) ? 'cmd' : /SUCCESS|SUCCEEDED|Ready|✓|Success|^ipa:|^apk:/.test(l[1]) ? 'good' : l[2] || 'dim'; return p;
+      }));
+    }
+  }
+}
+window.draw = async t => {
+  const i = Math.max(0, film.shots.findIndex(s => t < s.t1)), shot = film.shots[i] , before = film.shots[i - 1];
+  const theme = film.themes[shot.theme], s = $('#stage').style;
+  for (const k of ['ink', 'paper', 'accent', 'accent-soft', 'card', 'line']) s.setProperty('--' + k, theme[k] || '#fff');
+  // The ground of the next theme rises over the old one like a curtain.
+  paint($('#g0'), before && before.theme !== shot.theme ? before.theme : shot.theme); paint($('#g1'), shot.theme);
+  const rise = before && before.theme !== shot.theme ? ease((t - shot.t0) / .7) : 1;
+  $('#g1').style.clipPath = `inset(${(1 - rise) * 100}% 0 0 0)`;
+  const live = new Set(), jobs = [];
+  if (before) for (const slot of before.slots) if (!shot.slots.some(o => o.key === slot.key)) { // going out
+    const y = (t - shot.t0) / .35; if (y >= 1) continue;
+    const el = nodes.get(slot.key) || make(slot); nodes.set(slot.key, el); live.add(slot.key);
+    const { p } = place(slot, before, before.t1), z = y * y;
+    el.style.transform = `translate(${p[0]}px,${p[1] - 60 * z}px) scale(${p[2]}) rotate(${p[3] || 0}deg)`; el.style.opacity = 1 - y; el.style.zIndex = slot.z || 1;
+    jobs.push(fill(el, slot, before, before.t1 - 1 / film.fps));
+  }
+  for (const slot of shot.slots) {
+    const el = nodes.get(slot.key) || make(slot); nodes.set(slot.key, el); live.add(slot.key);
+    const { p, seen } = place(slot, shot, t);
+    el.style.transform = `translate(${p[0]}px,${p[1]}px) scale(${p[2]}) rotate(${p[3] || 0}deg)`; el.style.opacity = seen; el.style.zIndex = slot.z || 2;
+    jobs.push(fill(el, slot, shot, t));
+  }
+  for (const [key, el] of nodes) if (!live.has(key)) { el.remove(); nodes.delete(key) }
+  // What is being said: the words light up as they are spoken.
+  const line = film.says.find(l => t >= l.t0 - .12 && t < l.t1), says = $('#says');
+  if (!line || shot.quiet) { says.textContent = ''; says.dataset.k = '' }
+  else {
+    const k = String(line.t0) + shot.theme;
+    if (says.dataset.k !== k) { says.dataset.k = k; says.replaceChildren(...line.words.flatMap(w => { const e = document.createElement('span'); e.textContent = w.text; return [e, ' '] })) }
+    if (tall) says.style.top = (shot.says || 1395) + 'px'; else { says.style.width = (shot.saysWidth || 800) + 'px'; says.style.top = (shot.says || 0) ? shot.says + 'px' : `${H / 2 - says.offsetHeight / 2 - 8}px`; says.style.fontSize = (shot.saysSize || 68) + 'px' }
+    says.style.zIndex = 9;
+    says.childNodes.forEach((e, n) => { if (e.nodeType !== 1) return; const w = line.words[n / 2], on = clamp((t - w.start + .05) / .12);
+      e.style.opacity = mix(.2, 1, on); e.style.color = w.key ? 'var(--accent)' : '' });
+    if (tall) says.style.webkitTextStroke = '', says.style.textShadow = `0 0 1px ${theme.paper},` + [...Array(12)].map((_, a) => `${6 * Math.cos(a * Math.PI / 6)}px ${6 * Math.sin(a * Math.PI / 6)}px 0 ${theme.paper}`).join(',');
+  }
+  const rail = $('#rail'), steps = film.steps[shot.rail] || [];
+  if (rail.dataset.k !== String(shot.rail)) { rail.dataset.k = String(shot.rail); rail.replaceChildren(...steps.map(x => { const e = document.createElement('div'); e.textContent = x; return e })) }
+  [...rail.children].forEach((e, n) => { e.className = n < shot.step ? 'was' : n === shot.step ? 'on' : ''; e.style.setProperty('--p', n < shot.step ? 1 : n === shot.step ? mix(shot.p0 || 0, shot.p1 ?? 1, clamp((t - shot.t0) / (shot.t1 - shot.t0))) : 0) });
+  rail.style.opacity = steps.length && !(shot.bare) ? 1 : 0;
+  const brand = $('#brand'); if (brand.dataset.k !== (shot.brand || '')) { brand.dataset.k = shot.brand || ''; const b = film.brands[shot.brand]; brand.innerHTML = b ? `${b.icon ? `<img src="${b.icon}">` : ''}<span>${b.name}</span>` : '' }
+  const chip = $('#chip'); let html = '';
+  if (shot.chip) { let clock = ''; if (shot.clock) { const c = mix(shot.clock[0], shot.clock[1], clamp((t - shot.t0) / (shot.t1 - shot.t0))); clock = `<em>${Math.floor(c / 60)}:${String(Math.floor(c % 60)).padStart(2, '0')}</em>` } html = `${clock}<span>${shot.chip}</span>` }
+  if (chip.innerHTML !== html) chip.innerHTML = html;
+  $('#foot').textContent = shot.foot || '';
+  await Promise.all(jobs);
+};
+</script>
