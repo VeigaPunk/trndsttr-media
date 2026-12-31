@@ -19,9 +19,23 @@ final class Film: XCTestCase {
         for test in ["label == %@", "label BEGINSWITH[c] %@", "label CONTAINS[c] %@"].prefix(exactly ? 1 : 3) {
             let all = app.webViews.descendants(matching: .any).matching(NSPredicate(format: test, words)).allElementsBoundByIndex
             let screen = app.windows.firstMatch.frame
-            if let hit = all.first(where: { $0.isHittable && screen.contains(CGPoint(x: $0.frame.midX, y: $0.frame.midY)) }) { return hit }
+            if let hit = all.first(where: { $0.isHittable && screen.contains(CGPoint(x: $0.frame.midX, y: $0.frame.midY)) && !covered($0, on: screen) }) { return hit }
         }
         return nil
+    }
+
+    /// The bar at the bottom lies over the page and comes after it in the tree. What is under it counts as hittable, but a tap there presses the bar.
+    private func covered(_ hit: XCUIElement, on screen: CGRect) -> Bool {
+        let frame = hit.frame, label = hit.label
+        let middle = CGPoint(x: frame.midX, y: frame.midY)
+        guard middle.y > screen.minY + screen.height * 0.7, let page = try? app.webViews.firstMatch.snapshot() else { return false }
+        var reached = false
+        func walk(_ node: XCUIElementSnapshot) -> Bool {
+            if !reached, node.label == label, node.frame == frame { reached = true; return false }
+            if reached, node.elementType == .button, node.frame.insetBy(dx: 0, dy: -8).contains(middle) { return true }
+            return node.children.contains(where: walk)
+        }
+        return walk(page)
     }
 
     func testFilm() {
