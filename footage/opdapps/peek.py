@@ -34,7 +34,13 @@ if file and (time.sleep(2) or tap(file)):
     while time.time() < until:  # a finger that reads, not one that flings
         subprocess.run(["adb", "shell", "input swipe 620 1700 620 900 700"])
         time.sleep(1.1)
-    max(d(description="Back"), key=lambda b: b.info["bounds"]["top"]).click()  # of the file: the upper one leaves the project
+    for _ in range(10):  # the tree is empty for a moment after a long scroll
+        backs = [b.info["bounds"] for b in d(description="Back")]
+        if len(backs) > 1:
+            low = max(backs, key=lambda b: b["top"])  # of the file: the upper one leaves the project
+            d.click((low["left"] + low["right"]) // 2, (low["top"] + low["bottom"]) // 2)
+            break
+        time.sleep(1)
     time.sleep(1)
 else:
     time.sleep(seconds - 8)
