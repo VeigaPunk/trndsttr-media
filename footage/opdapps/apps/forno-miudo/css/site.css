@@ -249,6 +249,9 @@
   border: 2px solid var(--linha-forte);
   border-radius: var(--r);
 }
+/* um só botão de limpar: o nosso. O "×" que o navegador põe na busca sai. */
+.busca input::-webkit-search-cancel-button,
+.busca input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; display: none; }
 .busca input:focus { border-color: var(--cobalto); outline: 3px solid var(--cobalto); outline-offset: 2px; }
 .busca-limpar {
   position: absolute;
