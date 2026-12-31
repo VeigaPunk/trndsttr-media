@@ -9,7 +9,7 @@ import argparse, base64, json, os, re, subprocess, sys, time
 p = argparse.ArgumentParser()
 p.add_argument("model"); p.add_argument("prompt"); p.add_argument("out")
 p.add_argument("--page"); p.add_argument("--shot", nargs="*", default=[]); p.add_argument("--data")
-p.add_argument("--effort", default="low")
+p.add_argument("--effort", default="low"); p.add_argument("--room", type=int, default=32000)
 a = p.parse_args()
 
 text = open(a.prompt, encoding="utf-8").read()
@@ -22,7 +22,7 @@ if a.page:
 content = [{"type": "text", "text": text}]
 for shot in a.shot:
     content.append({"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + base64.b64encode(open(shot, "rb").read()).decode()}})
-body = {"model": a.model, "stream": True, "stream_options": {"include_usage": True}, "max_tokens": 32000, "reasoning_effort": a.effort, "reasoning": {"effort": a.effort},
+body = {"model": a.model, "stream": True, "stream_options": {"include_usage": True}, "max_tokens": a.room, "reasoning_effort": a.effort, "reasoning": {"effort": a.effort},
         "messages": [{"role": "user", "content": content if a.shot else text}]}
 json.dump(body, open(a.out + ".request.json", "w"))
 start = time.time()

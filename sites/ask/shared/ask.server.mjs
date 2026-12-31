@@ -5,8 +5,8 @@ import { createHash, timingSafeEqual } from "node:crypto";
 
 const MODELS = {
   "muse-glimmer-1.5": { name: "Muse Glimmer 1.5", via: "omp pass" },
-  "deepseek-v4.1-flash": { name: "DeepSeek V4.1 Flash", via: "OpenDesign Go", owner: true, credit: 0.42 },
-  "kimi-k3.2-flash": { name: "Kimi K3.2 Flash", via: "OpenDesign Go", owner: true, credit: 0.6 },
+  "deepseek-v4.1-flash-1214": { name: "DeepSeek V4.1 Flash 1214", via: "OpenDesign Go", owner: true, credit: 0.42, effort: "max", room: 32000 },
+  "kimi-k3.2-flash": { name: "Kimi K3.2 Flash", via: "OpenDesign Go", owner: true, credit: 0.6, effort: "low", room: 4000 },
 };
 // US dollars per million tokens, and the plan's own multipliers above (open-design.ai, 2026-12-30).
 const PRICE = { input: 0.3, cached: 0.006, output: 1.2 }, GO_MONTH = 60;
@@ -75,7 +75,7 @@ async function POST(request) {
   const reply = await (model.owner
     ? fetch(process.env.GO_URL, { method: "POST", signal: request.signal, headers: { "Content-Type": "application/json", "x-relay-code": process.env.RELAY_CODE,
         "x-vercel-trusted-oidc-idp-token": request.headers.get("x-vercel-oidc-token") ?? "" }, redirect: "manual",
-        body: JSON.stringify({ model: id, stream: true, stream_options: { include_usage: true }, max_tokens: 4000, reasoning_effort: "low", messages: prompt }) })
+        body: JSON.stringify({ model: id, stream: true, stream_options: { include_usage: true }, max_tokens: model.room, reasoning_effort: model.effort, reasoning: { effort: model.effort }, messages: prompt }) })
     : fetch(process.env.MUSE_URL, { method: "POST", signal: request.signal, headers: { "Content-Type": "application/json", "x-relay-code": process.env.RELAY_CODE },
         body: JSON.stringify({ messages: prompt }) })).catch(() => null);
   if (reply?.status !== 200) {

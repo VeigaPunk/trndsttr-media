@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { ask, bill, cleanMessages } from "./ask.server.js";
+import { ask, bill, cleanMessages } from "./ask.server.mjs";
 const guide = { pages: [{ id: "p", name: "Page", sections: [{ id: "p-rule", title: "Rule", blocks: [{ kind: "p", text: "No dogs." }] }] }] };
 const site = { lang: "en-US", zone: "UTC", role: "R", words: { today: "Today is", refused: "no", empty: "empty", slow: "slow", down: "down" } };
 const post = (body, headers = {}) => new Request("https://site.test/api/ask", { method: "POST", headers: { host: "site.test", origin: "https://site.test", ...headers }, body: JSON.stringify(body) });
@@ -10,7 +10,7 @@ process.env.OWNER_HASH = "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c
 test("the owner's models need the code, and nothing is asked without it", async (t) => {
   const call = t.mock.method(globalThis, "fetch", async () => { throw new Error("called"); });
   const { GET, POST } = ask(guide, site);
-  for (const model of ["deepseek-v4.1-flash", "kimi-k3.2-flash"]) {
+  for (const model of ["deepseek-v4.1-flash-1214", "kimi-k3.2-flash"]) {
     assert.equal((await POST(post({ model, messages: q }))).status, 401);
     assert.equal((await POST(post({ model, messages: q }, { "x-ask-code": "wrong" }))).status, 401);
   }
@@ -36,7 +36,7 @@ test("the whole guide goes along, the answer streams, the bill comes last", asyn
   assert.match(text.trim().split("\n\n").at(-1), /"done":true.*"input":1000.*"output":10/);
 });
 test("a plan's share is the tokens' list price times the model's multiplier", () => {
-  const one = bill("deepseek-v4.1-flash", { prompt_tokens: 1_000_000, prompt_tokens_details: { cached_tokens: 500_000 }, completion_tokens: 0 });
+  const one = bill("deepseek-v4.1-flash-1214", { prompt_tokens: 1_000_000, prompt_tokens_details: { cached_tokens: 500_000 }, completion_tokens: 0 });
   assert.ok(Math.abs(one.credits - (0.15 + 0.003) * 0.42) < 1e-9);
   assert.equal(bill("muse-glimmer-1.5", { prompt_tokens: 5, completion_tokens: 1 }).credits, undefined);
 });

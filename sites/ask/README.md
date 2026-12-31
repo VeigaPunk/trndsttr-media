@@ -12,7 +12,7 @@ Two sites built from scratch to show Ask, the small helper button of the VeigaPu
 | File | What it is |
 | --- | --- |
 | `shared/ask.js` | The button and the panel, grown from `helper/` in sitecast |
-| `shared/ask.server.js` | Puts the whole guide in front of the question, streams the answer, counts tokens |
+| `shared/ask.server.mjs` | Puts the whole guide in front of the question, streams the answer, counts tokens |
 | `make/build.py` | Asks a model for a page. `make/*.md` are the prompts |
 | `make/assemble.mjs` | Puts one site together in `SITE/public` |
 | `SITE/history/` | Every version of the page as the model wrote it, with its tokens and time |
