@@ -18,9 +18,10 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - id: list
-        run: echo "apps=$(ls footage/opdapps/apps | python3 -c 'import json,sys; print(json.dumps(sys.stdin.read().split()))')" >> "$GITHUB_OUTPUT"
+        run: echo "apps=$(cd footage/opdapps/apps 2> /dev/null && ls -d */ | tr -d / | python3 -c 'import json,sys; print(json.dumps(sys.stdin.read().split()))')" >> "$GITHUB_OUTPUT"
   iphone:
     needs: apps
+    if: needs.apps.outputs.apps != '' && needs.apps.outputs.apps != '[]'
     strategy:
       fail-fast: false
       matrix: {app: "${{ fromJSON(needs.apps.outputs.apps) }}"}
