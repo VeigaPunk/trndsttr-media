@@ -258,6 +258,7 @@ html.usando-teclado .opcao-papel input:focus {
   align-items: center;
   min-height: var(--toque);
   min-width: var(--toque);
+  flex: none; /* fixed by hand after the last pass: with a min-width the links shrank into each other on a phone */
   justify-content: center;
   color: var(--giz-fraco);
   text-decoration: none;
