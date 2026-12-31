@@ -452,7 +452,7 @@
 .pedido-resumo h2 { font-size: 1.55rem; margin-bottom: var(--e2); }
 
 .pedido-mesa { margin-top: var(--e6); padding: var(--e5); background: #ffffff; border: 2px solid var(--cobalto); border-radius: var(--r); }
-.pedido-mesa h2 { font-size: clamp(1.8rem, 6vw, 2.4rem); margin-bottom: var(--e2); }
+.pedido-mesa-txt { font-family: var(--f-display); font-size: 1.35rem; font-weight: 600; line-height: 1.25; letter-spacing: -.015em; text-wrap: balance; }
 .pedido-mesa .btn { margin-top: var(--e4); }
 
 @media (min-width: 640px) {

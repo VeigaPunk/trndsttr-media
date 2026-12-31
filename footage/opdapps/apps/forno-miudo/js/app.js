@@ -836,8 +836,8 @@
           '</header>' +
           '<ol class="linha-tempo">' + etapas + '</ol>' +
           '<section class="pedido-mesa" id="pedido-mesa"' + (st.idx === 3 ? '' : ' hidden') + '>' +
-            '<h2>' + FM.t('app_feito') + '</h2>' +
-            '<p class="pedido-sub">' + FM.t('app_novo_nota') + '</p>' +
+            /* "Pronto. Bom apetite." já está no alto da tela: aqui fica só o convite */
+            '<p class="pedido-mesa-txt">' + FM.t('app_novo_nota') + '</p>' +
             '<button class="btn" type="button" id="btn-novo">' + FM.t('app_novo') + '</button>' +
           '</section>' +
         '</div>' +

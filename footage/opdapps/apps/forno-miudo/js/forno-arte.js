@@ -213,17 +213,26 @@
       for (let k = 0; k < it.qtd; k++) meusItens.push(prato);
     });
 
-    /* posições na toalha em perspectiva, para até 6 pratos do pedido */
-    const LUGARES = [
-      [196, 250], [320, 238], [444, 250],
-      [184, 344], [320, 336], [456, 344]
-    ];
+    /* lugares na toalha em perspectiva, para até 6 pratos: a mesa fica sempre equilibrada.
+       Até três pratos, uma fileira só no meio; quatro são dois e dois; cinco, três atrás e dois na frente. */
+    function lugaresNaMesa(n) {
+      const fileira = function (qtd, y, w, passo) {
+        const l = [];
+        for (let k = 0; k < qtd; k++) l.push({ x: 320 + (k - (qtd - 1) / 2) * passo, y: y, w: w });
+        return l;
+      };
+      if (n <= 2) return fileira(n, 300, 184, 230);
+      if (n === 3) return fileira(3, 300, 152, 176);
+      const atras = Math.ceil(n / 2);
+      return fileira(atras, 236, 136, atras === 2 ? 200 : 154).concat(fileira(n - atras, 354, 156, n - atras === 2 ? 224 : 172));
+    }
     const assentos = pedido.assentos && pedido.assentos.length ? pedido.assentos.slice().sort(function (a, b) { return a - b; }) : [];
     let pratosNaMesa = '';
     if (meusItens.length) {
+      const LUGARES = lugaresNaMesa(Math.min(6, meusItens.length));
       meusItens.slice(0, 6).forEach(function (p, idx) {
-        const pos = LUGARES[idx % LUGARES.length];
-        const w = idx < 3 ? 134 : 150;
+        const pos = [LUGARES[idx].x, LUGARES[idx].y];
+        const w = LUGARES[idx].w;
         const sy = (w / 200) * 0.48;
         const svg = pratoSVG(p).replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
         /* talheres acompanham cada lugar posto */
