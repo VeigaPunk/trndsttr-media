@@ -335,19 +335,27 @@
     }).join('');
   }
 
+  /* A barra é conferida duas vezes por segundo. Só troca o botão quando algo muda: um toque no meio da troca se perdia. */
+  let barraAtual = null;
+  function porNaBarra(html) {
+    if (html === barraAtual) return;
+    barraAtual = html;
+    elBarra.innerHTML = html;
+  }
+
   function renderBarraFornada() {
     const tsAlvo = tsVista || rascunho.ts;
     const est = FM.estadoFornada(tsAlvo, { meus: tsAlvo === rascunho.ts ? meusAssentos() : [] });
     const qtd = contarItens(rascunho.itens);
     const cheia = est.livres === 0 && tsVista !== rascunho.ts;
     elBarra.hidden = false;
-    elBarra.innerHTML = '<div class="barra-acao-in">' +
+    porNaBarra('<div class="barra-acao-in">' +
       '<div class="barra-txt">' +
         '<p class="barra-total">' + FM.hora(tsVista || rascunho.ts) + '</p>' +
         '<p class="barra-sub">' + FM.tn('tabua_livres', est.livres) + '</p>' +
       '</div>' +
       '<button class="btn" type="button" id="btn-ir-pratos"' + (cheia ? ' disabled' : '') + '>' + FM.t('app_usar_esta') + '</button>' +
-    '</div>';
+    '</div>');
   }
 
   /* ---------- tela 2: montar os pratos ---------- */
@@ -432,7 +440,7 @@
 
   function ocultarBarra() {
     elBarra.hidden = true;
-    elBarra.innerHTML = '';
+    porNaBarra('');
     document.body.classList.remove('app-com-barra');
   }
 
@@ -445,13 +453,13 @@
     const qtd = contarItens(rascunho.itens);
     const total = totalItens(rascunho.itens);
     elBarra.hidden = false;
-    elBarra.innerHTML = '<div class="barra-acao-in">' +
+    porNaBarra('<div class="barra-acao-in">' +
       '<div class="barra-txt">' +
         '<p class="barra-total">' + (qtd ? FM.tn('app_barra', qtd, { total: FM.moeda(total) }) : FM.t('app_barra_vazia')) + '</p>' +
         '<p class="barra-sub">' + FM.t('app_fornada_escolhida', { h: FM.hora(rascunho.ts) }) + '</p>' +
       '</div>' +
       '<button class="btn" type="button" id="btn-revisar"' + (qtd ? '' : ' disabled') + '>' + FM.t('app_revisar') + '</button>' +
-    '</div>';
+    '</div>');
   }
 
   /* ---------- adicionar pratos (um toque ou ficha com versões) ---------- */

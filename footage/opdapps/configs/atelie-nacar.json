@@ -79,7 +79,7 @@
    "shot ticket"
   ],
   "pt": [
-   "tap Switch language to Portuguese",
+   "go Switch language to Portuguese",
    "wait 1",
    "shot a",
    "tap Unhas",
