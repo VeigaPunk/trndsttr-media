@@ -63,10 +63,10 @@ async function picture(src) {
 window.ready = async f => {
   film = f; W = f.width; H = f.height; tall = H > W;
   const s = $('#stage'); s.style.width = W + 'px'; s.style.height = H + 'px';
-  $('#says').style.cssText = tall ? 'left:60px;right:60px;text-align:center;font-size:76px;line-height:1.06' : 'left:110px;width:800px;font-size:68px;line-height:1.1';
-  $('#brand').style.cssText = tall ? 'left:64px;top:150px' : 'left:110px;top:92px';
-  $('#rail').style.cssText = tall ? 'left:64px;top:252px;font-size:22px' : 'left:110px;bottom:92px';
-  $('#chip').style.cssText = tall ? 'right:64px;top:160px;font-size:26px' : 'left:110px;top:190px';
+  $('#says').style.cssText = 'line-height:1.08;z-index:9';
+  $('#brand').style.cssText = tall ? 'left:60px;top:112px' : 'left:110px;top:92px';
+  $('#rail').style.cssText = tall ? 'left:60px;top:204px;font-size:23px' : 'left:110px;bottom:92px';
+  $('#chip').style.cssText = tall ? 'right:60px;top:121px;font-size:24px' : 'left:110px;top:190px';
   $('#foot').style.cssText = tall ? 'left:64px;top:1700px;font-size:20px' : 'right:44px;bottom:26px';
   await document.fonts.load('800 60px Grotesk'); await document.fonts.load('500 20px Mono');
 };
@@ -147,11 +147,12 @@ window.draw = async t => {
   else {
     const k = String(line.t0) + shot.theme;
     if (says.dataset.k !== k) { says.dataset.k = k; says.replaceChildren(...line.words.flatMap(w => { const e = document.createElement('span'); e.textContent = w.text; return [e, ' '] })) }
-    if (tall) says.style.top = (shot.says || 1395) + 'px'; else { says.style.width = (shot.saysWidth || 800) + 'px'; says.style.top = (shot.says || 0) ? shot.says + 'px' : `${H / 2 - says.offsetHeight / 2 - 8}px`; says.style.fontSize = (shot.saysSize || 68) + 'px' }
-    says.style.zIndex = 9;
+    // Where the words stand: left, top (null for the middle), width, size, and centre when asked.
+    const [x, y, w, size, centre] = shot.says || (tall ? [60, 300, 960, 70] : [110, null, 800, 68]);
+    says.style.left = x + 'px'; says.style.width = w + 'px'; says.style.fontSize = size + 'px'; says.style.textAlign = centre ? 'center' : 'left';
+    says.style.top = (y ?? H / 2 - says.offsetHeight / 2) + 'px';
     says.childNodes.forEach((e, n) => { if (e.nodeType !== 1) return; const w = line.words[n / 2], on = clamp((t - w.start + .05) / .12);
       e.style.opacity = mix(.2, 1, on); e.style.color = w.key ? 'var(--accent)' : '' });
-    if (tall) says.style.webkitTextStroke = '', says.style.textShadow = `0 0 1px ${theme.paper},` + [...Array(12)].map((_, a) => `${6 * Math.cos(a * Math.PI / 6)}px ${6 * Math.sin(a * Math.PI / 6)}px 0 ${theme.paper}`).join(',');
   }
   const rail = $('#rail'), steps = film.steps[shot.rail] || [];
   if (rail.dataset.k !== String(shot.rail)) { rail.dataset.k = String(shot.rail); rail.replaceChildren(...steps.map(x => { const e = document.createElement('div'); e.textContent = x; return e })) }
