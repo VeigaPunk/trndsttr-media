@@ -3,7 +3,8 @@
 //   NODE_PATH=$(npm root -g) node web.js URL|DIR OUT.mp4 STEPS.json [--width 1400] [--height 788] [--lang pt-BR] [--phone yes] [--shots DIR]
 //
 // STEPS.json is a list: ["wait", S], ["scroll", PIXELS, S], ["to", SELECTOR, S] (scrolls it into the middle), ["top", S],
-// ["move", SELECTOR, S], ["click", SELECTOR], ["type", TEXT], ["go", PATH], ["shot", NAME], ["mark", NAME]. A selector is one of
+// ["move", SELECTOR, S], ["click", SELECTOR], ["type", TEXT], ["go", PATH], ["fast", S, TIMES] (S seconds of film show TIMES as many),
+// ["shot", NAME], ["mark", NAME]. A selector is one of
 // Playwright's, such as text=Reservar. A pointer is drawn on the page, or a finger with --phone. Marks and errors are printed.
 const { chromium } = require("playwright"), { spawn } = require("child_process"), { once } = require("events");
 const http = require("http"), fs = require("fs"), path = require("path");
@@ -75,9 +76,9 @@ const smooth = x => x * x * (3 - 2 * x);
   page.on("dialog", d => { tell("dialog: " + d.message()); d.accept() });
   page.setDefaultTimeout(8000);
   const ff = spawn("ffmpeg", ["-v", "error", "-y", "-f", "image2pipe", "-c:v", "mjpeg", "-framerate", "30", "-i", "-", "-vf", "scale=trunc(iw/2)*2:trunc(ih/2)*2", "-c:v", "libx264", "-preset", "fast", "-crf", "13", "-pix_fmt", "yuv420p", out], { stdio: ["pipe", "inherit", "inherit"] });
-  let n = 0, hand = opt.phone ? [opt.width / 2, opt.height * .7] : [opt.width * .62, opt.height * .56], down = false;
+  let n = 0, speed = 1, hand = opt.phone ? [opt.width / 2, opt.height * .7] : [opt.width * .62, opt.height * .56], down = false;
   const frame = async () => {
-    const [x, y] = await page.evaluate(async ([ms, x, y, down]) => { __hand(x, y, down); await __step(ms); return [scrollX, scrollY] }, [ms, ...hand, down]);  // the cut is counted from the top of the page
+    const [x, y] = await page.evaluate(async ([ms, x, y, down]) => { __hand(x, y, down); await __step(ms); return [scrollX, scrollY] }, [ms * speed, ...hand, down]);  // the cut is counted from the top of the page
     const { data } = await cdp.send("Page.captureScreenshot", { format: "jpeg", quality: 95, clip: { x, y, width: +opt.width, height: +opt.height, scale } }); n++;
     if (!ff.stdin.write(Buffer.from(data, "base64"))) await once(ff.stdin, "drain");
   };
@@ -90,7 +91,7 @@ const smooth = x => x * x * (3 - 2 * x);
     await over(s, x => page.evaluate(y => window.scrollTo({ top: y, behavior: "instant" }), was + dy * x));
   };
   const steps = {
-    wait: run, scroll, top: async (s = .8) => scroll(-await page.evaluate(() => scrollY), s),
+    wait: run, scroll, fast: async (s, times) => { speed = times; await run(s); speed = 1 }, top: async (s = .8) => scroll(-await page.evaluate(() => scrollY), s),
     to: async (sel, s = 1) => { const [, y] = await middle(sel); await scroll(y - opt.height * .5, s) },
     move: async (sel, s = .7) => { const [x, y] = await middle(sel), [a, b] = hand; await over(s, p => { hand = [a + (x - a) * p, b + (y - b) * p] }); if (!opt.phone) await page.mouse.move(...hand) },
     click: async sel => {
