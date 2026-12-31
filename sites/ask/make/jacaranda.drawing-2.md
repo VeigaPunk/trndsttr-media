@@ -1,0 +1,6 @@
+Here is an SVG scene and a picture of the page that uses it. Return the whole improved SVG and nothing else, same `viewBox`, under 60 KB. Think briefly and write it straight away. The building, its balconies, the lit windows and the pavement are right: keep how they are drawn.
+
+1. A large title sits over x 60 to 800, y 100 to 500. Nothing but sky may be there. Put the building in a group moved right and slightly smaller, from x 940 to x 1580, its foot on the same ground line. The tree stands at its left corner: trunk near x 900, crown from x 760 to x 1230, y 330 to y 640, lower than the title and in front of the building.
+2. The crown looks like clouds. A jacaranda in flower is light and broken: many small sprays of bell flowers. Redraw the three cluster shapes as loose sprays, each of 9 to 14 small ellipses and dots of 4 to 11 px, slightly apart, and place about 150 of them with `<use>`, denser along the branches and thinner at the edges, so that the branches and the building show through in places. Keep the four violets, lighter at the top left, darker underneath.
+3. The trunk is a plain pole. Make it slender, forking at about y 640 into four curved branches that reach into the crown and get thinner.
+4. More petals under the tree, in a loose oval on the pavement, thinning outwards.

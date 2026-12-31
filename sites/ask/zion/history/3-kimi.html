@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zion, plainly</title>
+<style>
+  @font-face {
+    font-family: "National Park";
+    src: url("/font/national-park.woff2") format("woff2");
+    font-weight: 200 800;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "Source Serif";
+    src: url("/font/source-serif.woff2") format("woff2");
+    font-weight: 200 900;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  :root {
+    --paper: #f3e8d2;
+    --paper-soft: #f8f0df;
+    --paper-deep: #ead8b8;
+    --ink: #1d1b17;
+    --muted: #5b5144;
+    --red: #8d2e1f;
+    --red-dark: #6d2116;
+    --green: #1f3b2a;
+    --green-deep: #16291d;
+    --line: #c9b596;
+    --focus: #0b5c6b;
+    --max: 1360px;
+    --gutter: clamp(1rem, 4vw, 4rem);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Source Serif", Georgia, serif;
+    font-size: 1.125rem;
+    line-height: 1.65;
+    overflow-x: hidden;
+    overflow-wrap: break-word;
+  }
+
+  img { display: block; max-width: 100%; }
+  a { color: var(--red-dark); text-underline-offset: 0.18em; }
+  a:hover { color: var(--red); }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+  .wrap {
+    width: min(var(--max), calc(100% - (var(--gutter) * 2)));
+    margin-inline: auto;
+  }
+
+  h1, h2, h3, .topic-name, .section-title {
+    font-family: "National Park", sans-serif;
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+  }
+
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    align-items: flex-end;
+    isolation: isolate;
+    overflow: hidden;
+    background: #30251d;
+  }
+
+  .hero-media, .hero-media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero-media { z-index: -2; }
+
+  .hero-media img {
+    object-fit: cover;
+    animation: settle 1.2s ease-out both;
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(to bottom, rgba(20, 15, 11, 0.04) 30%, rgba(20, 15, 11, 0.45) 62%, rgba(16, 12, 9, 0.9) 100%);
+  }
+
+  @keyframes settle {
+    from { transform: scale(1.06); }
+    to { transform: scale(1); }
+  }
+
+  .hero-copy {
+    padding-block: 12rem clamp(2rem, 6vh, 4.5rem);
+    color: #fffaf0;
+  }
+
+  h1 {
+    margin: 0 0 0.2em;
+    color: #fffaf0;
+    font-size: clamp(4rem, 12.5vw, 12rem);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+  }
+
+  .hero-sentence {
+    max-width: 42rem;
+    margin: 0;
+    color: #fffaf0;
+    font-size: clamp(1.2rem, 2vw, 1.65rem);
+    line-height: 1.4;
+  }
+
+  .before, .guide-section { border-top: 1px solid var(--line); }
+
+  .before { padding-block: clamp(2.5rem, 5vw, 5rem); }
+
+  .section-heading {
+    margin: 0 0 1rem;
+    font-size: clamp(2.2rem, 4.5vw, 4rem);
+    color: var(--green-deep);
+  }
+
+  .lede, .guide-intro {
+    max-width: 60ch;
+    margin: 0 0 2rem;
+    color: var(--muted);
+  }
+
+  .questions {
+    max-width: none;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 2px solid var(--green-deep);
+  }
+
+  .questions li { border-bottom: 1px solid var(--line); }
+
+  .questions a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: baseline;
+    gap: clamp(1rem, 4vw, 4rem);
+    min-height: 72px;
+    padding: clamp(1.2rem, 2.6vw, 2rem) 0.25rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .question-text {
+    font-family: "Source Serif", Georgia, serif;
+    font-weight: 500;
+    font-size: clamp(1.65rem, 3.8vw, 3.4rem);
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+  }
+
+  .question-tag {
+    font-family: "National Park", sans-serif;
+    font-size: clamp(0.95rem, 1.4vw, 1.2rem);
+    font-weight: 650;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--red-dark);
+  }
+
+  .questions a::after {
+    content: "›";
+    color: var(--red);
+    font-family: "National Park", sans-serif;
+    font-size: 2rem;
+    line-height: 1;
+  }
+
+  .questions a:hover { background: var(--paper-soft); color: var(--red-dark); }
+
+  .guide-section { padding-block: clamp(2rem, 4vw, 4rem) clamp(3rem, 6vw, 6rem); }
+  .guide-status { margin: 1rem 0; color: var(--muted); }
+
+  .guide {
+    margin-top: 2rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .topic-list { display: none; }
+
+  .topic { border-top: 1px solid var(--line); }
+  .topic:last-child { border-bottom: 0; }
+
+  .topic > summary, .section > summary {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-height: 52px;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .topic > summary::-webkit-details-marker,
+  .section > summary::-webkit-details-marker { display: none; }
+
+  .topic > summary { padding: 1rem 0; }
+  .section > summary { padding: 0.9rem 1rem; }
+
+  .topic > summary::before, .section > summary::before {
+    content: "+";
+    flex: 0 0 1.1rem;
+    color: var(--red);
+    font-family: "National Park", sans-serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+  }
+
+  .topic[open] > summary::before,
+  .section[open] > summary::before { content: "−"; }
+
+  .topic-name { color: var(--green-deep); font-size: clamp(1.35rem, 2.4vw, 1.85rem); }
+  .topic-body { padding: 0 0 2rem; }
+
+  .topic-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    padding: 0.25rem 0 1rem;
+    color: var(--muted);
+    font-size: 1rem;
+  }
+
+  .topic-meta a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.25rem 0.7rem;
+    border: 1px solid var(--line);
+    background: var(--paper-soft);
+    text-decoration: none;
+  }
+
+  .topic-meta a:hover { background: var(--paper-deep); }
+
+  .topic-figure { margin: 0 0 1.5rem; background: #d6c09e; }
+  .topic-figure img { width: 100%; height: clamp(200px, 25vw, 380px); object-fit: cover; }
+
+  .section { border-top: 1px solid var(--line); }
+  .section-title { color: var(--ink); font-size: clamp(1.25rem, 2vw, 1.55rem); line-height: 1.2; }
+  .section-body { max-width: 70ch; padding: 0 1rem 1.5rem; font-size: 1.125rem; line-height: 1.7; }
+  .section-body p { margin: 0.8rem 0; max-width: 70ch; }
+  .section-body ul { margin: 0.8rem 0; padding-left: 1.3rem; }
+  .section-body li { margin: 0.5rem 0; }
+
+  .table-wrap {
+    width: 100%;
+    max-width: 100%;
+    margin: 1.25rem 0;
+    overflow-x: auto;
+    border-top: 2px solid var(--green-deep);
+    border-bottom: 2px solid var(--green-deep);
+  }
+
+  table {
+    width: 100%;
+    min-width: 34rem;
+    border-collapse: collapse;
+    font-size: 1rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  th, td {
+    padding: 0.7rem 0.8rem;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    background: var(--paper-deep);
+    font-family: "National Park", sans-serif;
+    font-weight: 700;
+  }
+
+  tbody tr:last-child td { border-bottom: 0; }
+
+  .found {
+    background-color: rgba(207, 128, 78, 0.25);
+    box-shadow: inset 8px 0 0 var(--red);
+    animation: foundFade 0.55s ease-out;
+  }
+
+  @keyframes foundFade {
+    from { background-color: rgba(207, 128, 78, 0); box-shadow: inset 8px 0 0 rgba(141, 46, 31, 0); }
+  }
+
+  .site-footer {
+    margin-top: 0;
+    padding-block: 2.5rem max(5rem, 80px);
+    background: var(--green-deep);
+    color: #f3e8d2;
+  }
+
+  .site-footer p { max-width: 70rem; margin: 0.5rem 0; }
+  .site-footer p:last-child { color: #e5d3b4; }
+
+  @media (min-width: 1000px) {
+    .guide {
+      display: grid;
+      grid-template-columns: minmax(250px, 320px) minmax(0, 1fr);
+      column-gap: clamp(2rem, 4vw, 4.5rem);
+      align-items: start;
+    }
+
+    .topic-list {
+      display: block;
+      position: sticky;
+      top: 1rem;
+      grid-column: 1;
+      grid-row: 1;
+      border-top: 1px solid var(--line);
+    }
+
+    .topic-list button {
+      display: block;
+      width: 100%;
+      min-height: 48px;
+      padding: 0.75rem 1rem;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .topic-list button[aria-current="true"] {
+      color: var(--red-dark);
+      background: var(--paper-deep);
+      box-shadow: inset 5px 0 0 var(--red);
+      font-weight: 700;
+    }
+
+    .topic {
+      display: none;
+      grid-column: 2;
+      grid-row: 1;
+      border-top: 0;
+    }
+
+    .topic.open-wide { display: block; }
+
+    .topic > summary {
+      cursor: default;
+      padding: 0 0 1.5rem;
+      pointer-events: none;
+    }
+
+    .topic > summary::before { display: none; }
+    .topic-name { font-size: clamp(2.5rem, 4.5vw, 4.25rem); }
+
+    .topic-body { display: block !important; }
+    .section > summary { padding-left: 1rem; }
+    .section-title { font-size: 1.25rem; }
+    .section-body { font-size: 1.125rem; padding-left: 1rem; }
+  }
+
+  @media (max-width: 899px) {
+    .hero-media img { object-position: 38% 50%; }
+    .questions a { grid-template-columns: minmax(0, 1fr) auto; }
+    .question-tag { grid-column: 1; grid-row: 2; }
+    .questions a::after { grid-column: 2; grid-row: 1 / span 2; }
+  }
+
+  @media (max-width: 520px) {
+    body { font-size: 1.0625rem; }
+    h1 { font-size: clamp(3.8rem, 19vw, 5.5rem); overflow-wrap: anywhere; }
+    .hero-copy { padding-bottom: 2rem; }
+    .section-body { font-size: 1.0625rem; }
+    th, td { padding: 0.55rem 0.65rem; }
+    .topic-body { min-width: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-media">
+      <img src="/img/canyon.jpg" alt="Wide view of Zion Canyon, with layered sandstone cliffs and the canyon floor." width="2400" height="1060" fetchpriority="high">
+    </div>
+    <div class="hero-copy wrap">
+      <h1>Zion, plainly</h1>
+      <p class="hero-sentence">An unofficial, plain-language guide to the rules that decide a day in Zion National Park.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="before" aria-labelledby="before-heading">
+      <div class="wrap">
+        <h2 class="section-heading" id="before-heading">Before you go</h2>
+        <ul class="questions">
+          <li><a href="#large-vehicles-single-vehicle-size-limits"><span class="question-text">Will my vehicle fit?</span><span class="question-tag">Large vehicles</span></a></li>
+          <li><a href="#shuttle-zion-canyon-line-schedule"><span class="question-text">When does the shuttle run?</span><span class="question-tag">Shuttle</span></a></li>
+          <li><a href="#pets-know-where-you-can-go"><span class="question-text">Where can my dog go?</span><span class="question-tag">Pets</span></a></li>
+          <li><a href="#angels-landing-how-to-time-your-application"><span class="question-text">How do I get an Angels Landing permit?</span><span class="question-tag">Angels Landing</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="guide-section" aria-labelledby="guide-heading">
+      <div class="wrap">
+        <h2 class="section-heading" id="guide-heading">The guide, by topic</h2>
+        <p class="guide-intro">Open a topic, then a section. The rules are the park's own words.</p>
+        <div id="guide" class="guide">
+          <p class="guide-status">Loading the guide.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>An unofficial guide. The rules are the National Park Service's own words, read on December 31, 2026. Check nps.gov/zion before you travel.</p>
+      <p>Photos: NPS / Wil Marischen, NPS / Abi Farish, NPS / Ally O'Rullian, NPS.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var guideEl = document.getElementById('guide');
+      var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var wide = window.matchMedia && window.matchMedia('(min-width: 1000px)');
+      var timers = new WeakMap();
+      var ready = false;
+      var activeTopic = null;
+      var topicList = null;
+
+      var topicPhotos = {
+        shuttle: {
+          src: '/img/shuttle.jpg',
+          alt: 'A white electric shuttle bus on the canyon road below tall sandstone cliffs.',
+          width: 2000,
+          height: 1333
+        },
+        pets: {
+          src: '/img/dogs.jpg',
+          alt: "Two dogs on leashes walking with visitors along the Pa'rus Trail, with sandstone cliffs above.",
+          width: 1920,
+          height: 1601
+        },
+        lodging: {
+          src: '/img/lodge.jpg',
+          alt: 'Zion Lodge among spring trees with the sandstone cliffs behind.',
+          width: 2000,
+          height: 667
+        },
+        camping: {
+          src: '/img/camp.jpg',
+          alt: 'Campers relaxing under cottonwood trees at a Zion campground.',
+          width: 2000,
+          height: 615
+        }
+      };
+
+      function makeElement(tag, className, text) {
+        var node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined && text !== null) node.textContent = text;
+        return node;
+      }
+
+      function renderBlocks(section) {
+        var body = makeElement('div', 'section-body');
+        var blocks = Array.isArray(section.blocks) ? section.blocks : [];
+        var i = 0;
+
+        while (i < blocks.length) {
+          var block = blocks[i] || {};
+          var kind = block.kind;
+
+          if (kind === 'li') {
+            var list = makeElement('ul');
+            while (i < blocks.length && blocks[i] && blocks[i].kind === 'li') {
+              list.appendChild(makeElement('li', null, blocks[i].text == null ? '' : blocks[i].text));
+              i += 1;
+            }
+            body.appendChild(list);
+          } else if (kind === 'row') {
+            var wrap = makeElement('div', 'table-wrap');
+            var table = makeElement('table');
+            var thead = document.createElement('thead');
+            var tbody = document.createElement('tbody');
+            var first = true;
+
+            while (i < blocks.length && blocks[i] && blocks[i].kind === 'row') {
+              var rowText = blocks[i].text == null ? '' : String(blocks[i].text);
+              var cells = rowText.split(' | ');
+              var tr = document.createElement('tr');
+
+              if (first) {
+                cells.forEach(function (cellText) {
+                  var th = makeElement('th', null, cellText);
+                  th.scope = 'col';
+                  tr.appendChild(th);
+                });
+                thead.appendChild(tr);
+                first = false;
+              } else {
+                cells.forEach(function (cellText) {
+                  tr.appendChild(makeElement('td', null, cellText));
+                });
+                tbody.appendChild(tr);
+              }
+              i += 1;
+            }
+
+            if (thead.childNodes.length) table.appendChild(thead);
+            if (tbody.childNodes.length) table.appendChild(tbody);
+            wrap.appendChild(table);
+            body.appendChild(wrap);
+          } else {
+            body.appendChild(makeElement('p', null, block.text == null ? '' : block.text));
+            i += 1;
+          }
+        }
+        return body;
+      }
+
+      function renderSection(section) {
+        var details = makeElement('details', 'section');
+        details.id = section.id;
+        var summary = document.createElement('summary');
+        summary.appendChild(makeElement('span', 'section-title', section.title == null ? '' : section.title));
+        details.appendChild(summary);
+        details.appendChild(renderBlocks(section));
+        return details;
+      }
+
+      function renderPage(page) {
+        var details = makeElement('details', 'topic');
+        details.id = page.id;
+        var summary = document.createElement('summary');
+        summary.appendChild(makeElement('span', 'topic-name', page.name == null ? '' : page.name));
+        details.appendChild(summary);
+
+        var body = makeElement('div', 'topic-body');
+        if (page.updated || page.source) {
+          var meta = makeElement('div', 'topic-meta');
+          if (page.updated) meta.appendChild(makeElement('span', null, 'Updated: ' + page.updated));
+          if (page.source) {
+            var sourceLink = makeElement('a', null, 'Official source');
+            sourceLink.href = page.source;
+            sourceLink.rel = 'noopener';
+            meta.appendChild(sourceLink);
+          }
+          body.appendChild(meta);
+        }
+
+        var photo = topicPhotos[page.id];
+        if (photo) {
+          var figure = makeElement('figure', 'topic-figure');
+          var img = document.createElement('img');
+          img.src = photo.src;
+          img.alt = photo.alt;
+          img.width = photo.width;
+          img.height = photo.height;
+          img.loading = 'lazy';
+          img.decoding = 'async';
+          figure.appendChild(img);
+          body.appendChild(figure);
+        }
+
+        var sections = Array.isArray(page.sections) ? page.sections : [];
+        sections.forEach(function (section) { body.appendChild(renderSection(section)); });
+        details.appendChild(body);
+        return details;
+      }
+
+      function chooseTopic(topic) {
+        if (!topic) return;
+        activeTopic = topic;
+        var topics = guideEl.querySelectorAll('.topic');
+        Array.prototype.forEach.call(topics, function (item) {
+          var chosen = item === topic;
+          item.classList.toggle('open-wide', chosen);
+          item.open = chosen;
+        });
+        if (topicList) {
+          Array.prototype.forEach.call(topicList.querySelectorAll('button'), function (button) {
+            button.setAttribute('aria-current', button.getAttribute('data-topic') === topic.id ? 'true' : 'false');
+          });
+        }
+      }
+
+      function setInitialTopic() {
+        if (!wide.matches) return;
+        var topics = guideEl.querySelectorAll('.topic');
+        if (!topics.length) return;
+        var initial = document.getElementById('shuttle') || topics[0];
+        if (!activeTopic || !activeTopic.isConnected) chooseTopic(initial);
+      }
+
+      function renderGuide(data) {
+        var pages = data && Array.isArray(data.pages) ? data.pages : [];
+        guideEl.replaceChildren();
+        if (!pages.length) {
+          guideEl.appendChild(makeElement('p', 'guide-status', 'No guide entries were found.'));
+          return;
+        }
+
+        topicList = makeElement('nav', 'topic-list');
+        topicList.setAttribute('aria-label', 'Guide topics');
+        pages.forEach(function (page) {
+          var button = makeElement('button', null, page.name == null ? '' : page.name);
+          button.type = 'button';
+          button.setAttribute('data-topic', page.id);
+          button.setAttribute('aria-current', 'false');
+          button.addEventListener('click', function () { chooseTopic(document.getElementById(page.id)); });
+          topicList.appendChild(button);
+        });
+        guideEl.appendChild(topicList);
+
+        var fragment = document.createDocumentFragment();
+        pages.forEach(function (page) { fragment.appendChild(renderPage(page)); });
+        guideEl.appendChild(fragment);
+        setInitialTopic();
+      }
+
+      function openHolders(target) {
+        var node = target;
+        while (node && node !== document.documentElement) {
+          if (node.tagName === 'DETAILS') node.open = true;
+          if (node.classList && node.classList.contains('topic')) {
+            if (wide.matches) chooseTopic(node);
+          }
+          node = node.parentElement;
+        }
+      }
+
+      function scrollToMiddle(target) {
+        target.scrollIntoView({ block: 'center', inline: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' });
+      }
+
+      function highlight(target) {
+        var previousTimer = timers.get(target);
+        if (previousTimer) clearTimeout(previousTimer);
+        target.classList.remove('found');
+        void target.offsetWidth;
+        target.classList.add('found');
+        var timer = setTimeout(function () {
+          target.classList.remove('found');
+          timers.delete(target);
+        }, 4000);
+        timers.set(target, timer);
+      }
+
+      function showId(id) {
+        if (!id) return;
+        var target = document.getElementById(id);
+        if (!target) return;
+        openHolders(target);
+        highlight(target);
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () { scrollToMiddle(target); });
+        });
+      }
+
+      function handleHash() {
+        if (!window.location.hash) return;
+        var id = window.location.hash.slice(1);
+        try { id = decodeURIComponent(id); } catch (error) {}
+        showId(id);
+      }
+
+      window.addEventListener('hashchange', function () { if (ready) handleHash(); });
+      if (wide.addEventListener) wide.addEventListener('change', function () { if (wide.matches) setInitialTopic(); });
+
+      function init() {
+        fetch('/guide.json', { cache: 'no-store' })
+          .then(function (response) {
+            if (!response.ok) throw new Error('HTTP ' + response.status);
+            return response.json();
+          })
+          .then(function (data) { renderGuide(data); })
+          .catch(function () {
+            guideEl.replaceChildren(makeElement('p', 'guide-status', 'The guide could not be loaded. Check that /guide.json is available.'));
+          })
+          .finally(function () { ready = true; handleHash(); });
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
