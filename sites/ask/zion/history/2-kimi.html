@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f4e9d5">
+<meta name="description" content="An unofficial guide to Zion National Park, arranging the park's published rules by topic.">
+<title>Zion, plainly</title>
+<link rel="icon" href="data:,">
+<style>
+  @font-face {
+    font-family: "National Park";
+    src: url("/font/national-park.woff2") format("woff2");
+    font-weight: 200 800;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "Source Serif 4";
+    src: url("/font/source-serif.woff2") format("woff2");
+    font-weight: 200 900;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  :root {
+    --paper: #f4e9d5;
+    --paper-light: #fbf5ea;
+    --paper-deep: #eadbc1;
+    --sandstone: #efd2ad;
+    --ink: #1f1a16;
+    --ink-soft: #594e43;
+    --oxide: #8f3524;
+    --oxide-dark: #742819;
+    --juniper: #2e4a3b;
+    --rule: #c8b596;
+    --rule-strong: #9d8564;
+    --focus: #0b5a51;
+    --serif: "Source Serif 4", Georgia, serif;
+    --display: "National Park", "Arial Narrow", sans-serif;
+    --sans: "National Park", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 1.125rem;
+    line-height: 1.65;
+    overflow-wrap: break-word;
+    overflow-x: hidden;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  a {
+    color: var(--oxide-dark);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  a:hover {
+    color: var(--juniper);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: var(--juniper);
+    color: var(--paper-light);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--display);
+  }
+
+  .page-wrap {
+    width: 100%;
+    max-width: 1320px;
+    margin-inline: auto;
+    padding-inline: clamp(18px, 4.5vw, 56px);
+  }
+
+  .skip-link {
+    position: absolute;
+    left: 12px;
+    top: -100px;
+    z-index: 30;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px 16px;
+    background-color: var(--ink);
+    color: var(--paper-light);
+    font-family: var(--sans);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .skip-link:focus {
+    top: 12px;
+  }
+
+  .masthead {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow: hidden;
+    isolation: isolate;
+    background-color: #2b211b;
+    color: #fff;
+  }
+
+  .masthead::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(20, 13, 9, 0.92) 0%,
+      rgba(20, 13, 9, 0.78) 25%,
+      rgba(20, 13, 9, 0.36) 52%,
+      rgba(20, 13, 9, 0.08) 78%
+    );
+  }
+
+  .masthead-photo {
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: center 48%;
+    animation: photo-settle 1.2s cubic-bezier(0.2, 0.65, 0.3, 1) both;
+  }
+
+  @keyframes photo-settle {
+    from {
+      transform: scale(1.06);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+
+  .site-intro {
+    width: 100%;
+    padding-top: 120px;
+    padding-bottom: clamp(36px, 7vh, 84px);
+  }
+
+  .eyebrow {
+    margin: 0 0 16px;
+    color: #f6dfbc;
+    font-family: var(--sans);
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(4.2rem, 11.2vw, 10.5rem);
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: -0.045em;
+  }
+
+  .lede {
+    max-width: 48ch;
+    margin: 24px 0 0;
+    color: #fff;
+    font-family: var(--serif);
+    font-size: clamp(1.25rem, 2.1vw, 1.65rem);
+    line-height: 1.4;
+  }
+
+  .before {
+    padding-block: clamp(44px, 6vw, 80px);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .before h2,
+  .topics h2 {
+    margin: 0 0 26px;
+    font-family: var(--display);
+    font-size: clamp(1.9rem, 3.4vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+  }
+
+  .questions {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-bottom: 1px solid var(--rule-strong);
+  }
+
+  .questions li {
+    border-top: 1px solid var(--rule-strong);
+  }
+
+  .questions a {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 76px;
+    padding: 20px 0;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .question-text {
+    font-family: var(--display);
+    font-size: clamp(1.65rem, 3.2vw, 2.85rem);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+  }
+
+  .question-topic {
+    flex: 0 0 auto;
+    color: var(--oxide-dark);
+    font-family: var(--sans);
+    font-size: clamp(0.95rem, 1.3vw, 1.1rem);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-align: right;
+  }
+
+  .questions a:hover .question-text {
+    color: var(--oxide);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+
+  main {
+    padding-block: clamp(40px, 5vw, 72px) 32px;
+  }
+
+  .guide-layout {
+    display: grid;
+    grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(36px, 5vw, 76px);
+  }
+
+  .topics {
+    position: sticky;
+    top: 24px;
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+    padding-bottom: 12px;
+  }
+
+  .topics h2 {
+    margin-bottom: 18px;
+    font-size: 1.75rem;
+  }
+
+  .topic-list {
+    margin: 0;
+    padding: 0;
+    border-bottom: 1px solid var(--rule);
+    list-style: none;
+  }
+
+  .topic-list li {
+    border-top: 1px solid var(--rule);
+  }
+
+  .topic-list a {
+    display: flex;
+    align-items: center;
+    min-height: 46px;
+    padding: 9px 10px 9px 12px;
+    border-left: 3px solid transparent;
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-decoration: none;
+  }
+
+  .topic-list a:hover {
+    color: var(--oxide-dark);
+    background-color: var(--paper-deep);
+  }
+
+  .topic-list a[aria-current="true"] {
+    border-left-color: var(--oxide);
+    background-color: var(--paper-deep);
+    color: var(--oxide-dark);
+  }
+
+  .guide {
+    min-width: 0;
+    border-top: 2px solid var(--ink);
+  }
+
+  .status {
+    margin: 0;
+    padding: 28px 0;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+
+  .status.error {
+    color: var(--oxide-dark);
+    font-style: normal;
+    font-weight: 600;
+  }
+
+  .topic {
+    display: none;
+    padding-block: 30px 52px;
+    border-bottom: 1px solid var(--rule-strong);
+  }
+
+  .topic.is-active {
+    display: block;
+  }
+
+  .topic-head {
+    margin-bottom: 22px;
+  }
+
+  .topic-title {
+    margin: 0 0 10px;
+    font-family: var(--display);
+    font-size: clamp(2.35rem, 4.4vw, 4rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    overflow-wrap: break-word;
+  }
+
+  .topic-toggle {
+    display: none;
+  }
+
+  .topic-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 18px;
+    margin: 0;
+    color: var(--ink-soft);
+    font-family: var(--serif);
+    font-size: 1rem;
+  }
+
+  .topic-meta time {
+    color: var(--ink);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .topic-meta .source a {
+    display: inline-flex;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    font-weight: 600;
+  }
+
+  .topic-photo {
+    margin: 20px 0 26px;
+  }
+
+  .topic-photo img {
+    width: 100%;
+    height: clamp(190px, 23vw, 320px);
+    object-fit: cover;
+    object-position: center;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .topic-photo[data-photo="dogs"] img {
+    object-position: center 62%;
+  }
+
+  .entries {
+    margin-top: 18px;
+  }
+
+  .entry {
+    border-top: 1px solid var(--rule);
+    scroll-margin-top: 32px;
+  }
+
+  .entry:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .entry > summary {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    min-height: 60px;
+    padding: 18px 4px;
+    color: var(--ink);
+    font-family: var(--display);
+    font-size: clamp(1.2rem, 1.7vw, 1.42rem);
+    font-weight: 600;
+    line-height: 1.3;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .entry > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .entry > summary::before {
+    content: "+";
+    flex: 0 0 auto;
+    width: 1.1em;
+    color: var(--oxide);
+    font-family: var(--sans);
+    font-size: 1.05em;
+    font-weight: 700;
+    line-height: 1.35;
+    text-align: center;
+  }
+
+  .entry[open] > summary::before {
+    content: "−";
+  }
+
+  .entry > summary:hover {
+    color: var(--oxide);
+  }
+
+  .entry-title {
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+
+  .entry-body {
+    padding: 0 0 28px clamp(28px, 4vw, 44px);
+  }
+
+  .entry-body p,
+  .entry-body .rule-list {
+    max-width: 66ch;
+    font-size: 1.125rem;
+    line-height: 1.65;
+  }
+
+  .entry-body p {
+    margin: 0 0 1em;
+  }
+
+  .entry-body p:last-child {
+    margin-bottom: 0;
+  }
+
+  .rule-list {
+    margin: 0 0 1em;
+    padding-left: 1.3em;
+  }
+
+  .rule-list li {
+    margin: 0.55em 0;
+    padding-left: 0.15em;
+  }
+
+  .rule-list li::marker {
+    color: var(--oxide);
+  }
+
+  .table-wrap {
+    width: 100%;
+    max-width: 100%;
+    margin: 1em 0 1.5em;
+    overflow-x: auto;
+    border-bottom: 2px solid var(--ink);
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table {
+    width: 100%;
+    min-width: 34rem;
+    border-collapse: collapse;
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.45;
+  }
+
+  th,
+  td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--rule);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  thead th {
+    background-color: var(--paper-deep);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    border-top: 2px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+  }
+
+  tbody td {
+    color: var(--ink);
+  }
+
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .entry.found {
+    background-color: var(--sandstone);
+    box-shadow: inset 6px 0 0 var(--oxide);
+    animation: found-fade 0.65s ease-out;
+  }
+
+  .entry.found > summary {
+    padding-left: 18px;
+    color: var(--oxide-dark);
+  }
+
+  .entry.found .entry-body {
+    padding-left: clamp(46px, calc(clamp(28px, 4vw, 44px) + 18px), 62px);
+  }
+
+  @keyframes found-fade {
+    from {
+      background-color: rgba(239, 210, 173, 0);
+    }
+    to {
+      background-color: var(--sandstone);
+    }
+  }
+
+  .site-footer {
+    padding-top: clamp(36px, 5vw, 56px);
+    padding-bottom: 120px;
+    background-color: var(--juniper);
+    color: var(--paper-light);
+  }
+
+  .site-footer p {
+    max-width: 80ch;
+    margin: 0 0 12px;
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+
+  .site-footer p:last-child {
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 860px) {
+    h1 {
+      font-size: clamp(3.35rem, 17vw, 6rem);
+      line-height: 0.92;
+      letter-spacing: -0.045em;
+    }
+
+    .lede {
+      max-width: 38ch;
+    }
+
+    .guide-layout {
+      display: block;
+    }
+
+    .topics {
+      position: static;
+      max-height: none;
+      margin-bottom: 40px;
+      overflow: visible;
+    }
+
+    .topic-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 20px;
+    }
+
+    .guide {
+      border-top: 0;
+    }
+
+    .topic,
+    .topic.is-active {
+      display: block;
+      padding-block: 0;
+      border-top: 2px solid var(--ink);
+      border-bottom: 0;
+    }
+
+    .topic:last-child {
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .topic-head {
+      position: relative;
+      margin: 0;
+      padding: 20px 58px 20px 0;
+    }
+
+    .topic-title {
+      margin: 0;
+      font-size: clamp(1.7rem, 7vw, 2.2rem);
+      line-height: 1.1;
+    }
+
+    .topic-toggle {
+      position: absolute;
+      top: 14px;
+      right: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 1px solid var(--rule-strong);
+      background: transparent;
+      color: var(--oxide-dark);
+      font-family: var(--sans);
+      font-size: 1.6rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .topic-toggle::before {
+      content: "+";
+    }
+
+    .topic.is-open .topic-toggle::before {
+      content: "−";
+    }
+
+    .topic-meta,
+    .topic-body-wrap {
+      margin-bottom: 20px;
+    }
+
+    .topic-head .topic-meta {
+      margin: 8px 0 0;
+      font-size: 0.95rem;
+    }
+
+    .topic-body {
+      display: none;
+      padding-bottom: 28px;
+    }
+
+    .topic.is-open > .topic-body {
+      display: block;
+    }
+
+    .topic-photo img {
+      height: clamp(175px, 48vw, 260px);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .questions a {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      padding-block: 22px;
+    }
+
+    .question-topic {
+      text-align: left;
+    }
+
+    .topic-list {
+      grid-template-columns: 1fr;
+    }
+
+    .entry-body {
+      padding-left: 0;
+    }
+
+    .entry.found > summary {
+      padding-left: 14px;
+    }
+
+    .entry.found .entry-body {
+      padding-left: 14px;
+      padding-right: 10px;
+    }
+
+    th,
+    td {
+      padding: 10px;
+      font-size: 1rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#guide">Skip to the guide</a>
+
+<header class="masthead">
+  <img class="masthead-photo" src="/img/canyon.jpg" width="2400" height="1060" alt="Wide view of Zion Canyon's cream and red sandstone cliffs above the canyon floor." fetchpriority="high" decoding="async">
+  <div class="site-intro page-wrap">
+    <p class="eyebrow">Zion National Park, Utah</p>
+    <h1>Zion, plainly</h1>
+    <p class="lede">The park's own published rules, arranged so you can find the one that decides your day.</p>
+  </div>
+</header>
+
+<section class="before" aria-labelledby="before-heading">
+  <div class="page-wrap">
+    <h2 id="before-heading">Before you go</h2>
+    <ul class="questions">
+      <li><a href="#large-vehicles-single-vehicle-size-limits"><span class="question-text">Will my vehicle fit?</span><span class="question-topic">Large vehicles</span></a></li>
+      <li><a href="#shuttle-zion-canyon-line-schedule"><span class="question-text">When does the shuttle run?</span><span class="question-topic">Shuttle</span></a></li>
+      <li><a href="#pets-please-follow-the-rules-of-b-a-r-k"><span class="question-text">Where can my dog go?</span><span class="question-topic">Pets</span></a></li>
+      <li><a href="#angels-landing-how-to-time-your-application"><span class="question-text">How do I get an Angels Landing permit?</span><span class="question-topic">Angels Landing</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<main id="main">
+  <div class="page-wrap guide-layout">
+    <nav class="topics" aria-labelledby="topics-heading">
+      <h2 id="topics-heading">The guide by topic</h2>
+      <ol id="topic-list" class="topic-list"></ol>
+    </nav>
+    <div id="guide" class="guide" aria-busy="true"></div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="page-wrap">
+    <p>An unofficial guide. The rules are the National Park Service's own words, read on December 31, 2026. Check nps.gov/zion before you travel.</p>
+    <p>Photos: NPS / Wil Marischen, NPS / Abi Farish, NPS / Ally O'Rullian, NPS.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  const guideEl = document.getElementById("guide");
+  const topicListEl = document.getElementById("topic-list");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const wideScreen = window.matchMedia("(min-width: 861px)");
+  const foundTimers = new Map();
+  let lastHandled = { id: "", time: 0 };
+
+  const TOPIC_PHOTOS = {
+    shuttle: {
+      src: "/img/shuttle.jpg",
+      width: 2000,
+      height: 1333,
+      alt: "A white electric shuttle bus below tall sandstone cliffs."
+    },
+    pets: {
+      src: "/img/dogs.jpg",
+      width: 1920,
+      height: 1601,
+      alt: "Dogs on leashes on the Pa'rus Trail."
+    },
+    lodging: {
+      src: "/img/lodge.jpg",
+      width: 2000,
+      height: 667,
+      alt: "Zion Lodge among green spring trees with sandstone cliffs behind."
+    },
+    camping: {
+      src: "/img/camp.jpg",
+      width: 2000,
+      height: 615,
+      alt: "Campers and tents under cottonwood trees at a campground."
+    }
+  };
+
+  function makeElement(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = String(text);
+    return node;
+  }
+
+  function buildTable(rowsText) {
+    const wrap = makeElement("div", "table-wrap");
+    const table = document.createElement("table");
+    const parsedRows = rowsText.map(function (row) {
+      return row.split("|").map(function (cell) {
+        return cell.trim();
+      });
+    });
+
+    const thead = document.createElement("thead");
+    const headerRow = document.createElement("tr");
+    const headerCells = parsedRows[0] || [];
+
+    headerCells.forEach(function (cellText) {
+      const th = document.createElement("th");
+      th.scope = "col";
+      th.textContent = cellText;
+      headerRow.appendChild(th);
+    });
+
+    thead.appendChild(headerRow);
+    table.appendChild(thead);
+
+    if (parsedRows.length > 1) {
+      const tbody = document.createElement("tbody");
+      for (let r = 1; r < parsedRows.length; r++) {
+        const tr = document.createElement("tr");
+        parsedRows[r].forEach(function (cellText) {
+          const td = document.createElement("td");
+          td.textContent = cellText;
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      }
+      table.appendChild(tbody);
+    }
+
+    wrap.appendChild(table);
+    return wrap;
+  }
+
+  function appendBlocks(container, blocks) {
+    let i = 0;
+
+    while (i < blocks.length) {
+      const block = blocks[i] || {};
+      const kind = block.kind;
+
+      if (kind === "li") {
+        const ul = makeElement("ul", "rule-list");
+        while (i < blocks.length && (blocks[i] || {}).kind === "li") {
+          const item = blocks[i] || {};
+          const li = document.createElement("li");
+          li.textContent = item.text !== undefined && item.text !== null ? String(item.text) : "";
+          ul.appendChild(li);
+          i++;
+        }
+        container.appendChild(ul);
+      } else if (kind === "row") {
+        const rows = [];
+        while (i < blocks.length && (blocks[i] || {}).kind === "row") {
+          const rowBlock = blocks[i] || {};
+          rows.push(rowBlock.text !== undefined && rowBlock.text !== null ? String(rowBlock.text) : "");
+          i++;
+        }
+        container.appendChild(buildTable(rows));
+      } else {
+        const p = document.createElement("p");
+        p.textContent = block.text !== undefined && block.text !== null ? String(block.text) : "";
+        container.appendChild(p);
+        i++;
+      }
+    }
+  }
+
+  function createEntry(section) {
+    const details = document.createElement("details");
+    details.className = "entry";
+    if (section && section.id !== undefined && section.id !== null) {
+      details.setAttribute("id", String(section.id));
+    }
+
+    const summary = document.createElement("summary");
+    const title = makeElement(
+      "span",
+      "entry-title",
+      section && section.title !== undefined && section.title !== null ? section.title : ""
+    );
+    summary.appendChild(title);
+    details.appendChild(summary);
+
+    const body = makeElement("div", "entry-body");
+    const blocks = section && Array.isArray(section.blocks) ? section.blocks : [];
+    appendBlocks(body, blocks);
+    details.appendChild(body);
+
+    return details;
+  }
+
+  function createTopic(page, index) {
+    const article = document.createElement("article");
+    article.className = "topic";
+    article.setAttribute("id", String(page.id));
+    if (index === 0) {
+      article.classList.add("is-active", "is-open");
+    }
+
+    const header = document.createElement("header");
+    header.className = "topic-head";
+
+    const title = makeElement(
+      "h2",
+      "topic-title",
+      page.name !== undefined && page.name !== null ? page.name : page.id
+    );
+    header.appendChild(title);
+
+    const bodyId = "topic-body-" + index;
+    const toggle = makeElement("button", "topic-toggle");
+    toggle.setAttribute("type", "button");
+    toggle.setAttribute("aria-expanded", index === 0 ? "true" : "false");
+    toggle.setAttribute("aria-controls", bodyId);
+    toggle.setAttribute("aria-label", "Open or close " + (page.name !== undefined && page.name !== null ? page.name : page.id));
+    header.appendChild(toggle);
+
+    const meta = makeElement("p", "topic-meta");
+
+    if (page.updated !== undefined && page.updated !== null && String(page.updated).trim() !== "") {
+      const updated = makeElement("span", "updated");
+      updated.appendChild(document.createTextNode("Updated "));
+      const time = document.createElement("time");
+      time.textContent = String(page.updated);
+      updated.appendChild(time);
+      meta.appendChild(updated);
+    }
+
+    if (page.source !== undefined && page.source !== null && String(page.source).trim() !== "") {
+      const sourceWrap = makeElement("span", "source");
+      const link = document.createElement("a");
+      link.setAttribute("href", String(page.source));
+      link.textContent = "Source";
+      sourceWrap.appendChild(link);
+      meta.appendChild(sourceWrap);
+    }
+
+    if (meta.childNodes.length > 0) {
+      header.appendChild(meta);
+    }
+
+    article.appendChild(header);
+
+    const body = makeElement("div", "topic-body");
+    body.id = bodyId;
+
+    const photo = TOPIC_PHOTOS[String(page.id)];
+    if (photo) {
+      const figure = document.createElement("figure");
+      figure.className = "topic-photo";
+      figure.setAttribute("data-photo", String(page.id));
+
+      const img = document.createElement("img");
+      img.src = photo.src;
+      img.alt = photo.alt;
+      img.width = photo.width;
+      img.height = photo.height;
+      img.loading = "lazy";
+      img.decoding = "async";
+
+      figure.appendChild(img);
+      body.appendChild(figure);
+    }
+
+    const entries = makeElement("div", "entries");
+    const sections = Array.isArray(page.sections) ? page.sections : [];
+    sections.forEach(function (section) {
+      entries.appendChild(createEntry(section));
+    });
+    body.appendChild(entries);
+    article.appendChild(body);
+
+    return article;
+  }
+
+  function renderGuide(pages) {
+    topicListEl.textContent = "";
+    guideEl.textContent = "";
+
+    const listFragment = document.createDocumentFragment();
+    const guideFragment = document.createDocumentFragment();
+
+    pages.forEach(function (page, index) {
+      if (!page) return;
+
+      const li = document.createElement("li");
+      const link = document.createElement("a");
+      link.setAttribute("href", "#" + String(page.id));
+      link.textContent = page.name !== undefined && page.name !== null ? String(page.name) : String(page.id);
+      if (index === 0) link.setAttribute("aria-current", "true");
+      li.appendChild(link);
+      listFragment.appendChild(li);
+
+      guideFragment.appendChild(createTopic(page, index));
+    });
+
+    topicListEl.appendChild(listFragment);
+    guideEl.appendChild(guideFragment);
+  }
+
+  function updateTopicLinks(topicId) {
+    const links = topicListEl.querySelectorAll('a[href^="#"]');
+    links.forEach(function (link) {
+      if (link.getAttribute("href") === "#" + topicId) {
+        link.setAttribute("aria-current", "true");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  }
+
+  function showTopic(article, exclusiveMobile) {
+    if (!article) return;
+
+    if (wideScreen.matches) {
+      guideEl.querySelectorAll("article.topic").forEach(function (other) {
+        other.classList.toggle("is-active", other === article);
+      });
+      updateTopicLinks(article.id);
+    } else {
+      if (exclusiveMobile) {
+        guideEl.querySelectorAll("article.topic.is-open").forEach(function (other) {
+          if (other !== article) setMobileTopicOpen(other, false);
+        });
+      }
+      setMobileTopicOpen(article, true);
+    }
+  }
+
+  function setMobileTopicOpen(article, open) {
+    article.classList.toggle("is-open", open);
+    const button = article.querySelector(".topic-toggle");
+    if (button) button.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  function syncTopicLayout() {
+    const topics = Array.from(guideEl.querySelectorAll("article.topic"));
+    if (!topics.length) return;
+
+    if (wideScreen.matches) {
+      const active = guideEl.querySelector("article.topic.is-active") || topics[0];
+      topics.forEach(function (topic) {
+        topic.classList.toggle("is-active", topic === active);
+      });
+      updateTopicLinks(active.id);
+    }
+  }
+
+  guideEl.addEventListener("click", function (event) {
+    const button = event.target.closest ? event.target.closest(".topic-toggle") : null;
+    if (!button || wideScreen.matches) return;
+
+    const article = button.closest("article.topic");
+    const willOpen = !article.classList.contains("is-open");
+    if (willOpen) {
+      showTopic(article, true);
+    } else {
+      setMobileTopicOpen(article, false);
+    }
+  });
+
+  function getHashId() {
+    const hash = window.location.hash;
+    if (!hash || hash === "#") return "";
+    try {
+      return decodeURIComponent(hash.slice(1));
+    } catch (error) {
+      return hash.slice(1);
+    }
+  }
+
+  function revealTarget(id) {
+    if (!id) return false;
+
+    const target = document.getElementById(id);
+    if (!target) return false;
+
+    const isEntry = target.matches("details.entry");
+    const isTopic = target.matches("article.topic");
+    if (!isEntry && !isTopic) return false;
+
+    const parentTopic = isTopic ? target : target.closest("article.topic");
+    if (parentTopic) showTopic(parentTopic, true);
+
+    if (isEntry) {
+      target.open = true;
+      target.classList.add("found");
+      const previous = foundTimers.get(target);
+      if (previous) window.clearTimeout(previous);
+      const timer = window.setTimeout(function () {
+        target.classList.remove("found");
+        foundTimers.delete(target);
+      }, 4000);
+      foundTimers.set(target, timer);
+    }
+
+    const behavior = reduceMotion.matches ? "auto" : "smooth";
+    const block = isEntry ? "center" : "start";
+
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        target.scrollIntoView({ behavior: behavior, block: block, inline: "nearest" });
+      });
+    });
+
+    return true;
+  }
+
+  function revealFromLocation() {
+    const id = getHashId();
+    if (!id) return;
+
+    const target = document.getElementById(id);
+    if (!target || !(target.matches("details.entry") || target.matches("article.topic"))) return;
+
+    const now = Date.now();
+    if (lastHandled.id === id && now - lastHandled.time < 150) return;
+
+    lastHandled = { id: id, time: now };
+    revealTarget(id);
+  }
+
+  document.addEventListener("click", function (event) {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+      return;
+    }
+
+    const source = event.target;
+    if (!(source instanceof Element)) return;
+
+    const link = source.closest('a[href^="#"]');
+    if (!link) return;
+
+    const href = link.getAttribute("href");
+    if (!href || href === "#") return;
+
+    let id;
+    try {
+      id = decodeURIComponent(href.slice(1));
+    } catch (error) {
+      id = href.slice(1);
+    }
+
+    if (!id) return;
+
+    const target = document.getElementById(id);
+    if (!target || !(target.matches("details.entry") || target.matches("article.topic"))) {
+      return;
+    }
+
+    event.preventDefault();
+
+    const newHash = "#" + id;
+    if (window.location.hash !== newHash) {
+      window.history.pushState(null, "", newHash);
+    }
+
+    lastHandled = { id: id, time: Date.now() };
+    revealTarget(id);
+  });
+
+  window.addEventListener("hashchange", revealFromLocation);
+  window.addEventListener("popstate", revealFromLocation);
+
+  if (wideScreen.addEventListener) {
+    wideScreen.addEventListener("change", syncTopicLayout);
+  } else if (wideScreen.addListener) {
+    wideScreen.addListener(syncTopicLayout);
+  }
+
+  function loadGuide() {
+    if (!guideEl) return;
+
+    guideEl.setAttribute("aria-busy", "true");
+    guideEl.appendChild(makeElement("p", "status", "Loading the guide..."));
+
+    fetch("/guide.json")
+      .then(function (response) {
+        if (!response.ok) {
+          throw new Error("Could not load guide.json: " + response.status);
+        }
+        return response.json();
+      })
+      .then(function (data) {
+        const pages = data && Array.isArray(data.pages) ? data.pages : [];
+        renderGuide(pages);
+        guideEl.removeAttribute("aria-busy");
+        syncTopicLayout();
+        revealFromLocation();
+      })
+      .catch(function (error) {
+        guideEl.textContent = "";
+        guideEl.appendChild(makeElement("p", "status error", "The guide could not be loaded."));
+        guideEl.removeAttribute("aria-busy");
+        console.error(error);
+      });
+  }
+
+  loadGuide();
+})();
+</script>
+</body>
+</html>
