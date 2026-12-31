@@ -78,7 +78,7 @@ const smooth = x => x * x * (3 - 2 * x);
   let n = 0, hand = opt.phone ? [opt.width / 2, opt.height * .7] : [opt.width * .62, opt.height * .56], down = false;
   const frame = async () => {
     await page.evaluate(([ms, x, y, down]) => { __hand(x, y, down); return __step(ms) }, [ms, ...hand, down]);
-    const { data } = await cdp.send("Page.captureScreenshot", { format: "jpeg", quality: 95 }); n++;
+    const { data } = await cdp.send("Page.captureScreenshot", { format: "jpeg", quality: 95, clip: { x: 0, y: 0, width: +opt.width, height: +opt.height, scale } }); n++;
     if (!ff.stdin.write(Buffer.from(data, "base64"))) await once(ff.stdin, "drain");
   };
   const run = async s => { for (let i = 0; i < Math.round(s * fps); i++) await frame() };
