@@ -927,14 +927,23 @@
       var r = canvas.getBoundingClientRect();
       var x = (ev.clientX - r.left) / r.width * master.W;
       var y = (ev.clientY - r.top) / r.height * master.H;
-      var reach = 44 * (master.W / r.width);
       var best = -1, bestD = Infinity;
       for (var i = 0; i < 5; i++) {
         var n = master.slots[i];
+        var inBox = x >= n.x0 - 4 && x <= n.x1 + 4 && y >= n.y0 - 4 && y <= n.y1 + 4;
+        if (!inBox) continue;
         var d = Math.hypot(x - n.cx, y - n.cy);
         if (d < bestD) { bestD = d; best = i; }
       }
-      return (best >= 0 && bestD <= reach) ? best : -1;
+      if (best >= 0) return best;
+      var reach = 44 * (master.W / r.width);
+      bestD = Infinity;
+      for (var j = 0; j < 5; j++) {
+        var m = master.slots[j];
+        var dj = Math.hypot(x - m.cx, y - m.cy);
+        if (dj < bestD) { bestD = dj; best = j; }
+      }
+      return (best >= 0 && bestD <= reach * 0.55) ? best : -1;
     }
 
     var drag = null;
