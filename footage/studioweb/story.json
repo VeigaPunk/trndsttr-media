@@ -1,0 +1,33 @@
+{
+ "background": "#0b0b0c", "accent": "#5ef06a", "duck": 0.3,
+ "beds": {"beat": {"file": "beat.wav", "gain": -9}},
+ "shots": [
+  {"line": "hook", "look": "web", "shade": true, "bed": "beat",
+   "tall": [["templates.mp4", 16.4, 18.6, 1, 0.4, 0.66], ["game.mp4", 2.6, 4.6, 0.9, 0.3, 0.6, 1.25], ["community.mp4", 9, 11.4, 1, 0.45, 0.06, 1.25], ["motion.mp4", 6.5, 8.6, 0.9, 1, 0.3, 1.7]],
+   "wide": [["templates.mp4", 16.4, 18.6, 1, 0.6, 1, 1.12], ["game.mp4", 2.6, 4.6, 0.9, 0.6, 1, 1.12], ["community.mp4", 9, 11.4, 1, 0.2, 0, 1.3], ["motion.mp4", 6.5, 8.6, 0.9, 1, 0.5, 1.5]]},
+  {"line": "ask", "look": "web", "shade": true, "bed": "beat", "chip": {"pt": "open-design.ai/studio", "en": "open-design.ai/studio"},
+   "tall": [["home.mp4", 1.2, 5.6, 1.2, 0.2, 0.55, 1.15], ["home.mp4", 6.8, 9.8, 0.8, 0.3, 0.66], ["home.mp4", 9.9, 12.8, 0.8, 0.3, 0.66], ["home.mp4", 13.9, 16, 0.7, 0.6, 0.66], ["home.mp4", 16.6, 18.6, 0.6, 0.6, 0.66], ["home.mp4", 20, 22.3, 0.8, 0.6, 0.66]],
+   "wide": [["home.mp4", 1.2, 5.6, 1.2, 0.2, 0.5, 1.15], ["home.mp4", 6.8, 9.8, 0.8, 0.3], ["home.mp4", 9.9, 12.8, 0.8, 0.3], ["home.mp4", 13.9, 16, 0.7, 0.6], ["home.mp4", 16.6, 18.6, 0.6, 0.6], ["home.mp4", 20, 22.3, 0.8, 0.6]]},
+  {"line": "system", "look": "web", "shade": true, "bed": "beat", "chip": "Design Studio",
+   "tall": [["system.mp4", 1.6, 11.6, 2.4, 0.75, 0.56, 1.3], ["system.mp4", 12.8, 21.4, 1.4, 0.2, 0.5, 1.4]],
+   "wide": [["system.mp4", 1.6, 11.6, 2.4, 0.7, 0.55, 1.4], ["system.mp4", 12.8, 21.4, 1.4, 0.2, 0.5, 1.4]]},
+  {"line": "template", "look": "web", "shade": true, "bed": "beat", "chip": "Design Studio",
+   "tall": [["templates.mp4", 1, 10, 1.2, 0.5, 0.66], ["templates.mp4", 13.6, 19, 1, 0.5, 0.66]],
+   "wide": [["templates.mp4", 1, 10, 1.2, 0.5], ["templates.mp4", 13.6, 19, 1, 0.5]]},
+  {"line": "open", "look": "web", "shade": true, "bed": "beat", "chip": "Design Studio",
+   "tall": [["dashboard.mp4", 0.6, 6.6, 1, 0.1, 0.12, 1.3]], "wide": [["dashboard.mp4", 0.6, 6.6, 1, 0.1, 0.1, 1.15]]},
+  {"line": "game", "look": "web", "shade": true, "bed": "beat", "chip": "Game Studio",
+   "tall": [["game.mp4", 0.4, 6.4, 1, 0.4, 0.62]], "wide": [["game.mp4", 0.4, 6.4, 1, 0.4]]},
+  {"line": "motion", "look": "web", "shade": true, "bed": "beat", "chip": "Motion Studio",
+   "tall": [["motion.mp4", 0.6, 15.5, 1, 1, 0.3, 1.7]], "wide": [["motion.mp4", 0.6, 15.5, 1, 1, 0.5, 1.15]]},
+  {"line": "share", "look": "web", "shade": true, "bed": "beat", "chip": {"pt": "Comunidade", "en": "Community"},
+   "tall": [["community.mp4", 0.4, 7, 1.2, 0.3, 0.45], ["community.mp4", 8.4, 14.6, 1, 0.3, 0.06, 1.15]],
+   "wide": [["community.mp4", 0.4, 7, 1.2, 0.3], ["community.mp4", 8.4, 14.6, 1, 0.3, 0, 1.25]]},
+  {"line": "sign", "look": "web", "shade": true, "bed": "beat", "chip": "DeepSeek V4.1 Flash 1214",
+   "tall": [["model.mp4", 0.5, 4.2, 1, 0, 0.78, 1.6]], "wide": [["model.mp4", 0.5, 4.2, 1, 0, 0.75, 1.6]]},
+  {"line": "phone", "look": "app", "bed": "beat", "chip": "OPD Code", "film": [["pt-1-type-model-effort-build.mp4", 0.6, 10.8, 1.2, 0], ["pt-1-type-model-effort-build.mp4", 16.5, 22.4, 1, 0]]},
+  {"line": "build", "look": "app", "bed": "beat", "chip": "DeepSeek V4.1 Flash 1214 · Max", "film": [["pt-1-type-model-effort-build.mp4", 22.6, 29, 1.1, 0], ["pt-1-type-model-effort-build.mp4", 30, 59, 1, 0.9], ["pt-2-deepseek-working-chat.mp4", 44, 51, 1, 0.9]]},
+  {"line": "result", "look": "app", "bed": "beat", "chip": "DeepSeek V4.1 Flash 1214 · Max", "hold": 1.2, "film": [["pt-4-first-version-in-the-app.mp4", 4.6, 10.5, 0.8, 0.1], ["pt-4-first-version-in-the-app.mp4", 13.2, 31, 2.4, 0.3]]},
+  {"line": "close", "end": true, "bed": "beat", "look": "app"}
+ ]
+}
