@@ -57,5 +57,11 @@
     "fill": "#FF000000"
    }
   ]
+ },
+ "film": {
+  "pt": [
+   "wait 2",
+   "shot mesa"
+  ]
  }
 }
