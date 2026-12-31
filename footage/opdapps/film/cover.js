@@ -1,11 +1,11 @@
-// The covers of the film: both apps on phones, over their own colours.   NODE_PATH=$(npm root -g) node cover.js FORNO_SHOT NACAR_SHOT OUT_DIR
-// The shots are phone screens (9:19.5), at least 780 px wide.
+// The covers of the film: both apps on phones, over their own colours.   NODE_PATH=$(npm root -g) node cover.js FORNO_SHOT NACAR_SHOT OUT_DIR LANG...
+// The shots are phone screens (9:19.5), at least 780 px wide, in the language of the cover.
 const { chromium } = require("playwright"), fs = require("fs"), path = require("path");
-const [a, b, out] = process.argv.slice(2), pic = p => "data:image/" + (p.endsWith("png") ? "png" : "jpeg") + ";base64," + fs.readFileSync(p).toString("base64");
+const [a, b, out, ...langs] = process.argv.slice(2), pic = p => "data:image/" + (p.endsWith("png") ? "png" : "jpeg") + ";base64," + fs.readFileSync(p).toString("base64");
 const says = { pt: ["2 apps", "2 sites", "feitos no celular"], en: ["2 apps", "2 websites", "made on a phone"] };
 (async () => {
   const browser = await chromium.launch();
-  for (const lang of ["pt", "en"]) for (const wide of [true, false]) {
+  for (const lang of langs) for (const wide of [true, false]) {
     const [w, h] = wide ? [1280, 720] : [1080, 1920], [one, two, how] = says[lang];
     const page = await browser.newPage({ viewport: { width: w, height: h } });
     const phone = (src, css) => `<div class=ph style="${css}"><img src="${pic(src)}"></div>`;

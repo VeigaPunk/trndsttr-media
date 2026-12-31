@@ -13,7 +13,10 @@ Films OPD Code while an Open Design Go subscription makes two apps, turns each r
 | Build the IPA and film the iPhone app | `iphone.sh apps/NAME OUT`, run by [`opdapps.yml`](../../.github/workflows/opdapps.yml) on a Mac |
 | Film a website, or an app in the browser | `node web.js URL|DIR OUT.mp4 STEPS.json` |
 | Cut the film | `python film/build.py film/story.json pt wide OUT.mp4 --takes DIR --voice DIR --music FILE` |
+| Make the covers | `node film/cover.js FORNO_SHOT NACAR_SHOT OUT_DIR LANG...` |
 
 `lines.json` holds the narration. `film/story.json` says what each line shows; a part can start at a spoken word, so one story serves both languages. New takes need new times.
 
 The effort setting needs OPD Code 0.4.0 or newer.
+
+The finished apps are in `apps/`. Vercel serves them from there: [forno-miudo.vercel.app](https://forno-miudo.vercel.app) and [atelie-nacar.vercel.app](https://atelie-nacar.vercel.app). The signed APK and the IPA of each app are in its `get/` folder; no signing key is in this repository.

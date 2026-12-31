@@ -4,7 +4,7 @@
 set -uo pipefail
 dir=$(cd "$1" && pwd); plan=$(cd "$(dirname "$0")" && pwd)/configs/$(basename "$dir").json; mkdir -p "$2"; out=$(cd "$2" && pwd)
 cd "$dir/ios"
-name=$(sed -n 's/^name: //p' project.yml); label=$(/usr/libexec/PlistBuddy -c 'Print CFBundleDisplayName' App/Info.plist)
+name=$(sed -n 's/^name: //p' project.yml); version=$(sed -n 's/.*MARKETING_VERSION: "\(.*\)"/\1/p' project.yml); label=$(/usr/libexec/PlistBuddy -c 'Print CFBundleDisplayName' App/Info.plist)
 stamp() { while IFS= read -r line; do printf '%s\t%s\n' "$(python3 -c 'import time; print(f"{time.time():.2f}")')" "$line"; done; }
 zip=$(mktemp -d)/xcodegen.zip
 curl -fsSL --retry 3 -o "$zip" https://github.com/yonaskolb/XcodeGen/releases/download/2.49.0/xcodegen.zip
@@ -15,9 +15,9 @@ unzip -q -o "$zip" -d "$(dirname "$zip")"
   echo "\$ xcodegen generate"; "$(dirname "$zip")/xcodegen/bin/xcodegen" generate
   echo "\$ xcodebuild -configuration Release -sdk iphoneos"
   xcodebuild build -project "$name.xcodeproj" -scheme "$name" -configuration Release -sdk iphoneos -derivedDataPath build/dd CODE_SIGNING_ALLOWED=NO 2>&1 | grep -E '^(CompileSwift|SwiftCompile|SwiftDriver|CompileAssetCatalog|CpResource|Ld|ProcessInfoPlist|Validate|\*\*)|error:|warning:' | sed -E "s#$dir/##g; s#/Users/[^ ]*/build/dd/#…/#g" | cut -c1-160
-  echo "\$ tools/package-ipa.sh $name.app"; bash tools/package-ipa.sh "build/dd/Build/Products/Release-iphoneos/$name.app" "$out/$name-1.0.0.ipa"
+  echo "\$ tools/package-ipa.sh $name.app"; bash tools/package-ipa.sh "build/dd/Build/Products/Release-iphoneos/$name.app" "$out/$name-$version.ipa"
 } 2>&1 | stamp | tee "$out/build.tsv" | cut -f2-
-[ -f "$out/$name-1.0.0.ipa" ] || exit 1
+[ -f "$out/$name-$version.ipa" ] || exit 1
 udid=$(xcrun simctl list devices available -j | python3 -c '
 import json, re, sys
 found = [(tuple(map(int, re.findall(r"\d+", runtime.split("iOS-")[-1]))), len(d["name"]), d["name"], d["udid"])

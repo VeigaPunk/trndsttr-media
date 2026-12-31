@@ -45,13 +45,18 @@
     }).join('');
   }
 
+  let proximasAtual = null;
   function renderProximas(fornadas, agora) {
     if (!elProximas) return;
-    elProximas.innerHTML = fornadas.map(function (t) {
+    const html = fornadas.map(function (t) {
       const e = FM.estadoFornada(t, { agora: agora });
       return '<li><a href="app/index.html"><b>' + FM.hora(t) + '</b><span>' +
         FM.tn('tabua_livres', e.livres) + '</span></a></li>';
     }).join('');
+    /* só troca os links quando algo muda, para nenhum toque se perder no meio da troca */
+    if (html === proximasAtual) return;
+    proximasAtual = html;
+    elProximas.innerHTML = html;
   }
 
   function renderForno() {

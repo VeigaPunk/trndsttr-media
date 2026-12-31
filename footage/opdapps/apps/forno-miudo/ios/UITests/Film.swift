@@ -1,7 +1,7 @@
 import XCTest
 
 /// Opens the app from the home screen and walks through it as STEPS says, one step a line:
-/// tap WORDS, near X Y (hundredths of the screen), down N, up N, type WORDS, wait SECONDS, shot NAME.
+/// tap WORDS, go WORDS (a tap that makes WORDS go away, tried again when it did not), near X Y (hundredths of the screen), down N, up N, type WORDS, wait SECONDS, shot NAME.
 /// Fails when something to tap is not there, so it is the smoke test of the app too.
 final class Film: XCTestCase {
     private let env = ProcessInfo.processInfo.environment
@@ -15,8 +15,8 @@ final class Film: XCTestCase {
         try? XCUIScreen.main.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: "\(folder)/\(name).png"))
     }
 
-    private func find(_ words: String) -> XCUIElement? {
-        for test in ["label == %@", "label BEGINSWITH[c] %@", "label CONTAINS[c] %@"] {
+    private func find(_ words: String, exactly: Bool = false) -> XCUIElement? {
+        for test in ["label == %@", "label BEGINSWITH[c] %@", "label CONTAINS[c] %@"].prefix(exactly ? 1 : 3) {
             let all = app.webViews.descendants(matching: .any).matching(NSPredicate(format: test, words)).allElementsBoundByIndex
             let screen = app.windows.firstMatch.frame
             if let hit = all.first(where: { $0.isHittable && screen.contains(CGPoint(x: $0.frame.midX, y: $0.frame.midY)) }) { return hit }
@@ -27,8 +27,8 @@ final class Film: XCTestCase {
     func testFilm() {
         continueAfterFailure = true
         app.launch()
-        XCTAssertTrue(app.webViews.firstMatch.waitForExistence(timeout: 30), "no page")
-        sleep(3)
+        XCTAssertTrue(app.webViews.firstMatch.waitForExistence(timeout: 60), "no page")
+        sleep(12) // a cold simulator draws its first page late
         XCUIDevice.shared.press(.home)
         sleep(2)
         shot("home")
@@ -51,6 +51,17 @@ final class Film: XCTestCase {
                 XCTAssertNotNil(hit, "not on the screen: \(more)")
                 hit?.tap()
                 usleep(1_600_000)
+            case "go":
+                var hit = find(more)
+                for _ in 0 ..< 4 where hit == nil { sleep(2); hit = find(more) }
+                XCTAssertNotNil(hit, "not on the screen: \(more)")
+                for _ in 0 ..< 4 {
+                    guard let button = hit else { break }
+                    button.tap()
+                    usleep(1_400_000)
+                    hit = find(more, exactly: true)
+                }
+                XCTAssertNil(hit, "still on the screen: \(more)")
             case "near":
                 let at = more.split(separator: " ").compactMap { Double($0) }
                 app.coordinate(withNormalizedOffset: CGVector(dx: at[0] / 100, dy: at[1] / 100)).tap()

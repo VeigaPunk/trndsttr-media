@@ -13,7 +13,8 @@ from pathlib import Path
 
 here = Path(__file__).resolve().parent
 app, site = json.loads(Path(sys.argv[1]).read_text()), Path(sys.argv[2]).resolve()
-words = {"@NAME@": app["name"], "@APP@": app["app"], "@ID@": app["id"], "@REPO@": app["repo"], "@START@": app["start"], "@PAPER@": app["paper"], "@ACCENT@": app["accent"]}
+words = {"@NAME@": app["name"], "@APP@": app["app"], "@ID@": app["id"], "@REPO@": app["repo"], "@START@": app["start"], "@PAPER@": app["paper"], "@ACCENT@": app["accent"],
+         "@VERSION@": app.get("version", "1.0.0"), "@BUILD@": str(app.get("build", 1))}
 for kind in ("android", "ios"):
     shutil.rmtree(site / kind, ignore_errors=True)
     shutil.copytree(here / "wrap" / kind, site / kind)
