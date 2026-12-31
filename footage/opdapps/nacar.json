@@ -1,0 +1,38 @@
+{
+ "models": {
+  "deepseek": "deepseek-v4.1-flash-1214",
+  "kimi": "kimi-k3.2-flash"
+ },
+ "zip": "nacar-photos.zip",
+ "en": {
+  "runner": "Build the website and the booking app for Ateliê Nácar, a fictional hair and nail studio. My photos are already in photos/, use all of them. The idea of the house is mother-of-pearl: patient layers of light, on hair and on nails.\n\nTwo screens: index.html, the website, with services and prices, the four people of the team, the gallery, the studio and how to book; app/index.html, the phone app, where I pick a service, a person, a day and a free time, then confirm, see my appointments, move or cancel them.\n\nThe signature is the Lacquer Bar, on both: a drawn hand with five nails, 12 lacquers with names, three finishes (cream, pearl, chrome) and four nail shapes. I dress each nail with a tap, and the look goes with my booking. Every visit adds a pearl to my string; the tenth is a gift.\n\nAll content comes from one file, data.js. Look: pearl grey paper, deep abalone green ink, one coral lacquer accent, and iridescence only where nacre would be. Editorial type, generous space. No beige, no gold, no script fonts.\n\nEnglish and Portuguese with one button. 44 px targets, strong contrast, works offline, no double bookings. It is a demonstration: say so in the footer and after booking. Plain HTML, CSS and JS in separate files. Test it and fix it. Decide everything yourself.",
+  "art": "Now the art direction, as a demanding designer of a luxury brand would do it. Open the website on one big photo with the name of the house and a single action. Compose the photos like a magazine: different sizes, tight crops, aligned captions, no equal cards in a row. Make the nacre real: a slow iridescent light that follows the scroll or the finger, on the logo, the pearls and the pearl finish, and nowhere else. Redraw the hand of the Lacquer Bar so that it is elegant and believable, with volume on every nail and a highlight that changes with the finish. In the app: one main action per screen, a calendar that is a pleasure to use, a confirmation worth a screenshot. Remove everything that looks like a template: gray shadows, pills everywhere, generic icons, emojis. Respect reduced motion. Test every screen at phone and desktop width and fix every error. Decide everything yourself.",
+  "tour": {
+   "runner": [
+    "full",
+    "down 7",
+    "top"
+   ],
+   "art": [
+    "full",
+    "down 7",
+    "top"
+   ],
+   "feel": [
+    "full",
+    "down 7",
+    "top"
+   ],
+   "final": [
+    "full",
+    "down 7",
+    "top"
+   ],
+   "play": [
+    "full",
+    "down 7",
+    "top"
+   ]
+  }
+ }
+}

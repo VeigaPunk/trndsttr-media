@@ -1,0 +1,50 @@
+{
+ "bob": {
+  "kind": "Image",
+  "model": "Nano Banana 3",
+  "shape": "3 by 4",
+  "at_most": 0.5,
+  "wait": 300,
+  "prompt": "Editorial beauty photograph for one consistent series: soft north window light, pale pearl grey and deep abalone green surroundings, natural skin texture, 85 mm lens, shallow depth of field, quiet luxury, no text, no logos, no watermark. A woman seen from behind and slightly to the side, a precise glossy dark bob cut ending at the neck, one hand touching the line of the cut. The light runs along the hair like on the inside of a shell."
+ },
+ "nails": {
+  "kind": "Image",
+  "model": "Nano Banana 3",
+  "shape": "3 by 4",
+  "at_most": 0.5,
+  "wait": 300,
+  "prompt": "Editorial beauty photograph for one consistent series: soft north window light, pale pearl grey and deep abalone green surroundings, natural skin texture, 85 mm lens, shallow depth of field, quiet luxury, no text, no logos, no watermark. Close-up of two relaxed hands with almond-shaped nails in pearl chrome lacquer, holding an open mother-of-pearl shell. Exactly five fingers on each hand, elegant and natural."
+ },
+ "studio": {
+  "kind": "Image",
+  "model": "Nano Banana 3",
+  "shape": "16 by 9",
+  "at_most": 0.5,
+  "wait": 300,
+  "prompt": "Editorial beauty photograph for one consistent series: soft north window light, pale pearl grey and deep abalone green surroundings, natural skin texture, 85 mm lens, shallow depth of field, quiet luxury, no text, no logos, no watermark. The interior of a small hair and nail studio, nobody inside: two green velvet chairs, tall arched mirrors, a long counter inlaid with mother-of-pearl, a row of coral and pearl lacquer bottles, linen curtains, morning light."
+ },
+ "curls": {
+  "kind": "Image",
+  "model": "Nano Banana 3",
+  "shape": "3 by 4",
+  "at_most": 0.5,
+  "wait": 300,
+  "prompt": "Editorial beauty photograph for one consistent series: soft north window light, pale pearl grey and deep abalone green surroundings, natural skin texture, 85 mm lens, shallow depth of field, quiet luxury, no text, no logos, no watermark. Profile portrait of a Black woman in her forties with defined, voluminous natural curls freshly cut in a rounded shape, eyes closed, calm, against a pale pearl wall."
+ },
+ "hands": {
+  "kind": "Image",
+  "model": "Nano Banana 3",
+  "shape": "4 by 3",
+  "at_most": 0.5,
+  "wait": 300,
+  "prompt": "Editorial beauty photograph for one consistent series: soft north window light, pale pearl grey and deep abalone green surroundings, natural skin texture, 85 mm lens, shallow depth of field, quiet luxury, no text, no logos, no watermark. A nail artist paints a coral red lacquer on a client's short oval nails, seen from above on a pale stone table, a fine brush, a small bowl with pearls. Only hands and forearms are visible, five natural fingers on each hand."
+ },
+ "copper": {
+  "kind": "Image",
+  "model": "Nano Banana 3",
+  "shape": "3 by 4",
+  "at_most": 0.5,
+  "wait": 300,
+  "prompt": "Editorial beauty photograph for one consistent series: soft north window light, pale pearl grey and deep abalone green surroundings, natural skin texture, 85 mm lens, shallow depth of field, quiet luxury, no text, no logos, no watermark. A young man with a freshly cut textured copper-red crop, seen in three-quarter view, a hairdresser's hand with a comb finishing the top. Deep abalone green background."
+ }
+}

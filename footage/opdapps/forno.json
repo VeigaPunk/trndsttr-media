@@ -1,0 +1,37 @@
+{
+ "models": {
+  "deepseek": "deepseek-v4.1-flash-1214",
+  "kimi": "kimi-k3.2-flash"
+ },
+ "pt": {
+  "runner": "Crie o site e o app de pedidos do Forno Miúdo, um restaurante fictício com um forno a lenha tão pequeno que só cabem seis pratos por vez. Por isso tudo sai em fornadas, de 20 em 20 minutos, e cada fornada tem seis lugares: essa é a alma da casa e da interface.\n\nTrês telas: index.html, o site; cardapio.html, o cardápio com busca e filtros; app/index.html, o app do celular, onde monto o pedido, escolho a fornada com lugar livre, vejo os lugares se encherem e acompanho os pratos do forno até a mesa.\n\nTodo o conteúdo sai de um só arquivo, dados.js: 14 pratos com nome, história curta, preço, alergênicos e variações.\n\nIdentidade: louça esmaltada brasileira, branco de ágata com borda azul-cobalto, pintinhas e lascas, e só a brasa em laranja. Nada de creme com terracota e nada de foto: cada prato é um desenho em SVG, visto de cima, dentro do prato esmaltado. Letras com caráter.\n\nPortuguês e inglês com um botão. Toques de 44 px, contraste alto, funciona sem internet, pedido nunca some nem duplica. É uma demonstração: diga isso no rodapé e no fim do pedido. HTML, CSS e JS puros, em arquivos separados. Teste e corrija. Decida tudo sozinho.",
+  "art": "Agora a direção de arte, como um designer exigente. A abertura do site é o próprio forno: a boca acesa, seis lugares lá dentro e a contagem para a próxima fornada. Redesenhe os 14 pratos com volume, brilho e detalhe, cada um reconhecível sem ler o nome. O esmalte precisa parecer esmalte: borda azul irregular, reflexo, pintinhas. No app, uma ação principal por tela, os seis lugares da fornada como protagonistas e movimento curto quando o prato entra no forno e quando sai. Títulos grandes, espaço de sobra, alinhamento perfeito no celular e bonito no computador. Tire tudo que pareça modelo pronto: cartões iguais, sombras cinza, ícones genéricos, emojis. Respeite quem prefere menos movimento. Teste cada tela e corrija todo erro. Decida tudo sozinho.",
+  "tour": {
+   "runner": [
+    "full",
+    "down 7",
+    "top"
+   ],
+   "art": [
+    "full",
+    "down 7",
+    "top"
+   ],
+   "feel": [
+    "full",
+    "down 7",
+    "top"
+   ],
+   "final": [
+    "full",
+    "down 7",
+    "top"
+   ],
+   "play": [
+    "full",
+    "down 7",
+    "top"
+   ]
+  }
+ }
+}
