@@ -356,9 +356,15 @@
 .palco-forno .forno-boca { filter: drop-shadow(0 18px 26px rgba(16, 35, 80, .14)); }
 /* os pratos do pedido esperam na pedra da boca (fila), entram nos seus lugares (forno)
    e voltam para a pedra (saiu). Sempre todos à vista, na frente do forno. */
-.palco-forno .fb-frente .fb-lugar { transform-box: view-box; }
+.palco-forno .fb-frente .fb-lugar {
+  transform-box: view-box;
+  /* um prato de cada vez, da esquerda para a direita */
+  transition: transform .85s cubic-bezier(.3, .7, .2, 1);
+  transition-delay: calc(var(--ordem, 0) * 110ms);
+}
+.palco-forno .fb-frente .fb-sombra { transition: opacity .6s, fill .6s; }
 /* enquanto os meus estão na pedra, os pratos dos outros ficam mais ao fundo do forno */
-.palco-forno .fb-pratos { transform-box: view-box; transform-origin: 320px 330px; }
+.palco-forno .fb-pratos { transform-box: view-box; transform-origin: 320px 330px; transition: transform .85s cubic-bezier(.3, .7, .2, 1); }
 .palco-forno.palco-s0 .fb-pratos,
 .palco-forno.palco-s2 .fb-pratos { transform: scale(.84); }
 .palco-forno.palco-s0 .fb-frente .fb-lugar,

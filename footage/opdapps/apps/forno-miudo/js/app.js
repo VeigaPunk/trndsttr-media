@@ -859,15 +859,17 @@
     const titulo = document.getElementById('pedido-status');
     if (!titulo) { render(); return; }
 
-    /* na última etapa, a cena é a mesa posta — nunca o forno com os pratos dentro */
+    /* na última etapa, a cena é a mesa posta — nunca o forno com os pratos dentro.
+       Da fila até sair do forno a cena é o mesmo desenho: só a classe muda, e os pratos
+       deslizam da pedra para dentro e de volta, em vez de pular de um lugar para o outro. */
     const wrap = document.getElementById('palco-mesa-wrap');
     if (wrap && (forcar || wrap.dataset.cena !== String(st.idx))) {
+      const eraForno = !forcar && wrap.dataset.cena !== undefined && wrap.dataset.cena !== '3' && !!document.getElementById('palco-forno');
+      wrap.dataset.cena = String(st.idx);
       if (st.idx === 3) {
-        wrap.dataset.cena = '3';
         wrap.innerHTML = '<div class="mesa-palco">' + mesaPostaHTML(pedido, { aria: FM.t('mesa_posta_aria') }) + '</div>';
-      } else {
-        wrap.dataset.cena = String(st.idx);
-        wrap.innerHTML = '<div class="palco-forno palco-s' + st.idx + '" id="palco-forno">' + fornoBocaHTML({ id: 'forno-pedido-' + st.idx, lugares: lugaresDoPedido(pedido), pedra: true, aria: FM.t('forno_aria') }) + '</div>';
+      } else if (!eraForno) {
+        wrap.innerHTML = '<div class="palco-forno palco-s' + st.idx + '" id="palco-forno">' + fornoBocaHTML({ id: 'forno-pedido', lugares: lugaresDoPedido(pedido), pedra: true, aria: FM.t('forno_aria') }) + '</div>';
       }
     }
 
