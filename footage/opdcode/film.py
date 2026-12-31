@@ -24,11 +24,11 @@ APP = "com.opdcode"
 OUT, LANG = Path(sys.argv[1]), sys.argv[2]
 PLAN = json.loads(Path(os.environ.get("FILM_PLAN") or Path(__file__).parent / "plan.json").read_text())
 SAY, MODELS = PLAN[LANG], PLAN["models"]
-KEY = os.environ["OPD_AMR_KEY"]
 NOBODY = {"pt": "Decida você, com bom gosto.", "en": "You decide, with good taste."}[LANG]
 START = time.time()
 # With a scene to join, or FILM_AGAIN set, the app is already set up and OUT has earlier recordings.
 JOINED = "FILM_AGAIN" in os.environ or any(name.startswith("join:") for name in sys.argv[3:])
+KEY = os.environ.get("OPD_AMR_KEY", "\0") if JOINED else os.environ["OPD_AMR_KEY"]  # joining types no key
 events, scene, part, began, recorder, shots = {}, "setup", 0, time.time(), None, 0
 
 if JOINED and (OUT / "events.json").exists():
