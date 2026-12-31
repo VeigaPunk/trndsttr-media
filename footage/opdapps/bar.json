@@ -12,29 +12,32 @@
   "tour": {
    "runner": [
     "full",
-    "down 6",
-    "top"
-   ],
-   "art": [
-    "full",
-    "down 6",
+    "down 5",
     "top"
    ],
    "feel": [
     "full",
-    "down 6",
+    "down 5",
     "top"
    ],
    "final": [
     "full",
-    "down 6",
+    "down 5",
     "top"
    ],
    "play": [
     "full",
-    "down 6",
+    "down 5",
     "top"
+   ],
+   "art": [
+    "full",
+    "down 5",
+    "top",
+    "tap Abrir a comanda da mesa",
+    "wait 3"
    ]
-  }
+  },
+  "art": "Abri tudo no celular. O site e o cardápio funcionam, mas o app quebra: depois que abro a comanda, a tela fica mais larga que o celular, os cartões cortam o texto à direita, a folha de pedir aparece deslocada e o botão Adicionar fica fora da tela. Ache a causa e corrija primeiro, e confira em 360 e 412 px de largura que nada passa da tela, em nenhuma das telas.\n\nDepois, a direção de arte, como um designer exigente. As garrafas são todas o mesmo desenho pequeno com outra cor, e o lápis, que é a alma da casa, quase não aparece no app. Redesenhe os 18 itens em SVG, grandes, com volume e luz: garrafa âmbar suada, copo americano com colarinho, chope, bolinho, torresmo, dose. Cada um reconhecível de longe.\n\nA comanda da mesa vira um bloco de papel pardo de verdade: cada pessoa numa coluna, riscos a lápis irregulares, feitos à mão, e o quinto risco atravessa os quatro com um movimento curto quando a quinta cerveja chega. A abertura do site vira a lousa da casa, grande, escrita a giz, com a mesa de lata amarela, a garrafa e o copo.\n\nNo app, uma ação principal por tela, com o Mais uma sempre ao alcance do polegar. Títulos grandes, espaço de sobra, alinhamento perfeito no celular e bonito no computador. Tire caixas com borda, letrinhas maiúsculas em cima dos títulos, cartões iguais e sombras cinza. Respeite quem prefere menos movimento. Apague a pasta testes no fim. Teste cada tela e corrija todo erro. Decida tudo sozinho."
  }
 }
