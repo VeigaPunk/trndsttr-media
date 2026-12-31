@@ -1,0 +1,39 @@
+# Builds the iPhone version of an app in footage/opdapps/apps, films it in the simulator and gives the IPA and the takes.
+# It runs when an app, its film script or the wrapper changes on a branch.
+name: opdapps
+on:
+  push:
+    paths: ["footage/opdapps/apps/**", "!footage/opdapps/apps/*/get/**", "footage/opdapps/configs/**", ".github/workflows/opdapps.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  apps:
+    runs-on: ubuntu-24.04
+    outputs:
+      apps: ${{ steps.list.outputs.apps }}
+    steps:
+      - uses: actions/checkout@v5
+        with: {fetch-depth: 50}
+      - id: list  # the apps that this push touches, or all of them when it is started by hand
+        env: {BEFORE: "${{ github.event.before }}"}
+        run: |
+          all=$(cd footage/opdapps/apps && ls -d */ | tr -d /)
+          changed=$(git diff --name-only "$BEFORE" HEAD 2> /dev/null | sed -nE 's#^footage/opdapps/(apps|configs)/([a-z-]+).*#\2#p' | sort -u)
+          echo "apps=$(for a in $all; do [ -z "$changed" ] || grep -qx "$a" <<< "$changed" || continue; echo "$a"; done | python3 -c 'import json,sys; print(json.dumps(sys.stdin.read().split()))')" >> "$GITHUB_OUTPUT"
+  iphone:
+    needs: apps
+    if: needs.apps.outputs.apps != '' && needs.apps.outputs.apps != '[]'
+    strategy:
+      fail-fast: false
+      matrix: {app: "${{ fromJSON(needs.apps.outputs.apps) }}"}
+    runs-on: macos-26
+    timeout-minutes: 45
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v5
+      - run: bash footage/opdapps/iphone.sh "footage/opdapps/apps/${{ matrix.app }}" out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "iphone-${{ matrix.app }}", path: out, compression-level: 0}

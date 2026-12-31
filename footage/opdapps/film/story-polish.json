@@ -1,0 +1,1238 @@
+{
+ "music": 0.42,
+ "lead": 0.0,
+ "tail": 1.6,
+ "themes": {
+  "opd": {
+   "ground": "radial-gradient(1200px 900px at 78% 40%,#1d3a32 0%,#12211d 46%,#0c1513 100%)",
+   "ink": "#eefaf5",
+   "paper": "#0f1a17",
+   "accent": "#86efc6",
+   "accent-soft": "#86efc6",
+   "card": "#182722",
+   "line": "#2b3d37"
+  },
+  "forno": {
+   "ground": "#eaf0f5",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1920\" height=\"1920\" style=\"position:absolute;left:0;top:0\"><circle cx=\"483\" cy=\"621\" r=\"1.2\" fill=\"#1b3a94\" opacity=\"0.4\"/><circle cx=\"811\" cy=\"980\" r=\"1.6\" fill=\"#1b3a94\" opacity=\"0.18\"/><circle cx=\"136\" cy=\"40\" r=\"3\" fill=\"#1b3a94\" opacity=\"0.4\"/><circle cx=\"1879\" cy=\"592\" r=\"1.2\" fill=\"#1b3a94\" opacity=\"0.18\"/><circle cx=\"1065\" cy=\"1099\" r=\"2.2\" fill=\"#1b3a94\" opacity=\"0.28\"/><circle cx=\"1596\" cy=\"353\" r=\"1.2\" fill=\"#1b3a94\" opacity=\"0.28\"/><circle cx=\"439\" cy=\"1899\" r=\"1.2\" fill=\"#1b3a94\" opacity=\"0.4\"/><circle cx=\"1652\" cy=\"533\" r=\"2.2\" fill=\"#1b3a94\" opacity=\"0.18\"/><circle cx=\"337\" cy=\"634\" r=\"2.2\" fill=\"#1b3a94\" opacity=\"0.4\"/><circle cx=\"1776\" cy=\"1498\" r=\"2.2\" fill=\"#1b3a94\" opacity=\"0.18\"/><circle cx=\"1730\" cy=\"1240\" r=\"2.2\" fill=\"#1b3a94\" opacity=\"0.4\"/><circle cx=\"794\" cy=\"1036\" r=\"1.6\" fill=\"#1b3a94\" opacity=\"0.18\"/><circle cx=\"506\" cy=\"969\" r=\"2.2\" fill=\"#1b3a94\" opacity=\"0.18\"/><circle cx=\"1914\" cy=\"1675\" r=\"2.2\" fill=\"#1b3a94\" opacity=\"0.18\"/><circle cx=\"1861\" cy=\"597\" r=\"2.2\" fill=\"#1b3a94\" opacity=\"0.4\"/><circle cx=\"399\" cy=\"847\" r=\"3\" fill=\"#1b3a94\" opacity=\"0.4\"/><circle cx=\"590\" cy=\"882\" r=\"3\" fill=\"#1b3a94\" opacity=\"0.18\"/><circle cx=\"477\" cy=\"624\" r=\"2.2\" fill=\"#1b3a94\" opacity=\"0.18\"/><circle cx=\"166\" cy=\"94\" r=\"3\" fill=\"#1b3a94\" opacity=\"0.4\"/><circle cx=\"574\" cy=\"1062\" r=\"3\" fill=\"#1b3a94\" opacity=\"0.4\"/><circle cx=\"702\" cy=\"297\" r=\"1.6\" fill=\"#1b3a94\" opacity=\"0.18\"/><circle cx=\"845\" cy=\"1870\" r=\"1.6\" fill=\"#1b3a94\" opacity=\"0.4\"/><circle cx=\"1295\" cy=\"903\" r=\"2.2\" fill=\"#1b3a94\" opacity=\"0.18\"/><circle cx=\"728\" cy=\"892\" r=\"2.2\" fill=\"#1b3a94\" opacity=\"0.4\"/><circle cx=\"1143\" cy=\"406\" r=\"2.2\" fill=\"#1b3a94\" opacity=\"0.18\"/><circle cx=\"1719\" cy=\"126\" r=\"1.6\" fill=\"#1b3a94\" opacity=\"0.28\"/><circle cx=\"1567\" cy=\"1192\" r=\"1.6\" fill=\"#1b3a94\" opacity=\"0.18\"/><circle cx=\"678\" cy=\"1914\" r=\"1.6\" fill=\"#1b3a94\" opacity=\"0.28\"/><circle cx=\"940\" cy=\"52\" r=\"1.2\" fill=\"#1b3a94\" opacity=\"0.28\"/><circle cx=\"1428\" cy=\"169\" r=\"2.2\" fill=\"#1b3a94\" opacity=\"0.4\"/><circle cx=\"1382\" cy=\"669\" r=\"1.2\" fill=\"#1b3a94\" opacity=\"0.28\"/><circle cx=\"591\" cy=\"658\" r=\"1.6\" fill=\"#1b3a94\" opacity=\"0.4\"/><circle cx=\"840\" cy=\"1764\" r=\"1.2\" fill=\"#1b3a94\" opacity=\"0.28\"/><circle cx=\"1265\" cy=\"392\" r=\"3\" fill=\"#1b3a94\" opacity=\"0.28\"/><circle cx=\"279\" cy=\"512\" r=\"3\" fill=\"#1b3a94\" opacity=\"0.4\"/><circle cx=\"325\" cy=\"678\" r=\"1.2\" fill=\"#1b3a94\" opacity=\"0.28\"/><circle cx=\"91\" cy=\"931\" r=\"1.6\" fill=\"#1b3a94\" opacity=\"0.28\"/><circle cx=\"1605\" cy=\"1647\" r=\"2.2\" fill=\"#1b3a94\" opacity=\"0.28\"/><circle cx=\"1170\" cy=\"198\" r=\"3\" fill=\"#1b3a94\" opacity=\"0.18\"/><circle cx=\"868\" cy=\"1877\" r=\"1.6\" fill=\"#1b3a94\" opacity=\"0.18\"/><circle cx=\"121\" cy=\"127\" r=\"1.2\" fill=\"#1b3a94\" opacity=\"0.4\"/><circle cx=\"345\" cy=\"1219\" r=\"1.6\" fill=\"#1b3a94\" opacity=\"0.4\"/><circle cx=\"83\" cy=\"1118\" r=\"3\" fill=\"#1b3a94\" opacity=\"0.4\"/><circle cx=\"510\" cy=\"658\" r=\"1.2\" fill=\"#1b3a94\" opacity=\"0.18\"/><circle cx=\"1709\" cy=\"1083\" r=\"2.2\" fill=\"#1b3a94\" opacity=\"0.28\"/><circle cx=\"1334\" cy=\"410\" r=\"3\" fill=\"#1b3a94\" opacity=\"0.18\"/><circle cx=\"495\" cy=\"898\" r=\"3\" fill=\"#1b3a94\" opacity=\"0.28\"/><circle cx=\"75\" cy=\"448\" r=\"3\" fill=\"#1b3a94\" opacity=\"0.28\"/><circle cx=\"509\" cy=\"1325\" r=\"3\" fill=\"#1b3a94\" opacity=\"0.18\"/><circle cx=\"1021\" cy=\"384\" r=\"1.2\" fill=\"#1b3a94\" opacity=\"0.18\"/><circle cx=\"520\" cy=\"518\" r=\"1.6\" fill=\"#1b3a94\" opacity=\"0.4\"/><circle cx=\"426\" cy=\"1581\" r=\"1.6\" fill=\"#1b3a94\" opacity=\"0.28\"/><circle cx=\"1781\" cy=\"535\" r=\"1.6\" fill=\"#1b3a94\" opacity=\"0.28\"/><circle cx=\"105\" cy=\"1824\" r=\"2.2\" fill=\"#1b3a94\" opacity=\"0.4\"/><circle cx=\"239\" cy=\"1166\" r=\"3\" fill=\"#1b3a94\" opacity=\"0.4\"/><circle cx=\"1339\" cy=\"1783\" r=\"1.2\" fill=\"#1b3a94\" opacity=\"0.28\"/><circle cx=\"793\" cy=\"190\" r=\"3\" fill=\"#1b3a94\" opacity=\"0.18\"/><circle cx=\"1904\" cy=\"1789\" r=\"1.6\" fill=\"#1b3a94\" opacity=\"0.28\"/><circle cx=\"606\" cy=\"1345\" r=\"3\" fill=\"#1b3a94\" opacity=\"0.4\"/><circle cx=\"645\" cy=\"1668\" r=\"3\" fill=\"#1b3a94\" opacity=\"0.4\"/><circle cx=\"440\" cy=\"1340\" r=\"2.2\" fill=\"#1b3a94\" opacity=\"0.28\"/><circle cx=\"1889\" cy=\"803\" r=\"3\" fill=\"#1b3a94\" opacity=\"0.18\"/><circle cx=\"1758\" cy=\"573\" r=\"1.6\" fill=\"#1b3a94\" opacity=\"0.18\"/><circle cx=\"808\" cy=\"1841\" r=\"1.6\" fill=\"#1b3a94\" opacity=\"0.28\"/><circle cx=\"1366\" cy=\"1753\" r=\"1.2\" fill=\"#1b3a94\" opacity=\"0.18\"/><circle cx=\"1408\" cy=\"1300\" r=\"3\" fill=\"#1b3a94\" opacity=\"0.4\"/><circle cx=\"967\" cy=\"1528\" r=\"3\" fill=\"#1b3a94\" opacity=\"0.28\"/><circle cx=\"447\" cy=\"1634\" r=\"1.2\" fill=\"#1b3a94\" opacity=\"0.18\"/><circle cx=\"1888\" cy=\"321\" r=\"1.2\" fill=\"#1b3a94\" opacity=\"0.4\"/><circle cx=\"1794\" cy=\"527\" r=\"1.2\" fill=\"#1b3a94\" opacity=\"0.28\"/><circle cx=\"1658\" cy=\"1576\" r=\"3\" fill=\"#1b3a94\" opacity=\"0.18\"/><circle cx=\"1127\" cy=\"109\" r=\"1.6\" fill=\"#1b3a94\" opacity=\"0.18\"/><circle cx=\"1375\" cy=\"1245\" r=\"2.2\" fill=\"#1b3a94\" opacity=\"0.4\"/><circle cx=\"1584\" cy=\"1606\" r=\"3\" fill=\"#1b3a94\" opacity=\"0.4\"/><circle cx=\"900\" cy=\"54\" r=\"1.2\" fill=\"#1b3a94\" opacity=\"0.18\"/><circle cx=\"1424\" cy=\"1217\" r=\"1.2\" fill=\"#1b3a94\" opacity=\"0.28\"/><circle cx=\"1148\" cy=\"1770\" r=\"2.2\" fill=\"#1b3a94\" opacity=\"0.4\"/><circle cx=\"1585\" cy=\"284\" r=\"1.2\" fill=\"#1b3a94\" opacity=\"0.28\"/><circle cx=\"163\" cy=\"1572\" r=\"1.2\" fill=\"#1b3a94\" opacity=\"0.28\"/><circle cx=\"1715\" cy=\"710\" r=\"1.2\" fill=\"#1b3a94\" opacity=\"0.18\"/><circle cx=\"1112\" cy=\"929\" r=\"3\" fill=\"#1b3a94\" opacity=\"0.18\"/><circle cx=\"1612\" cy=\"637\" r=\"3\" fill=\"#1b3a94\" opacity=\"0.18\"/><circle cx=\"1553\" cy=\"996\" r=\"3\" fill=\"#1b3a94\" opacity=\"0.18\"/><circle cx=\"158\" cy=\"234\" r=\"2.2\" fill=\"#1b3a94\" opacity=\"0.4\"/><circle cx=\"888\" cy=\"851\" r=\"3\" fill=\"#1b3a94\" opacity=\"0.18\"/><circle cx=\"1287\" cy=\"1804\" r=\"1.6\" fill=\"#1b3a94\" opacity=\"0.4\"/><circle cx=\"619\" cy=\"1904\" r=\"3\" fill=\"#1b3a94\" opacity=\"0.28\"/><circle cx=\"242\" cy=\"1635\" r=\"1.6\" fill=\"#1b3a94\" opacity=\"0.28\"/><circle cx=\"1790\" cy=\"333\" r=\"1.6\" fill=\"#1b3a94\" opacity=\"0.4\"/><circle cx=\"305\" cy=\"668\" r=\"3\" fill=\"#1b3a94\" opacity=\"0.28\"/><circle cx=\"529\" cy=\"1109\" r=\"1.2\" fill=\"#1b3a94\" opacity=\"0.4\"/><circle cx=\"345\" cy=\"11\" r=\"2.2\" fill=\"#1b3a94\" opacity=\"0.18\"/><circle cx=\"1116\" cy=\"226\" r=\"3\" fill=\"#1b3a94\" opacity=\"0.4\"/><circle cx=\"1230\" cy=\"991\" r=\"1.2\" fill=\"#1b3a94\" opacity=\"0.4\"/><circle cx=\"502\" cy=\"842\" r=\"2.2\" fill=\"#1b3a94\" opacity=\"0.28\"/><circle cx=\"469\" cy=\"1570\" r=\"1.6\" fill=\"#1b3a94\" opacity=\"0.4\"/><circle cx=\"3\" cy=\"1385\" r=\"1.2\" fill=\"#1b3a94\" opacity=\"0.4\"/><circle cx=\"1858\" cy=\"641\" r=\"3\" fill=\"#1b3a94\" opacity=\"0.4\"/><circle cx=\"625\" cy=\"1918\" r=\"3\" fill=\"#1b3a94\" opacity=\"0.4\"/><circle cx=\"1264\" cy=\"905\" r=\"3\" fill=\"#1b3a94\" opacity=\"0.18\"/><circle cx=\"515\" cy=\"1579\" r=\"2.2\" fill=\"#1b3a94\" opacity=\"0.4\"/><circle cx=\"696\" cy=\"272\" r=\"3\" fill=\"#1b3a94\" opacity=\"0.18\"/><circle cx=\"1240\" cy=\"294\" r=\"1.6\" fill=\"#1b3a94\" opacity=\"0.28\"/><circle cx=\"1847\" cy=\"761\" r=\"1.6\" fill=\"#1b3a94\" opacity=\"0.4\"/><circle cx=\"1625\" cy=\"717\" r=\"1.2\" fill=\"#1b3a94\" opacity=\"0.18\"/><circle cx=\"824\" cy=\"1322\" r=\"1.6\" fill=\"#1b3a94\" opacity=\"0.28\"/><circle cx=\"1339\" cy=\"761\" r=\"2.2\" fill=\"#1b3a94\" opacity=\"0.18\"/><circle cx=\"615\" cy=\"1808\" r=\"1.2\" fill=\"#1b3a94\" opacity=\"0.4\"/><circle cx=\"41\" cy=\"1073\" r=\"1.2\" fill=\"#1b3a94\" opacity=\"0.28\"/><circle cx=\"1653\" cy=\"1664\" r=\"1.2\" fill=\"#1b3a94\" opacity=\"0.18\"/><circle cx=\"373\" cy=\"1196\" r=\"3\" fill=\"#1b3a94\" opacity=\"0.4\"/><circle cx=\"1175\" cy=\"1920\" r=\"1.2\" fill=\"#1b3a94\" opacity=\"0.18\"/><circle cx=\"352\" cy=\"1334\" r=\"3\" fill=\"#1b3a94\" opacity=\"0.4\"/><circle cx=\"1815\" cy=\"1526\" r=\"1.6\" fill=\"#1b3a94\" opacity=\"0.4\"/><circle cx=\"1611\" cy=\"1702\" r=\"2.2\" fill=\"#1b3a94\" opacity=\"0.4\"/><circle cx=\"831\" cy=\"1804\" r=\"1.6\" fill=\"#1b3a94\" opacity=\"0.28\"/><circle cx=\"1440\" cy=\"452\" r=\"2.2\" fill=\"#1b3a94\" opacity=\"0.28\"/><circle cx=\"471\" cy=\"1527\" r=\"2.2\" fill=\"#1b3a94\" opacity=\"0.4\"/><circle cx=\"1283\" cy=\"1084\" r=\"3\" fill=\"#1b3a94\" opacity=\"0.28\"/><circle cx=\"1036\" cy=\"820\" r=\"2.2\" fill=\"#1b3a94\" opacity=\"0.28\"/><circle cx=\"897\" cy=\"842\" r=\"1.2\" fill=\"#1b3a94\" opacity=\"0.28\"/><circle cx=\"376\" cy=\"1837\" r=\"3\" fill=\"#1b3a94\" opacity=\"0.4\"/><circle cx=\"1149\" cy=\"1259\" r=\"2.2\" fill=\"#1b3a94\" opacity=\"0.28\"/><circle cx=\"795\" cy=\"1276\" r=\"1.2\" fill=\"#1b3a94\" opacity=\"0.18\"/><circle cx=\"1047\" cy=\"138\" r=\"3\" fill=\"#1b3a94\" opacity=\"0.4\"/><circle cx=\"1884\" cy=\"711\" r=\"2.2\" fill=\"#1b3a94\" opacity=\"0.18\"/><circle cx=\"1547\" cy=\"528\" r=\"3\" fill=\"#1b3a94\" opacity=\"0.18\"/><circle cx=\"1310\" cy=\"1901\" r=\"3\" fill=\"#1b3a94\" opacity=\"0.4\"/><circle cx=\"1593\" cy=\"135\" r=\"1.6\" fill=\"#1b3a94\" opacity=\"0.18\"/><circle cx=\"141\" cy=\"612\" r=\"1.6\" fill=\"#1b3a94\" opacity=\"0.18\"/><circle cx=\"334\" cy=\"814\" r=\"2.2\" fill=\"#1b3a94\" opacity=\"0.18\"/><circle cx=\"1073\" cy=\"502\" r=\"1.6\" fill=\"#1b3a94\" opacity=\"0.18\"/><circle cx=\"420\" cy=\"65\" r=\"2.2\" fill=\"#1b3a94\" opacity=\"0.18\"/><circle cx=\"249\" cy=\"554\" r=\"1.2\" fill=\"#1b3a94\" opacity=\"0.4\"/><circle cx=\"591\" cy=\"1248\" r=\"1.6\" fill=\"#1b3a94\" opacity=\"0.4\"/><circle cx=\"305\" cy=\"1341\" r=\"3\" fill=\"#1b3a94\" opacity=\"0.18\"/><circle cx=\"1799\" cy=\"1452\" r=\"1.2\" fill=\"#1b3a94\" opacity=\"0.4\"/><circle cx=\"746\" cy=\"1420\" r=\"1.2\" fill=\"#1b3a94\" opacity=\"0.4\"/><circle cx=\"1803\" cy=\"1131\" r=\"1.6\" fill=\"#1b3a94\" opacity=\"0.4\"/><circle cx=\"843\" cy=\"315\" r=\"1.6\" fill=\"#1b3a94\" opacity=\"0.28\"/><circle cx=\"991\" cy=\"1039\" r=\"1.2\" fill=\"#1b3a94\" opacity=\"0.28\"/><circle cx=\"344\" cy=\"334\" r=\"2.2\" fill=\"#1b3a94\" opacity=\"0.4\"/><circle cx=\"801\" cy=\"1100\" r=\"2.2\" fill=\"#1b3a94\" opacity=\"0.28\"/><circle cx=\"672\" cy=\"348\" r=\"3\" fill=\"#1b3a94\" opacity=\"0.18\"/><circle cx=\"866\" cy=\"57\" r=\"2.2\" fill=\"#1b3a94\" opacity=\"0.4\"/><circle cx=\"38\" cy=\"622\" r=\"1.6\" fill=\"#1b3a94\" opacity=\"0.18\"/><circle cx=\"320\" cy=\"237\" r=\"1.2\" fill=\"#1b3a94\" opacity=\"0.18\"/><circle cx=\"473\" cy=\"1133\" r=\"1.2\" fill=\"#1b3a94\" opacity=\"0.28\"/><circle cx=\"1865\" cy=\"1471\" r=\"1.6\" fill=\"#1b3a94\" opacity=\"0.28\"/><circle cx=\"1498\" cy=\"1446\" r=\"3\" fill=\"#1b3a94\" opacity=\"0.28\"/></svg>",
+   "ink": "#14265f",
+   "paper": "#f7fafa",
+   "accent": "#d9480f",
+   "accent-soft": "#ffb38a",
+   "card": "#ffffff",
+   "line": "#d3dcea"
+  },
+  "nacar": {
+   "ground": "linear-gradient(115deg,#e9e9e5 0%,#dfe9e6 30%,#e8e3ec 52%,#e6e9e2 72%,#eceae6 100%)",
+   "ink": "#10231e",
+   "paper": "#f2f2ee",
+   "accent": "#c8452f",
+   "accent-soft": "#ffb3a5",
+   "card": "#f7f7f3",
+   "line": "#d2d5cf"
+  },
+  "fable": {
+   "ground": "radial-gradient(1200px 900px at 78% 40%,#4a2c22 0%,#2a1a16 46%,#17100e 100%)",
+   "ink": "#fdf3ec",
+   "paper": "#1e1411",
+   "accent": "#ffb08a",
+   "accent-soft": "#ffb08a",
+   "card": "#33221c",
+   "line": "#543a31"
+  }
+ },
+ "brands": {
+  "opd": {
+   "name": "OPD Code",
+   "icon": "icons/opd.png"
+  },
+  "go": {
+   "name": "Open Design Go"
+  },
+  "forno": {
+   "name": "Forno Miúdo",
+   "icon": "icons/forno.png"
+  },
+  "nacar": {
+   "name": "Ateliê Nácar",
+   "icon": "icons/nacar.png"
+  },
+  "studio": {
+   "name": "OPD Studio",
+   "icon": "icons/studio.png"
+  },
+  "fable": {
+   "name": "Claude Fable 5.2"
+  }
+ },
+ "steps": {
+  "all": {
+   "pt": [
+    "Protótipo: DeepSeek",
+    "Acabamento: Kimi",
+    "Revisão: Fable",
+    "Sites e apps"
+   ],
+   "en": [
+    "Prototype: DeepSeek",
+    "Polish: Kimi",
+    "Review: Fable",
+    "Websites and apps"
+   ]
+  }
+ },
+ "places": {
+  "wide": {
+   "solo": [
+    1270,
+    32,
+    0.94
+   ],
+   "left": [
+    985,
+    96,
+    0.76
+   ],
+   "right": [
+    1445,
+    96,
+    0.76
+   ],
+   "tagl": [
+    965,
+    948,
+    1
+   ],
+   "tagr": [
+    1425,
+    948,
+    1
+   ],
+   "back": [
+    850,
+    150,
+    0.86
+   ],
+   "front": [
+    1490,
+    330,
+    0.66
+   ],
+   "near": [
+    960,
+    96,
+    0.86
+   ],
+   "term": [
+    935,
+    200,
+    0.95
+   ],
+   "big": [
+    790,
+    110,
+    0.98
+   ]
+  },
+  "tall": {
+   "solo": [
+    205,
+    620,
+    1.34
+   ],
+   "left": [
+    44,
+    740,
+    0.97
+   ],
+   "right": [
+    551,
+    740,
+    0.97
+   ],
+   "tagl": [
+    76,
+    640,
+    1
+   ],
+   "tagr": [
+    583,
+    640,
+    1
+   ],
+   "back": [
+    60,
+    660,
+    0.69
+   ],
+   "front": [
+    590,
+    980,
+    0.86
+   ],
+   "near": [
+    60,
+    680,
+    0.96
+   ],
+   "term": [
+    50,
+    650,
+    1.0
+   ],
+   "big": [
+    60,
+    660,
+    0.69
+   ]
+  }
+ },
+ "shots": [
+  {
+   "line": "f-hook",
+   "theme": "forno",
+   "brand": "forno",
+   "strong": {
+    "pt": [
+     "Open",
+     "Design",
+     "Go",
+     "Claude",
+     "Fable"
+    ],
+    "en": [
+     "Open",
+     "Design",
+     "Go",
+     "Claude",
+     "Fable"
+    ]
+   },
+   "parts": [
+    {
+     "at": 0,
+     "slots": [
+      {
+       "key": "b",
+       "kind": "browser",
+       "src": "fable/four-wide-after-LANG.mp4",
+       "start": 19.5,
+       "place": "back",
+       "z": 1,
+       "url": "forno-miudo.vercel.app"
+      },
+      {
+       "key": "p",
+       "kind": "phone",
+       "src": "fable/four-after-LANG.mp4",
+       "start": 19.2,
+       "place": "front"
+      }
+     ]
+    },
+    {
+     "at": {
+      "pt": "assinatura",
+      "en": "subscription"
+     },
+     "theme": "opd",
+     "brand": "opd",
+     "slots": [
+      {
+       "key": "p2",
+       "kind": "phone",
+       "src": "forno/start-2m.mp4",
+       "start": 4.2,
+       "place": "solo"
+      }
+     ]
+    },
+    {
+     "at": "DeepSeek",
+     "theme": "forno",
+     "brand": "forno",
+     "chip": "DeepSeek V4.1 Flash",
+     "slots": [
+      {
+       "key": "x0",
+       "kind": "phone",
+       "src": "web/forno-ds-site-LANG.mp4",
+       "start": 0.5,
+       "place": "solo"
+      }
+     ]
+    },
+    {
+     "at": "Kimi",
+     "theme": "forno",
+     "brand": "forno",
+     "chip": "Kimi K3.2 Flash",
+     "slots": [
+      {
+       "key": "y0",
+       "kind": "phone",
+       "src": "web/forno-phone-LANG.mp4",
+       "start": 0.5,
+       "place": "solo"
+      }
+     ]
+    },
+    {
+     "at": "Claude",
+     "theme": "fable",
+     "brand": "fable",
+     "slots": [
+      {
+       "key": "t",
+       "kind": "term",
+       "title": "git log",
+       "log": "fable/commits.tsv",
+       "place": "term"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": "f-start",
+   "theme": "opd",
+   "brand": "opd",
+   "strong": {
+    "pt": [
+     "OPD",
+     "Code"
+    ],
+    "en": [
+     "OPD",
+     "Code"
+    ]
+   },
+   "parts": [
+    {
+     "at": 0,
+     "slots": [
+      {
+       "key": "p2",
+       "kind": "phone",
+       "src": "forno-max/start-1.mp4",
+       "start": 0.6,
+       "end": 9.2,
+       "place": "solo"
+      }
+     ]
+    },
+    {
+     "at": {
+      "pt": "cole",
+      "en": "paste"
+     },
+     "chip": {
+      "pt": "Chave do Open Design",
+      "en": "Open Design key"
+     },
+     "slots": [
+      {
+       "key": "p2",
+       "kind": "phone",
+       "src": "forno/start-2m.mp4",
+       "start": 0,
+       "end": 3.6,
+       "place": "solo"
+      }
+     ]
+    },
+    {
+     "at": {
+      "pt": "escolha",
+      "en": "pick"
+     },
+     "chip": {
+      "pt": "Lista de modelos",
+      "en": "Model list"
+     },
+     "slots": [
+      {
+       "key": "p2",
+       "kind": "phone",
+       "src": "forno-max/runner-1.mp4",
+       "start": 14,
+       "end": 22.4,
+       "place": "solo"
+      }
+     ]
+    },
+    {
+     "at": {
+      "pt": "descreva",
+      "en": "describe"
+     },
+     "chip": {
+      "pt": "O pedido",
+      "en": "The request"
+     },
+     "slots": [
+      {
+       "key": "p2",
+       "kind": "phone",
+       "src": "forno-max/runner-1.mp4",
+       "start": 2.4,
+       "end": 10.6,
+       "place": "solo"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": "f-build",
+   "theme": "forno",
+   "brand": "forno",
+   "rail": "all",
+   "step": 0,
+   "strong": {
+    "pt": [
+     "DeepSeek",
+     "V4.1",
+     "Flash"
+    ],
+    "en": [
+     "DeepSeek",
+     "V4.1",
+     "Flash"
+    ]
+   },
+   "parts": [
+    {
+     "at": 0,
+     "chip": {
+      "pt": "Esforço máximo",
+      "en": "Max effort"
+     },
+     "p0": 0,
+     "p1": 0.5,
+     "slots": [
+      {
+       "key": "p2",
+       "kind": "phone",
+       "src": "forno-max/peek-runner-b.mp4",
+       "start": 1,
+       "end": 45,
+       "place": "solo"
+      }
+     ]
+    },
+    {
+     "at": {
+      "pt": "um",
+      "en": "one"
+     },
+     "chip": "16 min",
+     "p0": 0.5,
+     "p1": 0.75,
+     "slots": [
+      {
+       "key": "x0",
+       "kind": "phone",
+       "src": "web/forno-ds-site-LANG.mp4",
+       "start": 0.5,
+       "place": "solo"
+      }
+     ]
+    },
+    {
+     "at": {
+      "pt": "outro",
+      "en": "other"
+     },
+     "theme": "nacar",
+     "brand": "nacar",
+     "chip": "21 min",
+     "p0": 0.75,
+     "p1": 1,
+     "slots": [
+      {
+       "key": "x9",
+       "kind": "phone",
+       "src": "web/nacar-ds-phone-LANG.mp4",
+       "start": 0.5,
+       "place": "solo"
+      }
+     ]
+    }
+   ],
+   "after": 0.7
+  },
+  {
+   "line": "f-kimi",
+   "theme": "forno",
+   "brand": "forno",
+   "rail": "all",
+   "step": 1,
+   "strong": {
+    "pt": [
+     "Kimi",
+     "K3.2",
+     "Flash"
+    ],
+    "en": [
+     "Kimi",
+     "K3.2",
+     "Flash"
+    ]
+   },
+   "parts": [
+    {
+     "at": 0,
+     "p0": 0,
+     "p1": 0.4,
+     "slots": [
+      {
+       "key": "p2",
+       "kind": "phone",
+       "src": "forno-max/art-1.mp4",
+       "start": 0.4,
+       "end": 12.6,
+       "place": "solo"
+      }
+     ]
+    },
+    {
+     "at": {
+      "pt": "arte",
+      "en": "art"
+     },
+     "p0": 0.4,
+     "p1": 0.7,
+     "slots": [
+      {
+       "key": "tagl",
+       "kind": "label",
+       "html": {
+        "pt": "Protótipo<b>DeepSeek V4.1 Flash</b>",
+        "en": "Prototype<b>DeepSeek V4.1 Flash</b>"
+       },
+       "place": "tagl",
+       "z": 3
+      },
+      {
+       "key": "tagr",
+       "kind": "label",
+       "html": {
+        "pt": "Acabamento<b>Kimi K3.2 Flash</b>",
+        "en": "Polish<b>Kimi K3.2 Flash</b>"
+       },
+       "place": "tagr",
+       "z": 3,
+       "delay": 0.15
+      },
+      {
+       "key": "x1",
+       "kind": "phone",
+       "src": "web/forno-ds-menu-LANG.mp4",
+       "start": 0.5,
+       "place": "left"
+      },
+      {
+       "key": "y1",
+       "kind": "phone",
+       "src": "web/forno-menu-LANG.mp4",
+       "start": 0.5,
+       "place": "right",
+       "delay": 0.15
+      }
+     ]
+    },
+    {
+     "at": {
+      "pt": "revisão",
+      "en": "final"
+     },
+     "theme": "nacar",
+     "brand": "nacar",
+     "p0": 0.7,
+     "p1": 1,
+     "slots": [
+      {
+       "key": "tagl",
+       "kind": "label",
+       "html": {
+        "pt": "Protótipo<b>DeepSeek V4.1 Flash</b>",
+        "en": "Prototype<b>DeepSeek V4.1 Flash</b>"
+       },
+       "place": "tagl",
+       "z": 3
+      },
+      {
+       "key": "tagr",
+       "kind": "label",
+       "html": {
+        "pt": "Acabamento<b>Kimi K3.2 Flash</b>",
+        "en": "Polish<b>Kimi K3.2 Flash</b>"
+       },
+       "place": "tagr",
+       "z": 3,
+       "delay": 0.15
+      },
+      {
+       "key": "x1",
+       "kind": "phone",
+       "src": "web/nacar-ds-hand-LANG.mp4",
+       "start": 0.3,
+       "place": "left"
+      },
+      {
+       "key": "y1",
+       "kind": "phone",
+       "src": "web/nacar-hand-LANG.mp4",
+       "start": 1.2,
+       "place": "right",
+       "delay": 0.15
+      }
+     ]
+    }
+   ],
+   "after": 0.9
+  },
+  {
+   "line": "f-fable",
+   "theme": "fable",
+   "brand": "fable",
+   "rail": "all",
+   "step": 2,
+   "strong": {
+    "pt": [
+     "Claude",
+     "Fable",
+     "5.2"
+    ],
+    "en": [
+     "Claude",
+     "Fable",
+     "5.2"
+    ]
+   },
+   "parts": [
+    {
+     "at": 0,
+     "p0": 0,
+     "p1": 0.05,
+     "chip": {
+      "pt": "Claude Code, esforço alto",
+      "en": "Claude Code, high effort"
+     },
+     "slots": [
+      {
+       "key": "t0",
+       "kind": "term",
+       "title": "fable-brief.md",
+       "log": "fable/brief.tsv",
+       "place": "term",
+       "hold": 2.0
+      }
+     ]
+    },
+    {
+     "at": {
+      "pt": "celular",
+      "en": "phone"
+     },
+     "p0": 0.05,
+     "p1": 0.12,
+     "chip": {
+      "pt": "O que ele recebeu",
+      "en": "What it was given"
+     },
+     "slots": [
+      {
+       "key": "b",
+       "kind": "browser",
+       "src": "fable/four-wide-before-LANG.mp4",
+       "start": 19.5,
+       "place": "back",
+       "z": 1,
+       "url": "forno-miudo.vercel.app"
+      },
+      {
+       "key": "p",
+       "kind": "phone",
+       "src": "fable/cal-before-LANG.mp4",
+       "start": 2.1,
+       "place": "front"
+      }
+     ]
+    },
+    {
+     "at": {
+      "pt": "trinta",
+      "en": "thirty-three"
+     },
+     "p0": 0.12,
+     "p1": 0.2,
+     "chip": {
+      "pt": "11 mudanças",
+      "en": "11 changes"
+     },
+     "clock": [
+      0,
+      1980
+     ],
+     "slots": [
+      {
+       "key": "t",
+       "kind": "term",
+       "title": {
+        "pt": "Uma mudança por vez",
+        "en": "One change at a time"
+       },
+       "log": "fable/commits.tsv",
+       "place": "term",
+       "hold": 1.0
+      }
+     ]
+    }
+   ],
+   "after": 1.2
+  },
+  {
+   "line": "f-oven",
+   "theme": "forno",
+   "brand": "forno",
+   "rail": "all",
+   "step": 2,
+   "after": 2.6,
+   "parts": [
+    {
+     "at": 0,
+     "p0": 0.2,
+     "p1": 0.28,
+     "slots": [
+      {
+       "key": "tagl",
+       "kind": "label",
+       "html": {
+        "pt": "Antes<b>Kimi K3.2 Flash</b>",
+        "en": "Before<b>Kimi K3.2 Flash</b>"
+       },
+       "place": "tagl",
+       "z": 3
+      },
+      {
+       "key": "tagr",
+       "kind": "label",
+       "html": {
+        "pt": "Agora<b>Claude Fable 5.2</b>",
+        "en": "Now<b>Claude Fable 5.2</b>"
+       },
+       "place": "tagr",
+       "z": 3,
+       "delay": 0.15
+      },
+      {
+       "key": "x1",
+       "kind": "phone",
+       "src": "fable/four-before-LANG.mp4",
+       "start": 12.1,
+       "place": "left"
+      },
+      {
+       "key": "y1",
+       "kind": "phone",
+       "src": "fable/four-after-LANG.mp4",
+       "start": 12.1,
+       "place": "right",
+       "delay": 0.15
+      }
+     ]
+    },
+    {
+     "at": {
+      "pt": "quatro",
+      "en": "four"
+     },
+     "p0": 0.28,
+     "p1": 0.34,
+     "slots": [
+      {
+       "key": "tagl",
+       "kind": "label",
+       "html": {
+        "pt": "Antes<b>Kimi K3.2 Flash</b>",
+        "en": "Before<b>Kimi K3.2 Flash</b>"
+       },
+       "place": "tagl",
+       "z": 3
+      },
+      {
+       "key": "tagr",
+       "kind": "label",
+       "html": {
+        "pt": "Agora<b>Claude Fable 5.2</b>",
+        "en": "Now<b>Claude Fable 5.2</b>"
+       },
+       "place": "tagr",
+       "z": 3,
+       "delay": 0.15
+      },
+      {
+       "key": "x1",
+       "kind": "phone",
+       "src": "fable/four-before-LANG.mp4",
+       "start": 29.0,
+       "place": "left"
+      },
+      {
+       "key": "y1",
+       "kind": "phone",
+       "src": "fable/four-after-LANG.mp4",
+       "start": 29.0,
+       "place": "right",
+       "delay": 0.15
+      }
+     ]
+    },
+    {
+     "at": {
+      "pt": "agora",
+      "en": "now"
+     },
+     "p0": 0.34,
+     "p1": 0.44,
+     "chip": "Claude Fable 5.2",
+     "slots": [
+      {
+       "key": "y1",
+       "kind": "phone",
+       "src": "fable/four-after-LANG.mp4",
+       "start": 16.3,
+       "end": 23.099999999999998,
+       "place": "solo"
+      }
+     ],
+     "lag": 0.35
+    },
+    {
+     "at": {
+      "pt": "volta",
+      "en": "comes"
+     },
+     "p0": 0.44,
+     "p1": 0.5,
+     "chip": "Claude Fable 5.2",
+     "slots": [
+      {
+       "key": "y1",
+       "kind": "phone",
+       "src": "fable/four-after-LANG.mp4",
+       "start": 27.9,
+       "place": "solo"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": "f-menu",
+   "theme": "forno",
+   "brand": "forno",
+   "rail": "all",
+   "step": 2,
+   "after": 0.8,
+   "parts": [
+    {
+     "at": 0,
+     "p0": 0.5,
+     "p1": 0.56,
+     "slots": [
+      {
+       "key": "tagl",
+       "kind": "label",
+       "html": {
+        "pt": "Antes<b>Kimi K3.2 Flash</b>",
+        "en": "Before<b>Kimi K3.2 Flash</b>"
+       },
+       "place": "tagl",
+       "z": 3
+      },
+      {
+       "key": "tagr",
+       "kind": "label",
+       "html": {
+        "pt": "Agora<b>Claude Fable 5.2</b>",
+        "en": "Now<b>Claude Fable 5.2</b>"
+       },
+       "place": "tagr",
+       "z": 3,
+       "delay": 0.15
+      },
+      {
+       "key": "x1",
+       "kind": "phone",
+       "src": "fable/menu-before-LANG.mp4",
+       "start": 0.1,
+       "place": "left",
+       "end": 2.6,
+       "slow": true
+      },
+      {
+       "key": "y1",
+       "kind": "phone",
+       "src": "fable/menu-after-LANG.mp4",
+       "start": 0.1,
+       "place": "right",
+       "delay": 0.15,
+       "end": 2.6,
+       "slow": true
+      }
+     ]
+    },
+    {
+     "at": {
+      "pt": "agora",
+      "en": "now"
+     },
+     "p0": 0.56,
+     "p1": 0.62,
+     "chip": "Claude Fable 5.2",
+     "slots": [
+      {
+       "key": "y1",
+       "kind": "phone",
+       "src": "fable/menu-after-LANG.mp4",
+       "start": 0.1,
+       "end": 2.68,
+       "slow": true,
+       "place": "solo"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": "f-cal",
+   "theme": "nacar",
+   "brand": "nacar",
+   "rail": "all",
+   "step": 2,
+   "after": 0.8,
+   "parts": [
+    {
+     "at": 0,
+     "p0": 0.62,
+     "p1": 0.69,
+     "slots": [
+      {
+       "key": "tagl",
+       "kind": "label",
+       "html": {
+        "pt": "Antes<b>Kimi K3.2 Flash</b>",
+        "en": "Before<b>Kimi K3.2 Flash</b>"
+       },
+       "place": "tagl",
+       "z": 3
+      },
+      {
+       "key": "tagr",
+       "kind": "label",
+       "html": {
+        "pt": "Agora<b>Claude Fable 5.2</b>",
+        "en": "Now<b>Claude Fable 5.2</b>"
+       },
+       "place": "tagr",
+       "z": 3,
+       "delay": 0.15
+      },
+      {
+       "key": "x1",
+       "kind": "phone",
+       "src": "fable/cal-before-LANG.mp4",
+       "start": 2.1,
+       "place": "left",
+       "end": 6.4,
+       "slow": true
+      },
+      {
+       "key": "y1",
+       "kind": "phone",
+       "src": "fable/cal-after-LANG.mp4",
+       "start": 2.1,
+       "place": "right",
+       "delay": 0.15,
+       "end": 6.4,
+       "slow": true
+      }
+     ]
+    },
+    {
+     "at": {
+      "pt": "agora",
+      "en": "now"
+     },
+     "p0": 0.69,
+     "p1": 0.75,
+     "chip": "Claude Fable 5.2",
+     "slots": [
+      {
+       "key": "y1",
+       "kind": "phone",
+       "src": "fable/cal-after-LANG.mp4",
+       "start": 2.4,
+       "place": "solo"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": "f-hair",
+   "theme": "nacar",
+   "brand": "nacar",
+   "rail": "all",
+   "step": 2,
+   "after": 1.4,
+   "parts": [
+    {
+     "at": 0,
+     "p0": 0.75,
+     "p1": 0.87,
+     "slots": [
+      {
+       "key": "tagl",
+       "kind": "label",
+       "html": {
+        "pt": "Antes<b>Kimi K3.2 Flash</b>",
+        "en": "Before<b>Kimi K3.2 Flash</b>"
+       },
+       "place": "tagl",
+       "z": 3
+      },
+      {
+       "key": "tagr",
+       "kind": "label",
+       "html": {
+        "pt": "Agora<b>Claude Fable 5.2</b>",
+        "en": "Now<b>Claude Fable 5.2</b>"
+       },
+       "place": "tagr",
+       "z": 3,
+       "delay": 0.15
+      },
+      {
+       "key": "x1",
+       "kind": "phone",
+       "src": "fable/hair-before-LANG.mp4",
+       "start": 4.699999999999999,
+       "place": "left"
+      },
+      {
+       "key": "y1",
+       "kind": "phone",
+       "src": "fable/hair-after-LANG.mp4",
+       "start": 4.699999999999999,
+       "place": "right",
+       "delay": 0.15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": "f-desk",
+   "theme": "forno",
+   "brand": "forno",
+   "rail": "all",
+   "step": 2,
+   "after": 2.6,
+   "parts": [
+    {
+     "at": 0,
+     "p0": 0.87,
+     "p1": 0.92,
+     "chip": {
+      "pt": "Antes",
+      "en": "Before"
+     },
+     "slots": [
+      {
+       "key": "b",
+       "kind": "browser",
+       "src": "fable/four-wide-before-LANG.mp4",
+       "start": 19.5,
+       "place": {
+        "wide": [
+         866,
+         226,
+         0.735
+        ],
+        "tall": [
+         60,
+         660,
+         0.69
+        ]
+       },
+       "z": 1,
+       "url": "forno-miudo.vercel.app"
+      }
+     ]
+    },
+    {
+     "at": {
+      "pt": "forno",
+      "en": "oven"
+     },
+     "p0": 0.92,
+     "p1": 1,
+     "chip": {
+      "pt": "Agora, com o Claude Fable",
+      "en": "Now, with Claude Fable"
+     },
+     "slots": [
+      {
+       "key": "b",
+       "kind": "browser",
+       "src": "fable/four-wide-after-LANG.mp4",
+       "start": 19.5,
+       "place": {
+        "wide": [
+         866,
+         226,
+         0.735
+        ],
+        "tall": [
+         60,
+         660,
+         0.69
+        ]
+       },
+       "z": 1,
+       "url": "forno-miudo.vercel.app"
+      }
+     ],
+     "lag": 0.5
+    }
+   ]
+  },
+  {
+   "line": "f-live",
+   "theme": "nacar",
+   "brand": "nacar",
+   "rail": "all",
+   "step": 3,
+   "after": 1.0,
+   "parts": [
+    {
+     "at": 0,
+     "p0": 0,
+     "p1": 0.5,
+     "chip": {
+      "pt": "Site no ar",
+      "en": "Live website"
+     },
+     "slots": [
+      {
+       "key": "b3",
+       "kind": "browser",
+       "src": "web/nacar-site-LANG.mp4",
+       "start": 0.8,
+       "place": "big",
+       "z": 1,
+       "url": "atelie-nacar.vercel.app"
+      }
+     ]
+    },
+    {
+     "at": {
+      "pt": "novo",
+      "en": "new"
+     },
+     "theme": "forno",
+     "brand": "forno",
+     "p0": 0.5,
+     "p1": 1,
+     "chip": {
+      "pt": "Site no ar",
+      "en": "Live website"
+     },
+     "slots": [
+      {
+       "key": "b",
+       "kind": "browser",
+       "src": "web/forno-site-LANG.mp4",
+       "start": 1.5,
+       "place": "big",
+       "z": 1,
+       "url": "forno-miudo.vercel.app"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": "f-cost",
+   "theme": "opd",
+   "brand": "go",
+   "strong": {
+    "pt": [
+     "Open",
+     "Design",
+     "Go"
+    ],
+    "en": [
+     "Open",
+     "Design",
+     "Go"
+    ]
+   },
+   "parts": [
+    {
+     "at": 0,
+     "slots": [
+      {
+       "key": "m",
+       "kind": "note",
+       "size": [
+        820,
+        590
+       ],
+       "place": {
+        "wide": [
+         970,
+         250,
+         1
+        ],
+        "tall": [
+         130,
+         700,
+         1
+        ]
+       },
+       "html": {
+        "pt": "<small>Uma semana do Open Design Go</small><div style='font:800 128px/1 Grotesk;letter-spacing:-.04em'>≈ 22%</div><div class='meter'><i style='--fill:22'></i></div><p>2 protótipos no DeepSeek V4.1 Flash e 8 passadas do Kimi K3.2 Flash.</p><p style='opacity:.66;font-size:22px;margin-top:22px'>Estimativa pelos tokens usados, a preços de tabela. O Claude Fable 5.2 não faz parte do Go.</p>",
+        "en": "<small>One week of Open Design Go</small><div style='font:800 128px/1 Grotesk;letter-spacing:-.04em'>≈ 22%</div><div class='meter'><i style='--fill:22'></i></div><p>2 prototypes on DeepSeek V4.1 Flash and 8 passes of Kimi K3.2 Flash.</p><p style='opacity:.66;font-size:22px;margin-top:22px'>An estimate from the tokens used, at list prices. Claude Fable 5.2 is not part of Go.</p>"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": "get",
+   "theme": "opd",
+   "brand": "opd",
+   "after": 2.2,
+   "parts": [
+    {
+     "at": 0,
+     "slots": [
+      {
+       "key": "e",
+       "kind": "phone",
+       "src": "web/vp-LANG.mp4",
+       "start": 0.3,
+       "place": "solo"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

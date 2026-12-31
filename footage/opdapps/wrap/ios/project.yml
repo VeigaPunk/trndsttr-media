@@ -1,0 +1,74 @@
+# XcodeGen spec: `xcodegen generate` writes @APP@.xcodeproj (gitignored; CI generates it).
+name: @APP@
+options:
+  bundleIdPrefix: io.github.veigapunk
+  deploymentTarget:
+    iOS: "16.0"
+  developmentLanguage: pt-BR
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    MARKETING_VERSION: "@VERSION@"
+    CURRENT_PROJECT_VERSION: "@BUILD@"
+    # Unsigned device builds (CI passes CODE_SIGNING_ALLOWED=NO, then ad-hoc signs the .app; sideloading tools
+    # re-sign with the Apple ID of whoever installs it). Simulator builds sign to run locally, no team needed.
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: ""
+    "CODE_SIGN_IDENTITY[sdk=iphonesimulator*]": "-"
+    DEVELOPMENT_TEAM: ""
+
+targets:
+  @APP@:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: App/Sources
+      - path: App/Resources
+      # A folder reference, filled by tools/bundle-web.sh: the site lands at @APP@.app/Web/ with its tree intact.
+      - path: Web
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_NAME: @APP@
+        PRODUCT_BUNDLE_IDENTIFIER: @ID@
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: App/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        # XcodeGen's application preset sets "iPhone Developer" at target level; restate the project's choice here.
+        CODE_SIGN_IDENTITY: ""
+        "CODE_SIGN_IDENTITY[sdk=iphonesimulator*]": "-"
+
+  @APP@UITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: UITests
+    dependencies:
+      - target: @APP@
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: @ID@.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: @APP@
+
+schemes:
+  @APP@:
+    build:
+      targets:
+        @APP@: all
+        @APP@UITests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - @APP@UITests
+    archive:
+      config: Release
