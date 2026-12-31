@@ -77,8 +77,8 @@ const smooth = x => x * x * (3 - 2 * x);
   const ff = spawn("ffmpeg", ["-v", "error", "-y", "-f", "image2pipe", "-c:v", "mjpeg", "-framerate", "30", "-i", "-", "-vf", "scale=trunc(iw/2)*2:trunc(ih/2)*2", "-c:v", "libx264", "-preset", "fast", "-crf", "13", "-pix_fmt", "yuv420p", out], { stdio: ["pipe", "inherit", "inherit"] });
   let n = 0, hand = opt.phone ? [opt.width / 2, opt.height * .7] : [opt.width * .62, opt.height * .56], down = false;
   const frame = async () => {
-    await page.evaluate(([ms, x, y, down]) => { __hand(x, y, down); return __step(ms) }, [ms, ...hand, down]);
-    const { data } = await cdp.send("Page.captureScreenshot", { format: "jpeg", quality: 95, clip: { x: 0, y: 0, width: +opt.width, height: +opt.height, scale } }); n++;
+    const [x, y] = await page.evaluate(async ([ms, x, y, down]) => { __hand(x, y, down); await __step(ms); return [scrollX, scrollY] }, [ms, ...hand, down]);  // the cut is counted from the top of the page
+    const { data } = await cdp.send("Page.captureScreenshot", { format: "jpeg", quality: 95, clip: { x, y, width: +opt.width, height: +opt.height, scale } }); n++;
     if (!ff.stdin.write(Buffer.from(data, "base64"))) await once(ff.stdin, "drain");
   };
   const run = async s => { for (let i = 0; i < Math.round(s * fps); i++) await frame() };
