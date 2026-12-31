@@ -1,0 +1,305 @@
+{
+ "background": "#0c0f12",
+ "accent": "#86dfc9",
+ "duck": 0.3,
+ "lines": "compare-lines.json",
+ "sides": {
+  "left": {
+   "pt": "Padrão",
+   "en": "Default",
+   "colour": "#d98324"
+  },
+  "right": {
+   "pt": "Máximo",
+   "en": "Max",
+   "colour": "#1fa98a"
+  }
+ },
+ "beds": {
+  "chase": {
+   "file": "music/poeira-loop.wav",
+   "gain": -9
+  },
+  "market": {
+   "file": "music/feira-loop.wav",
+   "gain": -9
+  }
+ },
+ "charts": {
+  "time": {
+   "title": {
+    "pt": "Tempo de cada etapa",
+    "en": "Time for each stage"
+   },
+   "unit": "min",
+   "names": 200,
+   "thick": 30,
+   "text": 30,
+   "groups": [
+    {
+     "name": "Poeira 82",
+     "rows": [
+      {
+       "name": {
+        "pt": "DeepSeek",
+        "en": "DeepSeek"
+       },
+       "values": {
+        "left": 11.9,
+        "right": 15.0
+       }
+      },
+      {
+       "name": {
+        "pt": "Kimi: arte",
+        "en": "Kimi: art"
+       },
+       "values": {
+        "left": 63.8,
+        "right": 15.0
+       }
+      },
+      {
+       "name": {
+        "pt": "Kimi: jogo",
+        "en": "Kimi: feel"
+       },
+       "values": {
+        "left": 45.6,
+        "right": 14.6
+       }
+      },
+      {
+       "name": {
+        "pt": "Kimi: final",
+        "en": "Kimi: final"
+       },
+       "values": {
+        "left": 8.9,
+        "right": 8.9
+       }
+      }
+     ]
+    },
+    {
+     "name": "Feira Furiosa",
+     "rows": [
+      {
+       "name": {
+        "pt": "DeepSeek",
+        "en": "DeepSeek"
+       },
+       "values": {
+        "left": 17.4,
+        "right": 16.6
+       }
+      },
+      {
+       "name": {
+        "pt": "Kimi: arte",
+        "en": "Kimi: art"
+       },
+       "values": {
+        "left": 75.0,
+        "right": 23.0
+       }
+      },
+      {
+       "name": {
+        "pt": "Kimi: jogo",
+        "en": "Kimi: feel"
+       },
+       "values": {
+        "left": 47.0,
+        "right": 21.6
+       }
+      },
+      {
+       "name": {
+        "pt": "Kimi: final",
+        "en": "Kimi: final"
+       },
+       "values": {
+        "left": 23.3,
+        "right": 34.6
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "tokens": {
+   "title": {
+    "pt": "Tokens escritos em cada etapa",
+    "en": "Tokens written at each stage"
+   },
+   "unit": "tokens",
+   "names": 200,
+   "thick": 30,
+   "text": 30,
+   "groups": [
+    {
+     "name": "Poeira 82",
+     "rows": [
+      {
+       "name": {
+        "pt": "DeepSeek",
+        "en": "DeepSeek"
+       },
+       "values": {
+        "left": 128012,
+        "right": 170895
+       }
+      },
+      {
+       "name": {
+        "pt": "Kimi: arte",
+        "en": "Kimi: art"
+       },
+       "values": {
+        "left": 278164,
+        "right": 130039
+       }
+      },
+      {
+       "name": {
+        "pt": "Kimi: jogo",
+        "en": "Kimi: feel"
+       },
+       "values": {
+        "left": 134734,
+        "right": 91882
+       }
+      },
+      {
+       "name": {
+        "pt": "Kimi: final",
+        "en": "Kimi: final"
+       },
+       "values": {
+        "left": 55012,
+        "right": 45410
+       }
+      }
+     ]
+    },
+    {
+     "name": "Feira Furiosa",
+     "rows": [
+      {
+       "name": {
+        "pt": "DeepSeek",
+        "en": "DeepSeek"
+       },
+       "values": {
+        "left": 161209,
+        "right": 173684
+       }
+      },
+      {
+       "name": {
+        "pt": "Kimi: arte",
+        "en": "Kimi: art"
+       },
+       "values": {
+        "left": 328297,
+        "right": 162061
+       }
+      },
+      {
+       "name": {
+        "pt": "Kimi: jogo",
+        "en": "Kimi: feel"
+       },
+       "values": {
+        "left": 195184,
+        "right": 109163
+       }
+      },
+      {
+       "name": {
+        "pt": "Kimi: final",
+        "en": "Kimi: final"
+       },
+       "values": {
+        "left": 92389,
+        "right": 69306
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "measured": {
+   "title": {
+    "pt": "Kimi K3.2 Flash: tokens por resposta",
+    "en": "Kimi K3.2 Flash: tokens per answer"
+   },
+   "unit": "tokens",
+   "digits": 1,
+   "key": false,
+   "names": 200,
+   "thick": 58,
+   "text": 44,
+   "note": {
+    "pt": "Média de 8 respostas em cada nível, para os mesmos 2 pedidos. Quatro das 32 foram cortadas pela rede.",
+    "en": "Mean of 8 answers at each level, to the same 2 requests. Four of the 32 were cut off by the network."
+   },
+   "groups": [
+    {
+     "rows": [
+      {
+       "name": {
+        "pt": "Padrão",
+        "en": "Default"
+       },
+       "values": {
+        "left": 20626
+       }
+      },
+      {
+       "name": {
+        "pt": "Baixo",
+        "en": "Low"
+       },
+       "values": {
+        "other": 2112
+       }
+      },
+      {
+       "name": {
+        "pt": "Alto",
+        "en": "High"
+       },
+       "values": {
+        "other": 19784
+       }
+      },
+      {
+       "name": {
+        "pt": "Máximo",
+        "en": "Max"
+       },
+       "values": {
+        "right": 17386
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "shots": [
+  {"line": "hook", "look": "split", "bed": "chase", "film": {"left": [["max/old/poeira-sun-LANG.mp4", 3, 5.6, 1, 0.5], ["max/old/feira-crate-LANG.mp4", 4, 7, 1.1, 0.5], ["max/old/poeira-night-LANG.mp4", 3.4, 6, 1, 0.5]], "right": [["max/p4-LANG.mp4", 20.5, 23.5, 1, 0.5], ["max/f4-crate-LANG.mp4", 15.8, 18.8, 1.1, 0.5], ["max/p4-LANG.mp4", 27, 30, 1, 0.5]]}},
+  {"line": "how", "look": "app", "bed": "chase", "chip": "OPD Code · Open Design Go", "film": [["max/film/runner-1.mp4", 2.8, 5.7, 1.25, 0], ["max/film/runner-1.mp4", 11.2, 21.4, 1, 0], ["max/film/runner-1.mp4", 22.4, 26.8, 1.35, 0.4], ["max/film/runner-1.mp4", 27.4, 60, 0.9, 0.3]]},
+  {"line": "first", "look": "split", "bed": "chase", "hear": "left", "numbers": {"left": [{"pt": "Abriram", "en": "Both ran"}, {"pt": "no primeiro toque", "en": "on the first tap"}], "right": [{"pt": "Não começam", "en": "Won't start"}, {"pt": "botão morto e tela vazia", "en": "dead button, blank screen"}]}, "film": {"left": [["max/first/p-default.mp4", 5, 12, 1.2, 0.3], ["max/first/f-default.mp4", 14, 22, 1, 0.6]], "right": [["max/first/p-max.mp4", 26, 43, 1.2, 0.35], ["max/first/f-max.mp4", 5, 16, 1, 0.35]]}},
+  {"line": "fixed", "look": "app", "bed": "chase", "chip": "Kimi K3.2 Flash", "film": [["max/film/feel-1.mp4", 10.4, 22.4, 1, 0], ["max/film/feel-1.mp4", 28, 120, 1, 0.6], ["max/film/feel-2.mp4", 61, 81.5, 1.5, 0.45]]},
+  {"line": "poeira", "look": "split", "bed": "chase", "numbers": {"left": [["min", 130.2], ["tokens", 595922]], "right": [["min", 53.5], ["tokens", 438226]]}, "film": {"left": [["max/old/poeira-title-LANG.mp4", 1, 3, 0.8, 0.5], ["max/old/poeira-day-LANG.mp4", 3, 6.5, 1.2, 0.5], ["max/old/poeira-rain-LANG.mp4", 2.4, 6, 1.2, 0.5]], "right": [["max/p4-LANG.mp4", 1, 3, 0.8, 0.5], ["max/p4-LANG.mp4", 5, 9, 1.2, 0.5], ["max/p4-LANG.mp4", 33, 37, 1.2, 0.5]]}},
+  {"line": "feira", "look": "split", "bed": "market", "numbers": {"left": [["min", 162.7], ["tokens", 777079]], "right": [["min", 95.8], ["tokens", 514214]]}, "film": {"left": [["max/old/feira-vendors-LANG.mp4", 0.4, 3.4, 1, 0.4], ["max/old/feira-crate-LANG.mp4", 15.5, 19.5, 1.2, 0.5], ["max/old/feira-storm-LANG.mp4", 5.5, 10, 1.2, 0.5]], "right": [["max/f4-vendors-LANG.mp4", 0.4, 3.4, 1, 0.4], ["max/f4-crate-LANG.mp4", 18.8, 22, 1.2, 0.5], ["max/f4-last-LANG.mp4", 8.2, 12, 1.2, 0.5]]}},
+  {"line": "time", "look": "chart", "bed": "market", "chart": "time"},
+  {"line": "tokens", "look": "chart", "bed": "market", "chart": "tokens"},
+  {"line": "measured", "look": "chart", "bed": "market", "chart": "measured"},
+  {"line": "verdict", "look": "split", "bed": "chase", "film": {"left": [["max/old/poeira-night-LANG.mp4", 3.4, 7, 1, 0.5], ["max/old/feira-crate-LANG.mp4", 27, 32, 1.3, 0.5]], "right": [["max/p4-LANG.mp4", 51, 56, 1, 0.5], ["max/f4-rain-LANG.mp4", 10, 13.9, 1.3, 0.5]]}},
+  {"line": "get", "look": "full", "bed": "chase", "end": true, "pair": ["ads/poeira-art", "ads/feira-art"], "hold": 1.2}
+ ]
+}

@@ -16,3 +16,19 @@ Films OPD Code while it makes a game, films OPD Studio while it makes the ad, an
 `edit.py` prints when each shot starts, which gives the chapters. `--only ad1 --plain` cuts one ad alone, without the chips that name the model.
 
 `story.json` says which clip each shot shows and from which second, so new takes need new times. `lines.json` holds the narration.
+
+## The same games again, at another effort
+
+The Effort chip came with OPD Code 0.4.0. To compare two levels, repeat the requests word for word and change nothing else.
+
+| Step | Command |
+| --- | --- |
+| Repeat the plan of a game at one effort | `again.sh`, in a sandbox of its own for each game |
+| Ask the model itself how much each level makes it write | `python effort.py MODEL none,low,high,max 4` |
+| Read time and tokens of each request from the saved chat | [`opdcode/cost.py`](../opdcode/cost.py) |
+| Play the games of the max run | `bot-poeira-max.js`, `bot-feira-max.js` with [`opdcode/play.js`](../opdcode/play.js) |
+| Split the narration | `LINES=compare-lines.json python3 voice.py …` |
+| Cut the comparison | `python3 edit.py pt OUT.mp4 --story compare.json --media DIR --voice DIR` |
+| Draw its covers | `compare-cover.js` |
+
+Open every version on the phone before believing its tests. On 2026-12-31 both first versions of the max run passed the tests they came with, and neither could be started.

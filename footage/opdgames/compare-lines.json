@@ -1,0 +1,30 @@
+{
+ "en": {
+  "hook": "Same two games, made twice on a phone. On the left, the AI on default effort. On the right, on max.",
+  "how": "In OPD Code, your Open Design Go subscription runs on the phone. Pick the model, tap Effort, choose Max, and ask for a game.",
+  "first": "DeepSeek V4.1 Flash writes the first version. On default, both games ran on the first tap. On max, neither one would start.",
+  "fixed": "Then Kimi K3.2 Flash polishes, in three passes. The second one found both bugs, and fixed them.",
+  "poeira": "Poeira 82, finished. Default took two hours and ten minutes. Max took fifty-four.",
+  "feira": "And Feira Furiosa, the harder one. Again, max finished much sooner.",
+  "time": "Kimi is where the time went. It also answered faster on the day of the max run, so max doesn't get all the credit.",
+  "tokens": "Tokens are the fairer measure. On max, DeepSeek wrote more, and Kimi wrote a lot less.",
+  "measured": "And Kimi barely notices the setting. With nothing set, it already thinks about as much as on max.",
+  "verdict": "One run of each is not a law. But here, max was no magic button. Which one would you play?",
+  "get": "OPD Code is free at veigapunk.dev. The Open Design link is in the description.",
+  "end": ["OPD Code", "Your Open Design Go plan, on the phone.", "*veigapunk.dev", "Open Design link in the description"]
+ },
+ "pt": {
+  "hook": "Os mesmos dois jogos, feitos duas vezes no celular. À esquerda, a IA no esforço padrão. À direita, no máximo.",
+  "how": "No OPD Code, a sua assinatura Open Design Go roda no celular. Escolha o modelo, toque em Effort, marque Max e peça um jogo.",
+  "first": "O DeepSeek V4.1 Flash escreve a primeira versão. No padrão, os dois jogos abriram no primeiro toque. No máximo, nenhum dos dois começou.",
+  "fixed": "Depois o Kimi K3.2 Flash dá o acabamento, em três passadas. Na segunda, ele achou os dois erros e corrigiu.",
+  "poeira": "Poeira 82, pronto. No padrão, levou duas horas e dez minutos. No máximo, cinquenta e quatro.",
+  "feira": "E o Feira Furiosa, o mais difícil. De novo, o máximo terminou bem antes.",
+  "time": "Quem gastou o tempo foi o Kimi. Ele também respondeu mais rápido no dia do máximo, então o mérito não é todo do esforço.",
+  "tokens": "Os tokens comparam melhor. No máximo, o DeepSeek escreveu mais, e o Kimi escreveu bem menos.",
+  "measured": "E o Kimi quase não sente o ajuste. Sem escolher nada, ele já pensa tanto quanto no máximo.",
+  "verdict": "Uma rodada de cada não é lei. Mas aqui, o máximo não foi um botão mágico. Qual dos dois você jogaria?",
+  "get": "O OPD Code é grátis em veigapunk.dev. O link do Open Design está na descrição.",
+  "end": ["OPD Code", "O seu plano Open Design Go, no celular.", "*veigapunk.dev", "Link do Open Design na descrição"]
+ }
+}

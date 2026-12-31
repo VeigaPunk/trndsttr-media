@@ -1,10 +1,12 @@
-"""Cuts the film of the two games and their two ads.
+"""Cuts a film from a list of shots: the two games and their two ads (story.json), or the same games made twice (compare.json).
 
-  python3 edit.py LANG OUT.mp4 --media DIR --voice DIR [--frame portrait|landscape] [--only SHOT,SHOT] [--of DIR]
+  python3 edit.py LANG OUT.mp4 --media DIR --voice DIR [--of DIR] [--story compare.json] [--frame portrait|landscape] [--only SHOT,SHOT]
 
 story.json lists the shots in order. A shot has a voice line, which sets its length, or is an ad, which has its own.
   look   "app" keeps a strip for the words above the phone; "full" fills the frame with a game or an ad; "site" is a web page,
-         like "app" in a tall film and a wide picture under a strip of words in a wide one
+         like "app" in a tall film and a wide picture under a strip of words in a wide one;
+         "split" shows two games next to each other, film being {"left": [...], "right": [...]}, with a line of "numbers" under each;
+         "chart" draws the bars of the story's "charts" instead of footage
   chip   the small label: which app, which model, how long it took
   film   pieces of footage: [file, from, to, share of the shot, which part of a tall screen (0 top, 1 bottom)]
          LANG and FRAME (tall, wide) in a file name are filled in. A time may be a mark of the take: "sent+0.4" looks up "sent" in FILE.json
@@ -34,19 +36,24 @@ parser.add_argument("out", type=Path)
 parser.add_argument("--media", type=Path, required=True)
 parser.add_argument("--voice", type=Path, required=True)
 parser.add_argument("--frame", choices=("portrait", "landscape"), default="portrait")
+parser.add_argument("--story", default="story.json", help="its narration is the file it names in lines, or lines.json")
 parser.add_argument("--only")
 parser.add_argument("--of", type=Path, default=HERE)
 parser.add_argument("--plain", action="store_true", help="leave out the chips: for an ad on its own")
 args = parser.parse_args()
-story = json.loads((args.of / "story.json").read_text())
-lines = json.loads((args.of / "lines.json").read_text())[args.lang]
+story = json.loads((args.of / args.story).read_text())
+lines = json.loads((args.of / story.get("lines", "lines.json")).read_text())[args.lang]
 wide = args.frame == "landscape"
 W, H = (1920, 1080) if wide else (1080, 1920)
 # Where the footage goes, and where the words go: clear of the buttons that TikTok and Instagram draw over a video.
 PANEL = {"app": (1000, 0, 810, 1080) if wide else (30, 516, 1020, 1404), "full": (1101, 0, 608, 1080) if wide else (0, 0, 1080, 1920)}
 PANEL["site"] = (136, 152, 1648, 928) if wide else PANEL["app"]
-WORDS = {"app": (110, 0, 800, 1080) if wide else (60, 262, 900, 232), "full": (110, 0, 860, 1080) if wide else (60, 1290, 900, 290)}
+WORDS = {"app": (110, 0, 800, 1080) if wide else (60, 262, 900, 232), "full": (110, 0, 860, 1080) if wide else (60, 1290, 900, 290),
+         "split": (100, 0, 760, 1080) if wide else (50, 226, 960, 226), "chart": (100, 0, 740, 1080) if wide else (50, 226, 960, 226)}
 WORDS["site"] = (136, 18, 1200, 118) if wide else WORDS["app"]
+SIDES = {"left": (920, 112, 456, 806) if wide else (28, 536, 502, 880), "right": (1396, 112, 456, 806) if wide else (550, 536, 502, 880)}
+CHART = (930, 60, 900, 960) if wide else (60, 500, 940, 1040)
+GROW = 0.6  # how long the bars take to reach their length
 CSS = """*{margin:0;box-sizing:border-box}body{width:%dpx;height:%dpx;overflow:hidden;background:transparent;color:#fff;
 font-family:"Inter Display",Inter,sans-serif}.w{position:absolute;display:flex;align-items:center;font-weight:900;
 line-height:1.06;letter-spacing:-.022em;text-wrap:balance}.w.full{justify-content:center;text-align:center;
@@ -58,7 +65,15 @@ font-weight:700;letter-spacing:-.01em;padding:11px 20px 12px 18px;border-radius:
 .title b{font-weight:900;letter-spacing:-.035em;line-height:.92}.title span{font-size:40px;font-weight:700}
 .end{position:absolute;inset:0;background:#0b0e11;display:flex;flex-direction:column;justify-content:center;gap:30px}
 .end b{font-weight:900;letter-spacing:-.03em;line-height:1.02}.end i{font-style:normal;color:var(--a);font-weight:800}
-.end span,.end i{font-size:46px;line-height:1.25}.pair{display:flex;gap:26px}.pair img{border-radius:26px;object-fit:cover;object-position:50%% 30%%}""" % (W, H)
+.end span,.end i{font-size:46px;line-height:1.25}.pair{display:flex;gap:26px}.pair img{border-radius:26px;object-fit:cover;object-position:50%% 30%%}
+.side{position:absolute;display:flex;align-items:center;gap:14px;font-size:40px;font-weight:800;letter-spacing:-.015em}
+.side i,.key i{width:22px;height:22px;border-radius:5px}.sum{position:absolute;line-height:1.12;letter-spacing:-.02em}
+.sum b{display:block;font-size:56px;font-weight:900}.sum span{font-size:36px;font-weight:600;color:#c5ccd6}
+.chart{position:absolute;display:flex;flex-direction:column;justify-content:center}.chart h1{font-size:44px;font-weight:800;letter-spacing:-.02em}
+.key{display:flex;gap:36px;margin:14px 0 6px;font-size:32px;font-weight:600;color:#dfe4ea}.key span{display:flex;align-items:center;gap:12px}
+.chart h2{font-size:34px;font-weight:800;margin:20px 0 6px}.row{display:flex;align-items:center;padding:8px 0}.row>span{font-size:32px;font-weight:600;color:#dfe4ea;flex:none}
+.bars{flex:1;border-left:2px solid #59616d;display:flex;flex-direction:column;gap:3px}.bars div{display:flex;align-items:center;gap:14px}
+.bars i{border-radius:0 5px 5px 0}.bars b{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}.chart p{font-size:28px;line-height:1.3;color:#aab2bd;margin-top:20px}""" % (W, H)
 
 
 def run(command):
@@ -120,20 +135,67 @@ def box(place):
     return "left:%dpx;top:%dpx;width:%dpx;height:%dpx" % place
 
 
+def told(value):
+    """Words of the story in the film's language; numbers as people read them: ["min", 130.2], ["tokens", 595922]."""
+    if isinstance(value, dict):
+        return value[args.lang]
+    if isinstance(value, str):
+        return value
+    kind, number = value
+    if kind == "min":
+        whole = round(number)
+        return f"{whole} min" if whole < 60 else f"{whole // 60} h {whole % 60:02} min"
+    return f"{round(number / 1000)} mil tokens" if args.lang == "pt" else f"{round(number / 1000)}k tokens"
+
+
+def chart(name, grown):
+    """Bars: each group has rows, each row one value for each side. A bar's end says its number."""
+    spec = story["charts"][name]
+    colours = {side: story["sides"][side]["colour"] for side in SIDES}
+    most = max(v for group in spec["groups"] for row in group["rows"] for v in row["values"].values())
+    x, y, w, h = CHART
+    names, room = spec["names"], w - spec["names"] - 190
+    out = f'<h1>{html.escape(told(spec["title"]))}</h1>'
+    if spec.get("key", True):
+        out += "<div class=key>" + "".join(f'<span><i style="background:{colours[side]}"></i>{html.escape(story["sides"][side][args.lang])}</span>' for side in SIDES) + "</div>"
+    for group in spec["groups"]:
+        out += f'<h2>{html.escape(told(group["name"]))}</h2>' if group.get("name") else ""
+        for row in group["rows"]:
+            bars = ""
+            for side, value in row["values"].items():
+                number = f"{round(value)} min" if spec["unit"] == "min" else f"{value / 1000:.{spec.get('digits', 0)}f}".replace(".", "," if args.lang == "pt" else ".") + (" mil" if args.lang == "pt" else "k")
+                bars += f'<div><i style="height:{spec["thick"]}px;width:{max(room * value / most * grown, 2):.1f}px;background:{colours.get(side, "#7d8794")}"></i><b style="font-size:{spec["text"]}px;line-height:{spec["thick"]}px">{number}</b></div>'
+            out += f'<div class=row><span style="width:{names}px">{html.escape(told(row["name"]))}</span><div class=bars style="padding:3px 0">{bars}</div></div>'
+    if spec.get("note"):
+        out += f'<p>{html.escape(told(spec["note"]))}</p>'
+    return f'<div class=chart style="{box(CHART)}">{out}</div>'
+
+
 def captions(shot, words, seconds, accent):
     """Pages over a shot, one for each spoken word, and how long each stays."""
     look, chip = shot["look"], shot.get("chip")
     if isinstance(chip, dict):
         chip = chip[args.lang]
-    label = "" if not chip or args.plain else f'<div class=chip style="{"right:136px;top:52px" if wide and look == "site" else f"left:{110 if wide else 60}px;top:{84 if wide else 212 if look == 'full' else 196}px"}"><i></i>{html.escape(chip)}</div>'
-    size = {"app": 78 if wide else 70, "full": 88 if wide else 82, "site": 62 if wide else 70}[look]
+    label = "" if not chip or args.plain else f'<div class=chip style="{"right:136px;top:52px" if wide and look == "site" else f"left:{110 if wide else 60}px;top:{84 if wide else 196 if look in ('app', 'site') else 212}px"}"><i></i>{html.escape(chip)}</div>'
+    if look == "split":
+        for side, (x, y, w, h) in SIDES.items():
+            mark, name = story["sides"][side]["colour"], story["sides"][side][args.lang]
+            label += f'<div class=side style="left:{x + 6}px;top:{y - 62}px"><i style="background:{mark}"></i>{html.escape(name)}</div>'
+            if shot.get("numbers"):
+                big, less = shot["numbers"][side]
+                label += f'<div class=sum style="left:{x + 6}px;top:{y + h + 14}px;width:{w}px"><b>{html.escape(told(big))}</b><span>{html.escape(told(less))}</span></div>'
+    size = {"app": 78 if wide else 70, "full": 88 if wide else 82, "site": 62 if wide else 70, "split": 76 if wide else 66, "chart": 76 if wide else 66}[look]
     rows, track, clock = chunks(words), [], 0.0
 
     def put(body, until):
         nonlocal clock
         until = min(until, seconds)
+        while look == "chart" and clock < GROW and until - clock > 0.001:
+            stop = min(clock + 1 / FPS, until)
+            track.append((page(label + chart(shot["chart"], 1 - (1 - min(stop / GROW, 1)) ** 3) + body, accent), stop - clock))
+            clock = stop
         if until - clock > 0.001:
-            track.append((page(label + body, accent), until - clock))
+            track.append((page(label + (chart(shot["chart"], 1) if look == "chart" else "") + body, accent), until - clock))
             clock = until
 
     title = shot.get("title")
@@ -173,11 +235,11 @@ def moment(value, path):
     return json.loads(path.with_suffix(".json").read_text())["marks"][mark] + (float(sign + more) if sign else 0)
 
 
-def footage(shot, seconds, target):
-    """The pieces of a shot one after another, each sped up or slowed to its share."""
-    x, y, w, h = PANEL[shot["look"]]
-    inputs, chains, weight = [], [], sum(p[3] for p in shot["film"])
-    for n, (name, start, stop, share, focus) in enumerate(shot["film"]):
+def footage(shot, film, place, seconds, target):
+    """The pieces of a film one after another, each sped up or slowed to its share."""
+    x, y, w, h = place
+    inputs, chains, weight = [], [], sum(p[3] for p in film)
+    for n, (name, start, stop, share, focus) in enumerate(film):
         path, part = args.media / named(name), seconds * share / weight
         whole = length(path)
         start, stop = moment(start, path), moment(stop, path)
@@ -189,7 +251,7 @@ def footage(shot, seconds, target):
         chains.append(f"[{n}:v]setpts=(PTS-STARTPTS)*{part / (stop - start):.6f},fps={FPS},"
                       f"crop='min(iw,ih*{w}/{h})':'min(ih,iw*{h}/{w})':'(iw-ow)/2':'(ih-oh)*{focus}',scale={w}:{h}:flags=lanczos,setsar=1,"
                       f"tpad=stop_mode=clone:stop_duration=4,trim=duration={part:.4f},setpts=PTS-STARTPTS[p{n}]")
-    chains.append("".join(f"[p{n}]" for n in range(len(shot["film"]))) + f"concat=n={len(shot['film'])}:v=1:a=0[v]")
+    chains.append("".join(f"[p{n}]" for n in range(len(film))) + f"concat=n={len(film)}:v=1:a=0[v]")
     run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", ";".join(chains), "-map", "[v]", "-c:v", "libx264", "-crf", "12", "-preset", "veryfast", "-pix_fmt", "yuv420p", str(target)])
 
 
@@ -198,20 +260,20 @@ shots, clock, only = [], 0.0, args.only.split(",") if args.only else None
 for shot in story["shots"]:
     if only and shot["line"] not in only:
         continue
-    told = spoken(shot["line"])
+    speech = spoken(shot["line"])
     said = length(args.voice / args.lang / f"{shot['line']}.mp3")
     words, pieces = [], []
     if shot.get("at"):  # an ad: its sentences wait for their pictures
         seconds = shot["seconds"]
         starts = shot["at"].get(args.lang) if isinstance(shot["at"], dict) else shot["at"]
-        for n, (begin, end) in enumerate(told["sentences"]):
+        for n, (begin, end) in enumerate(speech["sentences"]):
             move = starts[n] - begin
             pieces.append((begin, end, starts[n]))
-            words += [{**w, "start": w["start"] + move, "end": w["end"] + move} for w in told["words"] if begin - 0.02 <= w["start"] < end]
+            words += [{**w, "start": w["start"] + move, "end": w["end"] + move} for w in speech["words"] if begin - 0.02 <= w["start"] < end]
     else:
         seconds = round((said + LEAD + TAIL + shot.get("hold", 0)) * FPS) / FPS
         pieces = [(0, said, LEAD)]
-        words = [{**w, "start": w["start"] + LEAD, "end": w["end"] + LEAD} for w in told["words"]]
+        words = [{**w, "start": w["start"] + LEAD, "end": w["end"] + LEAD} for w in speech["words"]]
     shots.append({**shot, "clock": clock, "seconds": seconds, "words": words, "pieces": pieces})
     clock += seconds
 total = clock
@@ -223,10 +285,10 @@ for shot in shots:
         side = 110 if wide else 70
         tile = (400, 711) if wide else (457, 700)
         pair = "".join('<img width=%d height=%d src="data:image/jpeg;base64,%s">' % (*tile, base64.b64encode(small(args.media / named(p), tile)).decode()) for p in shot.get("pair", []))
-        told = f'<b style="font-size:{104 if wide else 100}px">{html.escape(first).replace(" + ", "<br>+ ")}</b>' + "".join(
+        text = f'<b style="font-size:{104 if wide else 100}px">{html.escape(first).replace(" + ", "<br>+ ")}</b>' + "".join(
             f"<i>{html.escape(r[1:])}</i>" if r[0] == "*" else f"<span>{html.escape(r)}</span>" for r in rest)
         row = "flex-direction:row;align-items:center;justify-content:flex-start;gap:100px" if wide else ""
-        body = f'<div class=end style="padding:0 {side}px;{row}">' + (f"<div class=pair>{pair}</div>" if pair else "") + f'<div style="display:flex;flex-direction:column;gap:30px">{told}</div></div>'
+        body = f'<div class=end style="padding:0 {side}px;{row}">' + (f"<div class=pair>{pair}</div>" if pair else "") + f'<div style="display:flex;flex-direction:column;gap:30px">{text}</div></div>'
         shot["track"] = [(page(body, accent), shot["seconds"])]
     else:
         shot["track"] = captions(shot, shot["words"], shot["seconds"], accent)
@@ -239,11 +301,11 @@ await Promise.all(tabs.map(async t=>{while(n<all.length){const i=n++;await t.set
 root = subprocess.run(["npm", "root", "-g"], capture_output=True, text=True).stdout.strip()
 subprocess.run(["node", str(work / "pages.js"), str(work)], check=True, env={**__import__("os").environ, "NODE_PATH": root})
 
-for look in ("app", "site"):
-    x, y, w, h = PANEL[look]
+for path, look, corner, below in ((work / "mask-app.png", "app", 0 if wide else 176, 800), (work / "mask-site.png", "site", 88 if wide else 176, 800), (work / "tile.png", None, 104, -1)):
+    x, y, w, h = PANEL[look] if look else SIDES["left"]
     big = Image.new("L", (w * 4, h * 4), 0)
-    ImageDraw.Draw(big).rounded_rectangle((0, 0, w * 4 - 1, h * 4 + 800), 176 if not wide else 88 if look == "site" else 0, 255)
-    big.resize((w, h), Image.LANCZOS).save(work / f"mask-{look}.png")
+    ImageDraw.Draw(big).rounded_rectangle((0, 0, w * 4 - 1, h * 4 + below), corner, 255)
+    big.resize((w, h), Image.LANCZOS).save(path)
 
 
 def render(n):
@@ -257,9 +319,22 @@ def render(n):
     if shot.get("end"):
         run(["ffmpeg", "-v", "error", "-y", *over, "-filter_complex", f"color=0x0b0e11:s={W}x{H}:r={FPS}:d={shot['seconds'] + 1}[b];[0:v]fps={FPS},format=rgba[o];[b][o]overlay=eof_action=repeat,{finish}", *encode])
         return
-    footage(shot, shot["seconds"], work / f"film-{n}.mp4")
-    x, y, w, h = PANEL[shot["look"]]
     sheet = f"color={story['background'].replace('#', '0x')}:s={W}x{H}:r={FPS}:d={shot['seconds'] + 1}[b]"
+    if shot["look"] == "chart":
+        run(["ffmpeg", "-v", "error", "-y", *over, "-filter_complex", f"{sheet};[0:v]fps={FPS},format=rgba[o];[b][o]overlay=eof_action=repeat,{finish}", *encode])
+        return print(f"{shot['clock']:6.1f} {shot['seconds']:5.1f} s  {shot['line']}", flush=True)
+    if shot["look"] == "split":
+        films = []
+        for side, place in SIDES.items():
+            footage(shot, shot["film"][side], place, shot["seconds"], work / f"film-{n}-{side}.mp4")
+            films += ["-i", str(work / f"film-{n}-{side}.mp4")]
+        (a, b, _, _), (c, d, _, _) = SIDES.values()
+        run(["ffmpeg", "-v", "error", "-y", *films, *over, "-i", str(work / "tile.png"), "-filter_complex",
+             f"{sheet};[3:v]format=gray,loop=-1:1:0,fps={FPS},split[k][l];[0:v][k]alphamerge=shortest=1[p];[1:v][l]alphamerge=shortest=1[q];"
+             f"[b][p]overlay={a}:{b}:eof_action=repeat[m];[m][q]overlay={c}:{d}:eof_action=repeat[n];[2:v]fps={FPS},format=rgba[o];[n][o]overlay=eof_action=repeat,{finish}", *encode])
+        return print(f"{shot['clock']:6.1f} {shot['seconds']:5.1f} s  {shot['line']}", flush=True)
+    footage(shot, shot["film"], PANEL[shot["look"]], shot["seconds"], work / f"film-{n}.mp4")
+    x, y, w, h = PANEL[shot["look"]]
     if shot["look"] == "full" and wide:  # a tall picture on a wide frame stands on a blurred copy of itself
         base = f"[0:v]split[a][c];[c]scale=320:-2,crop=320:180,gblur=9,scale={W}:{H},eq=brightness=-.24:saturation=.85[b];[b][a]overlay={x}:{y}[m]"
     elif shot["look"] == "full":
@@ -292,8 +367,10 @@ for shot in shots:
         cut[-RATE // 3:] *= fade(RATE // 3)[::-1]
         where = int(shot["clock"] * RATE)
         own[where:where + len(cut)] += cut
-    part, weight = shot["clock"], sum(p[3] for p in shot.get("film", []))
-    for name, start, _, share, _ in shot.get("film", []):  # a game brings its own sounds, recorded next to its picture
+    film = shot.get("film", [])
+    film = film[shot.get("hear", "right")] if isinstance(film, dict) else film  # of two games next to each other, one is heard
+    part, weight = shot["clock"], sum(p[3] for p in film)
+    for name, start, _, share, _ in film:  # a game brings its own sounds, recorded next to its picture
         long, heard = shot["seconds"] * share / weight, (args.media / named(name)).with_suffix(".wav")
         if heard.exists():
             cut = sound(heard)[int(start * RATE):int((start + long) * RATE)].copy()
