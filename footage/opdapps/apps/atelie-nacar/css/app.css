@@ -543,3 +543,33 @@
 @media (prefers-reduced-motion: reduce) {
   .glide-next, .glide-back, .pearl--new { animation: none !important; }
 }
+
+/* ---------- wide screens: the three tabs sit in the top bar, beside the language button ----------
+   A bottom tab bar is a phone habit. On a desktop it stretched from edge to edge,
+   far from the narrow column it belongs to. */
+@media (min-width: 900px) {
+  .appbody { --app-pad: 1.25rem; }
+  .apphdr__bar { min-height: 60px; }
+  .tabbar {
+    inset: var(--sat) calc(50% - 21rem + var(--app-pad) + 3.6rem) auto auto;
+    height: 60px;
+    display: flex;
+    gap: 0.15rem;
+    padding: 0;
+    background: none;
+    backdrop-filter: none;
+    border-top: 0;
+  }
+  .tabbtn {
+    flex-direction: row;
+    gap: 0.45rem;
+    min-height: 60px;
+    padding: 0 0.7rem;
+  }
+  .tabbtn::before { top: auto; bottom: -1px; left: 0.7rem; right: 0.7rem; }
+  .tabbtn:hover { color: var(--ink); }
+  .tabbtn svg { width: 19px; height: 19px; }
+  .tabbtn__dot { top: 17px; right: auto; left: calc(0.7rem + 16px); }
+  .bottomcta { bottom: 0; }
+  .appmain { padding-bottom: calc(3rem + var(--cta-reserve) + var(--sab)); }
+}
