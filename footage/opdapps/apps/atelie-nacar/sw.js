@@ -1,10 +1,15 @@
 /* Ateliê Nácar — keeps both screens working offline.
    Network first, so a change always shows up when there is a connection;
    the cache is only the fallback when there is not. */
-var CACHE = 'nacar-v5';
+var CACHE = 'nacar-v6';
 var SHELL = [
   './', 'index.html', 'app/index.html',
   'css/base.css', 'css/site.css', 'css/app.css',
+  /* the two typefaces: without them an offline visit fell back to the phone's own fonts */
+  'vendor/fonts/fonts.css',
+  'vendor/fonts/Archivo-latin-1.woff2', 'vendor/fonts/Archivo-latin-ext-0.woff2',
+  'vendor/fonts/InstrumentSerif-latin-3.woff2', 'vendor/fonts/InstrumentSerif-latin-5.woff2',
+  'vendor/fonts/InstrumentSerif-latin-ext-2.woff2', 'vendor/fonts/InstrumentSerif-latin-ext-4.woff2',
   'data.js', 'js/i18n.js', 'js/nacre.js', 'js/schedule.js', 'js/lacquer.js', 'js/site.js', 'js/app.js',
   'lacquer-hand.jpg', 'nails-pearl.jpg', 'nails-coral.jpg',
   'hair-bob.jpg', 'hair-copper-crop.jpg', 'hair-curls.jpg', 'studio.jpg'

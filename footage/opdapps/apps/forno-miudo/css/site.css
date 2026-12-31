@@ -249,6 +249,9 @@
   border: 2px solid var(--linha-forte);
   border-radius: var(--r);
 }
+/* um só botão de limpar: o nosso. O "×" que o navegador põe na busca sai. */
+.busca input::-webkit-search-cancel-button,
+.busca input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; display: none; }
 .busca input:focus { border-color: var(--cobalto); outline: 3px solid var(--cobalto); outline-offset: 2px; }
 .busca-limpar {
   position: absolute;
@@ -371,3 +374,43 @@
 .vazio h2 { font-size: var(--t-h3); }
 .vazio p { color: var(--tinta-2); max-width: 46ch; }
 .vazio-prato { width: 150px; margin-bottom: var(--e2); }
+
+/* ---------- cardápio no telefone: o primeiro prato aparece já na primeira tela ----------
+   A busca e duas pilhas de filtros ocupavam a tela inteira antes de qualquer prato.
+   Agora cada grupo é uma fileira só, que desliza de lado. */
+@media (max-width: 759px) {
+  .car-sub { font-size: .98rem; }
+  .controles { gap: 10px; margin-top: var(--e3); }
+  .busca label, .controles .grupo-legenda {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .controles .grupo { min-width: 0; }
+  .controles .chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-inline: -16px;
+    padding: 4px 16px;
+    scroll-padding-inline: 16px;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .controles .chips::-webkit-scrollbar { display: none; }
+  .controles .chip { flex: none; scroll-snap-align: start; }
+  .controles .chip label { min-height: 46px; padding: 0 15px; white-space: nowrap; }
+  /* a fileira de categorias some aos poucos na borda: há mais para o lado */
+  #chips-cat {
+    -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 44px), transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 44px), transparent 100%);
+  }
+  .car-res { margin-top: var(--e2); }
+  .prato-item:first-child { border-top: 0; padding-top: var(--e2); }
+}

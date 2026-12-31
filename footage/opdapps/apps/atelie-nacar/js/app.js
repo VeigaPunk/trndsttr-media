@@ -421,31 +421,59 @@
     var first = monthStart(state.month);
     var minM = monthStart(now), maxM = addMonths(minM, 2);
     var wd = text().team.weekdays;
-    var lead = (first.getDay() + 6) % 7;
-    var daysInMonth = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
+    var nextFirst = addMonths(first, 1);
+
+    /* This month opens on this week, not on the 1st: weeks that are over are left out,
+       and the grid runs on into next month until it has five rows. Near the end of a
+       month the calendar used to open on a page of days that had already gone by. */
+    var isCurrent = first.getTime() === minM.getTime();
+    var from = isCurrent ? now : first;
+    var cursor = SCH.addDays(from, -((from.getDay() + 6) % 7));
+    var cells = [];
+    while (true) {
+      var inMonth = cursor.getMonth() === first.getMonth() && cursor.getFullYear() === first.getFullYear();
+      var after = cursor >= nextFirst;
+      if (after && cells.length % 7 === 0 && (!isCurrent || cells.length >= 35)) break;
+      if (!inMonth && !(after && isCurrent)) cells.push(null);
+      else cells.push(new Date(cursor.getFullYear(), cursor.getMonth(), cursor.getDate()));
+      cursor = SCH.addDays(cursor, 1);
+      if (cells.length >= 42) break;
+    }
+    var spills = cells.some(function (c) { return c && c >= nextFirst; });
+    var monthName = function (d) { return I.monthYear(d).replace(/\s+(de\s+)?\d{4}$/, ''); };
+    var title = spills ? monthName(first) + ' – ' + monthName(nextFirst) : I.monthYear(first);
+    var tagged = false;
 
     var html = frameTop(cs.qDay, cs.dayLegend);
     html += '<div class="cal"><div class="cal__head">' +
-      '<span class="cal__month">' + esc(I.monthYear(first)) + '</span>' +
+      '<span class="cal__month">' + esc(title) + '</span>' +
       '<span class="cal__nav">' +
         '<button type="button" data-act="prev" data-key="prev" aria-label="' + esc(cs.prevMonth) + '"' + (first <= minM ? ' disabled' : '') + '>' + chevron(true) + '</button>' +
         '<button type="button" data-act="next" data-key="next" aria-label="' + esc(cs.nextMonth) + '"' + (first >= maxM ? ' disabled' : '') + '>' + chevron(false) + '</button>' +
       '</span></div><div class="cal__grid">';
     wd.forEach(function (w) { html += '<span class="cal__wd" aria-hidden="true">' + esc(w) + '</span>'; });
-    for (var i = 0; i < lead; i++) html += '<span class="cal__cell cal__cell--pad" aria-hidden="true"></span>';
-    for (var d = 1; d <= daysInMonth; d++) {
-      var dt = new Date(first.getFullYear(), first.getMonth(), d);
+    cells.forEach(function (dt) {
+      if (!dt) { html += '<span class="cal__cell cal__cell--pad" aria-hidden="true"></span>'; return; }
       var iso = SCH.iso(dt);
       var past = iso < todayIso;
+      var next = dt >= nextFirst;
       var res = past ? { free: [], closed: false } : freeFor(p, s, dt);
       var has = !past && !res.closed && res.free.length > 0;
       var label = I.dayLong(dt) + (past ? '' : (res.closed ? ', ' + cs.closed : (has ? '' : ', ' + cs.noSlots)));
-      html += '<button type="button" class="cal__cell' + (iso === todayIso ? ' cal__cell--today' : '') + (past ? ' cal__cell--past' : '') + '" data-act="day" data-key="day:' + iso + '" data-iso="' + iso + '"' +
+      /* the first day of next month carries its name, so the eye knows where the month turns */
+      var tag = '';
+      if (next && !tagged) {
+        tagged = true;
+        var mn = I.monthShort(dt);
+        tag = '<span class="cal__tag" aria-hidden="true">' + esc(I.lang === 'pt' ? mn.toLowerCase() : mn) + '</span>';
+      }
+      html += '<button type="button" class="cal__cell' + (iso === todayIso ? ' cal__cell--today' : '') + (past ? ' cal__cell--past' : '') + (next ? ' cal__cell--next' : '') + '" data-act="day" data-key="day:' + iso + '" data-iso="' + iso + '"' +
         ' aria-pressed="' + (state.date === iso) + '" aria-label="' + esc(label) + '"' + (has ? '' : ' disabled') + '>' +
-        '<span aria-hidden="true">' + d + '</span>' +
+        tag +
+        '<span aria-hidden="true">' + dt.getDate() + '</span>' +
         (has ? '<span class="cal__dot" aria-hidden="true"></span>' : '') +
       '</button>';
-    }
+    });
     html += '</div></div>';
     return html;
   }
@@ -557,6 +585,9 @@
     var d = SCH.parseISO(b.date);
     var count = bookings.length;
     var hasLook = !!(b.look && b.look.length === 5);
+    /* a hair visit keeps a picture of hair; the painted hand belongs to nail visits only */
+    var isNails = !s || s.cat === 'nails';
+    var plate = isNails ? null : hairPlate(s, p);
     var filled = count % N.loyalty.total || (count ? N.loyalty.total : 0);
     var pearlMsg = b.gift ? cs.gift : cs.pearlsCount.replace('{n}', count % N.loyalty.total).replace('{total}', N.loyalty.total);
     var newIdx = state.newBarPearlIndex;
@@ -570,12 +601,16 @@
           '<p class="keepsake__when">' + esc(I.dayLong(d)) + '</p>' +
           '<p class="keepsake__time">' + esc(b.time) + '</p>' +
         '</div>' +
-        '<div class="keepsake__canvaswrap"><canvas class="keepsake__canvas" id="keepsakeCanvas" role="img" aria-label="' + esc(N.barPhoto.alt[I.lang]) + '"></canvas></div>' +
+        (isNails
+          ? '<div class="keepsake__canvaswrap"><canvas class="keepsake__canvas" id="keepsakeCanvas" role="img" aria-label="' + esc(N.barPhoto.alt[I.lang]) + '"></canvas></div>'
+          : (plate ? '<figure class="keepsake__photo"><img src="../' + esc(plate.src) + '" width="' + plate.width + '" height="' + plate.height + '" alt="' + esc(I.t(plate.alt)) + '" style="object-position:' + esc(plate.position || '50% 30%') + '" decoding="async"></figure>' : '')) +
         '<div class="keepsake__body">' +
           '<p class="keepsake__line">' + esc(s ? I.t(s.name) : '') + ' · ' + esc(p ? p.name : '') + '</p>' +
           '<p class="keepsake__sub">' + esc(I.minutes(b.minutes)) + ' · ' + esc(I.money(b.price)) + '</p>' +
-          '<p class="keepsake__line">' + esc(cs.paintedLook) + (hasLook ? ': ' + esc(b.look.map(function (id) { var l = lacquerById(id); return l ? I.t(l.name) : ''; }).filter(function (v, i, arr) { return arr.indexOf(v) === i; }).join(', ')) : '') + '</p>' +
-          (!hasLook ? '<p class="keepsake__sub">' + esc(cs.noLookNote) + '</p>' : '') +
+          (isNails
+            ? '<p class="keepsake__line">' + esc(cs.paintedLook) + (hasLook ? ': ' + esc(b.look.map(function (id) { var l = lacquerById(id); return l ? I.t(l.name) : ''; }).filter(function (v, i, arr) { return arr.indexOf(v) === i; }).join(', ')) : '') + '</p>' +
+              (!hasLook ? '<p class="keepsake__sub">' + esc(cs.noLookNote) + '</p>' : '')
+            : (s ? '<p class="keepsake__sub">' + esc(I.t(s.blurb)) + '</p>' : '')) +
           '<div class="keepsake__pearlbox">' +
             stringHTML(Math.min(N.loyalty.total, filled), N.loyalty.total, newIdx) +
             '<p class="keepsake__gift">' + esc(pearlMsg) + '</p>' +
@@ -588,6 +623,15 @@
         '<button type="button" class="btn btn--ghost" data-act="restart">' + esc(cs.whatNext) + '</button>' +
       '</div>' +
     '</div>';
+  }
+
+  /* the picture for a hair visit: the work that matches the service, else the person's own plate */
+  var HAIR_PLATES = { 'curl-couture': 'hair-curls.jpg', 'cut-finish': 'hair-bob.jpg', 'pearl-gloss': 'hair-bob.jpg', 'copper-glaze': 'hair-copper-crop.jpg', 'colour-correction': 'hair-copper-crop.jpg' };
+  function hairPlate(s, p) {
+    var src = (s && HAIR_PLATES[s.id]) || (p && p.photo && p.photo.src) || null;
+    if (!src) return null;
+    for (var i = 0; i < N.gallery.length; i++) if (N.gallery[i].src === src) return N.gallery[i];
+    return null;
   }
 
   function paintKeepsake() {

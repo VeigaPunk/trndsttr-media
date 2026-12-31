@@ -401,6 +401,18 @@
 .cal__cell--pad { visibility: hidden; pointer-events: none; }
 .cal__cell--today:not([aria-pressed="true"]) { box-shadow: inset 0 0 0 1.5px var(--ink-3); }
 .cal__dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+.cal__cell { position: relative; }
+.cal__tag {
+  position: absolute;
+  top: 3px; left: 0; right: 0;
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1;
+  text-align: center;
+  color: var(--ink-2);
+}
+.cal__cell[aria-pressed="true"] .cal__tag { color: var(--paper); }
 .cal__cell[aria-pressed="true"] .cal__dot { background: var(--paper); }
 
 /* ---------- times: morning and afternoon ---------- */
@@ -480,6 +492,8 @@
 .keepsake__time { font-family: var(--font-display); font-size: clamp(3.2rem, 14vw, 4.6rem); line-height: 0.95; color: #FBF9F5; }
 .keepsake__canvaswrap { margin-inline: 1.35rem; background: #D8D8D2; }
 .keepsake__canvas { display: block; width: 100%; height: auto; }
+.keepsake__photo { margin: 0 1.35rem; background: #D8D8D2; overflow: hidden; }
+.keepsake__photo img { display: block; width: 100%; height: auto; aspect-ratio: 604 / 460; object-fit: cover; }
 .keepsake__body { padding: 1.2rem 1.35rem 1.5rem; display: grid; gap: 0.75rem; }
 .keepsake__line { font-size: 1.0625rem; line-height: 1.45; color: #F5F3ED; }
 .keepsake__sub { font-size: 1rem; line-height: 1.45; color: #C8CFC9; }
@@ -540,4 +554,34 @@
 
 @media (prefers-reduced-motion: reduce) {
   .glide-next, .glide-back, .pearl--new { animation: none !important; }
+}
+
+/* ---------- wide screens: the three tabs sit in the top bar, beside the language button ----------
+   A bottom tab bar is a phone habit. On a desktop it stretched from edge to edge,
+   far from the narrow column it belongs to. */
+@media (min-width: 900px) {
+  .appbody { --app-pad: 1.25rem; }
+  .apphdr__bar { min-height: 60px; }
+  .tabbar {
+    inset: var(--sat) calc(50% - 21rem + var(--app-pad) + 3.6rem) auto auto;
+    height: 60px;
+    display: flex;
+    gap: 0.15rem;
+    padding: 0;
+    background: none;
+    backdrop-filter: none;
+    border-top: 0;
+  }
+  .tabbtn {
+    flex-direction: row;
+    gap: 0.45rem;
+    min-height: 60px;
+    padding: 0 0.7rem;
+  }
+  .tabbtn::before { top: auto; bottom: -1px; left: 0.7rem; right: 0.7rem; }
+  .tabbtn:hover { color: var(--ink); }
+  .tabbtn svg { width: 19px; height: 19px; }
+  .tabbtn__dot { top: 17px; right: auto; left: calc(0.7rem + 16px); }
+  .bottomcta { bottom: 0; }
+  .appmain { padding-bottom: calc(3rem + var(--cta-reserve) + var(--sab)); }
 }

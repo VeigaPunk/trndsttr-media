@@ -12,7 +12,19 @@
   "nacar": "Você escolhe quem atende, o dia e a hora. Depois pinta unha por unha, e o esmalte vai junto com a reserva.",
   "ship": "Falta lançar. Os mesmos arquivos viram um app de Android: aqui está o APK, instalado e funcionando. Viram também um IPA, aberto no simulador do iPhone. E os dois sites já estão no ar, com os apps para baixar.",
   "cost": "Os dois projetos inteiros, do protótipo ao acabamento, gastaram cerca de um quinto de uma semana do plano Go. Ele custa dez dólares por mês.",
-  "get": "O OPD Code é grátis em veigapunk.dev. O link do Open Design está na descrição."
+  "get": "O OPD Code é grátis em veigapunk.dev. O link do Open Design está na descrição.",
+  "f-hook": "Dois apps feitos no celular, com uma assinatura do Open Design Go. O DeepSeek criou. O Kimi deu o acabamento. Aí o Claude Fable revisou os dois, e ainda havia onze coisas para consertar.",
+  "f-start": "Tudo começa no OPD Code, o jeito fácil de usar a sua assinatura do Open Design no celular. Cole a chave, escolha o modelo e descreva o que você quer.",
+  "f-build": "O DeepSeek V4.1 Flash, no esforço máximo, escreveu os dois protótipos. Um levou dezesseis minutos. O outro, vinte e um.",
+  "f-kimi": "Depois, o Kimi K3.2 Flash fez quatro passadas em cada um: arte, uso, revisão final e os últimos consertos.",
+  "f-fable": "Agora, um segundo olhar: o Claude Fable 5.2, no esforço alto, dentro do Claude Code. A missão: revisar os dois apps no celular e no computador, manter a ideia e consertar o que dá para ver. Em trinta e três minutos, ele fez onze mudanças.",
+  "f-oven": "Primeiro, o forno. Você pedia quatro pratos, e só três apareciam. Agora cada prato espera na pedra, entra no forno e volta.",
+  "f-menu": "O cardápio. Antes, os filtros empurravam a comida para baixo. Agora, o primeiro prato aparece inteiro na primeira tela.",
+  "f-cal": "No salão, a agenda. No fim de dezembro, ela abria em um mês que já estava acabando. Agora ela abre nesta semana, com os dias que você pode reservar.",
+  "f-hair": "Você marcava um corte, e a confirmação mostrava unhas pintadas. Agora ela mostra cabelo.",
+  "f-desk": "E no computador, o forno e o seu pedido cabem na mesma tela.",
+  "f-cost": "Os protótipos e o acabamento do Kimi gastaram cerca de um quinto de uma semana do Open Design Go, que custa dez dólares por mês. O Fable é à parte: ele rodou no Claude Code.",
+  "f-live": "Os dois sites já estão no ar com o novo acabamento, e com os apps para baixar."
  },
  "en": {
   "hook": "This restaurant and this salon don't exist. But both have a website, an Android app and an iPhone app. And they were made on this phone, with an Open Design Go subscription.",
@@ -27,6 +39,18 @@
   "nacar": "You pick a person, a day and a time. Then you paint nail by nail, and the lacquer goes with your booking.",
   "ship": "Now to release them. The same files become an Android app: here's the APK, installed and working. They also become an IPA, open in the iPhone simulator. And both websites are already live, with the apps ready to download.",
   "cost": "Both projects, from prototype to polish, used about a fifth of one week of the Go plan. It costs ten dollars a month.",
-  "get": "OPD Code is free at veigapunk.dev. The Open Design link is in the description."
+  "get": "OPD Code is free at veigapunk.dev. The Open Design link is in the description.",
+  "f-hook": "Two apps, made on a phone with an Open Design Go subscription. DeepSeek built them. Kimi polished them. Then Claude Fable reviewed both, and there were still eleven things to fix.",
+  "f-start": "It all starts in OPD Code, the easy way to use your Open Design subscription on your phone. Paste your key, pick a model, and describe what you want.",
+  "f-build": "DeepSeek V4.1 Flash, at max effort, wrote both prototypes. One took sixteen minutes, the other twenty-one.",
+  "f-kimi": "Then Kimi K3.2 Flash did four passes on each one: art, feel, a final review, and the last fixes.",
+  "f-fable": "Now a second pair of eyes: Claude Fable 5.2, at high effort, in Claude Code. The job: review both apps on a phone and on a computer, keep the idea, and fix what people can see. In thirty-three minutes, it made eleven changes.",
+  "f-oven": "First, the oven. You ordered four dishes, and only three came out. Now every plate waits on the stone, goes into the oven, and comes back.",
+  "f-menu": "The menu. Before, the filters pushed the food down. Now the whole first dish fits on the first screen.",
+  "f-cal": "At the salon, the calendar. In late December, it opened on a month that was almost over. Now it opens on this week, with the days you can book.",
+  "f-hair": "Book a haircut, and the confirmation showed painted nails. Now it shows hair.",
+  "f-desk": "And on a computer, the oven and your order fit on one screen.",
+  "f-cost": "The prototypes and Kimi's polish used about a fifth of one week of Open Design Go, which costs ten dollars a month. Fable is separate: it ran in Claude Code.",
+  "f-live": "Both websites are live with the new polish, and the apps are there to download."
  }
 }

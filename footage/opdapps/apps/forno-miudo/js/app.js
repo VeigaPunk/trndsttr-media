@@ -830,24 +830,29 @@
 
     const cenaInicial = st.idx === 3
       ? '<div class="mesa-palco" id="cena-palco">' + mesaPostaHTML(pedido, { aria: FM.t('mesa_posta_aria') }) + '</div>'
-      : '<div class="palco-forno palco-s' + st.idx + '" id="palco-forno">' + fornoBocaHTML({ id: 'forno-pedido', lugares: lugaresDoPedido(pedido), aria: FM.t('forno_aria') }) + '</div>';
+      : '<div class="palco-forno palco-s' + st.idx + '" id="palco-forno">' + fornoBocaHTML({ id: 'forno-pedido', lugares: lugaresDoPedido(pedido), pedra: true, aria: FM.t('forno_aria') }) + '</div>';
 
     elApp.innerHTML =
       '<section class="pedido-tela" aria-labelledby="pedido-status">' +
-        '<header class="pedido-cab">' +
-          '<h1 id="pedido-status" aria-live="polite">' + FM.t(TITULOS[st.idx]) + '</h1>' +
-          '<p class="pedido-contagem" id="pedido-contagem">' + FM.esc(st.contagem) + '</p>' +
-          '<p class="pedido-sub" id="pedido-tempos">' + FM.t('app_demo_40s') + '</p>' +
-          '<div class="barra-assa" id="barra-assa" aria-hidden="true"' + (st.idx === 1 ? '' : ' hidden') + '><span id="barra-assa-preench" style="width:' + st.progresso.toFixed(1) + '%"></span></div>' +
-        '</header>' +
-        '<div id="palco-mesa-wrap">' + cenaInicial + '</div>' +
-        '<p class="palco-legenda" id="palco-legenda">' + FM.t('app_cena_' + st.idx) + '</p>' +
-        '<ol class="linha-tempo">' + etapas + '</ol>' +
-        '<section class="pedido-mesa" id="pedido-mesa"' + (st.idx === 3 ? '' : ' hidden') + '>' +
-          '<h2>' + FM.t('app_feito') + '</h2>' +
-          '<p class="pedido-sub">' + FM.t('app_novo_nota') + '</p>' +
-          '<button class="btn" type="button" id="btn-novo">' + FM.t('app_novo') + '</button>' +
-        '</section>' +
+        /* duas metades: em tela larga ficam lado a lado; no telefone a ordem é título, cena, etapas */
+        '<div class="pedido-lado">' +
+          '<header class="pedido-cab">' +
+            '<h1 id="pedido-status" aria-live="polite">' + FM.t(TITULOS[st.idx]) + '</h1>' +
+            '<p class="pedido-contagem" id="pedido-contagem">' + FM.esc(st.contagem) + '</p>' +
+            '<p class="pedido-sub" id="pedido-tempos">' + FM.t('app_demo_40s') + '</p>' +
+            '<div class="barra-assa" id="barra-assa" aria-hidden="true"' + (st.idx === 1 ? '' : ' hidden') + '><span id="barra-assa-preench" style="width:' + st.progresso.toFixed(1) + '%"></span></div>' +
+          '</header>' +
+          '<ol class="linha-tempo">' + etapas + '</ol>' +
+          '<section class="pedido-mesa" id="pedido-mesa"' + (st.idx === 3 ? '' : ' hidden') + '>' +
+            /* "Pronto. Bom apetite." já está no alto da tela: aqui fica só o convite */
+            '<p class="pedido-mesa-txt">' + FM.t('app_novo_nota') + '</p>' +
+            '<button class="btn" type="button" id="btn-novo">' + FM.t('app_novo') + '</button>' +
+          '</section>' +
+        '</div>' +
+        '<div class="pedido-cena">' +
+          '<div id="palco-mesa-wrap">' + cenaInicial + '</div>' +
+          '<p class="palco-legenda" id="palco-legenda">' + FM.t('app_cena_' + st.idx) + '</p>' +
+        '</div>' +
         '<section class="pedido-resumo" aria-label="' + FM.esc(FM.t('app_sacola_rotulo')) + '">' +
           '<h2>' + FM.t('app_sacola_rotulo') + '</h2>' +
           '<ul class="pedido-itens">' + itensHTML(pedido.itens, false, true) + '</ul>' +
@@ -867,15 +872,17 @@
     const titulo = document.getElementById('pedido-status');
     if (!titulo) { render(); return; }
 
-    /* na última etapa, a cena é a mesa posta — nunca o forno com os pratos dentro */
+    /* na última etapa, a cena é a mesa posta — nunca o forno com os pratos dentro.
+       Da fila até sair do forno a cena é o mesmo desenho: só a classe muda, e os pratos
+       deslizam da pedra para dentro e de volta, em vez de pular de um lugar para o outro. */
     const wrap = document.getElementById('palco-mesa-wrap');
     if (wrap && (forcar || wrap.dataset.cena !== String(st.idx))) {
+      const eraForno = !forcar && wrap.dataset.cena !== undefined && wrap.dataset.cena !== '3' && !!document.getElementById('palco-forno');
+      wrap.dataset.cena = String(st.idx);
       if (st.idx === 3) {
-        wrap.dataset.cena = '3';
         wrap.innerHTML = '<div class="mesa-palco">' + mesaPostaHTML(pedido, { aria: FM.t('mesa_posta_aria') }) + '</div>';
-      } else {
-        wrap.dataset.cena = String(st.idx);
-        wrap.innerHTML = '<div class="palco-forno palco-s' + st.idx + '" id="palco-forno">' + fornoBocaHTML({ id: 'forno-pedido-' + st.idx, lugares: lugaresDoPedido(pedido), aria: FM.t('forno_aria') }) + '</div>';
+      } else if (!eraForno) {
+        wrap.innerHTML = '<div class="palco-forno palco-s' + st.idx + '" id="palco-forno">' + fornoBocaHTML({ id: 'forno-pedido', lugares: lugaresDoPedido(pedido), pedra: true, aria: FM.t('forno_aria') }) + '</div>';
       }
     }
 

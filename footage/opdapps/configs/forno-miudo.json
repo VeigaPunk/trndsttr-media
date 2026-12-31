@@ -6,8 +6,8 @@
  "start": "app/index.html",
  "paper": "#FFF3F6FB",
  "accent": "#FF1C3F94",
- "version": "1.0.1",
- "build": 2,
+ "version": "1.1.0",
+ "build": 3,
  "icon": {
   "back": [
    {
