@@ -7,9 +7,6 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-concurrency:
-  group: opdapps-${{ github.ref }}
-  cancel-in-progress: true
 jobs:
   apps:
     runs-on: ubuntu-24.04
@@ -17,8 +14,13 @@ jobs:
       apps: ${{ steps.list.outputs.apps }}
     steps:
       - uses: actions/checkout@v5
-      - id: list
-        run: echo "apps=$(cd footage/opdapps/apps 2> /dev/null && ls -d */ | tr -d / | python3 -c 'import json,sys; print(json.dumps(sys.stdin.read().split()))')" >> "$GITHUB_OUTPUT"
+        with: {fetch-depth: 50}
+      - id: list  # the apps that this push touches, or all of them when it is started by hand
+        env: {BEFORE: "${{ github.event.before }}"}
+        run: |
+          all=$(cd footage/opdapps/apps && ls -d */ | tr -d /)
+          changed=$(git diff --name-only "$BEFORE" HEAD 2> /dev/null | sed -nE 's#^footage/opdapps/(apps|configs)/([a-z-]+).*#\2#p' | sort -u)
+          echo "apps=$(for a in $all; do [ -z "$changed" ] || grep -qx "$a" <<< "$changed" || continue; echo "$a"; done | python3 -c 'import json,sys; print(json.dumps(sys.stdin.read().split()))')" >> "$GITHUB_OUTPUT"
   iphone:
     needs: apps
     if: needs.apps.outputs.apps != '' && needs.apps.outputs.apps != '[]'

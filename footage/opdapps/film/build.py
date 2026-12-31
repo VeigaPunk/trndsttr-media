@@ -92,7 +92,7 @@ for shot in story["shots"]:
             x = before + hits[int(nth or 1) - 1] - .12
         elif x and x < 1:
             x = x * length
-        at.append(x)
+        at.append(x + p.get("lag", 0))  # a part may wait a moment after its word
     for n, p in enumerate(parts):
         t0, t1 = t + at[n], t + (at[n + 1] if n + 1 < len(parts) else length)
         slots = []
@@ -169,8 +169,9 @@ levels = [-18 - float(re.findall(r"I:\s+(-?[\d.]+) LUFS", subprocess.run(["ffmpe
 graph = "".join(f"[{n}]volume={levels[n]:.1f}dB,aresample=48000,aformat=channel_layouts=stereo,adelay={int(x * 1000)}|{int(x * 1000)}[v{n}];" for n, (x, _) in enumerate(voice))
 graph += "".join(f"[v{n}]" for n in range(len(voice))) + f"amix=inputs={len(voice)}:normalize=0,apad=whole_dur={end},atrim=0:{end},highpass=f=70,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=2[voice];"
 if a.music:
-    inputs += ["-stream_loop", "-1", "-i", str(a.music)]
-    graph += (f"[voice]asplit[voice][key];[{len(voice)}]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{end},volume={story.get('music', 0.42)},afade=t=out:st={end - 2.2}:d=2.2[m];"
+    much = seconds(a.music) / end  # a tune of about the film's length is fitted to it, so that both end together
+    inputs += ["-i", str(a.music)] if .94 < much < 1.06 else ["-stream_loop", "-1", "-i", str(a.music)]
+    graph += (f"[voice]asplit[voice][key];[{len(voice)}]aresample=48000,aformat=channel_layouts=stereo,{f'atempo={much:.4f},' if .94 < much < 1.06 else ''}atrim=0:{end},volume={story.get('music', 0.42)},afade=t=out:st={end - 2.2}:d=2.2[m];"
               "[m][key]sidechaincompress=threshold=0.018:ratio=7:attack=60:release=520:makeup=1[bed];[voice][bed]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.2:LRA=9[a]")
 else:
     graph += "[voice]loudnorm=I=-14:TP=-1.2:LRA=9[a]"

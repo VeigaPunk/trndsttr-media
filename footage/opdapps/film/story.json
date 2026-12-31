@@ -126,9 +126,9 @@
     0.86
    ],
    "term": [
-    900,
+    935,
     200,
-    1.0
+    0.95
    ],
    "big": [
     790,
@@ -271,6 +271,65 @@
       ],
       "tall": null
      }
+    },
+    {
+     "at": {
+      "pt": "site",
+      "en": "website"
+     },
+     "theme": "forno",
+     "brand": "forno",
+     "chip": {
+      "pt": "Site",
+      "en": "Website"
+     },
+     "slots": [
+      {
+       "key": "b",
+       "kind": "browser",
+       "src": "web/forno-site-LANG.mp4",
+       "start": 6,
+       "place": "big",
+       "z": 1,
+       "url": "forno-miudo.vercel.app"
+      }
+     ]
+    },
+    {
+     "at": {
+      "pt": "Android",
+      "en": "Android"
+     },
+     "theme": "nacar",
+     "brand": "nacar",
+     "chip": "Android",
+     "slots": [
+      {
+       "key": "p",
+       "kind": "phone",
+       "src": "web/nacar-app-LANG.mp4",
+       "start": 3,
+       "place": "solo"
+      }
+     ]
+    },
+    {
+     "at": {
+      "pt": "iPhone",
+      "en": "iPhone"
+     },
+     "theme": "forno",
+     "brand": "forno",
+     "chip": "iPhone",
+     "slots": [
+      {
+       "key": "i",
+       "kind": "iphone",
+       "src": "ship/forno-iphone.mp4",
+       "start": 2,
+       "place": "solo"
+      }
+     ]
     },
     {
      "at": {
@@ -597,21 +656,69 @@
       "pt": "arte",
       "en": "art"
      },
-     "chip": "Kimi K3.2 Flash",
+     "chip": {
+      "pt": "Passada 1: arte",
+      "en": "Pass 1: art"
+     },
      "p0": 0.4,
-     "p1": 0.6,
+     "p1": 0.46,
      "slots": [
       {
        "key": "p2",
        "kind": "phone",
        "src": "forno-max/art-1.mp4",
-       "start": 30,
-       "end": 148,
+       "start": 21,
+       "end": 70,
+       "place": "solo"
+      }
+     ]
+    },
+    {
+     "at": {
+      "pt": "uso",
+      "en": "feel"
+     },
+     "chip": {
+      "pt": "Passada 2: uso",
+      "en": "Pass 2: feel"
+     },
+     "p0": 0.46,
+     "p1": 0.53,
+     "slots": [
+      {
+       "key": "p2",
+       "kind": "phone",
+       "src": "forno-max/feel-1.mp4",
+       "start": 21,
+       "end": 70,
+       "place": "solo"
+      }
+     ]
+    },
+    {
+     "at": {
+      "pt": "revisão",
+      "en": "final"
+     },
+     "chip": {
+      "pt": "Passada 3: revisão final",
+      "en": "Pass 3: final review"
+     },
+     "p0": 0.53,
+     "p1": 0.6,
+     "slots": [
+      {
+       "key": "p2",
+       "kind": "phone",
+       "src": "forno-max/final-1.mp4",
+       "start": 21,
+       "end": 70,
        "place": "solo"
       }
      ]
     }
-   ]
+   ],
+   "after": 1.2
   },
   {
    "line": "compare",
@@ -753,15 +860,17 @@
        "place": "right",
        "delay": 0.15
       }
-     ]
+     ],
+     "lag": 1.2
     }
-   ]
+   ],
+   "after": 2.4
   },
   {
    "line": "forno",
    "theme": "forno",
    "brand": "forno",
-   "after": 3.0,
+   "after": 5.0,
    "parts": [
     {
      "at": 0,
@@ -771,7 +880,7 @@
        "kind": "phone",
        "src": "web/forno-app-LANG.mp4",
        "start": 0,
-       "end": 24,
+       "end": 28.6,
        "place": "solo"
       }
      ]
@@ -1063,7 +1172,8 @@
        "place": "right",
        "delay": 0.15
       }
-     ]
+     ],
+     "lag": 1.0
     },
     {
      "at": {
@@ -1073,7 +1183,6 @@
      "step": 2,
      "p0": 0.8,
      "p1": 1,
-     "after": 1,
      "slots": [
       {
        "key": "tagl",
@@ -1111,16 +1220,17 @@
        "place": "right",
        "delay": 0.15
       }
-     ]
+     ],
+     "lag": 2.6
     }
    ],
-   "after": 1.4
+   "after": 4.6
   },
   {
    "line": "nacar",
    "theme": "nacar",
    "brand": "nacar",
-   "after": 3.0,
+   "after": 5.0,
    "parts": [
     {
      "at": 0,
@@ -1143,7 +1253,7 @@
    "brand": "nacar",
    "rail": "nacar",
    "step": 3,
-   "after": 1.2,
+   "after": 1.6,
    "parts": [
     {
      "at": 0,
@@ -1165,14 +1275,36 @@
      },
      "p0": 0.25,
      "p1": 0.5,
-     "chip": "APK",
      "slots": [
       {
-       "key": "a",
+       "key": "tagl",
+       "kind": "label",
+       "html": "APK<b>Forno Miúdo</b>",
+       "place": "tagl",
+       "z": 3
+      },
+      {
+       "key": "tagr",
+       "kind": "label",
+       "html": "APK<b>Ateliê Nácar</b>",
+       "place": "tagr",
+       "z": 3,
+       "delay": 0.15
+      },
+      {
+       "key": "a1",
        "kind": "phone",
-       "src": "ship/nacar-android.mp4",
-       "start": 0,
-       "place": "solo"
+       "src": "ship/forno-android-LANG.mp4",
+       "start": 5,
+       "place": "left"
+      },
+      {
+       "key": "a2",
+       "kind": "phone",
+       "src": "ship/nacar-android-LANG.mp4",
+       "start": 5,
+       "place": "right",
+       "delay": 0.15
       }
      ]
     },
@@ -1183,23 +1315,70 @@
      },
      "p0": 0.5,
      "p1": 0.75,
-     "chip": "IPA",
      "slots": [
       {
-       "key": "i",
+       "key": "tagl",
+       "kind": "label",
+       "html": "IPA<b>Forno Miúdo</b>",
+       "place": "tagl",
+       "z": 3
+      },
+      {
+       "key": "tagr",
+       "kind": "label",
+       "html": "IPA<b>Ateliê Nácar</b>",
+       "place": "tagr",
+       "z": 3,
+       "delay": 0.15
+      },
+      {
+       "key": "i1",
+       "kind": "iphone",
+       "src": "ship/forno-iphone.mp4",
+       "start": 0,
+       "place": "left"
+      },
+      {
+       "key": "i2",
        "kind": "iphone",
        "src": "ship/nacar-iphone.mp4",
        "start": 0,
-       "place": "solo"
+       "place": "right",
+       "delay": 0.15
       }
      ]
     },
     {
      "at": {
-      "pt": "sites",
-      "en": "websites"
+      "pt": "dois",
+      "en": "both"
      },
+     "theme": "forno",
+     "brand": "forno",
      "p0": 0.75,
+     "p1": 0.88,
+     "chip": {
+      "pt": "Site no ar",
+      "en": "Live website"
+     },
+     "slots": [
+      {
+       "key": "b",
+       "kind": "browser",
+       "src": "web/forno-site-LANG.mp4",
+       "start": 1.5,
+       "place": "big",
+       "z": 1,
+       "url": "forno-miudo.vercel.app"
+      }
+     ]
+    },
+    {
+     "at": {
+      "pt": "ar",
+      "en": "live"
+     },
+     "p0": 0.88,
      "p1": 1,
      "chip": {
       "pt": "Site no ar",
@@ -1210,12 +1389,13 @@
        "key": "b3",
        "kind": "browser",
        "src": "web/nacar-site-LANG.mp4",
-       "start": 0.4,
+       "start": 0.8,
        "place": "big",
        "z": 1,
        "url": "atelie-nacar.vercel.app"
       }
-     ]
+     ],
+     "lag": 0.35
     }
    ]
   },
