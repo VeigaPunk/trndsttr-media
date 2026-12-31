@@ -1,0 +1,101 @@
+{
+ "name": "Ateliê Nácar",
+ "app": "AtelieNacar",
+ "id": "io.github.veigapunk.atelienacar",
+ "repo": "atelie-nacar",
+ "start": "app/index.html",
+ "paper": "#FFE9E9E5",
+ "accent": "#FF10231E",
+ "icon": {
+  "back": [
+   {
+    "d": "M0,0H108V108H0Z",
+    "fill": "#FF10231E"
+   }
+  ],
+  "front": [
+   {
+    "d": "M0,59.6C30,67.6 78,67.6 108,55.6L108,56.6C78,68.6 30,68.6 0,60.6Z",
+    "fill": "#FF7F8C86"
+   },
+   {
+    "d": "M30,54A24,24 0 1 1 78,54A24,24 0 1 1 30,54Z",
+    "fill": "#FFE6E6EE",
+    "glow": {
+     "at": [
+      46,
+      42,
+      40
+     ],
+     "stops": [
+      [
+       0,
+       "#FFFFFFFF"
+      ],
+      [
+       0.24,
+       "#FFF6EDF0"
+      ],
+      [
+       0.5,
+       "#FFBFE0DA"
+      ],
+      [
+       0.76,
+       "#FFC6BCE4"
+      ],
+      [
+       1,
+       "#FFF3E3DC"
+      ]
+     ]
+    }
+   }
+  ],
+  "mono": [
+   {
+    "d": "M30,54A24,24 0 1 1 78,54A24,24 0 1 1 30,54Z",
+    "fill": "#FF000000"
+   }
+  ]
+ },
+ "film": {
+  "en": [
+   "wait 2",
+   "shot a",
+   "tap Nails",
+   "tap Lacquer Bar",
+   "tap Sílvia Rocha",
+   "tap Next month",
+   "tap 12",
+   "tap 10:00",
+   "wait 1",
+   "tap Chrome",
+   "tap Silver",
+   "wait 1",
+   "shot hand",
+   "tap Confirm booking",
+   "wait 4",
+   "shot ticket"
+  ],
+  "pt": [
+   "tap Switch language to Portuguese",
+   "wait 1",
+   "shot a",
+   "tap Unhas",
+   "tap Bar de Esmaltes",
+   "tap Sílvia Rocha",
+   "tap Próximo mês",
+   "tap 12",
+   "tap 10:00",
+   "wait 1",
+   "tap Cromado",
+   "tap Prata",
+   "wait 1",
+   "shot hand",
+   "tap Confirmar agendamento",
+   "wait 4",
+   "shot ticket"
+  ]
+ }
+}

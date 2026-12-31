@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Fornada e pedido — Forno Miúdo</title>
+  <meta name="description" content="Escolha a fornada com lugar livre, monte seu pedido e acompanhe os pratos do forno até a mesa.">
+  <meta name="theme-color" content="#f3f6fb">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23fff' stroke='%231c3f94' stroke-width='4'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23d4571a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../vendor/fonts/fonts.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/app.css">
+</head>
+<body class="app-corpo">
+<a class="pular" href="#app" data-i18n="pular">Pular para o conteúdo</a>
+
+<header class="app-topo">
+  <div class="app-topo-in">
+    <a class="app-volta" href="../index.html">
+      <span aria-hidden="true">←</span><span data-i18n="app_voltar_site">Site</span>
+    </a>
+    <span class="app-marca" data-i18n="marca">Forno Miúdo</span>
+    <button class="idioma" type="button" data-acao="idioma" aria-label="Mudar para inglês">
+      <span data-idioma="pt">PT</span><span class="idioma-sep" aria-hidden="true">/</span><span data-idioma="en">EN</span>
+    </button>
+  </div>
+</header>
+
+<main id="app" class="app" data-od-id="app">
+  <noscript>
+    <p class="demo">O app do Forno Miúdo precisa de JavaScript para montar e guardar o seu pedido.</p>
+  </noscript>
+</main>
+
+<footer class="app-pe">
+  <p class="demo" data-i18n="app_rodape">Demonstração: o Forno Miúdo é fictício e nenhum pedido é preparado nem cobrado.</p>
+</footer>
+
+<div id="barra" class="barra-acao" hidden></div>
+
+<dialog id="dlg-prato" class="folha" aria-labelledby="dlg-prato-titulo"></dialog>
+<dialog id="dlg-revisao" class="folha" aria-labelledby="dlg-revisao-titulo"></dialog>
+
+<script src="../dados.js"></script>
+<script src="../js/desenhos.js"></script>
+<script src="../js/forno-arte.js"></script>
+<script src="../js/comum.js"></script>
+<script src="../js/app.js"></script>
+</body>
+</html>
