@@ -1,14 +1,17 @@
 {
  "model": "kimi-k3.2-flash",
- "seconds": 38.3,
+ "seconds": 363.5,
  "finish": "stop",
  "whole_page": true,
  "usage": {
-  "prompt_tokens": 7157,
-  "completion_tokens": 6219,
-  "completion_tokens_details": {
-   "reasoning_tokens": 578
+  "prompt_tokens": 8704,
+  "prompt_tokens_details": {
+   "cached_write_tokens": 8704
   },
-  "total_tokens": 13376
+  "completion_tokens": 11002,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2574
+  },
+  "total_tokens": 19706
  }
 }

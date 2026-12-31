@@ -1,18 +1,18 @@
 {
  "model": "deepseek-v4.1-flash-1214",
- "seconds": 120.6,
+ "seconds": 237.7,
  "finish": "stop",
  "whole_page": true,
  "usage": {
-  "prompt_tokens": 1793,
+  "prompt_tokens": 1830,
   "prompt_tokens_details": {
    "cached_read_tokens": 0,
    "cached_tokens": 0
   },
-  "completion_tokens": 27372,
+  "completion_tokens": 57999,
   "completion_tokens_details": {
-   "reasoning_tokens": 20091
+   "reasoning_tokens": 48402
   },
-  "total_tokens": 29165
+  "total_tokens": 59829
  }
 }

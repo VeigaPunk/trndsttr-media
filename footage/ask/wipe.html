@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>Before and after</title>
+<style>*{margin:0;box-sizing:border-box}body{overflow:hidden;background:#0c0f12}iframe{position:absolute;inset:0;width:100vw;height:100vh;border:0}
+#new{clip-path:inset(0 0 0 100%)}#bar{position:absolute;top:0;bottom:0;left:100%;width:5px;margin-left:-2px;background:#fff;box-shadow:0 0 24px #000a}
+.t{position:absolute;top:18px;padding:7px 13px 8px;border-radius:8px;background:#0c0f12ee;color:#fff;font:700 17px Inter,system-ui,sans-serif}#a{left:18px}#b{right:18px;background:#86dfc9;color:#0c0f12;opacity:0}</style>
+<iframe id="old" src="/history/1-deepseek.html"></iframe><iframe id="new" src="/"></iframe><div id="bar"></div>
+<div class="t" id="a">DeepSeek V4.1 Flash 1214</div><div class="t" id="b">Kimi K3.2 Flash</div>
+<script>
+const run = (ms, draw) => new Promise((ok) => { const t0 = performance.now(), step = (t) => { const k = Math.min(1, Math.max(0, (t - t0) / ms)), e = k < .5 ? 2 * k * k : 1 - 2 * (1 - k) ** 2; draw(e); k < 1 ? requestAnimationFrame(step) : ok(); }; requestAnimationFrame(step); });
+window.show = (ms) => run(ms, (e) => { const at = 100 - e * 100; document.querySelector("#new").style.clipPath = `inset(0 0 0 ${at}%)`; document.querySelector("#bar").style.left = at + "%"; document.querySelector("#b").style.opacity = Math.min(1, e * 3); document.querySelector("#a").style.opacity = Math.min(1, (1 - e) * 3); });
+window.roll = (ms) => { const w = document.querySelector("#new").contentWindow; w.document.documentElement.style.scrollBehavior = "auto"; return run(ms, (e) => w.scrollTo(0, e * innerHeight * 1.7)); };
+</script>

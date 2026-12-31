@@ -3,274 +3,796 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Condomínio Jacarandá — Regras do prédio</title>
+<meta name="color-scheme" content="light">
+<title>Condomínio Jacarandá — Regras de convivência</title>
 <style>
-  *, *::before, *::after { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
   :root {
-    --plaster: #F4EFE7;
-    --paper: #FBF8F3;
-    --ink: #241E2B;
-    --ink-soft: #514A5E;
-    --violet: #43285F;
-    --violet-2: #6B4A93;
-    --lilac: #B79BD6;
-    --lilac-soft: #F1EAF8;
-    --terracotta: #C2663C;
-    --line: #DED5C6;
-    --head: "Avenir Next", Futura, "Century Gothic", "Trebuchet MS", sans-serif;
-    --body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --paper: #f7f1e7;
+    --paper-2: #efe5d7;
+    --paper-3: #e5d8c6;
+    --white: #fffdf8;
+    --ink: #241b2c;
+    --muted: #5f5368;
+    --violet: #4b2a6b;
+    --violet-deep: #332044;
+    --violet-soft: #6f4b96;
+    --lilac: #cdb6e8;
+    --lilac-soft: #efe6f7;
+    --terracotta: #b45a3c;
+    --terracotta-dark: #8a3e27;
+    --line: #d8ccbb;
+    --focus: #8a3e27;
+    --radius: 16px;
+    --shadow: 0 18px 45px rgba(51, 32, 68, 0.10);
+    --font-display: "Avenir Next", Futura, "Century Gothic", sans-serif;
+    --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
   body {
     margin: 0;
-    background: var(--plaster);
-    color: var(--ink);
-    font-family: var(--body);
-    font-size: 16px;
-    line-height: 1.65;
+    min-height: 100vh;
     overflow-x: hidden;
-  }
-  @media (min-width: 700px) { body { font-size: 17px; } }
-
-  h1, h2, h4 { font-family: var(--head); font-weight: 600; letter-spacing: -0.01em; }
-  h2 { font-size: clamp(1.35rem, 3vw, 1.7rem); margin: 0 0 16px; }
-  p { margin: 0 0 12px; }
-
-  .wrap { width: 100%; max-width: 1060px; margin: 0 auto; padding: 0 18px; }
-  @media (min-width: 700px) { .wrap { padding: 0 28px; } }
-
-  :focus-visible { outline: 3px solid var(--violet-2); outline-offset: 3px; }
-  [hidden] { display: none !important; }
-
-  /* ---------- abertura ---------- */
-  .hero { background: var(--paper); border-bottom: 1px solid var(--line); padding: 34px 0 40px; }
-  .hero-grid { display: grid; gap: 26px; align-items: center; }
-  @media (min-width: 900px) { .hero-grid { grid-template-columns: 1fr 1.05fr; gap: 44px; } }
-  .eyebrow {
-    margin: 0 0 10px; font-family: var(--head); font-size: .8rem; font-weight: 600;
-    letter-spacing: .18em; text-transform: uppercase; color: var(--terracotta);
-  }
-  h1 { margin: 0 0 14px; font-size: clamp(2rem, 6vw, 3.15rem); line-height: 1.05; color: var(--ink); }
-  .lede { margin: 0; max-width: 38ch; font-size: 1.05rem; color: var(--ink-soft); }
-  .hero-art { display: block; width: 100%; height: auto; }
-
-  /* ---------- dúvidas de hoje ---------- */
-  .today { padding: 44px 0 4px; }
-  .questions { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-  @media (min-width: 760px) { .questions { grid-template-columns: 1fr 1fr; gap: 14px; } }
-  .questions a {
-    display: flex; align-items: center;
-    min-height: 56px; padding: 14px 16px;
     background: var(--paper);
-    border: 1px solid var(--line);
-    border-left: 4px solid var(--lilac);
-    border-radius: 12px;
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  summary {
+    font-family: var(--font-display);
+  }
+
+  a {
     color: var(--violet);
-    font-weight: 600; font-size: 1rem; text-decoration: none;
-    transition: background .15s ease, border-color .15s ease;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.18em;
   }
-  .questions a:hover { background: var(--lilac-soft); border-left-color: var(--violet-2); }
 
-  /* ---------- guia ---------- */
-  .guide { padding: 38px 0 56px; }
-  .guide-intro { margin: 0 0 20px; max-width: 62ch; color: var(--ink-soft); }
-  .topics { display: grid; gap: 12px; }
-  .status { margin: 18px 0 0; font-size: .9rem; color: var(--ink-soft); }
-  .status:empty { display: none; }
-
-  .topic { border: 1px solid var(--line); border-radius: 14px; background: var(--paper); overflow: hidden; }
-  .topic-h { margin: 0; }
-  .topic-btn {
-    width: 100%; display: flex; align-items: center; gap: 14px;
-    min-height: 58px; padding: 16px;
-    background: none; border: 0; cursor: pointer;
-    font-family: var(--head); font-size: 1.06rem; font-weight: 600;
-    color: var(--ink); text-align: left;
-    transition: background .15s ease;
+  a:hover {
+    color: var(--terracotta-dark);
   }
-  .topic-btn:hover { background: var(--lilac-soft); }
-  .topic-name { flex: 1 1 auto; }
+
+  svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  summary {
+    list-style: none;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::marker {
+    content: "";
+  }
+
+  a:focus-visible,
+  summary:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--lilac);
+    color: var(--violet-deep);
+  }
+
+  .skip-link {
+    position: absolute;
+    top: -80px;
+    left: 16px;
+    z-index: 100;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 12px 18px;
+    border-radius: 8px;
+    background: var(--violet-deep);
+    color: var(--white);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .skip-link:focus {
+    top: 16px;
+  }
+
+  .hero {
+    padding: clamp(28px, 6vw, 72px) clamp(20px, 5vw, 48px) clamp(32px, 6vw, 64px);
+  }
+
+  .hero-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+    gap: clamp(28px, 5vw, 64px);
+    align-items: center;
+  }
+
+  .hero-copy {
+    min-width: 0;
+  }
+
+  .hero h1 {
+    margin: 0 0 1rem;
+    color: var(--violet-deep);
+    font-size: clamp(2.6rem, 7vw, 5.4rem);
+    font-weight: 700;
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+    overflow-wrap: break-word;
+  }
+
+  .hero h1 span {
+    display: block;
+    color: var(--terracotta-dark);
+  }
+
+  .hero p {
+    max-width: 34rem;
+    margin: 0;
+    color: var(--muted);
+    font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+    line-height: 1.55;
+  }
+
+  .hero-art {
+    min-width: 0;
+    padding: clamp(8px, 2vw, 18px);
+    border: 1px solid var(--line);
+    border-radius: clamp(18px, 3vw, 32px);
+    background: var(--paper-2);
+    box-shadow: var(--shadow);
+  }
+
+  .hero-art svg {
+    width: 100%;
+    border-radius: clamp(12px, 2vw, 22px);
+  }
+
+  .questions {
+    padding: clamp(36px, 6vw, 72px) clamp(20px, 5vw, 48px);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: var(--white);
+  }
+
+  .questions-inner,
+  .rulebook-inner,
+  .site-footer-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  .section-heading {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 22px;
+  }
+
+  .section-heading h2 {
+    margin: 0;
+    color: var(--violet-deep);
+    font-size: clamp(1.7rem, 3vw, 2.4rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .section-heading::after {
+    content: "";
+    flex: 1;
+    min-width: 24px;
+    height: 1px;
+    background: var(--line);
+  }
+
+  .question-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(24px, 5vw, 64px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .question-list li {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .question-list a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 64px;
+    padding: 14px 0 14px 20px;
+    border-radius: 6px;
+    color: var(--violet-deep);
+    font-weight: 600;
+    font-size: clamp(1rem, 1.4vw, 1.12rem);
+    line-height: 1.35;
+    text-decoration: underline;
+    text-decoration-color: rgba(75, 42, 107, 0.25);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+  }
+
+  .question-list a::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--terracotta);
+    transform: translateY(-50%);
+  }
+
+  .question-list a::after {
+    content: "";
+    flex: 0 0 auto;
+    width: 10px;
+    height: 10px;
+    border-right: 2px solid var(--terracotta);
+    border-top: 2px solid var(--terracotta);
+    transform: rotate(45deg);
+    transition: transform 0.18s ease;
+  }
+
+  .question-list a:hover,
+  .question-list a:focus-visible {
+    color: var(--violet);
+    text-decoration-color: var(--terracotta);
+  }
+
+  .question-list a:hover::after,
+  .question-list a:focus-visible::after {
+    transform: translateX(4px) rotate(45deg);
+  }
+
+  .rulebook {
+    padding: clamp(40px, 7vw, 84px) clamp(20px, 5vw, 48px) clamp(48px, 8vw, 96px);
+  }
+
+  .rulebook-intro {
+    max-width: 46rem;
+    margin: 0 0 28px;
+    color: var(--muted);
+  }
+
+  .guide {
+    display: grid;
+    gap: 12px;
+  }
+
+  .topic {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--white);
+  }
+
+  .topic-summary {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px;
+    min-height: 64px;
+    padding: 16px 18px;
+    border-radius: var(--radius);
+    transition: background-color 0.18s ease;
+  }
+
+  .topic-summary:hover {
+    background: var(--lilac-soft);
+  }
+
+  .topic[open] > .topic-summary {
+    border-bottom: 1px solid var(--line);
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+
+  .topic-index {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    padding: 5px 8px;
+    border-radius: 999px;
+    background: #f6e7de;
+    color: var(--terracotta-dark);
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.06em;
+  }
+
+  .topic-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .topic-name {
+    color: var(--violet-deep);
+    font-family: var(--font-display);
+    font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+    font-weight: 700;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
   .topic-count {
-    flex: 0 0 auto; white-space: nowrap;
-    font-family: var(--body); font-size: .8rem; font-weight: 500; color: var(--ink-soft);
+    color: var(--muted);
+    font-size: 0.8rem;
+    line-height: 1.35;
   }
-  .chev {
-    flex: 0 0 auto; width: 9px; height: 9px; margin-top: -5px;
-    border-right: 2px solid var(--violet-2); border-bottom: 2px solid var(--violet-2);
-    transform: rotate(45deg); transition: transform .18s ease;
-  }
-  .topic-btn[aria-expanded="true"] .chev { transform: rotate(-135deg); margin-top: 4px; }
 
-  .panel { border-top: 1px solid var(--line); background: var(--plaster); padding: 14px 12px 6px; }
-  @media (min-width: 640px) { .panel { padding: 18px 18px 8px; } }
-  .page-title { font-family: var(--head); font-size: 1.12rem; font-weight: 600; margin: 0 0 4px; color: var(--violet); }
-  .page-meta { margin: 0 0 14px; font-size: .82rem; color: var(--ink-soft); }
-
-  .rule { border: 1px solid var(--line); border-radius: 12px; background: var(--paper); margin-bottom: 10px; }
-  .rule:last-child { margin-bottom: 12px; }
-  .rule > summary {
-    list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px;
-    min-height: 52px; padding: 14px 16px;
-    font-family: var(--head); font-weight: 600; font-size: 1rem; color: var(--ink);
-    transition: background .15s ease;
+  .chevron {
+    display: block;
+    flex: 0 0 auto;
+    width: 10px;
+    height: 10px;
+    margin: 0 3px 4px 0;
+    border-right: 2px solid var(--violet);
+    border-bottom: 2px solid var(--violet);
+    transform: rotate(45deg);
+    transition: transform 0.18s ease;
   }
-  .rule > summary::-webkit-details-marker { display: none; }
-  .rule > summary::before {
-    content: ""; flex: 0 0 auto; width: 8px; height: 8px;
-    border-right: 2px solid var(--violet-2); border-bottom: 2px solid var(--violet-2);
-    transform: rotate(-45deg); transition: transform .18s ease;
-  }
-  .rule[open] > summary::before { transform: rotate(45deg); }
-  .rule > summary:hover { background: var(--lilac-soft); }
-  .rule[open] > summary { border-bottom: 1px solid var(--line); }
-  .rule-title { flex: 1 1 auto; }
-  .rule-body { padding: 14px 16px 16px; }
-  .rule-body > p { margin: 0 0 12px; }
-  .rule-body > p:last-child { margin-bottom: 0; }
-  .rule-body ul { margin: 0 0 12px; padding-left: 20px; }
-  .rule-body ul:last-child { margin-bottom: 0; }
-  .rule-body li { margin-bottom: 8px; }
-  .rule-body li:last-child { margin-bottom: 0; }
 
-  .table-wrap { overflow-x: auto; margin: 0 0 12px; }
-  .table-wrap:last-child { margin-bottom: 0; }
-  .table-wrap table { border-collapse: collapse; width: 100%; min-width: 320px; font-size: .95rem; }
-  th, td { padding: 10px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
-  th {
-    font-family: var(--head); font-weight: 600; font-size: .86rem; letter-spacing: .02em;
-    color: var(--violet); background: var(--lilac-soft);
+  details[open] > summary .chevron {
+    transform: rotate(-135deg);
   }
-  tbody tr:last-child td { border-bottom: 0; }
 
-  /* ---------- destaque de seção ---------- */
-  .found { background: #F3ECFA !important; box-shadow: 0 0 0 3px var(--lilac); border-radius: 12px; }
-  @media (prefers-reduced-motion: no-preference) {
-    .found { animation: foundPulse 4s ease-out 1; }
-    @keyframes foundPulse {
-      0%   { box-shadow: 0 0 0 3px var(--lilac), 0 0 0 14px rgba(183, 155, 214, .35); }
-      70%  { box-shadow: 0 0 0 3px var(--lilac), 0 0 0 0 rgba(183, 155, 214, 0); }
-      100% { box-shadow: 0 0 0 3px var(--lilac), 0 0 0 0 rgba(183, 155, 214, 0); }
+  .topic-body {
+    padding: 16px 18px 18px;
+    border-radius: 0 0 var(--radius) var(--radius);
+  }
+
+  .page-meta {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
+  .sections {
+    display: grid;
+    gap: 10px;
+  }
+
+  .rule-section {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--paper);
+    scroll-margin-block: 24px;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease, outline-color 0.2s ease;
+  }
+
+  .rule-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    min-height: 52px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    transition: background-color 0.18s ease;
+  }
+
+  .rule-summary:hover {
+    background: var(--lilac-soft);
+  }
+
+  .rule-section[open] > .rule-summary {
+    border-bottom: 1px solid var(--line);
+    border-radius: 12px 12px 0 0;
+  }
+
+  .rule-title {
+    min-width: 0;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 1.02rem;
+    font-weight: 600;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  .rule-body {
+    padding: 16px 16px 6px;
+    border-radius: 0 0 12px 12px;
+    background: var(--white);
+    overflow-wrap: break-word;
+  }
+
+  .rule-body > :first-child {
+    margin-top: 0;
+  }
+
+  .rule-body > :last-child {
+    margin-bottom: 0;
+  }
+
+  .rule-body p {
+    margin: 0 0 1em;
+  }
+
+  .rule-body ul {
+    margin: 0 0 1em;
+    padding-left: 1.25em;
+  }
+
+  .rule-body li {
+    margin: 0 0 0.45em;
+  }
+
+  .rule-body li::marker {
+    color: var(--terracotta);
+  }
+
+  .table-wrap {
+    max-width: 100%;
+    margin: 0 0 1em;
+  }
+
+  .rule-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 0.95rem;
+    line-height: 1.45;
+  }
+
+  .rule-table th,
+  .rule-table td {
+    padding: 10px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .rule-table th {
+    background: var(--lilac-soft);
+    color: var(--violet-deep);
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .rule-table tbody tr:nth-child(even) td {
+    background: #fbf8f2;
+  }
+
+  .rule-table tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .rule-section.found {
+    outline: 4px solid var(--terracotta);
+    outline-offset: 3px;
+    background: #fff8ec;
+    box-shadow: 0 0 0 8px rgba(180, 90, 60, 0.14);
+  }
+
+  .rule-section.found > .rule-summary {
+    background: #fbe8dc;
+  }
+
+  .status {
+    margin: 0;
+    padding: 24px;
+    border: 1px dashed var(--line);
+    border-radius: 12px;
+    background: var(--white);
+    color: var(--muted);
+  }
+
+  .status.is-error {
+    border-color: var(--terracotta);
+    color: var(--terracotta-dark);
+  }
+
+  .site-footer {
+    padding: clamp(36px, 5vw, 56px) clamp(20px, 5vw, 48px) 96px;
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+    border-top: 4px solid var(--terracotta);
+    background: var(--violet-deep);
+    color: #e8ddf1;
+  }
+
+  .site-footer p {
+    max-width: 780px;
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 860px) {
+    .hero-inner {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    .hero-art {
+      width: 100%;
+      max-width: 620px;
+      margin: 0 auto;
     }
   }
 
-  /* ---------- rodapé ---------- */
-  .foot { border-top: 1px solid var(--line); background: var(--paper); padding: 26px 0 96px; }
-  .foot p { margin: 0; max-width: 70ch; font-size: .92rem; color: var(--ink-soft); }
+  @media (max-width: 700px) {
+    .question-list {
+      grid-template-columns: 1fr;
+    }
+
+    .topic-summary {
+      gap: 10px;
+      padding: 14px;
+    }
+
+    .topic-body {
+      padding: 14px 12px;
+    }
+
+    .rule-summary {
+      padding: 12px;
+    }
+
+    .rule-body {
+      padding: 14px 12px 4px;
+    }
+  }
+
+  @media (max-width: 420px) {
+    body {
+      font-size: 1rem;
+    }
+
+    .hero h1 {
+      font-size: 2.4rem;
+    }
+
+    .rule-table {
+      font-size: 0.9rem;
+    }
+
+    .rule-table th,
+    .rule-table td {
+      padding: 8px 6px;
+    }
+  }
 
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { transition: none !important; animation: none !important; }
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
 <header class="hero">
-  <div class="wrap hero-grid">
-    <div class="hero-text">
-      <p class="eyebrow">Regras do prédio</p>
-      <h1>Condomínio Jacarandá</h1>
-      <p class="lede">As regras do prédio, organizadas por assunto, para consultar quando você precisar.</p>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <h1 id="site-title">Condomínio <span>Jacarandá</span></h1>
+      <p>As regras de convivência do Condomínio Jacarandá, para moradores dos blocos A, B e C.</p>
     </div>
-    <div class="hero-art-wrap">
-      <svg class="hero-art" viewBox="0 0 800 420" role="img" aria-labelledby="artTitle artDesc" xmlns="http://www.w3.org/2000/svg">
-        <title id="artTitle">Fachada do Condomínio Jacarandá</title>
-        <desc id="artDesc">Prédio de três andares com painel de cobogó, entrada com marquise de terracota e uma jacarandá em flor na calçada, soltando pétalas no chão.</desc>
-
+    <div class="hero-art">
+      <svg viewBox="0 0 640 520" role="img" aria-labelledby="hero-art-title hero-art-desc" xmlns="http://www.w3.org/2000/svg">
+        <title id="hero-art-title">Fachada do Condomínio Jacarandá com cobogós e um jacarandá em flor</title>
+        <desc id="hero-art-desc">Ilustração de um prédio modernista de três blocos, com painéis de cobogó, janelas e uma árvore de jacarandá soltando flores lilás sobre a calçada.</desc>
         <defs>
-          <pattern id="cobogo" width="16" height="16" patternUnits="userSpaceOnUse">
-            <rect width="16" height="16" fill="#E6DCC8"/>
-            <circle cx="8" cy="8" r="4" fill="#C3B6A0"/>
+          <pattern id="cobogo" width="22" height="22" patternUnits="userSpaceOnUse">
+            <rect width="22" height="22" fill="#eadfce"/>
+            <path d="M11 2 L20 11 L11 20 L2 11 Z" fill="#4b2a6b"/>
+            <rect x="8.5" y="8.5" width="5" height="5" fill="#eadfce"/>
           </pattern>
+          <g id="window">
+            <rect x="0" y="0" width="42" height="40" rx="1.5" fill="#3b2b4d"/>
+            <rect x="4" y="4" width="34" height="32" fill="#5a3d73" opacity="0.65"/>
+            <line x1="21" y1="4" x2="21" y2="36" stroke="#f6efe4" stroke-width="2"/>
+            <line x1="4" y1="20" x2="38" y2="20" stroke="#f6efe4" stroke-width="2"/>
+            <rect x="-2" y="40" width="46" height="4" fill="#d7c9b6"/>
+          </g>
         </defs>
 
-        <!-- calçada -->
-        <rect x="0" y="360" width="800" height="60" fill="#EAE3D7"/>
-        <rect x="0" y="358" width="800" height="3" fill="#D6CCBA"/>
-        <line x1="0" y1="394" x2="800" y2="394" stroke="#DFD6C6" stroke-width="1.5"/>
-
-        <!-- prédio -->
-        <rect x="150" y="56" width="490" height="304" fill="#F7F2EA" stroke="#DCD2C0" stroke-width="2"/>
-        <rect x="138" y="40" width="514" height="18" fill="#E7DDCB"/>
-        <rect x="138" y="40" width="514" height="4" fill="#D6CAB4"/>
-
-        <!-- janelas dos andares -->
-        <g fill="#DED5E6" stroke="#C7BBD2" stroke-width="1.5">
-          <rect x="176" y="76" width="52" height="46"/>
-          <rect x="246" y="76" width="52" height="46"/>
-          <rect x="316" y="76" width="52" height="46"/>
-          <rect x="176" y="146" width="52" height="46"/>
-          <rect x="246" y="146" width="52" height="46"/>
-          <rect x="316" y="146" width="52" height="46"/>
-          <rect x="176" y="216" width="52" height="46"/>
-          <rect x="246" y="216" width="52" height="46"/>
-          <rect x="316" y="216" width="52" height="46"/>
+        <rect width="640" height="520" rx="18" fill="#f3ebdf"/>
+        <circle cx="520" cy="130" r="120" fill="#efe4f6" opacity="0.75"/>
+        <rect x="0" y="430" width="640" height="90" fill="#e3d8c8"/>
+        <line x1="0" y1="430" x2="640" y2="430" stroke="#c9b9a4" stroke-width="2"/>
+        <line x1="0" y1="466" x2="640" y2="466" stroke="#d2c4b1" stroke-width="1.5"/>
+        <g stroke="#d2c4b1" stroke-width="1.5">
+          <line x1="80" y1="430" x2="80" y2="466"/>
+          <line x1="180" y1="430" x2="180" y2="466"/>
+          <line x1="280" y1="430" x2="280" y2="466"/>
+          <line x1="380" y1="430" x2="380" y2="466"/>
+          <line x1="480" y1="430" x2="480" y2="466"/>
+          <line x1="580" y1="430" x2="580" y2="466"/>
         </g>
 
-        <!-- painel de cobogó -->
-        <rect x="392" y="64" width="224" height="216" fill="url(#cobogo)" stroke="#D6CBB6" stroke-width="2"/>
+        <rect x="72" y="92" width="488" height="342" rx="3" fill="#d8cbb9" opacity="0.6"/>
+        <rect x="60" y="84" width="480" height="350" fill="#f6efe4"/>
+        <rect x="48" y="72" width="504" height="14" rx="2" fill="#d7c9b6"/>
+        <rect x="48" y="86" width="504" height="5" fill="#4b2a6b" opacity="0.22"/>
+        <rect x="60" y="84" width="480" height="8" fill="#e7dbca"/>
 
-        <!-- térreo -->
-        <rect x="150" y="280" width="490" height="80" fill="#EFE7DA"/>
-        <line x1="150" y1="280" x2="640" y2="280" stroke="#DED4C2" stroke-width="2"/>
-        <rect x="176" y="306" width="130" height="42" fill="#DED5E6" stroke="#C7BBD2" stroke-width="1.5"/>
-        <rect x="336" y="306" width="90" height="42" fill="#DED5E6" stroke="#C7BBD2" stroke-width="1.5"/>
-        <rect x="452" y="284" width="112" height="10" fill="#C2663C"/>
-        <rect x="470" y="298" width="76" height="62" fill="#43285F"/>
-        <rect x="484" y="310" width="48" height="40" fill="#C9A7E8"/>
+        <rect x="196" y="92" width="8" height="342" fill="#e4d8c7"/>
+        <rect x="396" y="92" width="8" height="342" fill="#e4d8c7"/>
 
-        <!-- sombra da árvore -->
-        <ellipse cx="692" cy="404" rx="92" ry="10" fill="#DED4C2" opacity="0.65"/>
-
-        <!-- tronco e galhos -->
-        <path d="M676 400 C670 348 674 306 686 264 L706 264 C714 306 714 350 708 400 Z" fill="#5C4A3C"/>
-        <path d="M690 276 C676 250 654 232 638 222" stroke="#5C4A3C" stroke-width="8" fill="none" stroke-linecap="round"/>
-        <path d="M700 274 C714 250 736 236 752 228" stroke="#5C4A3C" stroke-width="8" fill="none" stroke-linecap="round"/>
-
-        <!-- copa -->
-        <circle cx="692" cy="152" r="82" fill="#7A5BA6" opacity="0.88"/>
-        <circle cx="622" cy="180" r="54" fill="#8E6DBB" opacity="0.9"/>
-        <circle cx="752" cy="176" r="46" fill="#8E6DBB" opacity="0.9"/>
-        <circle cx="648" cy="216" r="46" fill="#A98BD0" opacity="0.92"/>
-        <circle cx="740" cy="212" r="44" fill="#A98BD0" opacity="0.92"/>
-        <circle cx="700" cy="118" r="48" fill="#B79BD6" opacity="0.92"/>
-
-        <!-- pétalas caindo -->
-        <g>
-          <ellipse cx="600" cy="252" rx="5" ry="3" fill="#B79BD6" transform="rotate(-25 600 252)"/>
-          <ellipse cx="640" cy="292" rx="5" ry="3" fill="#A98BD0" transform="rotate(15 640 292)"/>
-          <ellipse cx="578" cy="322" rx="5" ry="3" fill="#C9A7E8" transform="rotate(-10 578 322)"/>
-          <ellipse cx="702" cy="342" rx="5" ry="3" fill="#B79BD6" transform="rotate(20 702 342)"/>
-          <ellipse cx="660" cy="364" rx="5" ry="3" fill="#C9A7E8" transform="rotate(-15 660 364)"/>
-          <ellipse cx="560" cy="362" rx="5" ry="3" fill="#A98BD0" transform="rotate(10 560 362)"/>
-          <ellipse cx="742" cy="300" rx="5" ry="3" fill="#B79BD6" transform="rotate(-30 742 300)"/>
-          <ellipse cx="620" cy="392" rx="5" ry="3" fill="#C9A7E8" transform="rotate(5 620 392)"/>
+        <g font-family="'Avenir Next', Futura, 'Century Gothic', sans-serif" font-size="10" font-weight="700" fill="#4b2a6b" text-anchor="middle">
+          <text x="128" y="103">A</text>
+          <text x="300" y="103">B</text>
+          <text x="468" y="103">C</text>
         </g>
 
-        <!-- pétalas no chão -->
-        <g>
-          <ellipse cx="760" cy="394" rx="6" ry="2.6" fill="#B79BD6" transform="rotate(-12 760 394)"/>
-          <ellipse cx="724" cy="408" rx="6" ry="2.6" fill="#C9A7E8" transform="rotate(8 724 408)"/>
-          <ellipse cx="672" cy="398" rx="6" ry="2.6" fill="#A98BD0" transform="rotate(-6 672 398)"/>
-          <ellipse cx="612" cy="410" rx="6" ry="2.6" fill="#B79BD6" transform="rotate(10 612 410)"/>
-          <ellipse cx="560" cy="372" rx="6" ry="2.6" fill="#C9A7E8" transform="rotate(-4 560 372)"/>
-          <ellipse cx="524" cy="400" rx="6" ry="2.6" fill="#B79BD6" transform="rotate(14 524 400)"/>
-          <ellipse cx="480" cy="370" rx="6" ry="2.6" fill="#A98BD0" transform="rotate(-8 480 370)"/>
-          <ellipse cx="452" cy="408" rx="6" ry="2.6" fill="#C9A7E8" transform="rotate(5 452 408)"/>
-          <ellipse cx="392" cy="398" rx="6" ry="2.6" fill="#B79BD6" transform="rotate(-11 392 398)"/>
-          <ellipse cx="332" cy="406" rx="6" ry="2.6" fill="#A98BD0" transform="rotate(9 332 406)"/>
-          <ellipse cx="252" cy="394" rx="6" ry="2.6" fill="#C9A7E8" transform="rotate(-7 252 394)"/>
-          <ellipse cx="206" cy="406" rx="6" ry="2.6" fill="#B79BD6" transform="rotate(12 206 406)"/>
+        <g stroke="#d9ccba" stroke-width="2">
+          <line x1="68" y1="172" x2="532" y2="172"/>
+          <line x1="68" y1="244" x2="532" y2="244"/>
+          <line x1="68" y1="316" x2="532" y2="316"/>
+          <line x1="68" y1="388" x2="532" y2="388"/>
+        </g>
+
+        <use href="#window" x="82" y="112"/>
+        <use href="#window" x="136" y="112"/>
+        <use href="#window" x="82" y="184"/>
+        <use href="#window" x="136" y="184"/>
+        <use href="#window" x="82" y="256"/>
+        <use href="#window" x="136" y="256"/>
+        <use href="#window" x="82" y="328"/>
+        <use href="#window" x="136" y="328"/>
+
+        <use href="#window" x="422" y="112"/>
+        <use href="#window" x="476" y="112"/>
+        <use href="#window" x="422" y="184"/>
+        <use href="#window" x="476" y="184"/>
+        <use href="#window" x="422" y="256"/>
+        <use href="#window" x="476" y="256"/>
+        <use href="#window" x="422" y="328"/>
+        <use href="#window" x="476" y="328"/>
+
+        <rect x="216" y="108" width="168" height="124" fill="url(#cobogo)" stroke="#4b2a6b" stroke-width="2"/>
+        <rect x="212" y="104" width="176" height="132" fill="none" stroke="#d7c9b6" stroke-width="4"/>
+
+        <use href="#window" x="226" y="256"/>
+        <use href="#window" x="312" y="256"/>
+        <use href="#window" x="226" y="328"/>
+        <use href="#window" x="312" y="328"/>
+
+        <rect x="60" y="402" width="480" height="32" fill="#e9ddcc"/>
+        <rect x="72" y="408" width="44" height="20" fill="#4b2a6b" opacity="0.75"/>
+        <rect x="128" y="408" width="44" height="20" fill="#4b2a6b" opacity="0.75"/>
+        <rect x="430" y="408" width="44" height="20" fill="#4b2a6b" opacity="0.75"/>
+        <rect x="486" y="408" width="36" height="20" fill="#4b2a6b" opacity="0.75"/>
+
+        <rect x="246" y="392" width="108" height="9" rx="2" fill="#b45a3c"/>
+        <rect x="258" y="401" width="7" height="33" fill="#4b2a6b"/>
+        <rect x="335" y="401" width="7" height="33" fill="#4b2a6b"/>
+        <rect x="292" y="404" width="18" height="30" fill="#4b2a6b"/>
+        <rect x="312" y="404" width="18" height="30" fill="#4b2a6b"/>
+        <line x1="311" y1="404" x2="311" y2="434" stroke="#f6efe4" stroke-width="1.5"/>
+        <rect x="272" y="434" width="56" height="4" fill="#d7c9b6"/>
+        <rect x="266" y="438" width="68" height="4" fill="#cdbda8"/>
+
+        <ellipse cx="520" cy="452" rx="56" ry="11" fill="#d2c3ae"/>
+        <ellipse cx="520" cy="450" rx="48" ry="7" fill="#c8b8a2"/>
+
+        <path d="M500 448 C506 402 503 356 512 304 L524 304 C521 358 525 404 532 448 Z" fill="#4a3228"/>
+        <path d="M512 342 C486 318 468 294 456 264" stroke="#4a3228" stroke-width="10" stroke-linecap="round" fill="none"/>
+        <path d="M518 328 C544 300 562 278 574 250" stroke="#4a3228" stroke-width="9" stroke-linecap="round" fill="none"/>
+        <path d="M514 300 C502 276 496 252 494 228" stroke="#4a3228" stroke-width="7" stroke-linecap="round" fill="none"/>
+
+        <g fill="#6b4a91">
+          <circle cx="458" cy="184" r="64"/>
+          <circle cx="520" cy="142" r="74"/>
+          <circle cx="586" cy="190" r="62"/>
+          <circle cx="432" cy="228" r="48"/>
+          <circle cx="590" cy="250" r="54"/>
+        </g>
+        <g fill="#8c67b4">
+          <circle cx="482" cy="152" r="50"/>
+          <circle cx="550" cy="132" r="54"/>
+          <circle cx="606" cy="204" r="44"/>
+          <circle cx="500" cy="222" r="52"/>
+          <circle cx="552" cy="246" r="46"/>
+        </g>
+        <g fill="#b28bd6">
+          <circle cx="506" cy="126" r="30"/>
+          <circle cx="566" cy="164" r="34"/>
+          <circle cx="470" cy="204" r="28"/>
+          <circle cx="606" cy="238" r="26"/>
+          <circle cx="534" cy="222" r="28"/>
+        </g>
+        <g fill="#d9c2f0">
+          <circle cx="494" cy="112" r="11"/>
+          <circle cx="526" cy="104" r="9"/>
+          <circle cx="560" cy="144" r="10"/>
+          <circle cx="584" cy="170" r="8"/>
+          <circle cx="462" cy="190" r="9"/>
+          <circle cx="606" cy="220" r="8"/>
+          <circle cx="532" cy="204" r="9"/>
+          <circle cx="480" cy="236" r="7"/>
+        </g>
+
+        <g fill="#8c67b4">
+          <ellipse cx="430" cy="286" rx="5" ry="3" transform="rotate(-24 430 286)"/>
+          <ellipse cx="466" cy="322" rx="5" ry="3" transform="rotate(18 466 322)"/>
+          <ellipse cx="408" cy="356" rx="5" ry="3" transform="rotate(-38 408 356)"/>
+          <ellipse cx="594" cy="300" rx="5" ry="3" transform="rotate(28 594 300)"/>
+          <ellipse cx="618" cy="356" rx="5" ry="3" transform="rotate(-18 618 356)"/>
+          <ellipse cx="548" cy="380" rx="5" ry="3" transform="rotate(32 548 380)"/>
+        </g>
+        <g fill="#b28bd6">
+          <ellipse cx="448" cy="308" rx="4" ry="2.5" transform="rotate(40 448 308)"/>
+          <ellipse cx="386" cy="392" rx="4" ry="2.5" transform="rotate(-20 386 392)"/>
+          <ellipse cx="574" cy="336" rx="4" ry="2.5" transform="rotate(12 574 336)"/>
+          <ellipse cx="512" cy="404" rx="4" ry="2.5" transform="rotate(-34 512 404)"/>
+          <ellipse cx="620" cy="404" rx="4" ry="2.5" transform="rotate(24 620 404)"/>
+        </g>
+        <g fill="#6b4a91">
+          <ellipse cx="418" cy="420" rx="4.5" ry="2.6" transform="rotate(16 418 420)"/>
+          <ellipse cx="456" cy="452" rx="5" ry="3" transform="rotate(-28 456 452)"/>
+          <ellipse cx="494" cy="462" rx="4" ry="2.4" transform="rotate(36 494 462)"/>
+          <ellipse cx="538" cy="458" rx="5" ry="3" transform="rotate(-12 538 458)"/>
+          <ellipse cx="582" cy="464" rx="4.5" ry="2.7" transform="rotate(22 582 464)"/>
+          <ellipse cx="612" cy="438" rx="4" ry="2.5" transform="rotate(-30 612 438)"/>
+          <ellipse cx="366" cy="450" rx="4" ry="2.4" transform="rotate(20 366 450)"/>
+        </g>
+        <g fill="#d9c2f0">
+          <ellipse cx="472" cy="444" rx="3.2" ry="2" transform="rotate(12 472 444)"/>
+          <ellipse cx="556" cy="446" rx="3.2" ry="2" transform="rotate(-18 556 446)"/>
+          <ellipse cx="604" cy="454" rx="3.2" ry="2" transform="rotate(26 604 454)"/>
         </g>
       </svg>
     </div>
   </div>
 </header>
 
-<main>
-  <section class="today" aria-labelledby="hoje-h">
-    <div class="wrap">
-      <h2 id="hoje-h">Dúvidas de hoje</h2>
-      <ul class="questions">
+<main id="conteudo">
+  <section class="questions" aria-labelledby="questions-title">
+    <div class="questions-inner">
+      <div class="section-heading">
+        <h2 id="questions-title">Dúvidas de hoje</h2>
+      </div>
+      <ul class="question-list">
         <li><a href="#mudancas-quando-pode">Que dia posso fazer mudança?</a></li>
         <li><a href="#obras-horario-de-barulho">Até que horas pode furar parede?</a></li>
         <li><a href="#salao-reserva-do-salao">Como reservo o salão?</a></li>
@@ -279,18 +801,21 @@
     </div>
   </section>
 
-  <section class="guide" aria-labelledby="guia-h">
-    <div class="wrap">
-      <h2 id="guia-h">Regras por assunto</h2>
-      <p class="guide-intro">Escolha um assunto para ver as regras daquele tema. Toque em uma regra para abrir o texto.</p>
-      <div id="topics" class="topics"></div>
-      <p id="guide-status" class="status">Carregando as regras…</p>
+  <section class="rulebook" aria-labelledby="rulebook-title">
+    <div class="rulebook-inner">
+      <div class="section-heading">
+        <h2 id="rulebook-title">Regulamento por assunto</h2>
+      </div>
+      <p class="rulebook-intro">Abra um assunto para ver as seções e, depois, cada regra.</p>
+      <div id="guide" class="guide">
+        <p id="guide-status" class="status" role="status">Carregando as regras…</p>
+      </div>
     </div>
   </section>
 </main>
 
-<footer class="foot">
-  <div class="wrap">
+<footer class="site-footer">
+  <div class="site-footer-inner">
     <p>Condomínio Jacarandá é um prédio fictício, criado para uma demonstração. As regras são inventadas.</p>
   </div>
 </footer>
@@ -299,262 +824,248 @@
 (function () {
   'use strict';
 
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var guideRoot = document.getElementById('guide');
+  var status = document.getElementById('guide-status');
+  var sectionElements = new Map();
+  var guideReady = false;
+  var reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   var foundTimers = new WeakMap();
-  var topicsEl = document.getElementById('topics');
-  var statusEl = document.getElementById('guide-status');
 
-  /* ---------- construção do DOM ---------- */
-
-  function make(tag, className) {
+  function createElement(tag, className, text) {
     var node = document.createElement(tag);
     if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = text;
     return node;
   }
 
-  function renderTable(rows) {
-    var wrap = make('div', 'table-wrap');
-    var table = document.createElement('table');
+  function createChevron() {
+    var span = document.createElement('span');
+    span.className = 'chevron';
+    span.setAttribute('aria-hidden', 'true');
+    return span;
+  }
+
+  function createTable(rows) {
+    var wrapper = createElement('div', 'table-wrap');
+    var table = createElement('table', 'rule-table');
     var thead = document.createElement('thead');
     var tbody = document.createElement('tbody');
 
-    rows.forEach(function (rowText, index) {
-      var cells = String(rowText == null ? '' : rowText).split(/\s*\|\s*/);
-      var tr = document.createElement('tr');
-      cells.forEach(function (cellText) {
-        var cell = document.createElement(index === 0 ? 'th' : 'td');
-        cell.textContent = cellText;
-        tr.appendChild(cell);
-      });
-      if (index === 0) thead.appendChild(tr);
-      else tbody.appendChild(tr);
+    var headerRow = document.createElement('tr');
+    var headerCells = String(rows[0] || '').split(' | ');
+    headerCells.forEach(function (cellText) {
+      var th = document.createElement('th');
+      th.scope = 'col';
+      th.textContent = cellText;
+      headerRow.appendChild(th);
     });
+    thead.appendChild(headerRow);
 
-    if (thead.childNodes.length) table.appendChild(thead);
-    if (tbody.childNodes.length) table.appendChild(tbody);
-    wrap.appendChild(table);
-    return wrap;
-  }
-
-  function renderBlocks(blocks) {
-    var frag = document.createDocumentFragment();
-    var i = 0;
-
-    while (i < blocks.length) {
-      var block = blocks[i];
-
-      if (block && block.kind === 'li') {
-        var ul = document.createElement('ul');
-        while (i < blocks.length && blocks[i] && blocks[i].kind === 'li') {
-          var li = document.createElement('li');
-          li.textContent = blocks[i].text == null ? '' : blocks[i].text;
-          ul.appendChild(li);
-          i++;
-        }
-        frag.appendChild(ul);
-        continue;
-      }
-
-      if (block && block.kind === 'row') {
-        var rows = [];
-        while (i < blocks.length && blocks[i] && blocks[i].kind === 'row') {
-          rows.push(blocks[i].text);
-          i++;
-        }
-        frag.appendChild(renderTable(rows));
-        continue;
-      }
-
-      var p = document.createElement('p');
-      p.textContent = (block && block.text != null) ? block.text : '';
-      frag.appendChild(p);
-      i++;
+    for (var i = 1; i < rows.length; i += 1) {
+      var tr = document.createElement('tr');
+      var cells = String(rows[i] || '').split(' | ');
+      cells.forEach(function (cellText) {
+        var td = document.createElement('td');
+        td.textContent = cellText;
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
     }
 
-    return frag;
+    table.appendChild(thead);
+    table.appendChild(tbody);
+    wrapper.appendChild(table);
+    return wrapper;
   }
 
-  function renderSection(section) {
+  function renderBlocks(blocks, container) {
+    var index = 0;
+
+    while (index < blocks.length) {
+      var block = blocks[index];
+
+      if (!block) {
+        index += 1;
+        continue;
+      }
+
+      if (block.kind === 'p') {
+        var p = document.createElement('p');
+        p.textContent = block.text;
+        container.appendChild(p);
+        index += 1;
+      } else if (block.kind === 'li') {
+        var ul = document.createElement('ul');
+        while (index < blocks.length && blocks[index] && blocks[index].kind === 'li') {
+          var li = document.createElement('li');
+          li.textContent = blocks[index].text;
+          ul.appendChild(li);
+          index += 1;
+        }
+        container.appendChild(ul);
+      } else if (block.kind === 'row') {
+        var rows = [];
+        while (index < blocks.length && blocks[index] && blocks[index].kind === 'row') {
+          rows.push(blocks[index].text);
+          index += 1;
+        }
+        if (rows.length) container.appendChild(createTable(rows));
+      } else {
+        index += 1;
+      }
+    }
+  }
+
+  function createSection(section) {
     var details = document.createElement('details');
-    details.className = 'rule';
+    details.className = 'rule-section';
     details.id = section.id;
 
     var summary = document.createElement('summary');
-    var title = make('span', 'rule-title');
-    title.textContent = section.title == null ? '' : section.title;
+    summary.className = 'rule-summary';
+
+    var title = createElement('span', 'rule-title', section.title);
     summary.appendChild(title);
+    summary.appendChild(createChevron());
+
+    var body = createElement('div', 'rule-body');
+    renderBlocks(Array.isArray(section.blocks) ? section.blocks : [], body);
+
+    details.appendChild(summary);
+    details.appendChild(body);
+    sectionElements.set(section.id, details);
+    return details;
+  }
+
+  function createPage(page, index) {
+    var details = document.createElement('details');
+    details.className = 'topic';
+    details.id = page.id;
+
+    var summary = document.createElement('summary');
+    summary.className = 'topic-summary';
+
+    var number = createElement('span', 'topic-index', String(index + 1).padStart(2, '0'));
+    number.setAttribute('aria-hidden', 'true');
+
+    var textWrap = createElement('span', 'topic-text');
+    var name = createElement('span', 'topic-name', page.name);
+    var sectionCount = Array.isArray(page.sections) ? page.sections.length : 0;
+    var count = createElement('span', 'topic-count', sectionCount === 1 ? '1 seção' : sectionCount + ' seções');
+
+    textWrap.appendChild(name);
+    textWrap.appendChild(count);
+
+    summary.appendChild(number);
+    summary.appendChild(textWrap);
+    summary.appendChild(createChevron());
+
     details.appendChild(summary);
 
-    var body = make('div', 'rule-body');
-    body.appendChild(renderBlocks(section.blocks || []));
+    var body = createElement('div', 'topic-body');
+
+    var metaParts = [];
+    if (page.source) metaParts.push('Fonte: ' + String(page.source));
+    if (page.updated) metaParts.push('Atualizado em ' + String(page.updated));
+    if (metaParts.length) {
+      body.appendChild(createElement('p', 'page-meta', metaParts.join(' · ')));
+    }
+
+    var sectionsWrap = createElement('div', 'sections');
+    if (Array.isArray(page.sections)) {
+      page.sections.forEach(function (section) {
+        sectionsWrap.appendChild(createSection(section));
+      });
+    }
+
+    body.appendChild(sectionsWrap);
     details.appendChild(body);
 
     return details;
   }
 
-  function setPanel(panel, open) {
-    panel.hidden = !open;
-    var topic = panel.closest('.topic');
-    if (!topic) return;
-    var btn = topic.querySelector('.topic-btn');
-    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  function renderGuide(data) {
+    var pages = data && Array.isArray(data.pages) ? data.pages : [];
+    var fragment = document.createDocumentFragment();
+
+    pages.forEach(function (page, index) {
+      if (!page || !page.id) return;
+      fragment.appendChild(createPage(page, index));
+    });
+
+    if (status && status.parentNode) status.remove();
+    guideRoot.appendChild(fragment);
+    guideReady = true;
+    handleHash();
   }
 
-  function renderGuide(data) {
-    topicsEl.textContent = '';
-    var pages = (data && data.pages) || [];
+  function getHashId() {
+    var raw = window.location.hash.slice(1);
+    if (!raw) return '';
+    try {
+      return decodeURIComponent(raw);
+    } catch (error) {
+      return raw;
+    }
+  }
 
-    pages.forEach(function (page) {
-      var topic = make('div', 'topic');
+  function openAncestors(element) {
+    var node = element;
+    while (node) {
+      if (node.tagName === 'DETAILS') node.open = true;
+      node = node.parentElement;
+    }
+  }
 
-      var heading = make('h3', 'topic-h');
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'topic-btn';
-      btn.setAttribute('aria-expanded', 'false');
+  function highlight(element) {
+    var previous = foundTimers.get(element);
+    if (previous) clearTimeout(previous);
 
-      var panelId = 'painel-' + page.id;
-      btn.setAttribute('aria-controls', panelId);
+    element.classList.add('found');
 
-      var name = make('span', 'topic-name');
-      name.textContent = page.name == null ? '' : page.name;
+    var timer = setTimeout(function () {
+      element.classList.remove('found');
+      foundTimers.delete(element);
+    }, 4000);
 
-      var sections = page.sections || [];
-      var count = make('span', 'topic-count');
-      count.textContent = sections.length + (sections.length === 1 ? ' seção' : ' seções');
+    foundTimers.set(element, timer);
+  }
 
-      var chev = make('span', 'chev');
-      chev.setAttribute('aria-hidden', 'true');
+  function handleHash() {
+    if (!guideReady) return;
 
-      btn.appendChild(name);
-      btn.appendChild(count);
-      btn.appendChild(chev);
-      heading.appendChild(btn);
-      topic.appendChild(heading);
+    var id = getHashId();
+    if (!id) return;
 
-      var panel = make('div', 'panel');
-      panel.id = panelId;
-      panel.hidden = true;
+    var target = sectionElements.get(id);
+    if (!target) return;
 
-      var pageEl = document.createElement('section');
-      pageEl.className = 'page';
-      pageEl.id = page.id;
+    openAncestors(target);
+    highlight(target);
 
-      var pageTitle = make('h4', 'page-title');
-      pageTitle.textContent = page.name == null ? '' : page.name;
-      pageEl.appendChild(pageTitle);
+    var behavior = reduceMotionQuery.matches ? 'auto' : 'smooth';
 
-      var metaParts = [];
-      if (page.updated) metaParts.push('Atualizado em ' + page.updated);
-      if (page.source) metaParts.push('Fonte: ' + page.source);
-      if (metaParts.length) {
-        var meta = make('p', 'page-meta');
-        meta.textContent = metaParts.join(' · ');
-        pageEl.appendChild(meta);
-      }
-
-      sections.forEach(function (section) {
-        pageEl.appendChild(renderSection(section));
-      });
-
-      panel.appendChild(pageEl);
-      topic.appendChild(panel);
-      topicsEl.appendChild(topic);
-
-      btn.addEventListener('click', function () {
-        setPanel(panel, panel.hidden);
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        target.scrollIntoView({ block: 'center', inline: 'nearest', behavior: behavior });
       });
     });
   }
 
-  /* ---------- destaque e navegação por id ---------- */
-
-  function highlight(el) {
-    var previous = foundTimers.get(el);
-    if (previous) window.clearTimeout(previous);
-
-    el.classList.add('found');
-
-    var timer = window.setTimeout(function () {
-      el.classList.remove('found');
-      foundTimers.delete(el);
-    }, 4000);
-
-    foundTimers.set(el, timer);
-  }
-
-  function showTarget(id) {
-    if (!id) return;
-    var el = document.getElementById(id);
-    if (!el) return;
-
-    var panel = el.closest('.panel');
-    if (panel) setPanel(panel, true);
-
-    if (el.tagName === 'DETAILS') {
-      el.open = true;
-    } else {
-      var insideDetails = el.closest('details');
-      if (insideDetails) insideDetails.open = true;
-    }
-
-    highlight(el);
-
-    window.setTimeout(function () {
-      window.requestAnimationFrame(function () {
-        el.scrollIntoView({
-          block: 'center',
-          behavior: reduceMotion.matches ? 'auto' : 'smooth'
-        });
-      });
-    }, 60);
-  }
-
-  function handleHash() {
-    var raw = window.location.hash.replace(/^#/, '');
-    if (!raw) return;
-    var id = raw;
-    try { id = decodeURIComponent(raw); } catch (e) { /* mantém o valor bruto */ }
-    showTarget(id);
-  }
-
   window.addEventListener('hashchange', handleHash);
 
-  document.addEventListener('click', function (event) {
-    var link = event.target && event.target.closest ? event.target.closest('a[href^="#"]') : null;
-    if (!link) return;
-    var href = link.getAttribute('href');
-    if (!href || href === '#') return;
-    var id = href.slice(1);
-    if (!id) return;
-
-    if (window.location.hash.slice(1) === id) {
-      event.preventDefault();
-      showTarget(id);
-    }
-  });
-
-  /* ---------- carga ---------- */
-
-  fetch('/guide.json', { cache: 'no-store' })
+  fetch('/guide.json')
     .then(function (response) {
-      if (!response.ok) throw new Error('HTTP ' + response.status);
+      if (!response.ok) throw new Error('Falha ao carregar guide.json');
       return response.json();
     })
     .then(function (data) {
       renderGuide(data);
-      if (statusEl) {
-        statusEl.textContent = '';
-        statusEl.hidden = true;
-      }
-      if (window.location.hash) {
-        window.setTimeout(handleHash, 80);
-      }
     })
     .catch(function () {
-      if (statusEl) {
-        statusEl.hidden = false;
-        statusEl.textContent = 'Não foi possível carregar as regras agora. Recarregue a página para tentar de novo.';
+      if (status) {
+        status.textContent = 'Não foi possível carregar as regras agora. Recarregue a página para tentar de novo.';
+        status.classList.add('is-error');
       }
     });
 })();

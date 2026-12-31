@@ -1,0 +1,12 @@
+{
+ "en": {
+  "question": "We arrive January 1 in a 36 foot RV with a dog and an e-bike, driving in from Bryce Canyon. What do we need to know?",
+  "short": "Can my dog ride the shuttle?",
+  "rules": ["large-vehicles-single-vehicle-size-limits", "shuttle-zion-canyon-line-schedule"]
+ },
+ "pt": {
+  "question": "Vou me mudar para o bloco B neste sábado. Tenho uma geladeira de 1,90 m, um cachorro de 30 kg e quero furar a parede para a TV no mesmo dia. Pode?",
+  "short": "Meu cachorro pode usar o elevador social?",
+  "rules": ["mudancas-como-agendar", "obras-paredes-que-nao-podem-ser-tocadas"]
+ }
+}

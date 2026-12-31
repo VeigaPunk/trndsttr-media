@@ -1,9 +1,13 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f4e9d5">
+<meta name="description" content="An unofficial guide to Zion National Park, arranging the park's published rules by topic.">
 <title>Zion, plainly</title>
+<link rel="icon" href="data:,">
 <style>
   @font-face {
     font-family: "National Park";
@@ -14,7 +18,7 @@
   }
 
   @font-face {
-    font-family: "Source Serif";
+    font-family: "Source Serif 4";
     src: url("/font/source-serif.woff2") format("woff2");
     font-weight: 200 900;
     font-style: normal;
@@ -22,84 +26,132 @@
   }
 
   :root {
-    --paper: #f3e8d2;
-    --paper-soft: #f8f0df;
-    --paper-deep: #ead8b8;
-    --ink: #1d1b17;
-    --muted: #5b5144;
-    --red: #8d2e1f;
-    --red-dark: #6d2116;
-    --green: #1f3b2a;
-    --green-deep: #16291d;
-    --line: #c9b596;
-    --focus: #0b5c6b;
-    --max: 1360px;
-    --gutter: clamp(1rem, 4vw, 4rem);
+    --paper: #f4e9d5;
+    --paper-light: #fbf5ea;
+    --paper-deep: #eadbc1;
+    --ink: #1f1a16;
+    --ink-soft: #594e43;
+    --oxide: #8f3524;
+    --oxide-dark: #742819;
+    --iron-red: #9c3825;
+    --juniper: #2e4a3b;
+    --rule: #c8b596;
+    --rule-strong: #9d8564;
+    --sandstone: #ecd2a6;
+    --focus: #0b5a51;
+    --reading: "Source Serif 4", Georgia, serif;
+    --display: "National Park", "Source Serif 4", serif;
   }
 
-  *, *::before, *::after { box-sizing: border-box; }
+  * {
+    box-sizing: border-box;
+  }
 
-  html { scroll-behavior: smooth; }
+  html {
+    -webkit-text-size-adjust: 100%;
+    overflow-x: hidden;
+  }
 
   body {
     margin: 0;
-    background: var(--paper);
+    background-color: var(--paper);
     color: var(--ink);
-    font-family: "Source Serif", Georgia, serif;
-    font-size: 1.125rem;
+    font-family: var(--reading);
+    font-size: 18px;
     line-height: 1.65;
-    overflow-x: hidden;
     overflow-wrap: break-word;
+    overflow-x: hidden;
   }
 
-  img { display: block; max-width: 100%; }
-  a { color: var(--red-dark); text-underline-offset: 0.18em; }
-  a:hover { color: var(--red); }
-  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+  img {
+    display: block;
+    max-width: 100%;
+  }
 
-  .wrap {
-    width: min(var(--max), calc(100% - (var(--gutter) * 2)));
+  a {
+    color: var(--oxide-dark);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  a:hover {
+    color: var(--juniper);
+  }
+
+  button {
+    font: inherit;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 4px;
+  }
+
+  ::selection {
+    background-color: var(--juniper);
+    color: var(--paper-light);
+  }
+
+  .page-wrap {
+    width: 100%;
+    max-width: 1280px;
     margin-inline: auto;
+    padding-inline: clamp(20px, 4.5vw, 56px);
   }
 
-  h1, h2, h3, .topic-name, .section-title {
-    font-family: "National Park", sans-serif;
+  .skip-link {
+    position: absolute;
+    left: 12px;
+    top: -100px;
+    z-index: 30;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px 16px;
+    background-color: var(--ink);
+    color: var(--paper-light);
+    font-family: var(--display);
     font-weight: 700;
-    line-height: 1.08;
-    letter-spacing: -0.015em;
+    text-decoration: none;
   }
 
-  .hero {
+  .skip-link:focus {
+    top: 12px;
+  }
+
+  .masthead {
     position: relative;
-    min-height: 100vh;
-    min-height: 100svh;
     display: flex;
     align-items: flex-end;
+    min-height: 540px;
+    height: 100vh;
+    height: 100svh;
     isolation: isolate;
     overflow: hidden;
-    background: #30251d;
+    background-color: #2b211b;
+    color: #fffaf0;
   }
 
-  .hero-media, .hero-media img {
+  .masthead-photo {
     position: absolute;
     inset: 0;
+    z-index: -2;
     width: 100%;
     height: 100%;
-  }
-
-  .hero-media { z-index: -2; }
-
-  .hero-media img {
+    max-width: none;
     object-fit: cover;
+    object-position: center 48%;
     animation: settle 1.2s ease-out both;
   }
 
-  .hero::after {
+  .masthead::after {
     content: "";
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: linear-gradient(to bottom, rgba(20, 15, 11, 0.04) 30%, rgba(20, 15, 11, 0.45) 62%, rgba(16, 12, 9, 0.9) 100%);
+    background:
+      linear-gradient(180deg, rgba(22, 17, 12, 0.16) 0%, rgba(22, 17, 12, 0.12) 38%, rgba(22, 17, 12, 0.68) 69%, rgba(22, 17, 12, 0.92) 100%),
+      linear-gradient(90deg, rgba(22, 17, 12, 0.3), transparent 72%);
   }
 
   @keyframes settle {
@@ -107,559 +159,1091 @@
     to { transform: scale(1); }
   }
 
-  .hero-copy {
-    padding-block: 12rem clamp(2rem, 6vh, 4.5rem);
-    color: #fffaf0;
+  .site-intro {
+    width: 100%;
+    padding-top: 120px;
+    padding-bottom: clamp(42px, 7vh, 88px);
+  }
+
+  .eyebrow {
+    margin: 0 0 16px;
+    color: #fff4dc;
+    font-family: var(--display);
+    font-size: 0.88rem;
+    font-weight: 650;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
   }
 
   h1 {
-    margin: 0 0 0.2em;
+    margin: 0;
+    max-width: 12ch;
     color: #fffaf0;
-    font-size: clamp(4rem, 12.5vw, 12rem);
-    line-height: 0.95;
-    letter-spacing: -0.04em;
+    font-family: var(--display);
+    font-size: clamp(4.5rem, 12.5vw, 12.5rem);
+    font-weight: 750;
+    line-height: 0.9;
+    letter-spacing: -0.045em;
   }
 
-  .hero-sentence {
-    max-width: 42rem;
-    margin: 0;
+  .lede {
+    max-width: 46ch;
+    margin: clamp(22px, 3vh, 34px) 0 0;
     color: #fffaf0;
-    font-size: clamp(1.2rem, 2vw, 1.65rem);
+    font-family: var(--reading);
+    font-size: clamp(1.25rem, 2.1vw, 1.7rem);
+    font-weight: 400;
     line-height: 1.4;
   }
 
-  .before, .guide-section { border-top: 1px solid var(--line); }
-
-  .before { padding-block: clamp(2.5rem, 5vw, 5rem); }
-
-  .section-heading {
-    margin: 0 0 1rem;
-    font-size: clamp(2.2rem, 4.5vw, 4rem);
-    color: var(--green-deep);
+  .before {
+    padding-block: clamp(42px, 6vw, 84px);
+    border-bottom: 1px solid var(--rule-strong);
   }
 
-  .lede, .guide-intro {
-    max-width: 60ch;
-    margin: 0 0 2rem;
-    color: var(--muted);
+  .before h2,
+  .topics h2 {
+    margin: 0 0 24px;
+    font-family: var(--display);
+    font-size: clamp(2rem, 3.8vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
   }
 
   .questions {
-    max-width: none;
-    margin: 1.5rem 0 0;
+    margin: 0;
     padding: 0;
     list-style: none;
-    border-top: 2px solid var(--green-deep);
   }
 
-  .questions li { border-bottom: 1px solid var(--line); }
+  .questions li {
+    border-top: 1px solid var(--rule-strong);
+  }
+
+  .questions li:last-child {
+    border-bottom: 1px solid var(--rule-strong);
+  }
 
   .questions a {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto auto;
+    display: flex;
     align-items: baseline;
-    gap: clamp(1rem, 4vw, 4rem);
-    min-height: 72px;
-    padding: clamp(1.2rem, 2.6vw, 2rem) 0.25rem;
+    justify-content: space-between;
+    gap: 28px;
+    width: 100%;
+    min-height: 88px;
+    padding: 22px 0;
     color: var(--ink);
+    font-family: var(--display);
     text-decoration: none;
   }
 
   .question-text {
-    font-family: "Source Serif", Georgia, serif;
-    font-weight: 500;
-    font-size: clamp(1.65rem, 3.8vw, 3.4rem);
+    font-size: clamp(1.55rem, 3.1vw, 2.65rem);
+    font-weight: 600;
     line-height: 1.12;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.015em;
   }
 
-  .question-tag {
-    font-family: "National Park", sans-serif;
-    font-size: clamp(0.95rem, 1.4vw, 1.2rem);
+  .question-topic {
+    flex: 0 0 auto;
+    color: var(--oxide-dark);
+    font-size: clamp(1rem, 1.35vw, 1.2rem);
     font-weight: 650;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--red-dark);
+    line-height: 1.2;
+    text-align: right;
   }
 
-  .questions a::after {
-    content: "›";
-    color: var(--red);
-    font-family: "National Park", sans-serif;
-    font-size: 2rem;
-    line-height: 1;
+  .questions a:hover .question-text {
+    color: var(--oxide);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
   }
 
-  .questions a:hover { background: var(--paper-soft); color: var(--red-dark); }
-
-  .guide-section { padding-block: clamp(2rem, 4vw, 4rem) clamp(3rem, 6vw, 6rem); }
-  .guide-status { margin: 1rem 0; color: var(--muted); }
-
-  .guide {
-    margin-top: 2rem;
-    border-bottom: 1px solid var(--line);
+  main {
+    padding-block: clamp(38px, 5vw, 72px) 56px;
   }
 
-  .topic { border-top: 1px solid var(--line); }
-  .topic:last-child { border-bottom: 0; }
+  .guide-layout {
+    display: grid;
+    grid-template-columns: minmax(230px, 290px) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(38px, 5vw, 80px);
+  }
 
-  .topic > summary, .section > summary {
-    display: flex;
-    align-items: center;
-    gap: 0.7rem;
-    min-height: 52px;
-    cursor: pointer;
+  .topics {
+    position: sticky;
+    top: 24px;
+    max-height: calc(100vh - 48px);
+    max-height: calc(100svh - 48px);
+    overflow-y: auto;
+    padding-right: 8px;
+    scrollbar-width: thin;
+  }
+
+  .topics h2 {
+    margin-bottom: 18px;
+    font-size: 1.65rem;
+  }
+
+  .topic-list {
+    margin: 0;
+    padding: 0;
+    border-top: 2px solid var(--ink);
     list-style: none;
   }
 
-  .topic > summary::-webkit-details-marker,
-  .section > summary::-webkit-details-marker { display: none; }
-
-  .topic > summary { padding: 1rem 0; }
-  .section > summary { padding: 0.9rem 0.25rem; }
-
-  .topic > summary::before, .section > summary::before {
-    content: "+";
-    flex: 0 0 1.1rem;
-    color: var(--red);
-    font-family: "National Park", sans-serif;
-    font-size: 1.35rem;
-    font-weight: 700;
-    line-height: 1;
-    text-align: center;
+  .topic-list li {
+    border-bottom: 1px solid var(--rule);
   }
 
-  .topic[open] > summary::before,
-  .section[open] > summary::before { content: "−"; }
+  .topic-list a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 46px;
+    padding: 10px 8px 10px 0;
+    color: var(--ink);
+    font-family: var(--display);
+    font-size: 1rem;
+    font-weight: 550;
+    line-height: 1.25;
+    text-decoration: none;
+  }
 
-  .topic-name { color: var(--green-deep); font-size: clamp(1.35rem, 2.4vw, 1.85rem); }
-  .topic-body { padding: 0 0 2rem; }
+  .topic-list a::after {
+    content: "";
+    flex: 0 0 6px;
+    width: 6px;
+    height: 6px;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+    opacity: 0;
+    transform: rotate(45deg);
+  }
+
+  .topic-list a:hover,
+  .topic-list a[aria-current="true"] {
+    color: var(--oxide-dark);
+  }
+
+  .topic-list a[aria-current="true"] {
+    font-weight: 750;
+  }
+
+  .topic-list a[aria-current="true"]::after {
+    opacity: 1;
+  }
+
+  .guide {
+    min-width: 0;
+  }
+
+  .status {
+    margin: 0;
+    padding: 28px 0;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+
+  .status.error {
+    color: var(--oxide-dark);
+    font-style: normal;
+    font-weight: 600;
+  }
+
+  .topic {
+    display: none;
+    min-width: 0;
+    padding-bottom: 36px;
+  }
+
+  .topic.is-active {
+    display: block;
+  }
+
+  .topic-head {
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .topic-title {
+    margin: 0 0 12px;
+    font-family: var(--display);
+    font-size: clamp(2.5rem, 4.8vw, 4.4rem);
+    font-weight: 750;
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    overflow-wrap: break-word;
+  }
+
+  .topic-heading-button {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    line-height: inherit;
+    text-align: left;
+    cursor: default;
+  }
+
+  .topic-toggle-icon {
+    display: none;
+  }
 
   .topic-meta {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.5rem 1rem;
-    padding: 0.25rem 0 1rem;
-    color: var(--muted);
-    font-size: 1rem;
+    gap: 4px 22px;
+    margin: 0;
+    color: var(--ink-soft);
+    font-family: var(--display);
+    font-size: 0.95rem;
   }
 
-  .topic-meta a {
+  .topic-meta time {
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+
+  .topic-meta .source a {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    min-width: 44px;
     min-height: 44px;
-    padding: 0.25rem 0.7rem;
-    border: 1px solid var(--line);
-    background: var(--paper-soft);
-    text-decoration: none;
+    margin-block: -8px;
+    padding-inline: 4px;
+    font-weight: 650;
   }
 
-  .topic-meta a:hover { background: var(--paper-deep); }
+  .topic-photo {
+    margin: 0 0 26px;
+  }
 
-  .topic-figure { margin: 0 0 1.5rem; background: #d6c09e; }
-  .topic-figure img { width: 100%; height: clamp(200px, 25vw, 380px); object-fit: cover; }
+  .topic-photo img {
+    width: 100%;
+    height: clamp(210px, 26vw, 340px);
+    object-fit: cover;
+    object-position: center;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
 
-  .section { border-top: 1px solid var(--line); }
-  .section-title { color: var(--ink); font-size: clamp(1.25rem, 2vw, 1.55rem); line-height: 1.2; }
-  .section-body { max-width: 70ch; padding: 0 0.25rem 1.5rem; font-size: 1.125rem; line-height: 1.7; }
-  .section-body p { margin: 0.8rem 0; max-width: 70ch; }
-  .section-body ul { margin: 0.8rem 0; padding-left: 1.3rem; }
-  .section-body li { margin: 0.5rem 0; }
+  .topic-photo[data-photo="dogs"] img {
+    object-position: center 62%;
+  }
+
+  .entries {
+    border-top: 1px solid var(--rule-strong);
+  }
+
+  .entry {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .entry > summary {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    min-height: 64px;
+    padding: 20px 4px;
+    color: var(--ink);
+    font-family: var(--display);
+    font-size: clamp(1.22rem, 1.8vw, 1.48rem);
+    font-weight: 600;
+    line-height: 1.25;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .entry > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .entry > summary::before {
+    content: "+";
+    flex: 0 0 1.2em;
+    color: var(--oxide);
+    font-family: var(--display);
+    font-size: 1.15em;
+    font-weight: 500;
+    line-height: 1.1;
+    text-align: center;
+  }
+
+  .entry[open] > summary::before {
+    content: "−";
+  }
+
+  .entry > summary:hover {
+    color: var(--oxide);
+  }
+
+  .entry-title {
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+
+  .entry-body {
+    padding: 0 0 28px clamp(30px, 4vw, 48px);
+    font-size: 1.125rem;
+    line-height: 1.68;
+  }
+
+  .entry-body p,
+  .entry-body .rule-list {
+    max-width: 68ch;
+  }
+
+  .entry-body p {
+    margin: 0 0 1em;
+  }
+
+  .entry-body p:last-child {
+    margin-bottom: 0;
+  }
+
+  .rule-list {
+    margin: 0 0 1em;
+    padding-left: 1.25em;
+  }
+
+  .rule-list li {
+    margin: 0.55em 0;
+    padding-left: 0.15em;
+  }
+
+  .rule-list li::marker {
+    color: var(--oxide);
+  }
 
   .table-wrap {
     width: 100%;
     max-width: 100%;
-    margin: 1.25rem 0;
+    margin: 1.1em 0 1.6em;
     overflow-x: auto;
-    border-top: 2px solid var(--green-deep);
-    border-bottom: 2px solid var(--green-deep);
+    overscroll-behavior-x: contain;
+    border-top: 2px solid var(--ink);
+    border-bottom: 2px solid var(--ink);
+    -webkit-overflow-scrolling: touch;
   }
 
   table {
     width: 100%;
-    min-width: 34rem;
+    min-width: 540px;
     border-collapse: collapse;
+    font-family: var(--reading);
     font-size: 1rem;
-    font-variant-numeric: tabular-nums;
+    font-variant-numeric: tabular-nums lining-nums;
+    line-height: 1.45;
   }
 
-  th, td {
-    padding: 0.7rem 0.8rem;
-    border-bottom: 1px solid var(--line);
+  th,
+  td {
+    padding: 11px 14px 11px 0;
+    border-bottom: 1px solid var(--rule);
     text-align: left;
     vertical-align: top;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
   }
 
-  th {
-    background: var(--paper-deep);
-    font-family: "National Park", sans-serif;
+  th:last-child,
+  td:last-child {
+    padding-right: 4px;
+  }
+
+  thead th {
+    color: var(--juniper);
+    font-family: var(--display);
     font-weight: 700;
+    border-bottom: 1.5px solid var(--juniper);
   }
 
-  tbody tr:last-child td { border-bottom: 0; }
-
-  .found {
-    background-color: rgba(207, 128, 78, 0.25);
-    box-shadow: inset 8px 0 0 var(--red);
-    animation: foundFade 0.55s ease-out;
+  tbody td {
+    color: var(--ink);
   }
 
-  @keyframes foundFade {
-    from { background-color: rgba(207, 128, 78, 0); box-shadow: inset 8px 0 0 rgba(141, 46, 31, 0); }
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  @keyframes found-fade {
+    from { background-color: rgba(236, 210, 166, 0); }
+    to { background-color: var(--sandstone); }
+  }
+
+  .entry.found {
+    background-color: var(--sandstone);
+    box-shadow: inset 7px 0 0 var(--iron-red);
+    animation: found-fade 0.65s ease-out;
+  }
+
+  .entry.found > summary {
+    color: var(--oxide-dark);
   }
 
   .site-footer {
-    margin-top: 0;
-    padding-block: 2.5rem max(5rem, 80px);
-    background: var(--green-deep);
-    color: #f3e8d2;
+    padding-top: clamp(38px, 5vw, 60px);
+    padding-bottom: 124px;
+    background-color: var(--juniper);
+    color: var(--paper-light);
   }
 
-  .site-footer p { max-width: 70rem; margin: 0.5rem 0; }
-  .site-footer p:last-child { color: #e5d3b4; }
+  .site-footer p {
+    max-width: 76ch;
+    margin: 0 0 12px;
+    font-size: 1rem;
+    line-height: 1.55;
+  }
 
-  @media (min-width: 900px) {
-    .guide {
-      display: grid;
-      grid-template-columns: minmax(250px, 320px) minmax(0, 1fr);
-      column-gap: clamp(2rem, 4vw, 4.5rem);
-      align-items: start;
+  .site-footer p:last-child {
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 860px) {
+    h1 {
+      max-width: none;
+      font-size: clamp(3.25rem, 16.4vw, 6.5rem);
+      white-space: nowrap;
+    }
+
+    .questions a {
+      gap: 18px;
+    }
+
+    .guide-layout {
+      display: block;
+    }
+
+    .topics {
+      display: none;
+    }
+
+    .topic,
+    .topic.is-active {
+      display: block;
+      padding-bottom: 0;
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    .topic:first-child {
+      border-top: 2px solid var(--ink);
+    }
+
+    .topic-head {
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+
+    .topic-title {
+      margin: 0;
+      font-size: clamp(1.5rem, 6vw, 2rem);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+
+    .topic-heading-button {
       position: relative;
+      min-height: 68px;
+      padding: 18px 44px 18px 0;
+      cursor: pointer;
     }
 
-    .topic { display: contents; }
-
-    .topic > summary {
-      grid-column: 1;
-      padding: 0.95rem 0.5rem;
-      border-bottom: 1px solid var(--line);
+    .topic-toggle-icon {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      display: block;
+      color: var(--oxide);
+      font-size: 1.5rem;
+      font-weight: 400;
+      transform: translateY(-50%);
     }
 
-    .topic[open] > summary {
-      background: var(--paper-deep);
-      box-shadow: inset 5px 0 0 var(--red);
-      padding-left: 1rem;
+    .topic-toggle-icon::before {
+      content: "+";
     }
 
-    .topic-name { font-size: 1.25rem; }
+    .topic.is-open .topic-toggle-icon::before {
+      content: "−";
+    }
 
     .topic-body {
-      grid-column: 2;
-      grid-row: 1 / span 20;
-      padding: 0 0 2rem;
-      align-self: start;
+      display: none;
+      padding-bottom: 28px;
     }
 
-    .topic:not([open]) .topic-body { display: none; }
-    .section-body { padding-left: 1rem; }
+    .topic.is-open .topic-body {
+      display: block;
+    }
+
+    .topic-meta {
+      margin-bottom: 18px;
+    }
+
+    .topic-photo img {
+      height: clamp(175px, 48vw, 270px);
+    }
+
+    .entry-body {
+      padding-left: 0;
+      font-size: 1.125rem;
+    }
   }
 
-  @media (max-width: 899px) {
-    .questions a { grid-template-columns: minmax(0, 1fr) auto; }
-    .question-tag { grid-column: 1; grid-row: 2; }
-    .questions a::after { grid-column: 2; grid-row: 1 / span 2; }
-  }
+  @media (max-width: 480px) {
+    .masthead {
+      min-height: 480px;
+    }
 
-  @media (max-width: 520px) {
-    body { font-size: 1.0625rem; }
-    h1 { font-size: clamp(3.8rem, 19vw, 5.5rem); overflow-wrap: anywhere; }
-    .hero-copy { padding-bottom: 2rem; }
-    .section-body { font-size: 1.0625rem; }
-    th, td { padding: 0.55rem 0.65rem; }
-    .topic-body { min-width: 0; }
+    .masthead-photo {
+      object-position: 53% center;
+    }
+
+    .site-intro {
+      padding-bottom: 38px;
+    }
+
+    .eyebrow {
+      font-size: 0.76rem;
+    }
+
+    h1 {
+      font-size: 16.1vw;
+    }
+
+    .lede {
+      font-size: 1.2rem;
+    }
+
+    .questions a {
+      align-items: flex-start;
+      min-height: 84px;
+      padding: 20px 0;
+    }
+
+    .question-text {
+      font-size: 1.45rem;
+    }
+
+    .question-topic {
+      max-width: 8.5em;
+      padding-top: 4px;
+      font-size: 0.95rem;
+    }
+
+    th,
+    td {
+      padding: 10px 12px 10px 0;
+      font-size: 0.95rem;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
     }
   }
 </style>
 </head>
 <body>
-  <header class="hero">
-    <div class="hero-media">
-      <img src="/img/canyon.jpg" alt="Wide view of Zion Canyon, with layered sandstone cliffs and the canyon floor." width="2400" height="1060" fetchpriority="high">
-    </div>
-    <div class="hero-copy wrap">
-      <h1>Zion, plainly</h1>
-      <p class="hero-sentence">An unofficial, plain-language guide to the rules that decide a day in Zion National Park.</p>
-    </div>
-  </header>
+<a class="skip-link" href="#guide">Skip to the guide</a>
 
-  <main>
-    <section class="before" aria-labelledby="before-heading">
-      <div class="wrap">
-        <h2 class="section-heading" id="before-heading">Before you go</h2>
-        <ul class="questions">
-          <li><a href="#large-vehicles-single-vehicle-size-limits"><span class="question-text">Will my vehicle fit?</span><span class="question-tag">Large vehicles</span></a></li>
-          <li><a href="#shuttle-zion-canyon-line-schedule"><span class="question-text">When does the shuttle run?</span><span class="question-tag">Shuttle</span></a></li>
-          <li><a href="#pets-know-where-you-can-go"><span class="question-text">Where can my dog go?</span><span class="question-tag">Pets</span></a></li>
-          <li><a href="#angels-landing-how-to-time-your-application"><span class="question-text">How do I get an Angels Landing permit?</span><span class="question-tag">Angels Landing</span></a></li>
-        </ul>
-      </div>
-    </section>
+<header class="masthead">
+  <img class="masthead-photo" src="/img/canyon.jpg" width="2400" height="1060" alt="Wide view of Zion Canyon's cream and red sandstone cliffs above the canyon floor." fetchpriority="high" decoding="async">
+  <div class="site-intro page-wrap">
+    <p class="eyebrow">Zion National Park, Utah</p>
+    <h1>Zion, plainly</h1>
+    <p class="lede">The park's own published rules, arranged so you can find the one that decides your day.</p>
+  </div>
+</header>
 
-    <section class="guide-section" aria-labelledby="guide-heading">
-      <div class="wrap">
-        <h2 class="section-heading" id="guide-heading">The guide, by topic</h2>
-        <p class="guide-intro">Open a topic, then a section. The rules are the park's own words.</p>
-        <div id="guide" class="guide">
-          <p class="guide-status">Loading the guide.</p>
-        </div>
-      </div>
-    </section>
-  </main>
+<section class="before" aria-labelledby="before-heading">
+  <div class="page-wrap">
+    <h2 id="before-heading">Before you go</h2>
+    <ul class="questions">
+      <li><a href="#large-vehicles-single-vehicle-size-limits"><span class="question-text">Will my vehicle fit?</span><span class="question-topic">Large vehicles</span></a></li>
+      <li><a href="#shuttle-zion-canyon-line-schedule"><span class="question-text">When does the shuttle run?</span><span class="question-topic">Shuttle</span></a></li>
+      <li><a href="#pets-please-follow-the-rules-of-b-a-r-k"><span class="question-text">Where can my dog go?</span><span class="question-topic">Pets</span></a></li>
+      <li><a href="#angels-landing-how-to-time-your-application"><span class="question-text">How do I get an Angels Landing permit?</span><span class="question-topic">Angels Landing</span></a></li>
+    </ul>
+  </div>
+</section>
 
-  <footer class="site-footer">
-    <div class="wrap">
-      <p>An unofficial guide. The rules are the National Park Service's own words, read on December 31, 2026. Check nps.gov/zion before you travel.</p>
-      <p>Photos: NPS / Wil Marischen, NPS / Abi Farish, NPS / Ally O'Rullian, NPS.</p>
-    </div>
-  </footer>
+<main id="main">
+  <div class="page-wrap guide-layout">
+    <nav class="topics" aria-labelledby="topics-heading">
+      <h2 id="topics-heading">The guide by topic</h2>
+      <ol id="topic-list" class="topic-list"></ol>
+    </nav>
+    <div id="guide" class="guide" aria-busy="true"></div>
+  </div>
+</main>
 
-  <script>
-    (function () {
-      'use strict';
+<footer class="site-footer">
+  <div class="page-wrap">
+    <p>An unofficial guide. The rules are the National Park Service's own words, read on December 31, 2026. Check nps.gov/zion before you travel.</p>
+    <p>Photos: NPS / Wil Marischen, NPS / Abi Farish, NPS / Ally O'Rullian, NPS.</p>
+  </div>
+</footer>
 
-      var guideEl = document.getElementById('guide');
-      var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var wide = window.matchMedia && window.matchMedia('(min-width: 900px)');
-      var timers = new WeakMap();
-      var ready = false;
+<script>
+(function () {
+  "use strict";
 
-      var topicPhotos = {
-        shuttle: {
-          src: '/img/shuttle.jpg',
-          alt: 'A white electric shuttle bus on the canyon road below tall sandstone cliffs.',
-          width: 2000,
-          height: 1333
-        },
-        pets: {
-          src: '/img/dogs.jpg',
-          alt: "Two dogs on leashes walking with visitors along the Pa'rus Trail, with sandstone cliffs above.",
-          width: 1920,
-          height: 1601
-        },
-        lodging: {
-          src: '/img/lodge.jpg',
-          alt: 'Zion Lodge among spring trees with the sandstone cliffs behind.',
-          width: 2000,
-          height: 667
-        },
-        camping: {
-          src: '/img/camp.jpg',
-          alt: 'Campers relaxing under cottonwood trees at a Zion campground.',
-          width: 2000,
-          height: 615
-        }
-      };
+  const guideEl = document.getElementById("guide");
+  const topicListEl = document.getElementById("topic-list");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const wideScreen = window.matchMedia("(min-width: 861px)");
+  const foundTimers = new Map();
+  let lastHandled = { id: "", time: 0 };
 
-      function makeElement(tag, className, text) {
-        var node = document.createElement(tag);
-        if (className) node.className = className;
-        if (text !== undefined && text !== null) node.textContent = text;
-        return node;
-      }
+  const TOPIC_PHOTOS = {
+    shuttle: {
+      src: "/img/shuttle.jpg",
+      width: 2000,
+      height: 1333,
+      alt: "A white electric shuttle bus below tall sandstone cliffs."
+    },
+    pets: {
+      src: "/img/dogs.jpg",
+      width: 1920,
+      height: 1601,
+      alt: "Dogs on leashes on the Pa'rus Trail."
+    },
+    lodging: {
+      src: "/img/lodge.jpg",
+      width: 2000,
+      height: 667,
+      alt: "Zion Lodge among green spring trees with sandstone cliffs behind."
+    },
+    camping: {
+      src: "/img/camp.jpg",
+      width: 2000,
+      height: 615,
+      alt: "Campers and tents under cottonwood trees at a campground."
+    }
+  };
 
-      function renderBlocks(section) {
-        var body = makeElement('div', 'section-body');
-        var blocks = Array.isArray(section.blocks) ? section.blocks : [];
-        var i = 0;
+  function makeElement(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = String(text);
+    return node;
+  }
 
-        while (i < blocks.length) {
-          var block = blocks[i] || {};
-          var kind = block.kind;
+  function buildTable(rowsText) {
+    const wrap = makeElement("div", "table-wrap");
+    wrap.setAttribute("tabindex", "0");
+    wrap.setAttribute("role", "region");
+    wrap.setAttribute("aria-label", "Rules table");
+    const table = document.createElement("table");
+    const parsedRows = rowsText.map(function (row) {
+      return row.split("|").map(function (cell) {
+        return cell.trim();
+      });
+    });
 
-          if (kind === 'li') {
-            var list = makeElement('ul');
-            while (i < blocks.length && blocks[i] && blocks[i].kind === 'li') {
-              list.appendChild(makeElement('li', null, blocks[i].text == null ? '' : blocks[i].text));
-              i += 1;
-            }
-            body.appendChild(list);
-          } else if (kind === 'row') {
-            var wrap = makeElement('div', 'table-wrap');
-            var table = makeElement('table');
-            var thead = document.createElement('thead');
-            var tbody = document.createElement('tbody');
-            var first = true;
+    const thead = document.createElement("thead");
+    const headerRow = document.createElement("tr");
+    const headerCells = parsedRows[0] || [];
 
-            while (i < blocks.length && blocks[i] && blocks[i].kind === 'row') {
-              var rowText = blocks[i].text == null ? '' : String(blocks[i].text);
-              var cells = rowText.split(' | ');
-              var tr = document.createElement('tr');
+    headerCells.forEach(function (cellText) {
+      const th = document.createElement("th");
+      th.scope = "col";
+      th.textContent = cellText;
+      headerRow.appendChild(th);
+    });
 
-              if (first) {
-                cells.forEach(function (cellText) {
-                  var th = makeElement('th', null, cellText);
-                  th.scope = 'col';
-                  tr.appendChild(th);
-                });
-                thead.appendChild(tr);
-                first = false;
-              } else {
-                cells.forEach(function (cellText) {
-                  tr.appendChild(makeElement('td', null, cellText));
-                });
-                tbody.appendChild(tr);
-              }
-              i += 1;
-            }
+    thead.appendChild(headerRow);
+    table.appendChild(thead);
 
-            if (thead.childNodes.length) table.appendChild(thead);
-            if (tbody.childNodes.length) table.appendChild(tbody);
-            wrap.appendChild(table);
-            body.appendChild(wrap);
-          } else {
-            body.appendChild(makeElement('p', null, block.text == null ? '' : block.text));
-            i += 1;
-          }
-        }
-        return body;
-      }
-
-      function renderSection(section) {
-        var details = makeElement('details', 'section');
-        details.id = section.id;
-        var summary = document.createElement('summary');
-        summary.appendChild(makeElement('span', 'section-title', section.title == null ? '' : section.title));
-        details.appendChild(summary);
-        details.appendChild(renderBlocks(section));
-        return details;
-      }
-
-      function renderPage(page) {
-        var details = makeElement('details', 'topic');
-        details.id = page.id;
-        var summary = document.createElement('summary');
-        summary.appendChild(makeElement('span', 'topic-name', page.name == null ? '' : page.name));
-        details.appendChild(summary);
-
-        var body = makeElement('div', 'topic-body');
-        if (page.updated || page.source) {
-          var meta = makeElement('div', 'topic-meta');
-          if (page.updated) meta.appendChild(makeElement('span', null, 'Updated: ' + page.updated));
-          if (page.source) {
-            var sourceLink = makeElement('a', null, 'Official source');
-            sourceLink.href = page.source;
-            sourceLink.rel = 'noopener';
-            meta.appendChild(sourceLink);
-          }
-          body.appendChild(meta);
-        }
-
-        var photo = topicPhotos[page.id];
-        if (photo) {
-          var figure = makeElement('figure', 'topic-figure');
-          var img = document.createElement('img');
-          img.src = photo.src;
-          img.alt = photo.alt;
-          img.width = photo.width;
-          img.height = photo.height;
-          img.loading = 'lazy';
-          img.decoding = 'async';
-          figure.appendChild(img);
-          body.appendChild(figure);
-        }
-
-        var sections = Array.isArray(page.sections) ? page.sections : [];
-        sections.forEach(function (section) { body.appendChild(renderSection(section)); });
-        details.appendChild(body);
-
-        details.addEventListener('toggle', function () {
-          if (!wide.matches || !details.open) return;
-          Array.prototype.forEach.call(guideEl.querySelectorAll('.topic'), function (other) {
-            if (other !== details) other.open = false;
-          });
+    if (parsedRows.length > 1) {
+      const tbody = document.createElement("tbody");
+      for (let r = 1; r < parsedRows.length; r++) {
+        const tr = document.createElement("tr");
+        parsedRows[r].forEach(function (cellText) {
+          const td = document.createElement("td");
+          td.textContent = cellText;
+          tr.appendChild(td);
         });
-        return details;
+        tbody.appendChild(tr);
       }
+      table.appendChild(tbody);
+    }
 
-      function setInitialTopic() {
-        if (!wide.matches || !guideEl.querySelector('.topic')) return;
-        var topics = guideEl.querySelectorAll('.topic');
-        var hasOpen = Array.prototype.some.call(topics, function (t) { return t.open; });
-        if (!hasOpen) topics[0].open = true;
-      }
+    wrap.appendChild(table);
+    return wrap;
+  }
 
-      function renderGuide(data) {
-        var pages = data && Array.isArray(data.pages) ? data.pages : [];
-        guideEl.replaceChildren();
-        if (!pages.length) {
-          guideEl.appendChild(makeElement('p', 'guide-status', 'No guide entries were found.'));
-          return;
+  function appendBlocks(container, blocks) {
+    let i = 0;
+
+    while (i < blocks.length) {
+      const block = blocks[i] || {};
+      const kind = block.kind;
+
+      if (kind === "li") {
+        const ul = makeElement("ul", "rule-list");
+        while (i < blocks.length && (blocks[i] || {}).kind === "li") {
+          const item = blocks[i] || {};
+          const li = document.createElement("li");
+          li.textContent = item.text !== undefined && item.text !== null ? String(item.text) : "";
+          ul.appendChild(li);
+          i++;
         }
-        var fragment = document.createDocumentFragment();
-        pages.forEach(function (page) { fragment.appendChild(renderPage(page)); });
-        guideEl.appendChild(fragment);
-        setInitialTopic();
-      }
-
-      function openHolders(target) {
-        var node = target;
-        while (node && node !== document.documentElement) {
-          if (node.tagName === 'DETAILS') node.open = true;
-          node = node.parentElement;
+        container.appendChild(ul);
+      } else if (kind === "row") {
+        const rows = [];
+        while (i < blocks.length && (blocks[i] || {}).kind === "row") {
+          const rowBlock = blocks[i] || {};
+          rows.push(rowBlock.text !== undefined && rowBlock.text !== null ? String(rowBlock.text) : "");
+          i++;
         }
+        container.appendChild(buildTable(rows));
+      } else {
+        const p = document.createElement("p");
+        p.textContent = block.text !== undefined && block.text !== null ? String(block.text) : "";
+        container.appendChild(p);
+        i++;
       }
+    }
+  }
 
-      function scrollToMiddle(target) {
-        target.scrollIntoView({ block: 'center', inline: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' });
+  function createEntry(section) {
+    const details = document.createElement("details");
+    details.className = "entry";
+    if (section && section.id !== undefined && section.id !== null) {
+      details.setAttribute("id", String(section.id));
+    }
+
+    const summary = document.createElement("summary");
+    const title = makeElement(
+      "span",
+      "entry-title",
+      section && section.title !== undefined && section.title !== null ? section.title : ""
+    );
+    summary.appendChild(title);
+    details.appendChild(summary);
+
+    const body = makeElement("div", "entry-body");
+    const blocks = section && Array.isArray(section.blocks) ? section.blocks : [];
+    appendBlocks(body, blocks);
+    details.appendChild(body);
+
+    return details;
+  }
+
+  function createTopic(page) {
+    const article = document.createElement("article");
+    article.className = "topic";
+    article.setAttribute("id", String(page.id));
+
+    const header = document.createElement("header");
+    header.className = "topic-head";
+
+    const title = makeElement("h2", "topic-title");
+    const titleText = page.name !== undefined && page.name !== null ? String(page.name) : String(page.id);
+    const titleButton = makeElement("button", "topic-heading-button", titleText);
+    titleButton.type = "button";
+    titleButton.setAttribute("data-topic-toggle", String(page.id));
+    titleButton.setAttribute("aria-expanded", "false");
+
+    const icon = makeElement("span", "topic-toggle-icon");
+    icon.setAttribute("aria-hidden", "true");
+    titleButton.appendChild(icon);
+    title.appendChild(titleButton);
+    header.appendChild(title);
+    article.appendChild(header);
+
+    const body = makeElement("div", "topic-body");
+
+    const meta = makeElement("p", "topic-meta");
+
+    if (page.updated !== undefined && page.updated !== null && String(page.updated).trim() !== "") {
+      const updated = makeElement("span", "updated");
+      updated.appendChild(document.createTextNode("Updated "));
+      const time = document.createElement("time");
+      time.textContent = String(page.updated);
+      updated.appendChild(time);
+      meta.appendChild(updated);
+    }
+
+    if (page.source !== undefined && page.source !== null && String(page.source).trim() !== "") {
+      const sourceWrap = makeElement("span", "source");
+      const link = document.createElement("a");
+      link.setAttribute("href", String(page.source));
+      link.textContent = "Source";
+      sourceWrap.appendChild(link);
+      meta.appendChild(sourceWrap);
+    }
+
+    if (meta.childNodes.length > 0) {
+      body.appendChild(meta);
+    }
+
+    const photo = TOPIC_PHOTOS[String(page.id)];
+    if (photo) {
+      const figure = document.createElement("figure");
+      figure.className = "topic-photo";
+      figure.setAttribute("data-photo", String(page.id));
+
+      const img = document.createElement("img");
+      img.src = photo.src;
+      img.alt = photo.alt;
+      img.width = photo.width;
+      img.height = photo.height;
+      img.loading = "lazy";
+      img.decoding = "async";
+
+      figure.appendChild(img);
+      body.appendChild(figure);
+    }
+
+    const entries = makeElement("div", "entries");
+    const sections = Array.isArray(page.sections) ? page.sections : [];
+    sections.forEach(function (section) {
+      entries.appendChild(createEntry(section));
+    });
+    body.appendChild(entries);
+    article.appendChild(body);
+
+    return article;
+  }
+
+  function setTopicOpen(article, open) {
+    if (!article) return;
+    article.classList.toggle("is-open", open);
+    if (wideScreen.matches) article.classList.toggle("is-active", open);
+    const button = article.querySelector("[data-topic-toggle]");
+    if (button) button.setAttribute("aria-expanded", String(open));
+  }
+
+  function activateTopic(id, exclusive) {
+    const articles = guideEl.querySelectorAll("article.topic");
+    articles.forEach(function (article) {
+      const selected = article.getAttribute("id") === id;
+      if (wideScreen.matches || exclusive) {
+        setTopicOpen(article, selected);
+      } else if (selected) {
+        setTopicOpen(article, true);
       }
+    });
 
-      function highlight(target) {
-        var previousTimer = timers.get(target);
-        if (previousTimer) clearTimeout(previousTimer);
-        target.classList.remove('found');
-        void target.offsetWidth;
-        target.classList.add('found');
-        var timer = setTimeout(function () {
-          target.classList.remove('found');
-          timers.delete(target);
-        }, 4000);
-        timers.set(target, timer);
+    topicListEl.querySelectorAll("a[href^='#']").forEach(function (link) {
+      const href = link.getAttribute("href");
+      if (href === "#" + id) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    });
+  }
+
+  function renderGuide(pages) {
+    topicListEl.textContent = "";
+    guideEl.textContent = "";
+
+    const listFragment = document.createDocumentFragment();
+    const guideFragment = document.createDocumentFragment();
+    const validPages = pages.filter(Boolean);
+
+    validPages.forEach(function (page) {
+      const li = document.createElement("li");
+      const link = document.createElement("a");
+      link.setAttribute("href", "#" + String(page.id));
+      link.textContent = page.name !== undefined && page.name !== null ? String(page.name) : String(page.id);
+      li.appendChild(link);
+      listFragment.appendChild(li);
+
+      guideFragment.appendChild(createTopic(page));
+    });
+
+    topicListEl.appendChild(listFragment);
+    guideEl.appendChild(guideFragment);
+
+    if (validPages.length) {
+      activateTopic(String(validPages[0].id), true);
+    }
+  }
+
+  function syncLayout() {
+    const active = guideEl.querySelector("article.topic.is-active") || guideEl.querySelector("article.topic");
+    if (!active) return;
+
+    if (wideScreen.matches) {
+      activateTopic(active.id, true);
+    } else {
+      active.classList.add("is-open");
+      const button = active.querySelector("[data-topic-toggle]");
+      if (button) button.setAttribute("aria-expanded", "true");
+    }
+  }
+
+  function getHashId() {
+    const hash = window.location.hash;
+    if (!hash || hash === "#") return "";
+    try {
+      return decodeURIComponent(hash.slice(1));
+    } catch (error) {
+      return hash.slice(1);
+    }
+  }
+
+  function revealTarget(id) {
+    if (!id) return false;
+
+    const target = document.getElementById(id);
+    if (!target || !guideEl.contains(target)) return false;
+
+    const isEntry = target.matches("details.entry");
+    const isTopic = target.matches("article.topic");
+    if (!isEntry && !isTopic) return false;
+
+    const article = isTopic ? target : target.closest("article.topic");
+    if (!article) return false;
+    activateTopic(article.id, true);
+
+    if (isEntry) {
+      target.open = true;
+      target.classList.remove("found");
+      void target.offsetWidth;
+      target.classList.add("found");
+      const previous = foundTimers.get(target);
+      if (previous) window.clearTimeout(previous);
+      const timer = window.setTimeout(function () {
+        target.classList.remove("found");
+        foundTimers.delete(target);
+      }, 4000);
+      foundTimers.set(target, timer);
+    }
+
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        target.scrollIntoView({ behavior: "auto", block: isEntry ? "center" : "start", inline: "nearest" });
+      });
+    });
+
+    return true;
+  }
+
+  function revealFromLocation() {
+    const id = getHashId();
+    if (!id) return;
+
+    const target = document.getElementById(id);
+    if (!target || !(target.matches("details.entry") || target.matches("article.topic"))) return;
+
+    const now = Date.now();
+    if (lastHandled.id === id && now - lastHandled.time < 150) return;
+
+    lastHandled = { id: id, time: now };
+    revealTarget(id);
+  }
+
+  document.addEventListener("click", function (event) {
+    const source = event.target;
+    if (!(source instanceof Element)) return;
+
+    const toggle = source.closest("[data-topic-toggle]");
+    if (toggle) {
+      const article = document.getElementById(toggle.getAttribute("data-topic-toggle"));
+      if (!article) return;
+
+      if (wideScreen.matches) {
+        activateTopic(article.id, true);
+      } else {
+        setTopicOpen(article, !article.classList.contains("is-open"));
       }
+      return;
+    }
 
-      function showId(id) {
-        if (!id) return;
-        var target = document.getElementById(id);
-        if (!target) return;
-        openHolders(target);
-        highlight(target);
-        requestAnimationFrame(function () {
-          requestAnimationFrame(function () { scrollToMiddle(target); });
-        });
-      }
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+      return;
+    }
 
-      function handleHash() {
-        if (!window.location.hash) return;
-        var id = window.location.hash.slice(1);
-        try { id = decodeURIComponent(id); } catch (error) {}
-        showId(id);
-      }
+    const link = source.closest('a[href^="#"]');
+    if (!link) return;
 
-      window.addEventListener('hashchange', function () { if (ready) handleHash(); });
+    const href = link.getAttribute("href");
+    if (!href || href === "#") return;
 
-      function init() {
-        fetch('/guide.json', { cache: 'no-store' })
-          .then(function (response) {
-            if (!response.ok) throw new Error('HTTP ' + response.status);
-            return response.json();
-          })
-          .then(function (data) { renderGuide(data); })
-          .catch(function () {
-            guideEl.replaceChildren(makeElement('p', 'guide-status', 'The guide could not be loaded. Check that /guide.json is available.'));
-          })
-          .finally(function () { ready = true; handleHash(); });
-      }
+    let id;
+    try {
+      id = decodeURIComponent(href.slice(1));
+    } catch (error) {
+      id = href.slice(1);
+    }
 
-      init();
-    })();
-  </script>
+    if (!id) return;
+
+    const target = document.getElementById(id);
+    if (!target || !(target.matches("details.entry") || target.matches("article.topic"))) {
+      return;
+    }
+
+    event.preventDefault();
+
+    const newHash = "#" + id;
+    if (window.location.hash !== newHash) {
+      window.history.pushState(null, "", newHash);
+    }
+
+    lastHandled = { id: id, time: Date.now() };
+    revealTarget(id);
+  });
+
+  window.addEventListener("hashchange", revealFromLocation);
+  window.addEventListener("popstate", revealFromLocation);
+
+  if (wideScreen.addEventListener) wideScreen.addEventListener("change", syncLayout);
+  else if (wideScreen.addListener) wideScreen.addListener(syncLayout);
+
+  function loadGuide() {
+    if (!guideEl) return;
+
+    guideEl.setAttribute("aria-busy", "true");
+    guideEl.appendChild(makeElement("p", "status", "Loading the guide..."));
+
+    fetch("/guide.json")
+      .then(function (response) {
+        if (!response.ok) {
+          throw new Error("Could not load guide.json: " + response.status);
+        }
+        return response.json();
+      })
+      .then(function (data) {
+        const pages = data && Array.isArray(data.pages) ? data.pages : [];
+        renderGuide(pages);
+        guideEl.removeAttribute("aria-busy");
+        revealFromLocation();
+      })
+      .catch(function (error) {
+        guideEl.textContent = "";
+        guideEl.appendChild(makeElement("p", "status error", "The guide could not be loaded."));
+        guideEl.removeAttribute("aria-busy");
+        console.error(error);
+      });
+  }
+
+  loadGuide();
+})();
+</script>
 </body>
 </html>
