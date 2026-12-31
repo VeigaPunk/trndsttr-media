@@ -1,0 +1,600 @@
+{
+ "pages": [
+  {
+   "id": "mudancas",
+   "name": "Mudanças",
+   "sections": [
+    {
+     "id": "mudancas-quando-pode",
+     "title": "Quando pode",
+     "blocks": [
+      {
+       "kind": "p",
+       "text": "Mudanças de entrada ou de saída acontecem de segunda a sexta, das 9h às 17h, e aos sábados, das 9h às 13h. Aos domingos e feriados não há mudança."
+      }
+     ]
+    },
+    {
+     "id": "mudancas-como-agendar",
+     "title": "Como agendar",
+     "blocks": [
+      {
+       "kind": "p",
+       "text": "O agendamento é feito com a administração, com pelo menos 5 dias úteis de antecedência. Só há uma mudança por bloco por dia. Informe o bloco, o apartamento, a placa do caminhão e o nome da transportadora."
+      }
+     ]
+    },
+    {
+     "id": "mudancas-elevador-de-servico",
+     "title": "Elevador de serviço",
+     "blocks": [
+      {
+       "kind": "p",
+       "text": "A mudança usa só o elevador de serviço, protegido com as mantas que ficam na portaria. A cabine tem 2,10 m de altura, 1,40 m de profundidade e porta de 0,80 m. O que não couber sobe pela escada ou por içamento."
+      }
+     ]
+    },
+    {
+     "id": "mudancas-icamento",
+     "title": "Içamento",
+     "blocks": [
+      {
+       "kind": "p",
+       "text": "O içamento pela fachada precisa de empresa com seguro de responsabilidade civil e ART assinada por engenheiro. Os documentos chegam à administração 10 dias úteis antes. Não há içamento aos sábados."
+      }
+     ]
+    },
+    {
+     "id": "mudancas-caminhao",
+     "title": "Caminhão",
+     "blocks": [
+      {
+       "kind": "p",
+       "text": "O portão de carga tem 2,60 m de altura. Caminhões mais altos param na Rua das Paineiras, na vaga de carga e descarga, por até 2 horas."
+      }
+     ]
+    },
+    {
+     "id": "mudancas-taxa-e-caucao",
+     "title": "Taxa e caução",
+     "blocks": [
+      {
+       "kind": "p",
+       "text": "A taxa de mudança é de R$ 180,00 e vem no boleto do mês seguinte. Há também uma caução de R$ 500,00, devolvida em até 7 dias úteis depois da vistoria do elevador e dos corredores."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "obras",
+   "name": "Obras e reformas",
+   "sections": [
+    {
+     "id": "obras-horario-de-barulho",
+     "title": "Horário de barulho",
+     "blocks": [
+      {
+       "kind": "p",
+       "text": "Furadeira, marreta e serra podem ser usadas de segunda a sexta, das 9h às 12h e das 13h30 às 17h. Aos sábados, domingos e feriados não pode haver barulho de obra."
+      }
+     ]
+    },
+    {
+     "id": "obras-servicos-sem-barulho",
+     "title": "Serviços sem barulho",
+     "blocks": [
+      {
+       "kind": "p",
+       "text": "Pintura, montagem de móveis sem furadeira e troca de lâmpadas podem ser feitas também aos sábados, das 9h às 14h."
+      }
+     ]
+    },
+    {
+     "id": "obras-precisa-de-autorizacao",
+     "title": "Precisa de autorização",
+     "blocks": [
+      {
+       "kind": "p",
+       "text": "Qualquer obra que mexa em parede, piso, parte elétrica, água ou gás precisa de autorização do síndico e de ART ou RRT. A resposta sai em até 10 dias úteis."
+      }
+     ]
+    },
+    {
+     "id": "obras-paredes-que-nao-podem-ser-tocadas",
+     "title": "Paredes que não podem ser tocadas",
+     "blocks": [
+      {
+       "kind": "p",
+       "text": "Os blocos A e B são de alvenaria estrutural: nenhuma parede pode ser removida ou aberta. No bloco C, só as paredes marcadas em azul na planta do apartamento podem ser removidas."
+      }
+     ]
+    },
+    {
+     "id": "obras-prestadores",
+     "title": "Prestadores",
+     "blocks": [
+      {
+       "kind": "p",
+       "text": "Prestadores são cadastrados na portaria com nome e documento até as 17h do dia anterior. Eles entram a partir das 8h30 e saem até as 17h30."
+      }
+     ]
+    },
+    {
+     "id": "obras-entulho",
+     "title": "Entulho",
+     "blocks": [
+      {
+       "kind": "p",
+       "text": "O entulho sai ensacado, pelo elevador de serviço, das 14h às 16h. O condomínio não oferece caçamba. A caçamba na rua depende de licença da prefeitura e é paga pelo morador."
+      }
+     ]
+    },
+    {
+     "id": "obras-ar-condicionado",
+     "title": "Ar-condicionado",
+     "blocks": [
+      {
+       "kind": "p",
+       "text": "A condensadora fica só na laje técnica da varanda de serviço. Não é permitido instalar na fachada. A instalação precisa de autorização e segue o horário de barulho."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "silencio",
+   "name": "Silêncio e convivência",
+   "sections": [
+    {
+     "id": "silencio-horario-de-silencio",
+     "title": "Horário de silêncio",
+     "blocks": [
+      {
+       "kind": "p",
+       "text": "O silêncio vale das 22h às 8h, de domingo a quinta, e das 23h às 9h, às sextas, aos sábados e nas vésperas de feriado."
+      }
+     ]
+    },
+    {
+     "id": "silencio-instrumentos-musicais",
+     "title": "Instrumentos musicais",
+     "blocks": [
+      {
+       "kind": "p",
+       "text": "Instrumentos podem ser tocados das 10h às 20h, por até 2 horas seguidas. Bateria só com abafador ou na sala de música do bloco C."
+      }
+     ]
+    },
+    {
+     "id": "silencio-como-reclamar",
+     "title": "Como reclamar",
+     "blocks": [
+      {
+       "kind": "p",
+       "text": "A reclamação é registrada na portaria ou por escrito com a administração, com data e hora. A identidade de quem reclama não é informada ao vizinho."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "animais",
+   "name": "Animais",
+   "sections": [
+    {
+     "id": "animais-quantos-e-quais",
+     "title": "Quantos e quais",
+     "blocks": [
+      {
+       "kind": "p",
+       "text": "Cada apartamento pode ter até 3 animais domésticos. Não há limite de peso nem de raça. A carteira de vacinação é entregue à administração todo ano."
+      }
+     ]
+    },
+    {
+     "id": "animais-elevador-e-areas-comuns",
+     "title": "Elevador e áreas comuns",
+     "blocks": [
+      {
+       "kind": "p",
+       "text": "Animais usam o elevador de serviço, sempre com guia ou no colo. Se o elevador de serviço estiver reservado para mudança ou parado, podem usar o social no colo ou na caixa de transporte."
+      }
+     ]
+    },
+    {
+     "id": "animais-onde-nao-podem-entrar",
+     "title": "Onde não podem entrar",
+     "blocks": [
+      {
+       "kind": "p",
+       "text": "Animais não entram na piscina, na academia, no salão de festas nem no parquinho. O cão-guia entra em todos os lugares."
+      }
+     ]
+    },
+    {
+     "id": "animais-espaco-pet",
+     "title": "Espaço pet",
+     "blocks": [
+      {
+       "kind": "p",
+       "text": "O espaço pet fica atrás do bloco B e abre das 6h às 22h. Cães podem ficar soltos ali, com o dono presente."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "salao",
+   "name": "Salão de festas e churrasqueiras",
+   "sections": [
+    {
+     "id": "salao-reserva-do-salao",
+     "title": "Reserva do salão",
+     "blocks": [
+      {
+       "kind": "p",
+       "text": "O salão é reservado com até 90 dias de antecedência e no mínimo 7 dias. Cada apartamento pode ter uma reserva futura por vez. Quem está com o boleto atrasado não pode reservar."
+      }
+     ]
+    },
+    {
+     "id": "salao-valor",
+     "title": "Valor",
+     "blocks": [
+      {
+       "kind": "p",
+       "text": "O salão custa R$ 250,00 de segunda a quinta e R$ 380,00 de sexta a domingo e em feriados. A limpeza está incluída."
+      }
+     ]
+    },
+    {
+     "id": "salao-lotacao-e-horario",
+     "title": "Lotação e horário",
+     "blocks": [
+      {
+       "kind": "p",
+       "text": "O salão recebe até 60 pessoas, das 10h às 23h. O som deve ser desligado às 22h, em qualquer dia."
+      }
+     ]
+    },
+    {
+     "id": "salao-convidados",
+     "title": "Convidados",
+     "blocks": [
+      {
+       "kind": "p",
+       "text": "A lista de convidados chega à portaria até as 18h da véspera. Convidados não usam a piscina e não estacionam na garagem."
+      }
+     ]
+    },
+    {
+     "id": "salao-churrasqueiras",
+     "title": "Churrasqueiras",
+     "blocks": [
+      {
+       "kind": "p",
+       "text": "As duas churrasqueiras custam R$ 90,00 por período: das 10h às 16h ou das 17h às 22h. Cada uma recebe até 20 pessoas."
+      }
+     ]
+    },
+    {
+     "id": "salao-cancelamento",
+     "title": "Cancelamento",
+     "blocks": [
+      {
+       "kind": "p",
+       "text": "Com 15 dias ou mais de antecedência, o valor é devolvido inteiro. Entre 14 e 5 dias, volta metade. Com menos de 5 dias, não há devolução."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "piscina",
+   "name": "Piscina e academia",
+   "sections": [
+    {
+     "id": "piscina-horario-da-piscina",
+     "title": "Horário da piscina",
+     "blocks": [
+      {
+       "kind": "p",
+       "text": "A piscina abre de terça a domingo, das 8h às 21h. Às segundas fecha para tratamento da água. Se a segunda for feriado, abre, e a manutenção passa para terça."
+      }
+     ]
+    },
+    {
+     "id": "piscina-exame-medico",
+     "title": "Exame médico",
+     "blocks": [
+      {
+       "kind": "p",
+       "text": "O exame dermatológico é obrigatório e vale 6 meses. É feito no próprio condomínio, no primeiro sábado do mês, das 9h às 12h, por R$ 25,00."
+      }
+     ]
+    },
+    {
+     "id": "piscina-criancas",
+     "title": "Crianças",
+     "blocks": [
+      {
+       "kind": "p",
+       "text": "Menores de 12 anos só entram na piscina com um responsável maior de 18 anos."
+      }
+     ]
+    },
+    {
+     "id": "piscina-visitantes-na-piscina",
+     "title": "Visitantes na piscina",
+     "blocks": [
+      {
+       "kind": "p",
+       "text": "Cada apartamento pode levar até 2 visitantes por dia, de terça a sexta. Aos fins de semana e feriados a piscina é só dos moradores. Visitantes também fazem o exame."
+      }
+     ]
+    },
+    {
+     "id": "piscina-academia",
+     "title": "Academia",
+     "blocks": [
+      {
+       "kind": "p",
+       "text": "A academia abre todos os dias, das 5h30 às 23h. Menores de 16 anos entram só com um responsável. Personal trainers são cadastrados na portaria."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "garagem",
+   "name": "Garagem e bicicletas",
+   "sections": [
+    {
+     "id": "garagem-vagas",
+     "title": "Vagas",
+     "blocks": [
+      {
+       "kind": "p",
+       "text": "Cada apartamento tem uma vaga, marcada com o número da unidade. Os apartamentos de final 1 e 4 têm duas. A altura máxima da garagem é de 2,20 m."
+      }
+     ]
+    },
+    {
+     "id": "garagem-aluguel-de-vaga",
+     "title": "Aluguel de vaga",
+     "blocks": [
+      {
+       "kind": "p",
+       "text": "A vaga só pode ser alugada para outro morador, com contrato entregue à administração. Não é permitido alugar para quem não mora no condomínio."
+      }
+     ]
+    },
+    {
+     "id": "garagem-visitantes",
+     "title": "Visitantes",
+     "blocks": [
+      {
+       "kind": "p",
+       "text": "Há 6 vagas de visitantes, por ordem de chegada, por até 4 horas. Não é possível pernoitar nelas."
+      }
+     ]
+    },
+    {
+     "id": "garagem-carro-eletrico",
+     "title": "Carro elétrico",
+     "blocks": [
+      {
+       "kind": "p",
+       "text": "Há 2 carregadores no subsolo 1, usados por até 4 horas com reserva na portaria. O consumo custa R$ 1,10 por kWh e vem no boleto. Não é permitido carregar o carro em tomada comum. Quem quiser um carregador na própria vaga precisa de projeto elétrico, ART e autorização."
+      }
+     ]
+    },
+    {
+     "id": "garagem-bicicletas-e-patinetes",
+     "title": "Bicicletas e patinetes",
+     "blocks": [
+      {
+       "kind": "p",
+       "text": "O bicicletário fica no subsolo 1 e tem 80 ganchos. Bicicletas podem subir pelo elevador de serviço. Baterias de bicicletas e patinetes elétricos não podem ser carregadas nos corredores nem na garagem."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "portaria",
+   "name": "Portaria, entregas e visitas",
+   "sections": [
+    {
+     "id": "portaria-encomendas",
+     "title": "Encomendas",
+     "blocks": [
+      {
+       "kind": "p",
+       "text": "A portaria recebe encomendas 24 horas e guarda por até 7 dias. Volumes com mais de 20 kg ou mais de 1 metro só são aceitos com o morador presente."
+      }
+     ]
+    },
+    {
+     "id": "portaria-entregas-de-comida",
+     "title": "Entregas de comida",
+     "blocks": [
+      {
+       "kind": "p",
+       "text": "O entregador não sobe. O morador retira na portaria. Pessoas com mobilidade reduzida podem pedir que o funcionário leve até a porta."
+      }
+     ]
+    },
+    {
+     "id": "portaria-entrega-de-moveis",
+     "title": "Entrega de móveis",
+     "blocks": [
+      {
+       "kind": "p",
+       "text": "Móveis e eletrodomésticos grandes chegam de segunda a sexta, das 9h às 17h, e aos sábados, das 9h às 13h, pelo elevador de serviço. A entrega de um ou dois volumes não paga taxa de mudança."
+      }
+     ]
+    },
+    {
+     "id": "portaria-visitas",
+     "title": "Visitas",
+     "blocks": [
+      {
+       "kind": "p",
+       "text": "Visitas são anunciadas pelo interfone. O morador pode deixar uma lista permanente de até 10 pessoas autorizadas."
+      }
+     ]
+    },
+    {
+     "id": "portaria-aluguel-por-temporada",
+     "title": "Aluguel por temporada",
+     "blocks": [
+      {
+       "kind": "p",
+       "text": "Aluguel por menos de 30 dias não é permitido, conforme a assembleia de março de 2025."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lixo",
+   "name": "Lixo e reciclagem",
+   "sections": [
+    {
+     "id": "lixo-coleta",
+     "title": "Coleta",
+     "blocks": [
+      {
+       "kind": "p",
+       "text": "O lixo comum fica na lixeira de cada andar e é retirado todos os dias às 20h. Depois das 20h, leve ao depósito do térreo."
+      }
+     ]
+    },
+    {
+     "id": "lixo-reciclaveis",
+     "title": "Recicláveis",
+     "blocks": [
+      {
+       "kind": "p",
+       "text": "Papel, plástico, metal e vidro vão nos contêineres verdes do térreo. A coleta seletiva passa às terças e sextas."
+      }
+     ]
+    },
+    {
+     "id": "lixo-moveis-e-eletronicos",
+     "title": "Móveis e eletrônicos",
+     "blocks": [
+      {
+       "kind": "p",
+       "text": "Móveis velhos não podem ficar no depósito. A administração agenda o cata-treco da prefeitura, que passa na última quinta-feira do mês. Pilhas e eletrônicos vão na caixa da portaria."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "taxas",
+   "name": "Boleto, multas e assembleia",
+   "sections": [
+    {
+     "id": "taxas-vencimento",
+     "title": "Vencimento",
+     "blocks": [
+      {
+       "kind": "p",
+       "text": "O boleto vence no dia 10. Se o dia 10 cair em fim de semana ou feriado, pode ser pago no próximo dia útil sem multa."
+      }
+     ]
+    },
+    {
+     "id": "taxas-atraso",
+     "title": "Atraso",
+     "blocks": [
+      {
+       "kind": "p",
+       "text": "O atraso tem multa de 2% e juros de 1% ao mês. Depois de 60 dias, a cobrança passa para o advogado."
+      }
+     ]
+    },
+    {
+     "id": "taxas-multas-por-descumprir-regras",
+     "title": "Multas por descumprir regras",
+     "blocks": [
+      {
+       "kind": "p",
+       "text": "A primeira vez é uma advertência por escrito. A segunda custa metade da taxa mensal e a terceira custa uma taxa inteira. O morador tem 15 dias para se defender."
+      }
+     ]
+    },
+    {
+     "id": "taxas-assembleia",
+     "title": "Assembleia",
+     "blocks": [
+      {
+       "kind": "p",
+       "text": "A assembleia ordinária é em março. A convocação sai com 10 dias de antecedência. Inquilinos podem votar nas despesas comuns se o dono não comparecer e houver procuração."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "emergencia",
+   "name": "Emergências e manutenção",
+   "sections": [
+    {
+     "id": "emergencia-vazamento-de-gas",
+     "title": "Vazamento de gás",
+     "blocks": [
+      {
+       "kind": "p",
+       "text": "Não acenda a luz nem use o elevador. Abra as janelas, feche o registro na área de serviço, saia e ligue 193. Depois avise a portaria."
+      }
+     ]
+    },
+    {
+     "id": "emergencia-vazamento-de-agua",
+     "title": "Vazamento de água",
+     "blocks": [
+      {
+       "kind": "p",
+       "text": "O registro geral do apartamento fica atrás da porta da área de serviço. Se a água vier do vizinho, a portaria aciona o zelador a qualquer hora."
+      }
+     ]
+    },
+    {
+     "id": "emergencia-quem-paga-o-conserto",
+     "title": "Quem paga o conserto",
+     "blocks": [
+      {
+       "kind": "p",
+       "text": "Canos verticais são do condomínio. Canos horizontais, dentro do apartamento, são do dono da unidade."
+      }
+     ]
+    },
+    {
+     "id": "emergencia-elevador-parado",
+     "title": "Elevador parado",
+     "blocks": [
+      {
+       "kind": "p",
+       "text": "Aperte o botão do interfone e espere. A equipe técnica chega em até 40 minutos. Não tente sair da cabine."
+      }
+     ]
+    },
+    {
+     "id": "emergencia-falta-de-luz",
+     "title": "Falta de luz",
+     "blocks": [
+      {
+       "kind": "p",
+       "text": "O gerador cobre a portaria, a luz dos corredores e um elevador por bloco, por até 6 horas. Ele não alimenta os apartamentos."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
