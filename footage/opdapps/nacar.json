@@ -1,42 +1,43 @@
 {
-  "models": {
-    "deepseek": "deepseek-v4.1-flash-1214",
-    "kimi": "kimi-k3.2-flash"
+ "models": {
+  "deepseek": "deepseek-v4.1-flash-1214",
+  "kimi": "kimi-k3.2-flash"
+ },
+ "effort": {
+  "deepseek-v4.1-flash-1214": "Max",
+  "kimi-k3.2-flash": "Max"
+ },
+ "zip": "nacar-photos.zip",
+ "en": {
+  "runner": "Build the website and the booking app for Ateliê Nácar, a fictional hair and nail studio. My photos are already in the project, use all of them. The idea of the house is mother-of-pearl: patient layers of light, on hair and on nails.\n\nTwo screens: index.html, the website, with services and prices, the four people of the team, the gallery, the studio and how to book; app/index.html, the phone app, where I pick a service, a person, a day and a free time, then confirm, see my appointments, move or cancel them.\n\nThe signature is the Lacquer Bar, on both. lacquer-hand.jpg is a real hand from above with its five nails painted flat green, like a green screen, so that your code can find each nail and repaint it on a canvas. I tap a nail, then one of 12 lacquers with names, in three finishes: cream is glossy, pearl shifts colour with the light, chrome mirrors. Keep the shine and the shadows of the photo, and leave no green edge. The look goes with my booking. Every visit adds a pearl to my string; the tenth is a gift.\n\nAll content comes from one file, data.js. Look: pearl grey paper, deep abalone green ink, one coral lacquer accent, and iridescence only where nacre would be. Editorial type, generous space. No beige, no gold, no script fonts.\n\nEnglish and Portuguese with one button. 44 px targets, strong contrast, works offline, no double bookings. It is a demonstration: say so in the footer and after booking. Plain HTML, CSS and JS in separate files. Test it and fix it. Decide everything yourself.",
+  "art": "I opened every screen and it all works. Now the art direction, as a demanding designer of a luxury brand would do it. This is what I saw go wrong: the opening is a small photo beside a lot of empty grey; every section repeats a tiny capital label beside its title; the gallery has holes; the team is four circles with initials; steps carry numbers; and the nacre, the whole idea of the house, never moves. The app is one long form of bordered boxes, with a website menu on top.\n\nOpen the website on one photo that fills the screen, with the name of the house over it and a single action. Compose the photos like a magazine: large next to small, tight crops, captions aligned, no hole. Present the four people through what they do, with crops of the photos.\n\nMake the nacre real: a slow iridescent light that answers the scroll and the finger, on the logo, the pearls and the pearl finish, and nowhere else. The Lacquer Bar is the star: keep the photo of the hand and your repainting, show the hand from edge to edge on the phone, and make the 12 lacquers look like drops of real lacquer.\n\nThe app becomes a real app: a bar at the bottom with Book, Visits and Pearls, one question per screen, a large calendar that is a pleasure to use, and a confirmation worth a screenshot, with the painted nails on it. Remove capital labels, bordered boxes and numbers. Keep all the rules that work. Respect reduced motion. Delete every test and probe file at the end. Test each screen at phone and desktop width and fix every error. Decide everything yourself.",
+  "tour": {
+   "runner": [
+    "full",
+    "down 7",
+    "top"
+   ],
+   "art": [
+    "full",
+    "down 7",
+    "top"
+   ],
+   "feel": [
+    "full",
+    "down 7",
+    "top"
+   ],
+   "final": [
+    "full",
+    "down 7",
+    "top"
+   ],
+   "play": [
+    "full",
+    "down 7",
+    "top"
+   ]
   },
-  "effort": {
-    "deepseek-v4.1-flash-1214": "Max",
-    "kimi-k3.2-flash": "Max"
-  },
-  "zip": "nacar-photos.zip",
-  "en": {
-    "runner": "Build the website and the booking app for Ateliê Nácar, a fictional hair and nail studio. My photos are already in the project, use all of them. The idea of the house is mother-of-pearl: patient layers of light, on hair and on nails.\n\nTwo screens: index.html, the website, with services and prices, the four people of the team, the gallery, the studio and how to book; app/index.html, the phone app, where I pick a service, a person, a day and a free time, then confirm, see my appointments, move or cancel them.\n\nThe signature is the Lacquer Bar, on both. lacquer-hand.jpg is a real hand from above with its five nails painted flat green, like a green screen, so that your code can find each nail and repaint it on a canvas. I tap a nail, then one of 12 lacquers with names, in three finishes: cream is glossy, pearl shifts colour with the light, chrome mirrors. Keep the shine and the shadows of the photo, and leave no green edge. The look goes with my booking. Every visit adds a pearl to my string; the tenth is a gift.\n\nAll content comes from one file, data.js. Look: pearl grey paper, deep abalone green ink, one coral lacquer accent, and iridescence only where nacre would be. Editorial type, generous space. No beige, no gold, no script fonts.\n\nEnglish and Portuguese with one button. 44 px targets, strong contrast, works offline, no double bookings. It is a demonstration: say so in the footer and after booking. Plain HTML, CSS and JS in separate files. Test it and fix it. Decide everything yourself.",
-    "art": "I opened every screen and it all works. Now the art direction, as a demanding designer of a luxury brand would do it. This is what I saw go wrong: the opening is a small photo beside a lot of empty grey; every section repeats a tiny capital label beside its title; the gallery has holes; the team is four circles with initials; steps carry numbers; and the nacre, the whole idea of the house, never moves. The app is one long form of bordered boxes, with a website menu on top.\n\nOpen the website on one photo that fills the screen, with the name of the house over it and a single action. Compose the photos like a magazine: large next to small, tight crops, captions aligned, no hole. Present the four people through what they do, with crops of the photos.\n\nMake the nacre real: a slow iridescent light that answers the scroll and the finger, on the logo, the pearls and the pearl finish, and nowhere else. The Lacquer Bar is the star: keep the photo of the hand and your repainting, show the hand from edge to edge on the phone, and make the 12 lacquers look like drops of real lacquer.\n\nThe app becomes a real app: a bar at the bottom with Book, Visits and Pearls, one question per screen, a large calendar that is a pleasure to use, and a confirmation worth a screenshot, with the painted nails on it. Remove capital labels, bordered boxes and numbers. Keep all the rules that work. Respect reduced motion. Delete every test and probe file at the end. Test each screen at phone and desktop width and fix every error. Decide everything yourself.",
-    "tour": {
-      "runner": [
-        "full",
-        "down 7",
-        "top"
-      ],
-      "art": [
-        "full",
-        "down 7",
-        "top"
-      ],
-      "feel": [
-        "full",
-        "down 7",
-        "top"
-      ],
-      "final": [
-        "full",
-        "down 7",
-        "top"
-      ],
-      "play": [
-        "full",
-        "down 7",
-        "top"
-      ]
-    }
-  }
+  "final": "Last pass before release. This site also becomes an Android app and an iPhone app, so review it as the person who signs the release, and invent nothing new.\n\nGo through every screen on a small phone, a large phone and a desktop, in English and in Portuguese, and fix what you find: text that is cut or covered by the bar at the bottom, a notice on top of content, empty space without a reason, alignment, weak contrast, targets under 44 px, English words in the Portuguese version, code names on the screen. The top respects the camera cutout and the bottom bar respects the system gesture.\n\nTry to break a booking: tap Confirm twice, go back in the middle, reload at each step, take a time that has just passed, book the same person twice at once, move a visit to a full day, cancel and book again, work with no internet. Nothing is lost, nothing is doubled, and every error says what to do.\n\nThe address and the contact are invented and cannot belong to anyone real. The demonstration notice stays in the footer and after booking. Fonts have a good fallback offline. No image or code that is not used. Delete the tests and every working file at the end, and confirm that the site opens without them. Decide everything yourself."
+ }
 }
