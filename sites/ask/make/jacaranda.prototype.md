@@ -1,3 +1,5 @@
+Do not write or rehearse the page's code while you think: settle the layout, colours and type in a few lines, then write the document once, straight into the answer.
+
 Build one complete web page: a single `index.html` with its CSS and JavaScript inside. No libraries, no build step, no external requests except the files named here. Return only the HTML document.
 
 ## How it must work

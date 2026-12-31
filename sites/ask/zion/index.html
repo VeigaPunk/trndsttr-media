@@ -29,7 +29,7 @@
     --paper: #f4e9d5;
     --paper-light: #fbf5ea;
     --paper-deep: #eadbc1;
-    --sandstone: #efd2ad;
+    --sandstone: #eadcc8;
     --ink: #1f1a16;
     --ink-soft: #594e43;
     --oxide: #8f3524;
@@ -141,9 +141,10 @@
     background: linear-gradient(
       to top,
       rgba(20, 13, 9, 0.92) 0%,
-      rgba(20, 13, 9, 0.78) 25%,
-      rgba(20, 13, 9, 0.36) 52%,
-      rgba(20, 13, 9, 0.08) 78%
+      rgba(20, 13, 9, 0.86) 24%,
+      rgba(20, 13, 9, 0.78) 37%,
+      rgba(20, 13, 9, 0.62) 40%,
+      rgba(20, 13, 9, 0) 45%
     );
   }
 
@@ -417,6 +418,7 @@
   }
 
   .entry {
+    --entry-text-left: 46px;
     border-top: 1px solid var(--rule);
     scroll-margin-top: 32px;
   }
@@ -426,11 +428,12 @@
   }
 
   .entry > summary {
+    position: relative;
     display: flex;
     align-items: flex-start;
     gap: 14px;
     min-height: 60px;
-    padding: 18px 4px;
+    padding: 18px 4px 18px var(--entry-text-left);
     color: var(--ink);
     font-family: var(--display);
     font-size: clamp(1.2rem, 1.7vw, 1.42rem);
@@ -446,8 +449,10 @@
 
   .entry > summary::before {
     content: "+";
-    flex: 0 0 auto;
-    width: 1.1em;
+    position: absolute;
+    left: calc(var(--entry-text-left) - 42px);
+    top: 18px;
+    width: 28px;
     color: var(--oxide);
     font-family: var(--sans);
     font-size: 1.05em;
@@ -470,7 +475,7 @@
   }
 
   .entry-body {
-    padding: 0 0 28px clamp(28px, 4vw, 44px);
+    padding: 0 0 28px var(--entry-text-left);
   }
 
   .entry-body p,
@@ -549,23 +554,24 @@
   }
 
   .entry.found {
+    --entry-text-left: 60px;
     background-color: var(--sandstone);
     box-shadow: inset 6px 0 0 var(--oxide);
     animation: found-fade 0.65s ease-out;
   }
 
   .entry.found > summary {
-    padding-left: 18px;
+    padding-left: var(--entry-text-left);
     color: var(--oxide-dark);
   }
 
   .entry.found .entry-body {
-    padding-left: clamp(46px, calc(clamp(28px, 4vw, 44px) + 18px), 62px);
+    padding-left: var(--entry-text-left);
   }
 
   @keyframes found-fade {
     from {
-      background-color: rgba(239, 210, 173, 0);
+      background-color: rgba(234, 220, 200, 0);
     }
     to {
       background-color: var(--sandstone);
@@ -588,6 +594,21 @@
 
   .site-footer p:last-child {
     margin-bottom: 0;
+  }
+
+  @media (min-width: 861px) {
+    .topic-list a {
+      font-size: 17px;
+    }
+
+    .entry > summary {
+      font-size: 20px;
+    }
+
+    .entry-body p,
+    .entry-body .rule-list {
+      font-size: 18px;
+    }
   }
 
   @media (max-width: 860px) {
@@ -637,7 +658,7 @@
     .topic-head {
       position: relative;
       margin: 0;
-      padding: 20px 58px 20px 0;
+      padding: 20px 58px 12px 0;
     }
 
     .topic-title {
@@ -692,6 +713,10 @@
       display: block;
     }
 
+    .topic-body > .entries:first-child {
+      margin-top: 10px;
+    }
+
     .topic-photo img {
       height: clamp(175px, 48vw, 260px);
     }
@@ -714,15 +739,19 @@
     }
 
     .entry-body {
-      padding-left: 0;
+      padding-left: var(--entry-text-left);
+    }
+
+    .entry.found {
+      --entry-text-left: 56px;
     }
 
     .entry.found > summary {
-      padding-left: 14px;
+      padding-left: var(--entry-text-left);
     }
 
     .entry.found .entry-body {
-      padding-left: 14px;
+      padding-left: var(--entry-text-left);
       padding-right: 10px;
     }
 
@@ -930,12 +959,12 @@
     return details;
   }
 
-  function createTopic(page, index) {
+  function createTopic(page, index, isDefault) {
     const article = document.createElement("article");
     article.className = "topic";
     article.setAttribute("id", String(page.id));
-    if (index === 0) {
-      article.classList.add("is-active", "is-open");
+    if (isDefault) {
+      article.classList.add("is-active");
     }
 
     const header = document.createElement("header");
@@ -951,7 +980,7 @@
     const bodyId = "topic-body-" + index;
     const toggle = makeElement("button", "topic-toggle");
     toggle.setAttribute("type", "button");
-    toggle.setAttribute("aria-expanded", index === 0 ? "true" : "false");
+    toggle.setAttribute("aria-expanded", "false");
     toggle.setAttribute("aria-controls", bodyId);
     toggle.setAttribute("aria-label", "Open or close " + (page.name !== undefined && page.name !== null ? page.name : page.id));
     header.appendChild(toggle);
@@ -1018,21 +1047,29 @@
     topicListEl.textContent = "";
     guideEl.textContent = "";
 
+    const defaultTopic = pages.find(function (page) {
+      return page && String(page.id) === "shuttle";
+    }) || pages.find(function (page) {
+      return Boolean(page);
+    });
+    const defaultTopicId = defaultTopic ? String(defaultTopic.id) : "";
+
     const listFragment = document.createDocumentFragment();
     const guideFragment = document.createDocumentFragment();
 
     pages.forEach(function (page, index) {
       if (!page) return;
 
+      const isDefault = String(page.id) === defaultTopicId;
       const li = document.createElement("li");
       const link = document.createElement("a");
       link.setAttribute("href", "#" + String(page.id));
       link.textContent = page.name !== undefined && page.name !== null ? String(page.name) : String(page.id);
-      if (index === 0) link.setAttribute("aria-current", "true");
+      if (isDefault) link.setAttribute("aria-current", "true");
       li.appendChild(link);
       listFragment.appendChild(li);
 
-      guideFragment.appendChild(createTopic(page, index));
+      guideFragment.appendChild(createTopic(page, index, isDefault));
     });
 
     topicListEl.appendChild(listFragment);
