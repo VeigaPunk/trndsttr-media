@@ -267,6 +267,24 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .lang:hover { background: rgba(16, 35, 30, 0.11); }
 .hdr__name { white-space: nowrap; }
+/* the booking button stays on one line; on a narrow phone the bar tightens instead of the label wrapping */
+.hdr__side .btn { white-space: nowrap; }
+@media (max-width: 430px) {
+  .hdr__bar { gap: 0.5rem 0.6rem; }
+  .hdr__mark { gap: 0.5rem; }
+  .hdr__name { font-size: 1.4rem; }
+  .hdr__side { gap: 0.4rem; }
+  .hdr__side .btn { padding-inline: 0.85rem; font-size: 0.9375rem; }
+}
+@media (max-width: 374px) {
+  .hdr__mark .mark { width: 24px; height: 24px; }
+  .hdr__name { font-size: 1.3rem; }
+  .hdr__side .btn { padding-inline: 0.7rem; }
+  .hdr .lang { padding-inline: 0.5rem; }
+}
+@media (max-width: 339px) {
+  .hdr--hero .hdr__mark .mark { display: none; }
+}
 
 @media (min-width: 960px) {
   .hdr { position: absolute; top: 0; left: 0; right: 0; color: var(--ink); }
