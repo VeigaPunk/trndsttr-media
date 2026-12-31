@@ -4,8 +4,8 @@
  "id": "io.github.veigapunk.fornomiudo",
  "repo": "forno-miudo",
  "start": "app/index.html",
- "paper": "#FFF7FAFA",
- "accent": "#FF1B3A94",
+ "paper": "#FFF3F6FB",
+ "accent": "#FF1C3F94",
  "icon": {
   "back": [
    {
@@ -66,10 +66,17 @@
  },
  "film": {
   "pt": [
-   "wait 2",
+   "wait 1",
    "shot a",
-   "down 1",
-   "shot b"
+   "tap Montar pratos",
+   "tap Adicionar Pão de Fornada",
+   "tap Adicionar Margherita",
+   "tap Revisar pedido",
+   "tap Mandar para o forno",
+   "wait 9",
+   "shot forno",
+   "wait 34",
+   "shot mesa"
   ]
  }
 }

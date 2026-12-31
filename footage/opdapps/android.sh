@@ -1,6 +1,6 @@
 #!/bin/bash
 # Builds the release APK of a wrapped site and keeps the log with the time of every line, for the film.
-#   android.sh APP_DIR OUT      needs ANDROID_HOME. The APK is unsigned: the owner's key is not here.
+#   android.sh APP_DIR OUT      needs ANDROID_HOME, and the files of the site added to git. The APK is unsigned: the owner's key is not here.
 #   android.sh --phone APK      signs a copy with a key made on the spot, so that a filming phone installs it. Never release that copy.
 set -uo pipefail
 tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)

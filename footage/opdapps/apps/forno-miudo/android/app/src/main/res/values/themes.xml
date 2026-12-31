@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="paper">#FFF7FAFA</color>
-    <color name="accent">#FF1B3A94</color>
+    <color name="paper">#FFF3F6FB</color>
+    <color name="accent">#FF1C3F94</color>
 
     <!-- The colour of the page from the first frame, until the page paints. -->
     <style name="Theme.App" parent="android:Theme.Material.Light.NoActionBar">

@@ -2,112 +2,103 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="cardapio.tituloDoc">Cardápio — Forno Miúdo</title>
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-  <meta name="description" content="Catorze pratos do forno a lenha do Forno Miúdo, com busca, filtros de alergênicos e variações.">
-  <meta name="theme-color" content="#122a63">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cardápio — Forno Miúdo</title>
+  <meta name="description" content="Os catorze pratos do Forno Miúdo, com história, preço, alergênicos e versões. Busque e filtre.">
+  <meta name="theme-color" content="#f3f6fb">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23fff' stroke='%231c3f94' stroke-width='4'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23d4571a'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="vendor/fonts/fonts.css">
   <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/cardapio.css">
+  <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-  <a class="pular" href="#conteudo" data-i18n="pular">Pular para o conteúdo</a>
+<a class="pular" href="#conteudo" data-i18n="pular">Pular para o conteúdo</a>
 
-  <header class="topo">
-    <div class="wrap topo__row">
-      <a class="marca" href="index.html">
-        <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-          <circle cx="16" cy="16" r="14" fill="var(--agate)" stroke="var(--cobalt)" stroke-width="2.6"/>
-          <circle cx="16" cy="16" r="4.2" fill="var(--ember)"/>
-          <g fill="var(--cobalt-deep)">
-            <circle cx="16" cy="8.4" r="1.9"/>
-            <circle cx="22.6" cy="12.2" r="1.9"/>
-            <circle cx="22.6" cy="19.8" r="1.9"/>
-            <circle cx="16" cy="23.6" r="1.9"/>
-            <circle cx="9.4" cy="19.8" r="1.9"/>
-            <circle cx="9.4" cy="12.2" r="1.9"/>
-          </g>
-        </svg>
-        <span data-i18n="marca">Forno Miúdo</span>
-      </a>
-      <nav class="nav" aria-label="Navegação principal" data-i18n-aria="nav.rotulo">
-        <a href="index.html" data-i18n="nav.forno">O forno</a>
-        <a href="cardapio.html" aria-current="page" data-i18n="nav.cardapio">Cardápio</a>
-        <a href="app/index.html" data-i18n="nav.app">Pedidos</a>
-      </nav>
-      <button class="btn-idioma" type="button" id="btnIdioma" data-idioma-rotulo>
-        <span class="visually-hidden" data-i18n="idioma">English</span>
-        <span aria-hidden="true" data-i18n="idioma.curto">EN</span>
-      </button>
-    </div>
-  </header>
+<header class="cab">
+  <div class="wrap cab-in">
+    <a class="marca" href="index.html">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <circle class="mk-plato" cx="16" cy="16" r="14"/>
+        <circle class="mk-brasa" cx="16" cy="16" r="6"/>
+      </svg>
+      <span data-i18n="marca">Forno Miúdo</span>
+    </a>
+    <nav class="nav" data-i18n-aria="nav_rotulo" aria-label="Navegação principal">
+      <a href="cardapio.html" aria-current="page" data-i18n="nav_cardapio">Cardápio</a>
+      <a href="index.html#casa" data-i18n="nav_casa">A casa</a>
+      <a href="app/index.html" data-i18n="nav_app">O app</a>
+    </nav>
+    <button class="idioma" type="button" data-acao="idioma" aria-label="Mudar para inglês">
+      <span data-idioma="pt">PT</span><span class="idioma-sep" aria-hidden="true">/</span><span data-idioma="en">EN</span>
+    </button>
+  </div>
+</header>
 
-  <main id="conteudo">
-    <section class="menu-cabeca" data-od-id="menu-cabeca">
-      <div class="wrap">
-        <p class="kicker" data-i18n="cardapio.kicker">Cardápio</p>
-        <h1 data-i18n="cardapio.titulo">Catorze pratos, um forno</h1>
-        <p class="lead" data-i18n="cardapio.lead">Todos vão ao mesmo forno e todos saem em fornadas. Preços em reais, porções para dividir.</p>
-      </div>
-    </section>
+<main id="conteudo">
 
-    <section class="peneira" data-od-id="filtros">
-      <div class="wrap">
-        <form class="busca" role="search" id="formBusca">
-          <label class="visually-hidden" for="busca" data-i18n="busca.rotulo">Buscar no cardápio</label>
-          <input type="search" id="busca" name="q" autocomplete="off" spellcheck="false"
-                 placeholder="Buscar prato ou ingrediente" data-i18n-ph="busca.ph">
-          <button class="busca__limpar" type="button" id="limparBusca" hidden aria-label="Limpar busca" data-i18n-aria="busca.limpar">
-            <span aria-hidden="true">×</span>
-          </button>
-        </form>
-
-        <div class="grupo-filtro" role="group" id="grupoCategoria">
-          <p class="grupo-filtro__titulo" id="rotuloCategoria" data-i18n="filtro.categoria">Categoria</p>
-          <div class="chips" id="chipsCategoria" aria-labelledby="rotuloCategoria"></div>
-        </div>
-
-        <div class="grupo-filtro" role="group" id="grupoExtras">
-          <p class="grupo-filtro__titulo" id="rotuloExtras" data-i18n="filtro.extras">Restrições</p>
-          <div class="chips" id="chipsExtras" aria-labelledby="rotuloExtras"></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="wrap" data-od-id="lista">
-      <p class="resultado" id="resultado" role="status" aria-live="polite"></p>
-      <div class="lista-menu" id="lista"></div>
-      <div class="vazio" id="vazio" hidden>
-        <h2 data-i18n="vazio.titulo">Nada no forno com esses filtros</h2>
-        <p data-i18n="vazio.texto">Tire um filtro ou busque por outro ingrediente.</p>
-        <button class="btn btn--brasa" type="button" id="limparTudo" data-i18n="vazio.limpar">Limpar filtros</button>
-      </div>
-    </section>
-  </main>
-
-  <footer class="rodape" aria-label="Rodapé" data-i18n-aria="rodape.rotulo" data-od-id="rodape">
+  <section class="car" data-od-id="cardapio">
     <div class="wrap">
-      <div class="rodape__grade">
-        <div>
-          <p class="rodape__marca" data-i18n="marca">Forno Miúdo</p>
-          <p data-i18n="rodape.horario">De quarta a domingo, das 18h até a última fornada.</p>
-        </div>
-        <div>
-          <p class="rodape__demo" data-i18n="rodape.demo">Demonstração: o Forno Miúdo é um restaurante fictício. Nada aqui é preparado, cobrado ou entregue de verdade.</p>
-        </div>
+      <div class="car-cab">
+        <h1 data-i18n="car_titulo">Cardápio</h1>
+        <p class="car-sub" data-i18n="car_sub">Catorze pratos que cabem no forno.</p>
       </div>
-      <div class="rodape__nota">
-        <span data-i18n="rodape.feito">Feito em HTML, CSS e JS puros. Sem fotos: cada prato é um desenho em SVG.</span>
-        <a href="index.html" data-i18n="nav.forno">O forno</a>
-        <a href="app/index.html" data-i18n="nav.app">Pedidos</a>
-      </div>
-    </div>
-  </footer>
 
-  <script src="dados.js"></script>
-  <script src="js/pratos.js"></script>
-  <script src="js/forno.js"></script>
-  <script src="js/cardapio.js"></script>
+      <div class="controles" id="controles">
+        <div class="busca">
+          <label class="desktop-sr" for="busca" data-i18n="car_busca">Buscar no cardápio</label>
+          <div class="busca-campo">
+            <input id="busca" type="search" autocomplete="off" data-i18n-ph="car_busca_ph" placeholder="Nome, história ou ingrediente">
+            <button class="busca-limpar" type="button" id="busca-limpar" hidden aria-label="Limpar busca" data-i18n-aria="limpar_busca">×</button>
+          </div>
+        </div>
+
+        <fieldset class="grupo">
+          <legend class="grupo-legenda desktop-sr" data-i18n="car_filtro_cat">Categoria</legend>
+          <div class="chips" id="chips-cat"></div>
+        </fieldset>
+
+        <fieldset class="grupo">
+          <legend class="grupo-legenda desktop-sr" data-i18n="car_filtros">Filtros</legend>
+          <div class="chips" id="chips-filtros"></div>
+        </fieldset>
+      </div>
+
+      <div class="car-res">
+        <p class="car-contagem" id="contagem" role="status" aria-live="polite"></p>
+        <button class="link-texto" type="button" id="limpar" hidden data-i18n="car_limpar">Limpar busca e filtros</button>
+      </div>
+
+      <ul class="pratos-lista" id="lista" data-i18n-aria="car_lista_rotulo" aria-label="Pratos do cardápio" data-od-id="lista-cardapio"></ul>
+      <div id="vazio"></div>
+
+      <noscript>
+        <p class="demo">Este cardápio é desenhado por JavaScript. Ative o JavaScript para ver os pratos.</p>
+      </noscript>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pe">
+  <div class="wrap pe-in">
+    <div class="pe-col">
+      <p class="pe-marca" data-i18n="marca">Forno Miúdo</p>
+      <p class="demo" data-i18n="rodape_demo">Isto é uma demonstração.</p>
+    </div>
+    <div class="pe-col">
+      <nav class="pe-links" aria-label="Navegação">
+        <a href="index.html" data-i18n="nav_inicio">Início</a>
+        <a href="cardapio.html" data-i18n="nav_cardapio">Cardápio</a>
+        <a href="app/index.html" data-i18n="nav_app">O app</a>
+      </nav>
+      <p class="pe-feito" data-i18n="rodape_feito">Feito com HTML, CSS e JavaScript.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="dados.js"></script>
+<script src="js/desenhos.js"></script>
+<script src="js/comum.js"></script>
+<script src="js/cardapio.js"></script>
 </body>
 </html>

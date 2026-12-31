@@ -1,426 +1,554 @@
-/* Forno Miúdo — todo o conteúdo do site e do app mora aqui.
-   Cada prato: nome, história curta, preço, alergênicos e variações.
-   Tudo tem { pt, en }. Nada de imagem: cada prato é desenhado em js/pratos.js */
-window.FM = window.FM || {};
+/* Forno Miúdo — todo o conteúdo em um só lugar.
+   O desenho de cada prato (SVG) mora em js/desenhos.js, ligado pelo campo "desenho". */
 
-FM.idiomas = ['pt', 'en'];
-
-FM.categorias = [
-  { id: 'pao', rot: { pt: 'Pão', en: 'Bread' } },
-  { id: 'entrada', rot: { pt: 'Entradas', en: 'Starters' } },
-  { id: 'prato', rot: { pt: 'Pratos', en: 'Mains' } },
-  { id: 'doce', rot: { pt: 'Doces', en: 'Desserts' } }
-];
-
-FM.alergenicos = {
-  gluten: { pt: 'glúten', en: 'gluten' },
-  leite: { pt: 'leite', en: 'milk' },
-  ovo: { pt: 'ovo', en: 'egg' },
-  peixe: { pt: 'peixe', en: 'fish' },
-  soja: { pt: 'soja', en: 'soy' }
+const FORNO = {
+  passoMin: 20,        // uma fornada a cada 20 minutos
+  lugares: 6,          // seis lugares por fornada
+  assaduraMin: 18,     // tempo de forno na história da casa
+  mesaMin: 3,          // do forno até a mesa na história da casa
+  antecedenciaMin: 2,  // precisa de 2 min de folga para entrar na próxima fornada
+  demoFilaSeg: 5,      // demonstração: 5 segundos na fila antes de entrar no forno
+  demoFornoSeg: 28,    // demonstração: 28 segundos assando
+  demoMesaSeg: 40      // demonstração: 40 segundos do forno (entrada) até a mesa
 };
 
-/* ───────────────────────── 14 pratos ───────────────────────── */
-FM.pratos = [
+const ALERGENOS = {
+  gluten:  { pt: 'glúten',   en: 'gluten' },
+  leite:   { pt: 'leite',    en: 'milk' },
+  ovo:     { pt: 'ovo',      en: 'egg' },
+  peixe:   { pt: 'peixe',    en: 'fish' },
+  gergelim:{ pt: 'gergelim', en: 'sesame' },
+  soja:    { pt: 'soja',     en: 'soy' }
+};
+
+const CATEGORIAS = [
+  { id: 'paes',    nome: { pt: 'Pães e massas',   en: 'Breads & doughs' } },
+  { id: 'brasa',   nome: { pt: 'Da brasa',        en: 'From the embers' } },
+  { id: 'panelas', nome: { pt: 'Das panelas',     en: 'From the pans' } },
+  { id: 'doces',   nome: { pt: 'Doces de forno',  en: 'Sweet bakes' } }
+];
+
+const PRATOS = [
   {
-    id: 'pao-tres-dias',
-    cat: 'pao',
-    arte: 'pao',
-    preco: 12,
-    alerge: ['gluten'],
-    veg: true,
-    nome: { pt: 'Pão de três dias', en: 'Three-day bread' },
+    id: 'pao-de-fornada', desenho: 'pao', cat: 'paes', preco: 1800, veg: true, destaque: true,
+    alg: ['gluten', 'leite'],
+    nome: { pt: 'Pão de Fornada', en: 'Batch Bread' },
     historia: {
-      pt: 'Massa de fermentação lenta, três dias na geladeira e uma hora na boca do forno, onde o calor é mais bravo. A casca estala quando sai.',
-      en: 'Slow dough, three days in the cold and one hour in the mouth of the oven where the heat is fiercest. The crust cracks when it leaves.'
+      pt: 'Fermenta desde a véspera e termina na boca do forno, enquanto a lenha ainda estala. Vem em três fatias grossas, para dividir — ou não.',
+      en: 'It proves overnight and finishes at the mouth of the oven while the wood still crackles. Three thick slices, for sharing — or not.'
     },
-    vars: [
-      { id: 'puro', rot: { pt: 'Puro, com azeite da casa', en: 'Plain, with house olive oil' }, mais: 0 },
-      { id: 'garrafa', rot: { pt: 'Com manteiga de garrafa', en: 'With bottled butter', }, mais: 4 },
-      { id: 'alecrim', rot: { pt: 'Com azeite e alecrim', en: 'With olive oil and rosemary' }, mais: 5 }
+    variacoes: [
+      { id: 'manteiga', mais: 0,   pt: 'com manteiga de garrafa',       en: 'with clarified butter' },
+      { id: 'azeite',   mais: 0,   pt: 'com azeite e flor de sal',     en: 'with olive oil and flaky salt' },
+      { id: 'mel',      mais: 400, pt: 'com mel e pimenta-do-reino',    en: 'with honey and black pepper' }
     ]
   },
   {
-    id: 'pastel-palmito',
-    cat: 'entrada',
-    arte: 'pastel',
-    preco: 26,
-    alerge: ['gluten', 'leite', 'ovo'],
-    nome: { pt: 'Pastel de forno de palmito', en: 'Baked palm-heart pastry' },
+    id: 'focaccia-cebola', desenho: 'focaccia', cat: 'paes', preco: 3200, veg: true,
+    alg: ['gluten'],
+    nome: { pt: 'Focaccia de Cebola Assada', en: 'Roast Onion Focaccia' },
     historia: {
-      pt: 'Massa folhada de manteiga, pupunha em tiras e uma colher de requeijão só para segurar o recheio. Sai da telha fumegando.',
-      en: 'Butter puff pastry, strips of pupunha palm and a spoon of requeijão just to hold the filling. It comes off the tile steaming.'
+      pt: 'Massa alta, azeite até a borda e cebola que passou a tarde na brasa até ficar doce. Sai cortada em quatro.',
+      en: 'Tall dough, oil to the edge and onions that spent the afternoon on the embers until sweet. Comes cut in four.'
     },
-    vars: [
-      { id: 'palmito', rot: { pt: 'De palmito', en: 'Palm heart' }, mais: 0 },
-      { id: 'coalho', rot: { pt: 'De palmito com queijo coalho', en: 'Palm heart and coalho cheese' }, mais: 4 }
+    variacoes: [
+      { id: 'sal',     mais: 0,   pt: 'só com flor de sal',        en: 'flaky salt only' },
+      { id: 'canastra',mais: 600, pt: 'com canastra ralado',       en: 'with grated canastra cheese' },
+      { id: 'alecrim', mais: 0,   pt: 'com alecrim e limão',       en: 'with rosemary and lemon' }
     ]
   },
   {
-    id: 'canastra-brasa',
-    cat: 'entrada',
-    arte: 'queijo',
-    preco: 32,
-    alerge: ['leite'],
-    veg: true,
-    nome: { pt: 'Canastra na brasa', en: 'Canastra cheese in the embers' },
+    id: 'pastel-de-vento', desenho: 'pastel', cat: 'paes', preco: 2600, veg: true,
+    alg: ['gluten', 'leite'],
+    nome: { pt: 'Pastel de Vento com Queijo Coalho', en: 'Wind Pastry with Coalho Cheese' },
     historia: {
-      pt: 'Roda pequena de canastra, dourada por fora e derretida por dentro, com goiabada cascão cortada em fatias finas.',
-      en: 'A small wheel of canastra cheese, golden outside and molten inside, with goiabada cascão cut into thin slices.'
+      pt: 'A massa estica até ficar transparente e assa na boca do forno com o queijo ainda esticando. Dois pastéis, e só.',
+      en: 'The dough is stretched until see-through and baked at the mouth of the oven, cheese still pulling. Two pastries, and no more.'
     },
-    vars: [
-      { id: 'goiabada', rot: { pt: 'Com goiabada cascão', en: 'With goiabada cascão' }, mais: 6 },
-      { id: 'mel', rot: { pt: 'Com mel e pimenta-do-reino', en: 'With honey and black pepper' }, mais: 5 }
+    variacoes: [
+      { id: 'coalho', mais: 0,   pt: 'queijo coalho puro',    en: 'plain coalho cheese' },
+      { id: 'melado', mais: 300, pt: 'com melado de cana',    en: 'with cane syrup' }
     ]
   },
   {
-    id: 'abobora-mel',
-    cat: 'entrada',
-    arte: 'abobora',
-    preco: 28,
-    alerge: [],
-    veg: true,
-    nome: { pt: 'Abóbora com mel e pimenta', en: 'Squash with honey and pepper' },
+    id: 'margherita-miuda', desenho: 'margherita', cat: 'paes', preco: 5200, veg: true, destaque: true,
+    alg: ['gluten', 'leite'],
+    nome: { pt: 'Margherita Miúda', en: 'Small Oven Margherita' },
     historia: {
-      pt: 'Cabotiá em fatias grossas, assada até a borda tostar, com mel de laranjeira e pimenta moída na hora, no moedor da mesa.',
-      en: 'Thick slices of cabotiá squash, roasted until the edges catch, with orange-blossom honey and pepper ground at the table.'
+      pt: 'Trinta centímetros que caberiam num forno grande — mas aqui não existe forno grande. Tomate italiano, mussarela e manjericão colhido na hora.',
+      en: 'Thirty centimetres that would fit a big oven — but there is no big oven here. Italian tomato, mozzarella and basil picked at the last minute.'
     },
-    vars: [
-      { id: 'simples', rot: { pt: 'Só com mel e pimenta', en: 'Just honey and pepper' }, mais: 0 },
-      { id: 'coalhada', rot: { pt: 'Com coalhada', en: 'With curd' }, mais: 5 }
+    variacoes: [
+      { id: 'classica',  mais: 0,    pt: 'clássica',                    en: 'classic' },
+      { id: 'calabresa', mais: 900,  pt: 'com calabresa artesanal',     en: 'with artisan calabresa sausage' },
+      { id: 'burrata',   mais: 1100, pt: 'com burrata no fim',          en: 'with burrata on top' }
     ]
   },
   {
-    id: 'polenta',
-    cat: 'prato',
-    arte: 'polenta',
-    preco: 34,
-    alerge: ['leite'],
-    veg: true,
-    nome: { pt: 'Polenta de fubá mimoso', en: 'Fine cornmeal polenta' },
+    id: 'beringela-tahine', desenho: 'beringela', cat: 'brasa', preco: 3800, veg: true,
+    alg: ['gergelim'],
+    nome: { pt: 'Beringela na Brasa com Tahine', en: 'Ember Eggplant with Tahini' },
     historia: {
-      pt: 'Fubá mimoso cozido em leite e terminado na brasa, numa frigideira de ferro. Chega com crosta na borda e mole no meio.',
-      en: 'Fine cornmeal cooked in milk and finished over the embers in a cast-iron pan. Crisp at the rim, soft in the middle.'
+      pt: 'A beringela tosta direto sobre a brasa até a casca soltar. Vai para o prato com tahine batido e azeite verde.',
+      en: 'The eggplant chars right on the embers until the skin lets go. Served with whipped tahini and green oil.'
     },
-    vars: [
-      { id: 'simples', rot: { pt: 'Simples, com crosta na borda', en: 'Plain, crisp at the rim' }, mais: 0 },
-      { id: 'meia-cura', rot: { pt: 'Com queijo meia-cura', en: 'With half-cured cheese' }, mais: 8 },
-      { id: 'ragu', rot: { pt: 'Com ragu de costela', en: 'With rib ragù' }, mais: 12 }
+    variacoes: [
+      { id: 'hortela', mais: 0, pt: 'com hortelã e azeite',      en: 'with mint and olive oil' },
+      { id: 'picante', mais: 0, pt: 'com pimenta calabresa',     en: 'with chilli flakes' },
+      { id: 'limao',   mais: 0, pt: 'com limão-siciliano',       en: 'with Sicilian lemon' }
     ]
   },
   {
-    id: 'frango-telha',
-    cat: 'prato',
-    arte: 'frango',
-    preco: 52,
-    alerge: [],
-    nome: { pt: 'Frango caipira na telha', en: 'Farm chicken on the tile' },
+    id: 'sardinha-na-brasa', desenho: 'sardinha', cat: 'brasa', preco: 4600, veg: false,
+    alg: ['peixe', 'gluten'],
+    nome: { pt: 'Sardinha na Brasa com Pão Quente', en: 'Ember Sardines with Warm Bread' },
     historia: {
-      pt: 'Meio frango marinado em alho, limão e páprica, assado sobre uma telha de barro até a pele ficar de papel.',
-      en: 'Half a farm chicken marinated in garlic, lime and paprika, roasted on a clay tile until the skin turns to paper.'
+      pt: 'Sardinha inteira, sal grosso, dois minutos de cada lado na brasa alta. Chega com pão quente para passar no azeite que sobrou.',
+      en: 'Whole sardines, coarse salt, two minutes each side over high embers. Served with warm bread to mop up the oil.'
     },
-    vars: [
-      { id: 'meio', rot: { pt: 'Meia ave', en: 'Half bird' }, mais: 0 },
-      { id: 'inteiro', rot: { pt: 'Ave inteira', en: 'Whole bird' }, mais: 34 }
+    variacoes: [
+      { id: 'duas',   mais: 0,    pt: 'duas sardinhas',   en: 'two sardines' },
+      { id: 'quatro', mais: 1800, pt: 'quatro sardinhas', en: 'four sardines' }
     ]
   },
   {
-    id: 'costelinha',
-    cat: 'prato',
-    arte: 'costela',
-    preco: 58,
-    alerge: ['soja'],
-    nome: { pt: 'Costelinha em melado e cachaça', en: 'Ribs in molasses and cachaça' },
+    id: 'cabotia-canastra', desenho: 'cabotia', cat: 'brasa', preco: 4200, veg: true,
+    alg: ['leite'],
+    nome: { pt: 'Cabotiá Assado com Canastra', en: 'Roast Squash with Canastra' },
     historia: {
-      pt: 'Costela de porco em forno baixo por seis horas, pincelada com melado e cachaça envelhecida nos últimos vinte minutos.',
-      en: 'Pork ribs six hours in a low oven, brushed with molasses and aged cachaça in the last twenty minutes.'
+      pt: 'Fatias grossas de cabotiá que pegam cor no forno e recebem canastra derretido por cima. Melado, se você quiser.',
+      en: 'Thick slices of squash that take colour in the oven and get melted canastra on top. Cane syrup, if you like.'
     },
-    vars: [
-      { id: 'meia', rot: { pt: 'Meia costela', en: 'Half rack' }, mais: 0 },
-      { id: 'inteira', rot: { pt: 'Costela inteira', en: 'Whole rack' }, mais: 30 }
+    variacoes: [
+      { id: 'simples', mais: 0,   pt: 'com canastra derretido', en: 'with melted canastra' },
+      { id: 'melado',  mais: 200, pt: 'com melado de cana',     en: 'with cane syrup' }
     ]
   },
   {
-    id: 'peixe-folha',
-    cat: 'prato',
-    arte: 'peixe',
-    preco: 68,
-    alerge: ['peixe'],
-    nome: { pt: 'Peixe da barra na folha', en: 'Catch of the day on the leaf' },
+    id: 'polenta-ragu', desenho: 'polenta', cat: 'panelas', preco: 5800, veg: false,
+    alg: ['leite'],
+    nome: { pt: 'Polenta Assada com Ragu de Costela', en: 'Baked Polenta with Short-Rib Ragu' },
     historia: {
-      pt: 'Peixe inteiro aberto em borboleta, com manteiga de ervas, fechado numa folha de bananeira e enterrado na brasa.',
-      en: 'A whole butterflied fish with herb butter, wrapped in a banana leaf and buried in the embers.'
+      pt: 'A polenta cozinha devagar no leite e termina no forno, formando uma casquinha. O ragu de costela passou a tarde na panela.',
+      en: 'The polenta cooks slowly in milk and finishes in the oven until a crust forms. The short-rib ragu spent the afternoon in the pot.'
     },
-    vars: [
-      { id: 'folha', rot: { pt: 'Na folha, com manteiga de ervas', en: 'On the leaf, with herb butter' }, mais: 0 },
-      { id: 'farofa', rot: { pt: 'Na folha, com farofa de dendê', en: 'On the leaf, with dendê farofa' }, mais: 8 }
+    variacoes: [
+      { id: 'simples',   mais: 0,   pt: 'porção individual',            en: 'single portion' },
+      { id: 'gratinada', mais: 700, pt: 'gratinada com canastra',       en: 'gratinated with canastra' }
     ]
   },
   {
-    id: 'batata-doce',
-    cat: 'prato',
-    arte: 'batata',
-    preco: 24,
-    alerge: ['leite'],
-    veg: true,
-    nome: { pt: 'Batata-doce na brasa com coalhada', en: 'Ember sweet potato with curd' },
+    id: 'frango-caipira', desenho: 'frango', cat: 'panelas', preco: 6200, veg: false,
+    alg: ['gluten'],
+    nome: { pt: 'Frango Caipira na Panela de Ferro', en: 'Free-Range Chicken in an Iron Pan' },
     historia: {
-      pt: 'Batata-doce assada inteira na brasa até soltar caldo, aberta ao meio e coberta de coalhada e cebolinha.',
-      en: 'Sweet potato roasted whole in the embers until it runs with juice, split open and covered with curd and chives.'
+      pt: 'Frango de quintal, alho e cebola, tampado na panela de ferro até o caldo reduzir. Vai à mesa com farofa de pão da casa.',
+      en: 'Backyard chicken, garlic and onion, covered in the iron pan until the broth reduces. Served with crumbs of our own bread.'
     },
-    vars: [
-      { id: 'coalhada', rot: { pt: 'Com coalhada e cebolinha', en: 'With curd and chives' }, mais: 0 },
-      { id: 'garrafa', rot: { pt: 'Com manteiga de garrafa', en: 'With bottled butter' }, mais: 4 }
+    variacoes: [
+      { id: 'inteira', mais: 0,   pt: 'porção inteira',   en: 'full portion' },
+      { id: 'angu',    mais: 900, pt: 'com angu de milho', en: 'with cornmeal angu' }
     ]
   },
   {
-    id: 'linguica-serra',
-    cat: 'prato',
-    arte: 'linguica',
-    preco: 38,
-    alerge: [],
-    nome: { pt: 'Linguiça da serra com feijão', en: 'Serra sausage with beans' },
+    id: 'costelinha-ferro', desenho: 'costelinha', cat: 'panelas', preco: 7400, veg: false,
+    alg: ['soja'],
+    nome: { pt: 'Costelinha em Panela de Ferro com Laranja', en: 'Pork Ribs in an Iron Pan with Orange' },
     historia: {
-      pt: 'Linguiça curada em casa, assada em gomos sobre a grelha do forno, com vinagrete morno de feijão-fradinho.',
-      en: 'Sausage cured in house, roasted in chunks on the oven grate, with a warm black-eyed-pea vinaigrette.'
+      pt: 'Costelinha dourada na panela, molho de laranja e pimenta. Volta ao forno para a crosta ficar no ponto e chega fumegando.',
+      en: 'Ribs browned in the pan, orange and pepper sauce. Back into the oven for the crust, then straight to the table, still steaming.'
     },
-    vars: [
-      { id: 'meia', rot: { pt: 'Meia porção', en: 'Half portion' }, mais: 0 },
-      { id: 'inteira', rot: { pt: 'Porção inteira', en: 'Whole portion' }, mais: 18 }
+    variacoes: [
+      { id: 'um',    mais: 0,    pt: 'porção para um',             en: 'portion for one' },
+      { id: 'dobro', mais: 3600, pt: 'porção dobrada, para dividir', en: 'double portion, to share' }
     ]
   },
   {
-    id: 'bolo-fuba',
-    cat: 'doce',
-    arte: 'bolo',
-    preco: 18,
-    alerge: ['gluten', 'leite', 'ovo'],
-    veg: true,
-    nome: { pt: 'Bolo de fubá de tacho', en: 'Skillet cornmeal cake' },
+    id: 'torta-cebola-tomate', desenho: 'torta', cat: 'paes', preco: 4400, veg: true,
+    alg: ['gluten', 'leite', 'ovo'],
+    nome: { pt: 'Torta de Cebola e Tomate Confit', en: 'Onion and Confit Tomato Tart' },
     historia: {
-      pt: 'Bolo de fubá assado em tacho de ferro, com crosta queimadinha de baixo e erva-doce na massa.',
-      en: 'Cornmeal cake baked in an iron pan, with a scorched bottom crust and fennel seed through the batter.'
+      pt: 'Cebola em pétalas e tomate confit assados devagar até a borda ficar crocante. Sai inteira, em quatro fatias.',
+      en: 'Onion petals and confit tomatoes baked slowly until the rim turns crisp. Comes whole, cut in four.'
     },
-    vars: [
-      { id: 'fatia', rot: { pt: 'Uma fatia', en: 'One slice' }, mais: 0 },
-      { id: 'tacho', rot: { pt: 'O tacho inteiro', en: 'The whole pan' }, mais: 28 }
+    variacoes: [
+      { id: 'inteira', mais: 0,   pt: 'inteira, quatro fatias',    en: 'whole, four slices' },
+      { id: 'salada',  mais: 800, pt: 'com salada de folhas',      en: 'with a leaf salad' }
     ]
   },
   {
-    id: 'quindim',
-    cat: 'doce',
-    arte: 'quindim',
-    preco: 16,
-    alerge: ['leite', 'ovo'],
-    veg: true,
-    nome: { pt: 'Quindim de forno', en: 'Baked quindim' },
+    id: 'queijo-na-telha', desenho: 'queijo', cat: 'brasa', preco: 3600, veg: true,
+    alg: ['leite'],
+    nome: { pt: 'Canastra na Telha com Melado', en: 'Canastra Cheese on the Tile' },
     historia: {
-      pt: 'Gema, coco fresco e açúcar, assado em banho-maria dentro do forno. Brilha como se tivesse verniz.',
-      en: 'Yolk, fresh coconut and sugar, baked in a water bath inside the oven. It shines as if varnished.'
+      pt: 'Queijo curado derrete sobre a telha de barro até a borda borbulhar. Melado de cana por cima e nada mais.',
+      en: 'Cured cheese melts on the clay tile until the edge bubbles. Cane syrup on top and nothing else.'
     },
-    vars: [
-      { id: 'um', rot: { pt: 'Um', en: 'One' }, mais: 0 },
-      { id: 'dois', rot: { pt: 'Dois', en: 'Two' }, mais: 14 }
+    variacoes: [
+      { id: 'melado',    mais: 0,   pt: 'com melado de cana', en: 'with cane syrup' },
+      { id: 'goiabada',  mais: 300, pt: 'com goiabada',       en: 'with guava paste' }
     ]
   },
   {
-    id: 'pessego-azul',
-    cat: 'doce',
-    arte: 'pessego',
-    preco: 26,
-    alerge: ['leite'],
-    veg: true,
-    nome: { pt: 'Pêssego assado com queijo azul', en: 'Roast peach with blue cheese' },
+    id: 'romeu-julieta', desenho: 'romeu', cat: 'doces', preco: 2400, veg: true,
+    alg: ['leite', 'gluten'],
+    nome: { pt: 'Romeu e Julieta de Forno', en: 'Baked Romeu and Julieta' },
     historia: {
-      pt: 'Metade de pêssego em calda com queijo azul esfarelado, dez minutos de brasa alta e pimenta-rosa no fim.',
-      en: 'Half a peach in syrup with crumbled blue cheese, ten minutes of fierce embers and pink pepper at the end.'
+      pt: 'Queijo fresco e goiabada derretem juntos até formarem uma crosta dourada. Servido morno, em dois pedaços.',
+      en: 'Fresh cheese and guava paste melt together until a golden crust forms. Served warm, in two pieces.'
     },
-    vars: [
-      { id: 'uma', rot: { pt: 'Uma metade', en: 'One half' }, mais: 0 },
-      { id: 'duas', rot: { pt: 'Duas metades', en: 'Two halves' }, mais: 12 }
+    variacoes: [
+      { id: 'morno',    mais: 0,   pt: 'servido morno',              en: 'served warm' },
+      { id: 'sorvete',  mais: 600, pt: 'com sorvete de creme',       en: 'with a scoop of cream ice cream' }
     ]
   },
   {
-    id: 'curau',
-    cat: 'doce',
-    arte: 'curau',
-    preco: 16,
-    alerge: ['leite'],
-    veg: true,
-    nome: { pt: 'Curau de milho verde', en: 'Green-corn curau' },
+    id: 'banana-brasa', desenho: 'banana', cat: 'doces', preco: 2200, veg: true, destaque: true,
+    alg: [],
+    nome: { pt: 'Banana na Brasa com Rapadura', en: 'Ember Banana with Rapadura' },
     historia: {
-      pt: 'Milho verde ralado na hora, cozido com leite e açúcar até engrossar, com canela por cima e uma pitada de sal.',
-      en: 'Green corn grated to order, cooked with milk and sugar until thick, cinnamon on top and a pinch of salt.'
+      pt: 'Banana-prata assada com casca na brasa, aberta ainda quente com rapadura ralada e canela. Sem farinha, sem leite, sem pressa.',
+      en: 'Plantain-style banana roasted in its skin on the embers, split hot with grated rapadura and cinnamon. No flour, no milk, no hurry.'
     },
-    vars: [
-      { id: 'quente', rot: { pt: 'Quente, com canela', en: 'Warm, with cinnamon' }, mais: 0 },
-      { id: 'canastra', rot: { pt: 'Com lascas de canastra', en: 'With shaved canastra' }, mais: 6 }
+    variacoes: [
+      { id: 'rapadura', mais: 0, pt: 'com rapadura ralada',  en: 'with grated rapadura' },
+      { id: 'canela',   mais: 0, pt: 'só com canela',        en: 'cinnamon only' }
     ]
   }
 ];
 
-/* ───────────────────────── Textos da interface ───────────────────────── */
-FM.ui = {
-  'marca': { pt: 'Forno Miúdo', en: 'Forno Miúdo' },
-  'pular': { pt: 'Pular para o conteúdo', en: 'Skip to content' },
-  'site.titulo': { pt: 'Forno Miúdo — seis pratos por fornada', en: 'Forno Miúdo — six dishes per bake' },
-  'cardapio.tituloDoc': { pt: 'Cardápio — Forno Miúdo', en: 'Menu — Forno Miúdo' },
-  'app.tituloDoc': { pt: 'Pedidos — Forno Miúdo', en: 'Orders — Forno Miúdo' },
-  'nav.forno': { pt: 'O forno', en: 'The oven' },
-  'nav.cardapio': { pt: 'Cardápio', en: 'Menu' },
-  'nav.app': { pt: 'Pedidos', en: 'Orders' },
-  'nav.rotulo': { pt: 'Navegação principal', en: 'Main navigation' },
-  'idioma': { pt: 'English', en: 'Português' },
-  'idioma.curto': { pt: 'EN', en: 'PT' },
+const TEXTOS = {
+  pt: {
+    marca: 'Forno Miúdo',
+    hero_local: 'Forno a lenha em Santa Tereza, Rio de Janeiro',
+    hero_legenda_livre: 'Prato branco vazio: lugar livre',
+    hero_legenda_ocupado: 'Prato com comida: lugar ocupado',
+    car_versoes_rotulo: 'Versões',
+    app_fornada_titulo: 'Escolha a fornada',
+    app_fornada_texto: 'Cada fornada tem seis lugares e entra no forno de vinte em vinte minutos. Cada prato do seu pedido ocupa um lugar.',
+    app_livre_rotulo: 'livre',
+    app_seu: 'seu',
+    app_ocupado_curto: 'ocupado',
+    app_reservado_rotulo: 'reservado',
+    app_lugares_resumo: '{meus} seus · {livres} livres de 6',
+    app_fornada_escolhida: 'Fornada das {h}',
+    app_pratos_titulo: 'Monte os pratos',
+    app_sacola_rotulo: 'Seu pedido',
+    app_cena_0: 'Na pedra da boca, esperando a vez',
+    app_cena_1: 'Lá dentro, assando sobre a pedra quente',
+    app_cena_2: 'Saindo do forno, ainda soltando vapor',
+    app_cena_3: 'À mesa, prontos para comer',
+    app_demo_40s: 'Demonstração: da entrada no forno até a mesa leva 40 segundos. É só acompanhar aqui.',
+    app_usar_esta: 'Montar pratos',
+    app_etapa_fila_x: 'Entra às {h}',
+    app_etapa_forno_x: 'No forno até {h}',
+    app_etapa_saiu_x: 'À mesa às {h}',
+    app_etapa_mesa_x: 'Na mesa desde {h}',
+    app_aviso_7: 'Os 6 lugares desta fornada já estão ocupados. Toque em “Revisar pedido” para tirar um prato, ou escolha outro horário.',
+    app_aviso_passou: 'A fornada escolhida passou do horário. Guardei seus pratos para a fornada das {h}; toque em outro horário se preferir.',
+    app_erro_cheia_acao: 'Não há lugar para tudo isso nesta fornada. Tire um prato na revisão ou escolha outro horário acima.',
+    mesa_posta_aria: 'Mesa posta com os pratos do seu pedido',
+    legenda_aria: 'Como ler os pratos no forno',
+    proxima_aria: 'Próxima fornada',
+    convite_titulo: 'Leve o forno no bolso',
+    convite_texto: 'O mesmo app de pedidos direto no seu telefone.',
+    convite_android: 'Baixar app para Android',
+    convite_android_sub: 'Arquivo .apk · Android 8 ou mais novo',
+    convite_iphone: 'Baixar pacote para iPhone',
+    convite_iphone_sub: 'Arquivo .ipa · instalação por fora da App Store',
+    convite_nota: 'Grátis, e nenhum pedido é cobrado.',
+    app_falta_entrar: 'entra no forno em {t}',
+    app_falta_forno: 'faltam {t} no forno',
+    app_falta_mesa: 'chega à mesa em {t}',
+    app_adicionar_rapido: 'Adicionar {nome}',
+    app_na_fornada_1: '1 nesta fornada',
+    app_na_fornada_n: '{n} nesta fornada',
+    app_voltar: 'Voltar',
+    app_anuncio_add: '{nome} entrou no lugar {n} da fornada.',
+    hero_vivo: 'Ao vivo: de tempos em tempos entra mais um prato na boca do forno.',
+    hero_proximas: 'Próximas fornadas',
+    app_etapa_saiu_x: 'À mesa às {h}',
+    pular: 'Pular para o conteúdo',
+    nav_rotulo: 'Navegação principal',
+    nav_inicio: 'Início',
+    nav_cardapio: 'Cardápio',
+    nav_casa: 'A casa',
+    nav_app: 'O app',
+    idioma_aria: 'Mudar para inglês',
 
-  /* site */
-  'hero.kicker': { pt: 'Forno a lenha · seis lugares · vinte minutos', en: 'Wood oven · six places · twenty minutes' },
-  'hero.titulo': { pt: 'Cabem seis pratos por fornada.', en: 'Six dishes fit per bake.' },
-  'hero.lead': {
-    pt: 'O forno do Miúdo é pequeno de propósito. Tudo sai de vinte em vinte minutos, e cada fornada tem seis lugares — nem um a mais. O que não cabe hoje espera a próxima.',
-    en: 'Miúdo’s oven is small on purpose. Everything comes out twenty minutes apart, and every bake has six places — not one more. What doesn’t fit waits for the next.'
-  },
-  'hero.ctaMenu': { pt: 'Ver o cardápio', en: 'See the menu' },
-  'hero.ctaApp': { pt: 'Montar meu pedido', en: 'Build my order' },
-  'forno.rotulo': { pt: 'O forno visto de cima, com seis lugares', en: 'The oven seen from above, with six places' },
-  'forno.proxima': { pt: 'Próxima fornada', en: 'Next bake' },
-  'forno.abreEm': { pt: 'abre em', en: 'opens in' },
-  'forno.agora': { pt: 'abrindo agora', en: 'opening now' },
-  'forno.lugares': { pt: '{n} de 6 lugares livres', en: '{n} of 6 places free' },
-  'forno.cheia': { pt: 'Fornada cheia · a próxima abre em 20 min', en: 'Bake full · the next opens in 20 min' },
-  'forno.legendaLivre': { pt: 'livre', en: 'free' },
-  'forno.legendaOcupado': { pt: 'ocupado', en: 'taken' },
-  'forno.legendaBrasa': { pt: 'brasa', en: 'embers' },
-  'como.kicker': { pt: 'Como funciona', en: 'How it works' },
-  'como.titulo': { pt: 'Três passos, seis lugares', en: 'Three steps, six places' },
-  'como.p1t': { pt: 'Escolha os pratos', en: 'Pick the dishes' },
-  'como.p1d': {
-    pt: 'Cada prato do pedido ocupa um lugar no forno. Dois pratos, dois lugares.',
-    en: 'Every dish in the order takes one place in the oven. Two dishes, two places.'
-  },
-  'como.p2t': { pt: 'Pegue uma fornada', en: 'Take a bake' },
-  'como.p2d': {
-    pt: 'As fornadas abrem de vinte em vinte minutos. O app mostra quais ainda têm lugar livre e quantos.',
-    en: 'Bakes open every twenty minutes. The app shows which ones still have room, and how much.'
-  },
-  'como.p3t': { pt: 'Acompanhe até a mesa', en: 'Follow it to the table' },
-  'como.p3d': {
-    pt: 'Você vê o prato na fila, entrar no forno, sair e chegar. Sem senha de espera, sem adivinhar o tempo.',
-    en: 'You watch your dish queue, go into the oven, come out and arrive. No pager, no guessing the time.'
-  },
-  'casa.kicker': { pt: 'A casa', en: 'The house' },
-  'casa.titulo': { pt: 'Pequeno de propósito', en: 'Small on purpose' },
-  'casa.p1': {
-    pt: 'A boca do forno tem um metro e quarenta e a soleira tem seis lugares. Foi construído assim porque a cozinha é do tamanho de uma mesa de jantar e a lenha vem de um sítio a nove quilômetros.',
-    en: 'The mouth of the oven is a metre forty wide and the hearth has six places. It was built that way because the kitchen is the size of a dinner table and the firewood comes from a smallholding nine kilometres away.'
-  },
-  'casa.p2': {
-    pt: 'Não há fritadeira, não há pressa. Entre uma fornada e outra a equipe tira a cinza, abre a massa e põe a mesa.',
-    en: 'There is no fryer and there is no hurry. Between one bake and the next the crew rakes the ash, opens the dough and sets the table.'
-  },
-  'destaques.kicker': { pt: 'Para começar', en: 'To start' },
-  'destaques.titulo': { pt: 'Sempre na primeira fornada', en: 'Always in the first bake' },
-  'destaques.ver': { pt: 'Ver os catorze pratos', en: 'See all fourteen dishes' },
-  'casa.f1': { pt: 'lugares na soleira do forno', en: 'places on the oven hearth' },
-  'casa.f2': { pt: 'minutos entre uma fornada e outra', en: 'minutes between one bake and the next' },
-  'casa.f3': { pt: 'forno a lenha, sem fritadeira e sem pressa', en: 'wood oven, no fryer and no hurry' },
+    hero_titulo: 'Cabem seis pratos <em>no forno</em>. Nem um a mais.',
+    hero_cta1: 'Ver o cardápio',
+    hero_cta2: 'Montar meu pedido',
+    tabua_rotulo: 'A próxima fornada',
+    tabua_entra: 'entra no forno em',
+    tabua_livres_1: '1 de 6 lugares livre',
+    tabua_livres_n: '{n} de 6 lugares livres',
+    tabua_cheia: 'Fornada cheia',
+    tabua_cta: 'Reservar meu lugar',
 
-  /* cardápio */
-  'cardapio.kicker': { pt: 'Cardápio', en: 'Menu' },
-  'cardapio.titulo': { pt: 'Catorze pratos, um forno', en: 'Fourteen dishes, one oven' },
-  'cardapio.lead': {
-    pt: 'Todos vão ao mesmo forno e todos saem em fornadas. Preços em reais, porções para dividir.',
-    en: 'All of them go into the same oven and all come out in bakes. Prices in reais, portions to share.'
-  },
-  'busca.rotulo': { pt: 'Buscar no cardápio', en: 'Search the menu' },
-  'busca.ph': { pt: 'Buscar prato ou ingrediente', en: 'Search dish or ingredient' },
-  'busca.limpar': { pt: 'Limpar busca', en: 'Clear search' },
-  'filtro.categoria': { pt: 'Categoria', en: 'Category' },
-  'filtro.extras': { pt: 'Restrições', en: 'Restrictions' },
-  'filtro.tudo': { pt: 'Tudo', en: 'All' },
-  'filtro.semGluten': { pt: 'Sem glúten', en: 'No gluten' },
-  'filtro.semLeite': { pt: 'Sem leite', en: 'No milk' },
-  'filtro.vegetariano': { pt: 'Vegetariano', en: 'Vegetarian' },
-  'res.um': { pt: '1 prato', en: '1 dish' },
-  'res.varios': { pt: '{n} pratos', en: '{n} dishes' },
-  'vazio.titulo': { pt: 'Nada no forno com esses filtros', en: 'Nothing in the oven with those filters' },
-  'vazio.texto': { pt: 'Tire um filtro ou busque por outro ingrediente.', en: 'Drop a filter or try another ingredient.' },
-  'vazio.limpar': { pt: 'Limpar filtros', en: 'Clear filters' },
-  'prato.contem': { pt: 'Contém', en: 'Contains' },
-  'prato.semAlerge': { pt: 'Sem alergênicos declarados', en: 'No declared allergens' },
-  'prato.variacoes': { pt: 'Variações', en: 'Variations' },
-  'prato.pedir': { pt: 'Pedir no app', en: 'Order in the app' },
-  'prato.pedirAria': { pt: 'Pedir {prato} no app do celular', en: 'Order {prato} in the phone app' },
+    passos_titulo: 'Três passos e a brasa',
+    passo1_t: 'Escolha a fornada',
+    passo1_x: 'Cada fornada tem seis lugares. Você vê quais das próximas ainda têm espaço e reserva o seu antes de montar o pedido.',
+    passo2_t: 'Monte os pratos',
+    passo2_x: 'Um prato, um lugar. Se pedir quatro pratos, ocupa quatro dos seis — e o forno não aceita o sétimo.',
+    passo3_t: 'Acompanhe até a mesa',
+    passo3_x: 'A tela mostra o prato na fila, dentro do forno, saindo e chegando à mesa. Dezoito minutos de fogo e três de descanso.',
 
-  /* app */
-  'app.kicker': { pt: 'App de pedidos', en: 'Order app' },
-  'app.titulo': { pt: 'Meu pedido', en: 'My order' },
-  'app.lead': { pt: 'Monte, escolha a fornada com lugar livre, acompanhe até a mesa.', en: 'Build it, take a bake with a free place, follow it to the table.' },
-  'aba.rotulo': { pt: 'Telas do app', en: 'App screens' },
-  'aba.montar': { pt: 'Montar', en: 'Build' },
-  'aba.acompanhar': { pt: 'Acompanhar', en: 'Track' },
-  'buscaApp.rotulo': { pt: 'Buscar prato para o pedido', en: 'Search a dish for the order' },
-  'buscaApp.ph': { pt: 'Buscar prato', en: 'Search a dish' },
-  'lista.vazio': { pt: 'Nenhum prato com esse nome. Tente “polenta”.', en: 'No dish by that name. Try “polenta”.' },
-  'lista.abrir': { pt: 'Escolher {prato}', en: 'Choose {prato}' },
-  'folha.titulo': { pt: 'Como você quer?', en: 'How would you like it?' },
-  'folha.fechar': { pt: 'Fechar', en: 'Close' },
-  'folha.add': { pt: 'Adicionar ao pedido', en: 'Add to the order' },
-  'folha.contem': { pt: 'Contém', en: 'Contains' },
-  'carrinho.titulo': { pt: 'Seu pedido', en: 'Your order' },
-  'carrinho.vazio': { pt: 'O pedido está vazio. Toque num prato para escolher a variação.', en: 'The order is empty. Tap a dish to choose a variation.' },
-  'carrinho.lugarUm': { pt: '1 de 6 lugares', en: '1 of 6 places' },
-  'carrinho.lugares': { pt: '{n} de 6 lugares', en: '{n} of 6 places' },
-  'carrinho.total': { pt: 'Total', en: 'Total' },
-  'carrinho.esvaziar': { pt: 'Esvaziar', en: 'Empty' },
-  'carrinho.remover': { pt: 'Remover {prato} do pedido', en: 'Remove {prato} from the order' },
-  'fornada.titulo': { pt: 'Escolher fornada', en: 'Choose a bake' },
-  'fornada.espera': { pt: 'Escolha um prato para liberar as fornadas.', en: 'Pick a dish to unlock the bakes.' },
-  'fornada.cheiaComVoce': { pt: 'Cheia com o seu pedido', en: 'Full with your order' },
-  'fornada.ajuda': { pt: 'Cada prato ocupa um dos seis lugares do forno.', en: 'Every dish takes one of the oven’s six places.' },
-  'fornada.tituloOpcao': { pt: 'Fornada das {h}', en: 'The {h} bake' },
-  'fornada.curta': { pt: 'fornada das {h}', en: '{h} bake' },
-  'fornada.em': { pt: 'em {t}', en: 'in {t}' },
-  'fornada.agora': { pt: 'abre agora', en: 'opening now' },
-  'fornada.livreUm': { pt: '1 lugar livre', en: '1 place free' },
-  'fornada.livres': { pt: '{n} lugares livres', en: '{n} places free' },
-  'fornada.cheia': { pt: 'Fornada cheia', en: 'Bake full' },
-  'fornada.naoCabe': { pt: 'Não cabe: {n} lugares livres', en: 'Won’t fit: {n} places free' },
-  'confirmar': { pt: 'Confirmar pedido', en: 'Confirm order' },
-  'confirmar.ocupado': { pt: 'Confirmando…', en: 'Confirming…' },
-  'erro.semItens': { pt: 'Escolha ao menos um prato antes de confirmar.', en: 'Pick at least one dish before confirming.' },
-  'erro.semFornada': { pt: 'Escolha uma fornada com lugar livre.', en: 'Choose a bake with a free place.' },
-  'erro.cheia': { pt: 'Essa fornada encheu enquanto você escolhia. Escolhemos a próxima com lugar.', en: 'That bake filled up while you were choosing. We picked the next one with room.' },
-  'erro.seis': { pt: 'Uma fornada tem seis lugares. Seu pedido já está completo.', en: 'A bake has six places. Your order is already full.' },
-  'ok.texto': { pt: 'Sua fornada é a das {h}. Acompanhe aqui.', en: 'Your bake is the {h} one. Follow it here.' },
-  'acomp.fornada': { pt: 'Fornada das {h}', en: 'The {h} bake' },
-  'acomp.seusLugaresUm': { pt: '1 lugar seu nesta fornada', en: '1 of your places in this bake' },
-  'acomp.seusLugares': { pt: '{n} lugares seus nesta fornada', en: '{n} of your places in this bake' },
-  'acomp.lugar': { pt: 'lugar {n}', en: 'place {n}' },
-  'acomp.demo': { pt: 'Demonstração: nenhum pedido é preparado de verdade.', en: 'Demo: no order is really cooked.' },
-  'acomp.vazioT': { pt: 'Nenhum pedido no forno', en: 'No order in the oven' },
-  'acomp.vazioD': { pt: 'Monte um pedido e escolha uma fornada com lugar livre.', en: 'Build an order and pick a bake with a free place.' },
-  'acomp.irMontar': { pt: 'Montar pedido', en: 'Build an order' },
-  'acomp.apagar': { pt: 'Apagar pedidos já servidos', en: 'Delete served orders' },
-  'acomp.apagado': { pt: 'Pedidos servidos apagados.', en: 'Served orders deleted.' },
-  'etapa.fila': { pt: 'Na fila do forno', en: 'Queued for the oven' },
-  'etapa.forno': { pt: 'No forno', en: 'In the oven' },
-  'etapa.saindo': { pt: 'Saindo do forno', en: 'Coming out of the oven' },
-  'etapa.mesa': { pt: 'Na mesa', en: 'At the table' },
-  'tempo.restante': { pt: 'faltam {t}', en: '{t} to go' },
-  'tempo.servido': { pt: 'servido', en: 'served' },
-  'remarcado': { pt: 'A fornada das {de} passou. Movemos seu pedido para as {para}.', en: 'The {de} bake passed. We moved your order to {para}.' },
-  'toast.add': { pt: '{prato} no pedido', en: '{prato} added' },
+    destaque_titulo: 'Três pratos que valem a fornada',
+    destaque_sub: 'Do pão que abre o forno ao doce que fecha a noite.',
+    destaque_link: 'Ver os 14 pratos do cardápio',
 
-  /* rodapé */
-  'rodape.demo': {
-    pt: 'Demonstração: o Forno Miúdo é um restaurante fictício. Nada aqui é preparado, cobrado ou entregue de verdade.',
-    en: 'Demo: Forno Miúdo is a fictional restaurant. Nothing here is cooked, charged or delivered for real.'
+    casa_titulo: 'Um forno do tamanho de uma janela',
+    casa_p1: 'O forno veio de uma reforma no prédio vizinho: boca estreita, cúpula baixa, lugar para seis pratos de uma vez. Em vez de trocar por um maior, a gente aprendeu a cozinhar dentro dessa medida.',
+    casa_p2: 'A cada vinte minutos a lenha está no ponto e seis pratos entram. Dezoito minutos depois, saem. Não tem prato feito na hora, não tem fritura e não tem pressa: quem chega sem lugar espera a próxima fornada, e é isso que dá o ritmo da casa.',
+    casa_citacao: 'Seis lugares é pouco para um restaurante. É exatamente o certo para um forno.',
+    casa_autor: 'Nilda Bandeira e Otávio Rangel, donos',
+    casa_fato1_t: 'Lenha', casa_fato1_x: 'Eucalipto da serra, seco três meses.',
+    casa_fato2_t: 'Massa', casa_fato2_x: 'Fermentação lenta, de um dia para o outro.',
+    casa_fato3_t: 'Fornada', casa_fato3_x: 'Seis pratos a cada vinte minutos, todos os dias.',
+    forno_aria: 'Desenho do forno a lenha visto de frente, com seis pratos na boca acesa',
+
+    visita_titulo: 'Onde a lenha acende',
+    visita_end: 'Rua do Forno Miúdo, 6, Santa Tereza',
+    visita_hor: 'Todos os dias, o dia inteiro',
+    visita_nota: 'Não reservamos mesa: reserva-se o lugar na fornada, e ele vale para a mesa. Também não fazemos entrega — o forno é longe demais para o prato chegar quente.',
+
+    rodape_demo: 'Isto é uma demonstração. O Forno Miúdo, o cardápio, os preços e o app são fictícios: nenhum pedido é preparado nem cobrado.',
+    rodape_feito: 'Feito com HTML, CSS e JavaScript, sem banco de dados. Funciona sem internet e guarda o seu pedido no aparelho.',
+
+    car_titulo: 'Cardápio',
+    car_sub: 'Catorze pratos que cabem no forno. Todos saem em fornadas de seis lugares, de vinte em vinte minutos.',
+    car_busca: 'Buscar no cardápio',
+    car_busca_ph: 'Nome, história ou ingrediente',
+    limpar_busca: 'Limpar busca',
+    car_filtro_cat: 'Categoria',
+    car_todos: 'Todos',
+    car_filtros: 'Filtros',
+    car_veg: 'Vegetariano',
+    car_sem_gluten: 'Sem glúten',
+    car_sem_leite: 'Sem leite',
+    car_res_1: '1 prato encontrado',
+    car_res_n: '{n} pratos encontrados',
+    car_nenhum_t: 'Nenhum prato assim',
+    car_nenhum_x: 'Nada combina com “{q}”. Tente outro nome ou solte um filtro: o forno é pequeno, o cardápio não.',
+    car_nenhum_x2: 'Nada combina com esses filtros. Solte um deles para ver mais pratos.',
+    car_limpar: 'Limpar busca e filtros',
+    car_alerg: 'Alergênicos',
+    car_sem_alerg: 'Sem alergênicos declarados',
+    car_veg_tag: 'Vegetariano',
+    car_versoes_1: '1 versão',
+    car_versoes_n: '{n} versões',
+    car_pedir: 'Pedir no app',
+    car_lista_rotulo: 'Pratos do cardápio',
+
+    app_voltar_site: 'Site',
+    app_passo2_sub_1: 'Resta 1 lugar nesta fornada.',
+    app_passo2_sub_n: 'Restam {n} lugares nesta fornada.',
+    app_passo2_cheia: 'Esta fornada está cheia. Escolha outra.',
+    app_livres_1: '1 lugar livre',
+    app_livres_n: '{n} lugares livres',
+    app_cheia: 'cheia',
+    app_busca_ph: 'Buscar prato',
+    app_lista_rotulo: 'Pratos disponíveis',
+    app_abrir_prato: 'Ver versões de {nome}',
+    app_ficha_variacoes: 'Versão',
+    app_ficha_qtd: 'Quantidade',
+    app_menos: 'Menos um',
+    app_mais: 'Mais um',
+    app_adicionar: 'Adicionar {n} · {total}',
+    app_adicionar_cheio: 'Sem lugar nesta fornada',
+    app_ficha_alerg: 'Alergênicos',
+    app_fechar: 'Fechar',
+    app_barra_vazia: 'Escolha uma fornada e toque num prato',
+    app_barra_1: '1 prato · {total}',
+    app_barra_n: '{n} pratos · {total}',
+    app_revisar: 'Revisar pedido',
+    app_revisao_t: 'Confira antes de mandar',
+    app_revisao_fornada: 'Fornada',
+    app_revisao_lugares: 'Lugares',
+    app_revisao_total: 'Total',
+    app_revisao_enviar: 'Mandar para o forno',
+    app_revisao_remover: 'Remover {nome}',
+    app_pedido_t: 'Pedido nº {id}',
+    app_etapa_fila: 'Fila do forno',
+    app_etapa_forno: 'No forno',
+    app_etapa_saiu: 'Saiu do forno',
+    app_etapa_mesa: 'Na mesa',
+    app_etapa_fila_x: 'Entra às {h}',
+    app_etapa_forno_x: 'Sai às {h}',
+    app_etapa_saiu_x: 'Descansa até {h}',
+    app_etapa_mesa_x: 'Servido às {h}',
+    app_feito: 'Pronto. Bom apetite.',
+    app_novo: 'Fazer outro pedido',
+    app_novo_nota: 'Que bom ter você à mesa. O forno segue aceso para a próxima fornada.',
+    app_total: 'Total',
+    app_rodape: 'Demonstração: o Forno Miúdo é fictício e nenhum pedido é preparado nem cobrado.',
   },
-  'rodape.horario': { pt: 'De quarta a domingo, das 18h até a última fornada.', en: 'Wednesday to Sunday, from 6 pm until the last bake.' },
-  'rodape.feito': {
-    pt: 'Feito em HTML, CSS e JS puros, sem servidor: o pedido fica guardado no seu aparelho e funciona sem internet. Sem fotos, cada prato é um desenho em SVG.',
-    en: 'Built with plain HTML, CSS and JS, no server: your order stays on your device and works offline. No photographs, every dish is an SVG drawing.'
-  },
-  'rodape.rotulo': { pt: 'Rodapé', en: 'Footer' }
+
+  en: {
+    marca: 'Forno Miúdo',
+    hero_local: 'Wood-fired oven in Santa Tereza, Rio de Janeiro',
+    hero_legenda_livre: 'Empty white plate: seat free',
+    hero_legenda_ocupado: 'Plate with food: seat taken',
+    car_versoes_rotulo: 'Versions',
+    app_fornada_titulo: 'Pick your batch',
+    app_fornada_texto: 'Every batch has six seats and goes into the oven every twenty minutes. Each dish in your order takes one seat.',
+    app_livre_rotulo: 'free',
+    app_seu: 'yours',
+    app_ocupado_curto: 'taken',
+    app_reservado_rotulo: 'taken',
+    app_lugares_resumo: '{meus} yours · {livres} of 6 free',
+    app_fornada_escolhida: 'Batch at {h}',
+    app_pratos_titulo: 'Build your plates',
+    app_sacola_rotulo: 'Your order',
+    app_cena_0: 'On the hearth, waiting its turn',
+    app_cena_1: 'Inside, baking on the hot stone',
+    app_cena_2: 'Coming out, still steaming',
+    app_cena_3: 'On the table, ready to eat',
+    app_demo_40s: 'Demo: from entering the oven to the table takes 40 seconds. Just watch it happen here.',
+    app_usar_esta: 'Pick dishes',
+    app_etapa_fila_x: 'Goes in at {h}',
+    app_etapa_forno_x: 'In the oven until {h}',
+    app_etapa_saiu_x: 'At the table at {h}',
+    app_etapa_mesa_x: 'On the table since {h}',
+    app_aviso_7: 'All 6 seats in this batch are taken. Tap “Review order” to remove a dish, or pick another time.',
+    app_aviso_passou: 'Your chosen batch time has passed. We saved your dishes for the {h} batch — pick another time if you prefer.',
+    app_erro_cheia_acao: 'Not enough room for all those dishes in this batch. Remove a dish in review or pick another time above.',
+    mesa_posta_aria: 'Table set with the dishes from your order',
+    legenda_aria: 'How to read the plates in the oven',
+    proxima_aria: 'Next batch',
+    convite_titulo: 'Take the oven with you',
+    convite_texto: 'The same ordering app, right on your phone.',
+    convite_android: 'Download Android app',
+    convite_android_sub: '.apk file · Android 8 or newer',
+    convite_iphone: 'Download iPhone package',
+    convite_iphone_sub: '.ipa file · install outside the App Store',
+    convite_nota: 'Free, and no order is charged.',
+    app_falta_entrar: 'into the oven in {t}',
+    app_falta_forno: '{t} left in the oven',
+    app_falta_mesa: 'at the table in {t}',
+    app_adicionar_rapido: 'Add {nome}',
+    app_na_fornada_1: '1 in this batch',
+    app_na_fornada_n: '{n} in this batch',
+    app_voltar: 'Back',
+    app_anuncio_add: '{nome} took seat {n} of the batch.',
+    hero_vivo: 'Live: every few seconds another dish goes into the oven mouth.',
+    hero_proximas: 'Next batches',
+    app_etapa_saiu_x: 'At the table at {h}',
+    pular: 'Skip to content',
+    nav_rotulo: 'Main navigation',
+    nav_inicio: 'Home',
+    nav_cardapio: 'Menu',
+    nav_casa: 'The house',
+    nav_app: 'The app',
+    idioma_aria: 'Switch to Portuguese',
+
+    hero_titulo: 'Six plates fit <em>in the oven</em>. Not one more.',
+    hero_cta1: 'See the menu',
+    hero_cta2: 'Build my order',
+    tabua_rotulo: 'The next batch',
+    tabua_entra: 'goes into the oven in',
+    tabua_livres_1: '1 of 6 seats free',
+    tabua_livres_n: '{n} of 6 seats free',
+    tabua_cheia: 'Batch full',
+    tabua_cta: 'Book my seat',
+
+    passos_titulo: 'Three steps and the embers',
+    passo1_t: 'Pick the batch',
+    passo1_x: 'Every batch holds six seats. You see which of the next ones still have room and book yours before you build the order.',
+    passo2_t: 'Build the plates',
+    passo2_x: 'One plate, one seat. Order four plates and you take four of the six — the oven will not take a seventh.',
+    passo3_t: 'Follow it to the table',
+    passo3_x: 'The screen shows the plate queued, in the oven, out of the oven and on the table. Eighteen minutes of fire, three of rest.',
+
+    destaque_titulo: 'Three plates worth the batch',
+    destaque_sub: 'From the bread that opens the oven to the sweet that closes the night.',
+    destaque_link: 'See all 14 dishes',
+
+    casa_titulo: 'An oven the size of a window',
+    casa_p1: 'The oven came from a renovation next door: narrow mouth, low dome, room for six plates at a time. Instead of swapping it for a bigger one, we learned to cook inside that measure.',
+    casa_p2: 'Every twenty minutes the wood is ready and six plates go in. Eighteen minutes later they come out. Nothing is made to order, nothing is fried and nothing is rushed: if you arrive without a seat you wait for the next batch, and that is what sets the rhythm of the house.',
+    casa_citacao: 'Six seats is little for a restaurant. It is exactly right for an oven.',
+    casa_autor: 'Nilda Bandeira and Otávio Rangel, owners',
+    casa_fato1_t: 'Wood', casa_fato1_x: 'Eucalyptus from the hills, dried three months.',
+    casa_fato2_t: 'Dough', casa_fato2_x: 'Slow fermentation, from one day to the next.',
+    casa_fato3_t: 'Batch', casa_fato3_x: 'Six plates every twenty minutes, every day.',
+    forno_aria: 'Drawing of the wood-fired oven seen from the front, six plates in the lit mouth',
+
+    visita_titulo: 'Where the wood gets lit',
+    visita_end: 'Rua do Forno Miúdo, 6, Santa Tereza',
+    visita_hor: 'Every day, all day long',
+    visita_nota: 'We do not take table reservations: you book a seat in the batch and it counts for the table too. We do not deliver either — the oven is too far for a plate to arrive hot.',
+
+    rodape_demo: 'This is a demonstration. Forno Miúdo, its menu, prices and app are fictional: no order is cooked or charged.',
+    rodape_feito: 'Built with HTML, CSS and JavaScript, no database. It works offline and keeps your order on this device.',
+
+    car_titulo: 'Menu',
+    car_sub: 'Fourteen dishes that fit the oven. All of them come out in batches of six seats, every twenty minutes.',
+    car_busca: 'Search the menu',
+    car_busca_ph: 'Name, story or ingredient',
+    limpar_busca: 'Clear search',
+    car_filtro_cat: 'Category',
+    car_todos: 'All',
+    car_filtros: 'Filters',
+    car_veg: 'Vegetarian',
+    car_sem_gluten: 'Gluten free',
+    car_sem_leite: 'Milk free',
+    car_res_1: '1 dish found',
+    car_res_n: '{n} dishes found',
+    car_nenhum_t: 'No dish like that',
+    car_nenhum_x: 'Nothing matches “{q}”. Try another name or loosen a filter: the oven is small, the menu is not.',
+    car_nenhum_x2: 'Nothing matches those filters. Loosen one of them to see more dishes.',
+    car_limpar: 'Clear search and filters',
+    car_alerg: 'Allergens',
+    car_sem_alerg: 'No declared allergens',
+    car_veg_tag: 'Vegetarian',
+    car_versoes_1: '1 version',
+    car_versoes_n: '{n} versions',
+    car_pedir: 'Order in the app',
+    car_lista_rotulo: 'Menu dishes',
+
+    app_voltar_site: 'Site',
+    app_passo2_sub_1: '1 seat left in this batch.',
+    app_passo2_sub_n: '{n} seats left in this batch.',
+    app_passo2_cheia: 'This batch is full. Pick another one.',
+    app_livres_1: '1 seat free',
+    app_livres_n: '{n} seats free',
+    app_cheia: 'full',
+    app_busca_ph: 'Search dishes',
+    app_lista_rotulo: 'Available dishes',
+    app_abrir_prato: 'See versions of {nome}',
+    app_ficha_variacoes: 'Version',
+    app_ficha_qtd: 'Quantity',
+    app_menos: 'One less',
+    app_mais: 'One more',
+    app_adicionar: 'Add {n} · {total}',
+    app_adicionar_cheio: 'No seat left in this batch',
+    app_ficha_alerg: 'Allergens',
+    app_fechar: 'Close',
+    app_barra_vazia: 'Pick a batch and tap a dish',
+    app_barra_1: '1 plate · {total}',
+    app_barra_n: '{n} plates · {total}',
+    app_revisar: 'Review order',
+    app_revisao_t: 'Check before sending',
+    app_revisao_fornada: 'Batch',
+    app_revisao_lugares: 'Seats',
+    app_revisao_total: 'Total',
+    app_revisao_enviar: 'Send to the oven',
+    app_revisao_remover: 'Remove {nome}',
+    app_pedido_t: 'Order #{id}',
+    app_etapa_fila: 'Oven queue',
+    app_etapa_forno: 'In the oven',
+    app_etapa_saiu: 'Out of the oven',
+    app_etapa_mesa: 'On the table',
+    app_etapa_fila_x: 'Goes in at {h}',
+    app_etapa_forno_x: 'Out at {h}',
+    app_etapa_saiu_x: 'Rests until {h}',
+    app_etapa_mesa_x: 'Served at {h}',
+    app_feito: 'Done. Enjoy it.',
+    app_novo: 'Start another order',
+    app_novo_nota: 'So glad to have had you at the table. The oven stays lit for the next batch.',
+    app_total: 'Total',
+    app_rodape: 'Demonstration: Forno Miúdo is fictional and no order is cooked or charged.',
+  }
 };

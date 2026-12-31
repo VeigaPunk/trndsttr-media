@@ -1,179 +1,170 @@
-/* Forno Miúdo — cardápio: busca por nome ou ingrediente e filtros que se combinam */
+/* Forno Miúdo — cardápio: busca sem acento, filtros por categoria e por alergênicos. */
+
 (function () {
   'use strict';
 
-  const D = FM.dados;
-  const F = FM.forno;
-  const esc = FM.ferramentas.escapar;
+  const elLista = document.getElementById('lista');
+  const elVazio = document.getElementById('vazio');
+  const elContagem = document.getElementById('contagem');
+  const elLimpar = document.getElementById('limpar');
+  const elBusca = document.getElementById('busca');
+  const elBuscaLimpar = document.getElementById('busca-limpar');
+  const elControles = document.getElementById('controles');
+  const chipsCat = document.getElementById('chips-cat');
+  const chipsFiltros = document.getElementById('chips-filtros');
 
-  const lista = document.getElementById('lista');
-  const vazio = document.getElementById('vazio');
-  const resultado = document.getElementById('resultado');
-  const campo = document.getElementById('busca');
-  const botaoLimpar = document.getElementById('limparBusca');
-  const chipsCategoria = document.getElementById('chipsCategoria');
-  const chipsExtras = document.getElementById('chipsExtras');
+  const estado = { q: '', cat: 'todos', veg: false, semGluten: false, semLeite: false };
+  let montadoPara = null;
 
-  const EXTRA_KEYS = [
-    { id: 'semGluten', rot: 'filtro.semGluten' },
-    { id: 'semLeite', rot: 'filtro.semLeite' },
-    { id: 'veg', rot: 'filtro.vegetariano' }
+  const FILTROS = [
+    { id: 'veg', chave: 'car_veg' },
+    { id: 'semGluten', chave: 'car_sem_gluten' },
+    { id: 'semLeite', chave: 'car_sem_leite' }
   ];
 
-  const filtro = { cat: 'tudo', semGluten: false, semLeite: false, veg: false, q: '' };
-
-  function normalizar(s) {
-    return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  function normaliza(txt) {
+    return String(txt).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   }
 
-  function palheiro(p) {
-    const partes = [D.L(p.nome), D.L(p.historia)];
-    p.alerge.forEach(function (a) { partes.push(D.L(FM.alergenicos[a])); });
-    p.vars.forEach(function (v) { partes.push(D.L(v.rot)); });
-    return normalizar(partes.join(' '));
-  }
+  function montarChips() {
+    if (montadoPara === FM.idioma) return;
+    montadoPara = FM.idioma;
 
-  function passa(p) {
-    if (filtro.cat !== 'tudo' && p.cat !== filtro.cat) return false;
-    if (filtro.semGluten && p.alerge.indexOf('gluten') >= 0) return false;
-    if (filtro.semLeite && p.alerge.indexOf('leite') >= 0) return false;
-    if (filtro.veg && !p.veg) return false;
-    const q = normalizar(filtro.q.trim());
-    if (q && palheiro(p).indexOf(q) < 0) return false;
-    return true;
-  }
+    const cats = [{ id: 'todos', rotulo: FM.t('car_todos') }].concat(
+      CATEGORIAS.map(function (c) { return { id: c.id, rotulo: c.nome[FM.idioma] }; })
+    );
 
-  function cartao(p, indice) {
-    const nome = esc(D.L(p.nome));
-    const alerge = p.alerge.length
-      ? '<p class="prato__alergia"><span>' + D.t('prato.contem') + '</span>' +
-        p.alerge.map(function (a) {
-          return '<span class="etq">' + esc(D.L(FM.alergenicos[a])) + '</span>';
-        }).join('') + '</p>'
-      : '<p class="prato__alergia"><span class="etq">' + D.t('prato.semAlerge') + '</span></p>';
-
-    const vars = p.vars.map(function (v) {
-      return '<li><span>' + esc(D.L(v.rot)) + '</span><b>' + D.reais(p.preco + v.mais) + '</b></li>';
+    chipsCat.innerHTML = cats.map(function (c) {
+      return '<span class="chip chip--cat">' +
+        '<input type="radio" name="cat" id="cat-' + c.id + '" value="' + c.id + '"' +
+        (estado.cat === c.id ? ' checked' : '') + '>' +
+        '<label for="cat-' + c.id + '">' + FM.esc(c.rotulo) + '</label>' +
+        '</span>';
     }).join('');
 
-    return '<article class="prato" id="' + p.id + '" data-od-id="prato-' + p.id + '">' +
-      '<div class="prato__cabeca">' +
-        '<div class="prato__arte">' + FM.pratoSVG(p.arte, { seed: p.id, sombra: true }) + '</div>' +
-        '<div class="prato__info">' +
-          '<h2 class="prato__nome">' + nome + '</h2>' +
-          '<p class="prato__preco">' + D.reais(p.preco) + '</p>' +
-          alerge +
-        '</div>' +
-      '</div>' +
-      '<div class="prato__corpo">' +
-        '<p class="prato__hist">' + esc(D.L(p.historia)) + '</p>' +
-        '<div class="prato__vars">' +
-          '<p class="prato__vars_titulo">' + D.t('prato.variacoes') + '</p>' +
-          '<ul class="vars">' + vars + '</ul>' +
-        '</div>' +
-        '<div class="prato__acao">' +
-          '<a class="btn btn--cobalto btn--pequeno" href="app/index.html?prato=' + p.id + '" ' +
-            'aria-label="' + esc(D.t('prato.pedirAria', { prato: D.L(p.nome) })) + '">' +
-            D.t('prato.pedir') + '</a>' +
-        '</div>' +
-      '</div>' +
-    '</article>';
-  }
-
-  function desenharChips() {
-    chipsCategoria.innerHTML =
-      '<button class="chip" type="button" data-cat="tudo" aria-pressed="' + (filtro.cat === 'tudo') + '">' +
-        D.t('filtro.tudo') + '</button>' +
-      FM.categorias.map(function (c) {
-        return '<button class="chip" type="button" data-cat="' + c.id + '" aria-pressed="' + (filtro.cat === c.id) + '">' +
-          esc(D.L(c.rot)) + '</button>';
-      }).join('');
-
-    chipsExtras.innerHTML = EXTRA_KEYS.map(function (e) {
-      return '<button class="chip" type="button" data-extra="' + e.id + '" aria-pressed="' + (!!filtro[e.id]) + '">' +
-        D.t(e.rot) + '</button>';
+    chipsFiltros.innerHTML = FILTROS.map(function (f) {
+      return '<span class="chip">' +
+        '<input type="checkbox" id="f-' + f.id + '" data-filtro="' + f.id + '"' +
+        (estado[f.id] ? ' checked' : '') + '>' +
+        '<label for="f-' + f.id + '">' + FM.esc(FM.t(f.chave)) + '</label>' +
+        '</span>';
     }).join('');
   }
 
-  function desenharLista() {
-    const achados = FM.pratos.filter(passa);
-    lista.innerHTML = achados.map(cartao).join('');
-    lista.hidden = achados.length === 0;
-    vazio.hidden = achados.length !== 0;
-    resultado.textContent = achados.length === 1
-      ? D.t('res.um')
-      : D.t('res.varios', { n: achados.length });
+  function filtrar() {
+    const q = normaliza(estado.q.trim());
+    return PRATOS.filter(function (p) {
+      if (estado.cat !== 'todos' && p.cat !== estado.cat) return false;
+      if (estado.veg && !p.veg) return false;
+      if (estado.semGluten && p.alg.indexOf('gluten') >= 0) return false;
+      if (estado.semLeite && p.alg.indexOf('leite') >= 0) return false;
+      if (!q) return true;
+
+      const cat = FM.categoriaPorId(p.cat);
+      const texto = [
+        p.nome.pt, p.nome.en,
+        p.historia.pt, p.historia.en,
+        cat.nome.pt, cat.nome.en,
+        p.variacoes.map(function (v) { return v.pt + ' ' + v.en; }).join(' '),
+        p.alg.map(function (a) { return ALERGENOS[a].pt + ' ' + ALERGENOS[a].en; }).join(' ')
+      ].join(' ');
+      return normaliza(texto).indexOf(q) >= 0;
+    });
   }
 
-  function desenharTudo() {
-    desenharChips();
-    desenharLista();
+  function itemHTML(p) {
+    const cat = FM.categoriaPorId(p.cat);
+    const alergicos = p.alg.length
+      ? p.alg.map(function (a) { return FM.esc(ALERGENOS[a][FM.idioma]); }).join(', ')
+      : FM.t('car_sem_alerg');
+
+    const versoes = p.variacoes.map(function (v) {
+      return FM.esc(v[FM.idioma]) + (v.mais ? ' (+' + FM.moeda(v.mais) + ')' : '');
+    }).join(' · ');
+
+    return '<li class="prato-item">' +
+      '<a class="prato-arte" href="app/index.html?prato=' + encodeURIComponent(p.id) + '" tabindex="-1" aria-hidden="true">' +
+        pratoSVG(p) + '</a>' +
+      '<div class="prato-info">' +
+        '<p class="prato-cat">' + FM.esc(cat.nome[FM.idioma]) + '</p>' +
+        '<h2>' + FM.esc(p.nome[FM.idioma]) + '</h2>' +
+        '<p class="prato-linha"><span class="preco">' + FM.moeda(p.preco) + '</span></p>' +
+        '<p class="prato-hist">' + FM.esc(p.historia[FM.idioma]) + '</p>' +
+        '<p class="prato-versoes"><b>' + FM.t('car_versoes_rotulo') + ':</b> ' + versoes + '</p>' +
+        '<p class="prato-alerg"><b>' + FM.t('car_alerg') + ':</b> ' + alergicos +
+          (p.veg ? ' <span class="tag">' + FM.t('car_veg_tag') + '</span>' : '') +
+        '</p>' +
+        '<a class="btn" href="app/index.html?prato=' + encodeURIComponent(p.id) + '">' +
+          FM.t('car_pedir') + '</a>' +
+      '</div>' +
+    '</li>';
   }
 
-  function atualizarBotaoLimpar() {
-    botaoLimpar.hidden = campo.value.length === 0;
+  function render() {
+    montarChips();
+    const lista = filtrar();
+
+    elLista.hidden = lista.length === 0;
+    elLista.innerHTML = lista.map(itemHTML).join('');
+
+    if (lista.length) {
+      elVazio.innerHTML = '';
+    } else {
+      const q = estado.q.trim();
+      elVazio.innerHTML = '<div class="vazio">' +
+        '<div class="vazio-prato">' + pratoSVG({ id: 'prato-vazio', desenho: 'vazio' }) + '</div>' +
+        '<h2>' + FM.t('car_nenhum_t') + '</h2>' +
+        '<p>' + (q ? FM.t('car_nenhum_x', { q: FM.esc(q) }) : FM.t('car_nenhum_x2')) + '</p>' +
+        '<button class="btn btn--fantasma" type="button" id="limpar-vazio">' + FM.t('car_limpar') + '</button>' +
+      '</div>';
+    }
+
+    elContagem.textContent = FM.tn('car_res', lista.length);
+
+    const temFiltro = !!(estado.q.trim() || estado.cat !== 'todos' || estado.veg || estado.semGluten || estado.semLeite);
+    elLimpar.hidden = !temFiltro;
+    elBuscaLimpar.hidden = !estado.q;
   }
 
-  /* ───────── eventos ───────── */
-  campo.addEventListener('input', function () {
-    filtro.q = campo.value;
-    atualizarBotaoLimpar();
-    desenharLista();
+  function limparTudo() {
+    estado.q = '';
+    estado.cat = 'todos';
+    estado.veg = false;
+    estado.semGluten = false;
+    estado.semLeite = false;
+    elBusca.value = '';
+    montadoPara = null;
+    render();
+    elBusca.focus();
+  }
+
+  elBusca.addEventListener('input', function () {
+    estado.q = elBusca.value;
+    render();
   });
 
-  document.getElementById('formBusca').addEventListener('submit', function (ev) {
-    ev.preventDefault();
-    desenharLista();
+  elBuscaLimpar.addEventListener('click', function () {
+    estado.q = '';
+    elBusca.value = '';
+    render();
+    elBusca.focus();
   });
 
-  botaoLimpar.addEventListener('click', function () {
-    campo.value = '';
-    filtro.q = '';
-    atualizarBotaoLimpar();
-    desenharLista();
-    campo.focus();
+  elControles.addEventListener('change', function (ev) {
+    const alvo = ev.target;
+    if (alvo.name === 'cat') {
+      estado.cat = alvo.value;
+      render();
+    } else if (alvo.dataset && alvo.dataset.filtro) {
+      estado[alvo.dataset.filtro] = alvo.checked;
+      render();
+    }
   });
 
-  chipsCategoria.addEventListener('click', function (ev) {
-    const b = ev.target.closest('button[data-cat]');
-    if (!b) return;
-    filtro.cat = b.getAttribute('data-cat');
-    desenharChips();
-    desenharLista();
-    const deNovo = chipsCategoria.querySelector('button[data-cat="' + filtro.cat + '"]');
-    if (deNovo) deNovo.focus();
+  document.addEventListener('click', function (ev) {
+    const alvo = ev.target.closest ? ev.target.closest('#limpar, #limpar-vazio') : null;
+    if (alvo) limparTudo();
   });
 
-  chipsExtras.addEventListener('click', function (ev) {
-    const b = ev.target.closest('button[data-extra]');
-    if (!b) return;
-    const chave = b.getAttribute('data-extra');
-    filtro[chave] = !filtro[chave];
-    desenharChips();
-    desenharLista();
-    const deNovo = chipsExtras.querySelector('button[data-extra="' + chave + '"]');
-    if (deNovo) deNovo.focus();
-  });
-
-  document.getElementById('limparTudo').addEventListener('click', function () {
-    filtro.cat = 'tudo';
-    filtro.semGluten = false;
-    filtro.semLeite = false;
-    filtro.veg = false;
-    filtro.q = '';
-    campo.value = '';
-    atualizarBotaoLimpar();
-    desenharTudo();
-    campo.focus();
-  });
-
-  document.getElementById('btnIdioma').addEventListener('click', function () {
-    D.trocarIdioma();
-    D.traducaoEstatica();
-    desenharTudo();
-  });
-
-  D.traducaoEstatica();
-  desenharTudo();
-  atualizarBotaoLimpar();
+  FM.iniciar(render);
 })();

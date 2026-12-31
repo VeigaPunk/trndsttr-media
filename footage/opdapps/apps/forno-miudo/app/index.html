@@ -3,121 +3,48 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title data-i18n="app.tituloDoc">Pedidos — Forno Miúdo</title>
-<link rel="icon" href="../icon.svg" type="image/svg+xml">
-  <meta name="description" content="App de pedidos do Forno Miúdo: monte o pedido, escolha a fornada com lugar livre e acompanhe os pratos do forno até a mesa.">
-  <meta name="theme-color" content="#122a63">
+  <title>Fornada e pedido — Forno Miúdo</title>
+  <meta name="description" content="Escolha a fornada com lugar livre, monte seu pedido e acompanhe os pratos do forno até a mesa.">
+  <meta name="theme-color" content="#f3f6fb">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23fff' stroke='%231c3f94' stroke-width='4'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23d4571a'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../vendor/fonts/fonts.css">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/app.css">
 </head>
-<body class="app">
-  <a class="pular" href="#conteudo" data-i18n="pular">Pular para o conteúdo</a>
+<body class="app-corpo">
+<a class="pular" href="#app" data-i18n="pular">Pular para o conteúdo</a>
 
-  <header class="topo-app">
-    <a class="marca" href="../index.html">
-      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-        <circle cx="16" cy="16" r="14" fill="var(--agate)" stroke="var(--cobalt)" stroke-width="2.6"/>
-        <circle cx="16" cy="16" r="4.2" fill="var(--ember)"/>
-        <g fill="var(--cobalt-deep)">
-          <circle cx="16" cy="8.4" r="1.9"/>
-          <circle cx="22.6" cy="12.2" r="1.9"/>
-          <circle cx="22.6" cy="19.8" r="1.9"/>
-          <circle cx="16" cy="23.6" r="1.9"/>
-          <circle cx="9.4" cy="19.8" r="1.9"/>
-          <circle cx="9.4" cy="12.2" r="1.9"/>
-        </g>
-      </svg>
-      <span data-i18n="marca">Forno Miúdo</span>
+<header class="app-topo">
+  <div class="app-topo-in">
+    <a class="app-volta" href="../index.html">
+      <span aria-hidden="true">←</span><span data-i18n="app_voltar_site">Site</span>
     </a>
-    <button class="btn-idioma" type="button" id="btnIdioma" data-idioma-rotulo>
-        <span class="visually-hidden" data-i18n="idioma">English</span>
-        <span aria-hidden="true" data-i18n="idioma.curto">EN</span>
-      </button>
-  </header>
-
-  <main class="app__conteudo" id="conteudo">
-    <p class="kicker" data-i18n="app.kicker">App de pedidos</p>
-    <h1 data-i18n="app.titulo">Meu pedido</h1>
-    <p class="app__lead" data-i18n="app.lead">Monte, escolha a fornada com lugar livre, acompanhe até a mesa.</p>
-
-    <div class="abas" role="tablist" aria-label="Telas do app" data-i18n-aria="aba.rotulo">
-      <button class="aba" role="tab" type="button" id="abaMontar" aria-controls="painelMontar" aria-selected="true" data-i18n="aba.montar">Montar</button>
-      <button class="aba" role="tab" type="button" id="abaAcompanhar" aria-controls="painelAcompanhar" aria-selected="false">
-        <span data-i18n="aba.acompanhar">Acompanhar</span>
-        <span class="aba__conta" id="contaPedidos" hidden></span>
-      </button>
-    </div>
-
-    <!-- ───── montar ───── -->
-    <section class="painel" id="painelMontar" role="tabpanel" aria-labelledby="abaMontar" tabindex="0" data-od-id="montar">
-      <div class="busca-app">
-        <label class="visually-hidden" for="buscaApp" data-i18n="buscaApp.rotulo">Buscar prato para o pedido</label>
-        <input type="search" id="buscaApp" autocomplete="off" spellcheck="false"
-               placeholder="Buscar prato" data-i18n-ph="buscaApp.ph">
-      </div>
-
-      <ul class="pratos-app" id="listaPratos"></ul>
-      <p class="app__vazio" id="listaVazia" hidden data-i18n="lista.vazio">Nenhum prato com esse nome. Tente “polenta”.</p>
-
-      <section class="bloco" id="blocoCarrinho" aria-labelledby="tituloCarrinho">
-        <div class="bloco__cabeca">
-          <h2 id="tituloCarrinho" data-i18n="carrinho.titulo">Seu pedido</h2>
-          <button class="btn-texto" type="button" id="btnEsvaziar" data-i18n="carrinho.esvaziar">Esvaziar</button>
-        </div>
-        <div class="carrinho" id="carrinho"></div>
-      </section>
-
-      <section class="bloco" id="blocoFornada" aria-labelledby="tituloFornada">
-        <h2 id="tituloFornada" data-i18n="fornada.titulo">Escolher fornada</h2>
-        <p class="bloco__ajuda" data-i18n="fornada.ajuda">Cada prato ocupa um dos seis lugares do forno.</p>
-        <div class="fornadas" id="fornadas"></div>
-      </section>
-    </section>
-
-    <!-- ───── acompanhar ───── -->
-    <section class="painel" id="painelAcompanhar" role="tabpanel" aria-labelledby="abaAcompanhar" tabindex="0" hidden data-od-id="acompanhar">
-      <div id="grupos"></div>
-      <div class="vazio-app" id="acompanharVazio" hidden>
-        <h2 data-i18n="acomp.vazioT">Nenhum pedido no forno</h2>
-        <p data-i18n="acomp.vazioD">Monte um pedido e escolha uma fornada com lugar livre.</p>
-        <button class="btn btn--cobalto" type="button" id="btnIrMontar" data-i18n="acomp.irMontar">Montar pedido</button>
-      </div>
-      <p class="app__nota" id="notaDemo" data-i18n="acomp.demo">Demonstração: nenhum pedido é preparado de verdade.</p>
-      <p class="app__nota"><button class="btn-texto" type="button" id="btnApagar" hidden data-i18n="acomp.apagar">Apagar pedidos já servidos</button></p>
-    </section>
-
-    <p class="app__aviso" id="aviso" role="status" hidden></p>
-  </main>
-
-  <div class="barra" id="barra" data-od-id="barra-pedido">
-    <div class="barra__resumo">
-      <span class="barra__lugares" id="barraLugares">0 de 6 lugares</span>
-      <span class="barra__total"><span data-i18n="carrinho.total">Total</span> <b id="barraTotal">R$ 0,00</b></span>
-    </div>
-    <button class="btn btn--brasa btn--largo" type="button" id="btnConfirmar" data-i18n="confirmar">Confirmar pedido</button>
-    <p class="barra__erro" id="barraErro" role="alert" hidden></p>
+    <span class="app-marca" data-i18n="marca">Forno Miúdo</span>
+    <button class="idioma" type="button" data-acao="idioma" aria-label="Mudar para inglês">
+      <span data-idioma="pt">PT</span><span class="idioma-sep" aria-hidden="true">/</span><span data-idioma="en">EN</span>
+    </button>
   </div>
+</header>
 
-  <!-- folha de variação -->
-  <dialog class="folha" id="folha" aria-labelledby="folhaTitulo">
-    <div class="folha__topo">
-      <h2 class="folha__titulo" id="folhaTitulo"></h2>
-      <button class="folha__fechar" type="button" id="folhaFechar" aria-label="Fechar" data-i18n-aria="folha.fechar">
-        <span aria-hidden="true">×</span>
-      </button>
-    </div>
-    <div class="folha__corpo" id="folhaCorpo"></div>
-    <div class="folha__pe">
-      <button class="btn btn--brasa btn--largo" type="button" id="folhaAdd" data-i18n="folha.add">Adicionar ao pedido</button>
-    </div>
-  </dialog>
+<main id="app" class="app" data-od-id="app">
+  <noscript>
+    <p class="demo">O app do Forno Miúdo precisa de JavaScript para montar e guardar o seu pedido.</p>
+  </noscript>
+</main>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<footer class="app-pe">
+  <p class="demo" data-i18n="app_rodape">Demonstração: o Forno Miúdo é fictício e nenhum pedido é preparado nem cobrado.</p>
+</footer>
 
-  <script src="../dados.js"></script>
-  <script src="../js/pratos.js"></script>
-  <script src="../js/forno.js"></script>
-  <script src="../js/app.js"></script>
+<div id="barra" class="barra-acao" hidden></div>
+
+<dialog id="dlg-prato" class="folha" aria-labelledby="dlg-prato-titulo"></dialog>
+<dialog id="dlg-revisao" class="folha" aria-labelledby="dlg-revisao-titulo"></dialog>
+
+<script src="../dados.js"></script>
+<script src="../js/desenhos.js"></script>
+<script src="../js/forno-arte.js"></script>
+<script src="../js/comum.js"></script>
+<script src="../js/app.js"></script>
 </body>
 </html>
