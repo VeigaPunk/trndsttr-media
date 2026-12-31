@@ -119,17 +119,32 @@
         '</g>'
       : '';
     return '<g class="fb-anim">' +
-      '<ellipse cx="' + (p.x + 3) + '" cy="' + (p.y + 7) + '" rx="' + f1(p.w * .5) + '" ry="' + f1(p.w * .22) + '" fill="#0c0604" opacity=".52" filter="url(#fm-b4)"/>' +
+      '<ellipse class="fb-sombra" cx="' + (p.x + 3) + '" cy="' + (p.y + 7) + '" rx="' + f1(p.w * .5) + '" ry="' + f1(p.w * .22) + '" fill="#0c0604" opacity=".52" filter="url(#fm-b4)"/>' +
       halo +
       '<g transform="translate(' + p.x + ' ' + p.y + ') scale(' + sx.toFixed(3) + ' ' + sy.toFixed(3) + ') translate(-100 -100)">' + miolo + '</g>' +
       calor +
       '</g>';
   }
 
-  function slotCompletoHTML(l) {
+  /* a pedra da boca: onde os pratos do pedido esperam a vez e para onde voltam ao sair.
+     Ficam lado a lado na frente do forno, todos à vista: grandes quando são poucos,
+     mais juntos quando são seis. */
+  function naPedraDe(k, n) {
+    const w = Math.min(128, Math.floor(576 / n) - 8);
+    return { x: 320 + (k - (n - 1) / 2) * (w + 8), y: 541 - w * .22, w: w };
+  }
+
+  function slotCompletoHTML(l, naPedra) {
     const est = l ? l.estado : 'livre';
     const i = l && l.i !== undefined ? l.i : 0;
-    return '<g class="fb-lugar fb-lugar--' + est + '" data-indice="' + i + '">' +
+    let estilo = '';
+    if (naPedra) {
+      const p = POS[i];
+      const d = naPedraDe(naPedra.k, naPedra.n);
+      estilo = ' style="--px:' + f1(d.x - p.x) + 'px;--py:' + f1(d.y - p.y) + 'px;--pk:' + (d.w / p.w).toFixed(3) +
+        ';--ordem:' + naPedra.k + ';transform-origin:' + p.x + 'px ' + p.y + 'px"';
+    }
+    return '<g class="fb-lugar fb-lugar--' + est + '" data-indice="' + i + '"' + estilo + '>' +
       lugarInnerHTML(Object.assign({}, l, { _idx: i })) + '</g>';
   }
 
@@ -139,9 +154,19 @@
     const byIdx = [];
     lugares.forEach(function (l) { byIdx[l.i !== undefined ? l.i : byIdx.length] = l; });
 
-    const pratosHTML = [0, 1, 2, 3, 4, 5].map(function (idx) {
-      return slotCompletoHTML(Object.assign({}, byIdx[idx] || { estado: 'livre', prato: null }, { i: idx }));
-    }).join('');
+    /* no acompanhamento do pedido (opcoes.pedra), os meus pratos são desenhados por último,
+       na frente da pedra da boca, para nunca sumirem atrás dela */
+    const naFrente = [];
+    if (opcoes && opcoes.pedra) {
+      for (let idx = 0; idx < 6; idx++) if (byIdx[idx] && byIdx[idx].estado === 'meu') naFrente.push(idx);
+    }
+    let pratosHTML = '', frenteHTML = '';
+    [0, 1, 2, 3, 4, 5].forEach(function (idx) {
+      const l = Object.assign({}, byIdx[idx] || { estado: 'livre', prato: null }, { i: idx });
+      const k = naFrente.indexOf(idx);
+      if (k >= 0) frenteHTML += slotCompletoHTML(l, { k: k, n: naFrente.length });
+      else pratosHTML += slotCompletoHTML(l);
+    });
 
     return '<svg class="forno-boca ' + (opcoes && opcoes.classe ? opcoes.classe : '') + '" viewBox="0 0 640 590" role="img" aria-label="' + FM.esc(opcoes && opcoes.aria ? opcoes.aria : '') + '" focusable="false">' +
       '<defs>' +
@@ -171,6 +196,7 @@
       '<path d="M100 520 V340 A220 214 0 0 1 540 340 V520" fill="none" stroke="#122b66" stroke-width="3.5"/>' +
       '<path d="M22 516 H618 L630 566 H10 Z" fill="#fbfcfe" stroke="#1c3f94" stroke-width="3.5" stroke-linejoin="round"/>' +
       '<path d="M16 548 H624" stroke="#1c3f94" stroke-width="1.6" opacity=".4"/>' +
+      (frenteHTML ? '<g class="fb-frente">' + frenteHTML + '</g>' : '') +
       '<g fill="#ff9a3c" class="faiscas">' +
       '<circle class="faisca faisca-1" cx="134" cy="350" r="2.4"/><circle class="faisca faisca-2" cx="508" cy="342" r="2.2"/>' +
       '</g>' +

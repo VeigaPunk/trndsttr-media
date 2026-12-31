@@ -354,21 +354,21 @@
 
 .palco-forno { margin-top: var(--e4); position: relative; border-radius: 24px; }
 .palco-forno .forno-boca { filter: drop-shadow(0 18px 26px rgba(16, 35, 80, .14)); }
-.palco-forno .fb-pratos {
-  transition: transform .95s cubic-bezier(.22,.85,.28,1);
-  transform-box: view-box;
-  transform-origin: 320px 468px;
-}
-.palco-forno.palco-s0 .fb-pratos { transform: translateY(86px) scale(.86); }
-.palco-forno.palco-s1 .fb-pratos { transform: translateY(0) scale(1); }
-.palco-forno.palco-s2 .fb-pratos { transform: translateY(84px) scale(.92); }
-.palco-forno.palco-s3 .fb-pratos { transform: translateY(88px) scale(.94); }
+/* os pratos do pedido esperam na pedra da boca (fila), entram nos seus lugares (forno)
+   e voltam para a pedra (saiu). Sempre todos à vista, na frente do forno. */
+.palco-forno .fb-frente .fb-lugar { transform-box: view-box; }
+/* enquanto os meus estão na pedra, os pratos dos outros ficam mais ao fundo do forno */
+.palco-forno .fb-pratos { transform-box: view-box; transform-origin: 320px 330px; }
+.palco-forno.palco-s0 .fb-pratos,
+.palco-forno.palco-s2 .fb-pratos { transform: scale(.84); }
+.palco-forno.palco-s0 .fb-frente .fb-lugar,
+.palco-forno.palco-s2 .fb-frente .fb-lugar { transform: translate(var(--px), var(--py)) scale(var(--pk)); }
+.palco-forno.palco-s0 .fb-frente .fb-sombra,
+.palco-forno.palco-s2 .fb-frente .fb-sombra { fill: #102a68; opacity: .22; }
 
 .palco-forno.palco-s0 .brasa-respira { opacity: .55; }
 .palco-forno .fb-lugar--meu ellipse[stroke="#ff9a3c"] { opacity: 0; transition: opacity .6s; }
 .palco-forno.palco-s1 .fb-lugar--meu ellipse[stroke="#ff9a3c"] { opacity: .95; }
-.palco-forno.palco-s3 .brasa-respira { opacity: .35; animation-play-state: paused; }
-.palco-forno.palco-s3 .chama { animation-play-state: paused; opacity: .45; }
 
 /* aviso de erro claro com ação */
 .aviso-app {
@@ -393,7 +393,7 @@
 .calor-prato path { animation: calorSobe 2.8s ease-in-out infinite; }
 .calor-prato path:nth-child(2) { animation-delay: -1.2s; }
 .calor-prato path:nth-child(3) { animation-delay: -2s; }
-.palco-forno.palco-s2 .calor-prato { opacity: 0; }
+.palco-forno.palco-s0 .fb-frente .calor-prato { opacity: 0; }
 
 .mesa-palco { margin-top: var(--e4); }
 .mesa-svg { display: block; width: 100%; height: auto; max-width: 760px; margin-inline: auto; filter: drop-shadow(0 16px 22px rgba(16, 35, 80, .12)); }

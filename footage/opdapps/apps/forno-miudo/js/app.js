@@ -822,7 +822,7 @@
 
     const cenaInicial = st.idx === 3
       ? '<div class="mesa-palco" id="cena-palco">' + mesaPostaHTML(pedido, { aria: FM.t('mesa_posta_aria') }) + '</div>'
-      : '<div class="palco-forno palco-s' + st.idx + '" id="palco-forno">' + fornoBocaHTML({ id: 'forno-pedido', lugares: lugaresDoPedido(pedido), aria: FM.t('forno_aria') }) + '</div>';
+      : '<div class="palco-forno palco-s' + st.idx + '" id="palco-forno">' + fornoBocaHTML({ id: 'forno-pedido', lugares: lugaresDoPedido(pedido), pedra: true, aria: FM.t('forno_aria') }) + '</div>';
 
     elApp.innerHTML =
       '<section class="pedido-tela" aria-labelledby="pedido-status">' +
@@ -867,7 +867,7 @@
         wrap.innerHTML = '<div class="mesa-palco">' + mesaPostaHTML(pedido, { aria: FM.t('mesa_posta_aria') }) + '</div>';
       } else {
         wrap.dataset.cena = String(st.idx);
-        wrap.innerHTML = '<div class="palco-forno palco-s' + st.idx + '" id="palco-forno">' + fornoBocaHTML({ id: 'forno-pedido-' + st.idx, lugares: lugaresDoPedido(pedido), aria: FM.t('forno_aria') }) + '</div>';
+        wrap.innerHTML = '<div class="palco-forno palco-s' + st.idx + '" id="palco-forno">' + fornoBocaHTML({ id: 'forno-pedido-' + st.idx, lugares: lugaresDoPedido(pedido), pedra: true, aria: FM.t('forno_aria') }) + '</div>';
       }
     }
 
