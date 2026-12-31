@@ -3,7 +3,7 @@
 name: opdapps
 on:
   push:
-    paths: ["footage/opdapps/apps/**", "footage/opdapps/configs/**", ".github/workflows/opdapps.yml"]
+    paths: ["footage/opdapps/apps/**", "!footage/opdapps/apps/*/get/**", "footage/opdapps/configs/**", ".github/workflows/opdapps.yml"]
   workflow_dispatch:
 permissions:
   contents: read
