@@ -1,15 +1,15 @@
 // Films a website frame by frame on a clock of its own, so that it is smooth however long a frame takes to draw.
 //
-//   NODE_PATH=$(npm root -g) node web.js URL|DIR OUT.mp4 STEPS.json [--width 1400] [--height 788] [--lang pt-BR] [--phone yes] [--shots DIR]
+//   NODE_PATH=$(npm root -g) node web.js URL|DIR OUT.mp4 STEPS.json [--width 1400] [--height 788] [--lang pt-BR] [--phone yes] [--shots DIR] [--keep KEY=VALUE]
 //
 // STEPS.json is a list: ["wait", S], ["scroll", PIXELS, S], ["to", SELECTOR, S] (scrolls it into the middle), ["top", S],
 // ["move", SELECTOR, S], ["click", SELECTOR], ["type", TEXT], ["go", PATH], ["fast", S, TIMES] (S seconds of film show TIMES as many),
 // ["shot", NAME], ["mark", NAME]. A selector is one of
-// Playwright's, such as text=Reservar. A pointer is drawn on the page, or a finger with --phone. Marks and errors are printed.
+// Playwright's, such as text=Reservar. A pointer is drawn on the page, or a finger with --phone. --keep puts one value in localStorage first. Marks and errors are printed.
 const { chromium } = require("playwright"), { spawn } = require("child_process"), { once } = require("events");
 const http = require("http"), fs = require("fs"), path = require("path");
 const [from, out, plan, ...rest] = process.argv.slice(2);
-const opt = { width: 1400, height: 788, lang: "pt-BR", phone: "", shots: "", scale: "", at: "2026-12-30T19:06:00" };
+const opt = { width: 1400, height: 788, lang: "pt-BR", phone: "", shots: "", scale: "", keep: "", at: "2026-12-30T19:06:00" };
 for (let i = 0; i < rest.length; i += 2) opt[rest[i].slice(2)] = rest[i + 1];
 const fps = 30, ms = 1000 / fps, scale = +opt.scale || (opt.phone ? 1080 / opt.width : 1920 / opt.width);
 
@@ -70,6 +70,7 @@ const smooth = x => x * x * (3 - 2 * x);
   const browser = await chromium.launch({ args: ["--force-color-profile=srgb", "--disable-lcd-text", "--hide-scrollbars"] });
   const context = await browser.newContext({ viewport: { width: +opt.width, height: +opt.height }, deviceScaleFactor: scale, isMobile: !!opt.phone, hasTouch: !!opt.phone, locale: opt.lang, timezoneId: "America/Sao_Paulo", serviceWorkers: "block" });
   await context.addInitScript(clock, [new Date(opt.at + "-03:00").getTime(), !!opt.phone]);
+  if (opt.keep) await context.addInitScript(([k, v]) => { try { localStorage.setItem(k, v) } catch {} }, [opt.keep.split("=")[0], opt.keep.slice(opt.keep.indexOf("=") + 1)]);  // a choice the visitor made before, such as the language
   const page = await context.newPage(), cdp = await context.newCDPSession(page), told = new Set();
   const tell = m => { if (!told.has(m)) { told.add(m); console.log(m.slice(0, 260)) } };
   page.on("console", m => m.type() === "error" && tell("console: " + m.text())); page.on("pageerror", e => tell("error: " + e));

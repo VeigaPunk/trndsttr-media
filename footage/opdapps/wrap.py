@@ -2,7 +2,8 @@
 
 Copies wrap/android and wrap/ios next to the site's own files and fills in the name, the package, the colours, the page
 to start on and the icon. APP.json draws the icon once, as shapes on a 108 by 108 grid with the middle 66 always
-visible; it becomes the adaptive icon of Android and, through Chromium, the 1024 pixel icon of iOS.
+visible; it becomes the adaptive icon of Android and, through Chromium, the 1024 pixel icon of iOS. A shape has a "fill"
+and, if it shines, a "glow": {"at": [X, Y, RADIUS], "stops": [[0, COLOUR], ...]}.
 """
 import json
 import shutil
@@ -29,9 +30,16 @@ home.mkdir(parents=True)
 
 
 def vector(shapes, only=None):
-    paths = "".join(f'\n    <path android:pathData="{s["d"]}" android:fillColor="{only or s["fill"]}"' + (' android:fillType="evenOdd"' if s.get("holes") else "") + " />" for s in shapes)
-    return ('<?xml version="1.0" encoding="utf-8"?>\n<vector xmlns:android="http://schemas.android.com/apk/res/android"\n    android:width="108dp" android:height="108dp"\n'
-            f'    android:viewportWidth="108" android:viewportHeight="108">{paths}\n</vector>\n')
+    def path(s):
+        glow, rule = None if only else s.get("glow"), ' android:fillType="evenOdd"' if s.get("holes") else ""
+        if not glow:
+            return f'\n    <path android:pathData="{s["d"]}" android:fillColor="{only or s["fill"]}"{rule} />'
+        x, y, r = glow["at"]
+        items = "".join(f'<item android:offset="{at}" android:color="{color}" />' for at, color in glow["stops"])
+        return (f'\n    <path android:pathData="{s["d"]}"{rule}><aapt:attr name="android:fillColor"><gradient android:type="radial" android:centerX="{x}" '
+                f'android:centerY="{y}" android:gradientRadius="{r}">{items}</gradient></aapt:attr></path>')
+    return ('<?xml version="1.0" encoding="utf-8"?>\n<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"\n    android:width="108dp" android:height="108dp"\n'
+            f'    android:viewportWidth="108" android:viewportHeight="108">{"".join(map(path, shapes))}\n</vector>\n')
 
 
 icon, drawable = app["icon"], site / "android/app/src/main/res/drawable"
@@ -40,8 +48,15 @@ drawable.mkdir(parents=True, exist_ok=True)
 (drawable / "ic_launcher_foreground.xml").write_text(vector(icon["front"]))
 (drawable / "ic_launcher_monochrome.xml").write_text(vector(icon.get("mono") or icon["front"], "#FF000000"))
 rgb = lambda c: "#" + c[-6:]
-svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="14 14 80 80" width="1024" height="1024">' + "".join(
-    f'<path d="{s["d"]}" fill="{rgb(s["fill"])}"' + (' fill-rule="evenodd"' if s.get("holes") else "") + "/>" for s in icon["back"] + icon["front"]) + "</svg>"
+glows, drawn = "", ""
+for n, s in enumerate(icon["back"] + icon["front"]):
+    fill = rgb(s["fill"])
+    if "glow" in s:
+        x, y, r = s["glow"]["at"]
+        glows += f'<radialGradient id="g{n}" gradientUnits="userSpaceOnUse" cx="{x}" cy="{y}" r="{r}">' + "".join(f'<stop offset="{at}" stop-color="{rgb(color)}"/>' for at, color in s["glow"]["stops"]) + "</radialGradient>"
+        fill = f"url(#g{n})"
+    drawn += f'<path d="{s["d"]}" fill="{fill}"' + (' fill-rule="evenodd"' if s.get("holes") else "") + "/>"
+svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="14 14 80 80" width="1024" height="1024">{glows}{drawn}</svg>'
 (site / "icon.svg").write_text(svg)
 png = site / "ios/App/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png"
 draw = """const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1024,height:1024}});

@@ -8,7 +8,7 @@ plugins {
 // The web files of the site, taken from the checkout this project sits in. Only files tracked by git are
 // bundled: untracked local files never reach the APK. Source maps
 // (only developer tools read them) stay out too.
-val webPaths = listOf(".", ":!android", ":!ios", ":!.github", ":!*.md", ":!vercel.json", ":!.gitignore")
+val webPaths = listOf(".", ":!android", ":!ios", ":!.github", ":!*.md", ":!vercel.json", ":!.vercelignore", ":!get", ":!.gitignore")
 
 abstract class BundleWebFiles : DefaultTask() {
     @get:Internal

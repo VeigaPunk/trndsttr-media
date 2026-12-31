@@ -23,13 +23,13 @@
    "line": "#d3dcea"
   },
   "nacar": {
-   "ground": "linear-gradient(115deg,#e9edeb 0%,#dfe9e8 30%,#ebe4ec 52%,#e3ebe4 72%,#eceae6 100%)",
-   "ink": "#12403f",
-   "paper": "#eff2f1",
-   "accent": "#d8432f",
+   "ground": "linear-gradient(115deg,#e9e9e5 0%,#dfe9e6 30%,#e8e3ec 52%,#e6e9e2 72%,#eceae6 100%)",
+   "ink": "#10231e",
+   "paper": "#f2f2ee",
+   "accent": "#c8452f",
    "accent-soft": "#ffb3a5",
-   "card": "#f7f9f8",
-   "line": "#c9d6d3"
+   "card": "#f7f7f3",
+   "line": "#d2d5cf"
   }
  },
  "brands": {
@@ -325,7 +325,7 @@
       {
        "key": "i",
        "kind": "iphone",
-       "src": "ship/forno-iphone.mp4",
+       "src": "ship/forno-iphone-LANG.mp4",
        "start": 2,
        "place": "solo"
       }
@@ -569,7 +569,7 @@
       {
        "key": "b",
        "kind": "browser",
-       "src": "web/forno-ds-site-wide.mp4",
+       "src": "web/forno-ds-wide-LANG.mp4",
        "start": 0.5,
        "end": 7.5,
        "place": "back",
@@ -1334,14 +1334,14 @@
       {
        "key": "i1",
        "kind": "iphone",
-       "src": "ship/forno-iphone.mp4",
+       "src": "ship/forno-iphone-LANG.mp4",
        "start": 0,
        "place": "left"
       },
       {
        "key": "i2",
        "kind": "iphone",
-       "src": "ship/nacar-iphone.mp4",
+       "src": "ship/nacar-iphone-LANG.mp4",
        "start": 0,
        "place": "right",
        "delay": 0.15

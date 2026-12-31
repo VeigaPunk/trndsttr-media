@@ -1,85 +1,44 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Book — Ateliê Nácar</title>
-<link rel="icon" href="../icon.svg" type="image/svg+xml">
-<meta name="description" content="Book hair and nails at Ateliê Nácar: pick a service, a person, a day and a free time, then keep, move or cancel the appointment.">
-<meta name="theme-color" content="#e6e6e2">
-<link rel="stylesheet" href="../vendor/fonts/fonts.css">
-<link rel="stylesheet" href="../css/base.css">
-<link rel="stylesheet" href="../css/app.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2310231E'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23E9E9E5'/%3E%3C/svg%3E">
+  <title>Book a visit — Ateliê Nácar</title>
+  <meta name="description" content="Book a visit at Ateliê Nácar in São Paulo: pick a service, a person, a day and a free time, and take your look from the Lacquer Bar with you.">
+  <meta name="theme-color" content="#E9E9E5">
+  <meta name="color-scheme" content="light">
+  <link rel="stylesheet" href="../vendor/fonts/fonts.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/app.css">
 </head>
-<body class="app">
-<a class="skip" href="#step-panel" data-i18n="nav.skip"></a>
+<body class="appbody">
+  <a class="skip" href="#main" id="skipLink">Skip to content</a>
 
-<header class="app-bar">
-  <a class="app-back" href="../index.html" data-i18n-aria="app.backToSite">
-    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M19 12H6"/><path d="M11 7l-5 5 5 5"/>
-    </svg>
-    <span class="app-brand">Ateliê Nácar</span>
-  </a>
-  <button class="lang-btn" id="lang-app" type="button"></button>
-</header>
+  <header class="apphdr" id="appHeader"></header>
 
-<main class="app-main">
-  <section class="view" id="view-book" role="tabpanel" aria-labelledby="tab-book">
-    <div class="app-head">
-      <p class="kicker" id="step-count"></p>
-      <h1 id="step-title" tabindex="-1"></h1>
-      <div class="progress" aria-hidden="true"><span class="progress-bar" id="progress-bar"></span></div>
-    </div>
-    <div id="step-panel" tabindex="-1"></div>
-  </section>
+  <main class="appmain" id="main">
+    <div class="view" id="view"></div>
+    <footer class="ftr appftr" id="appFooter" data-od-id="app-footer"></footer>
+  </main>
 
-  <section class="view" id="view-appts" role="tabpanel" aria-labelledby="tab-appts" hidden>
-    <div class="app-head">
-      <p class="kicker" data-i18n="pearls.kicker"></p>
-      <h1 data-i18n="appts.title"></h1>
-      <p class="muted" id="appts-count" role="status"></p>
-    </div>
-    <div id="appts-panel"></div>
-  </section>
-</main>
+  <div class="bottomcta" id="bottomCta" hidden></div>
 
-<nav class="tabbar" role="tablist" aria-label="Booking sections" data-i18n-aria="app.tabs" id="tabbar">
-  <button class="tab" id="tab-book" role="tab" aria-controls="view-book" aria-selected="true" type="button" data-i18n="app.tab.book"></button>
-  <button class="tab" id="tab-appts" role="tab" aria-controls="view-appts" aria-selected="false" type="button">
-    <span data-i18n="app.tab.appts"></span>
-    <span class="tab-badge tnum" id="tab-count" aria-hidden="true"></span>
-  </button>
-</nav>
-
-<dialog class="sheet" id="move-dialog" aria-labelledby="move-title">
-  <form method="dialog" class="sheet-inner" id="move-form">
-    <h2 class="sheet-title" id="move-title" data-i18n="appts.moveTitle"></h2>
-    <p class="sheet-intro" id="move-intro"></p>
-    <div id="move-panel"></div>
-    <p class="form-error" id="move-error" role="alert" hidden></p>
-    <div class="sheet-actions">
-      <button class="btn btn--ink" type="button" id="move-save" data-i18n="appts.moveSave"></button>
-      <button class="btn btn--line" type="button" id="move-close" data-i18n="app.close"></button>
-    </div>
-  </form>
-</dialog>
-
-<dialog class="sheet" id="cancel-dialog" aria-labelledby="cancel-title">
-  <div class="sheet-inner">
-    <h2 class="sheet-title" id="cancel-title" data-i18n="appts.cancelTitle"></h2>
-    <p class="sheet-intro" id="cancel-body"></p>
-    <div class="sheet-actions">
-      <button class="btn btn--ink" type="button" id="cancel-keep" data-i18n="appts.cancelKeep"></button>
-      <button class="btn btn--line btn--danger" type="button" id="cancel-yes" data-i18n="appts.cancelYes"></button>
-    </div>
+  <div class="sheet" id="sheet" hidden>
+    <div class="sheet__panel" id="sheetPanel"></div>
   </div>
-</dialog>
 
-<script src="../data.js"></script>
-<script src="../js/core.js"></script>
-<script src="../js/booking.js"></script>
-<script src="../js/lacquer.js"></script>
-<script src="../js/app.js"></script>
+  <nav class="tabbar" id="tabbar" aria-label="Booking app"></nav>
+
+  <noscript>
+    <p style="padding:1.5rem">The booking app needs JavaScript. The website is at <a href="../index.html">index.html</a>.</p>
+  </noscript>
+
+  <script src="../data.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/nacre.js"></script>
+  <script src="../js/schedule.js"></script>
+  <script src="../js/lacquer.js"></script>
+  <script src="../js/app.js"></script>
 </body>
 </html>
