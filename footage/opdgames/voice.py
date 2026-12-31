@@ -1,11 +1,12 @@
 """Splits a narration take into one file for each line, with the time of every word.
 
-  python3 voice.py LANG TAKE.mp3 WORDS.json OUT LINE...
+  python3 voice.py LANG TAKE.mp3 WORDS.json OUT LINE...    LINES=compare-lines.json for the other film
 
 WORDS.json is the transcript with word timings. The words written to OUT/LANG/<line>.json are the ones of lines.json,
 so a caption says "V4.1" where the voice says "four point one". A line starts and ends in the silence around it.
 """
 import json
+import os
 import re
 import subprocess
 import sys
@@ -14,7 +15,7 @@ from difflib import SequenceMatcher
 from pathlib import Path
 
 lang, take, heard, out, *names = sys.argv[1:]
-lines = json.loads((Path(__file__).parent / "lines.json").read_text())[lang]
+lines = json.loads((Path(__file__).parent / os.environ.get("LINES", "lines.json")).read_text())[lang]
 heard = json.loads(Path(heard).read_text())
 heard = [w for w in (heard["words"] if isinstance(heard, dict) else heard) if w.get("type", "word") == "word" and re.search(r"\w", w["text"])]
 listed, heard = heard, []
