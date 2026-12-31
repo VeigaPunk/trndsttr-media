@@ -53,4 +53,8 @@ r, g, b = (int(app["paper"][-6:][i:i + 2], 16) / 255 for i in (0, 2, 4))
 (site / "ios/App/Resources/Assets.xcassets/Paper.colorset").mkdir(exist_ok=True)
 (site / "ios/App/Resources/Assets.xcassets/Paper.colorset/Contents.json").write_text(json.dumps({"colors": [{"idiom": "universal", "color": {
     "color-space": "srgb", "components": {"red": f"{r:.3f}", "green": f"{g:.3f}", "blue": f"{b:.3f}", "alpha": "1.000"}}}], "info": {"author": "xcode", "version": 1}}, indent=2) + "\n")
+(site / ".vercelignore").write_text("android\nios\n")  # the website needs only the pages, and get/, where the two apps are downloaded
+(site / "vercel.json").write_text(json.dumps({"headers": [
+    {"source": "/get/(.*).apk", "headers": [{"key": "Content-Type", "value": "application/vnd.android.package-archive"}, {"key": "Content-Disposition", "value": "attachment"}]},
+    {"source": "/get/(.*).ipa", "headers": [{"key": "Content-Type", "value": "application/octet-stream"}, {"key": "Content-Disposition", "value": "attachment"}]}]}, indent=2) + "\n")
 print(f"{app['name']}: {app['id']}, starts on {app['start']}")

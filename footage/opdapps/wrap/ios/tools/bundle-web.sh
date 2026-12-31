@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 rm -rf ios/Web; mkdir -p ios/Web
-git ls-files -z --cached -- . ':!android' ':!ios' ':!.github' ':!*.md' ':!vercel.json' ':!.gitignore' |
+git ls-files -z --cached -- . ':!android' ':!ios' ':!.github' ':!*.md' ':!vercel.json' ':!.vercelignore' ':!get' ':!.gitignore' |
   while IFS= read -r -d '' f; do
     mkdir -p "ios/Web/$(dirname "$f")"
     cp "$f" "ios/Web/$f"
