@@ -25,7 +25,7 @@ ask.add_argument("--plan", action="store_true", help="write the plan and the sou
 a = ask.parse_args()
 story, FPS, tall = json.loads(Path(a.story).read_text()), 30, a.form == "tall"
 W, H = (1080, 1920) if tall else (1920, 1080)
-SIZE = {"phone": [500, 1082], "iphone": [500, 1055], "browser": [1400, 838], "term": [980, 640], "photo": [600, 800], "note": [820, 900]}
+SIZE = {"phone": [500, 1082], "iphone": [500, 1055], "browser": [1400, 838], "term": [980, 640], "photo": [600, 800], "note": [820, 900], "label": [420, 90]}
 WIDTH = {"phone": 760, "iphone": 760, "browser": 1600}
 work = Path(a.out).with_suffix("")
 work.mkdir(parents=True, exist_ok=True)
@@ -98,6 +98,7 @@ for shot in story["shots"]:
         slots = []
         for raw in p["slots"]:
             slot = {k: say(v) for k, v in raw.items()}
+            slot = {k: v.replace("LANG", a.lang) if k in ("src", "log") else v for k, v in slot.items()}
             kind = slot["kind"]
             slot.setdefault("key", kind)
             slot["size"] = slot.get("size") or SIZE[kind]
@@ -142,6 +143,10 @@ todo = list(jobs.values())
 print(f"{a.lang} {a.form}: {end:.1f} s, {len(shots)} parts, {len(todo)} clips to take apart", flush=True)
 with ThreadPoolExecutor(4) as pool:
     list(pool.map(extract, todo))
+for s in shots:
+    for slot in s["slots"]:
+        if "frames" in slot:  # a clip that ends early holds its last frame
+            slot["count"] = min(slot["count"], len(list(Path(slot["frames"]).glob("*.jpg"))))
 brands = {k: {"name": say(v["name"]), "icon": v.get("icon") and str((a.takes / v["icon"]).resolve())} for k, v in story["brands"].items()}
 for s in shots:
     for slot in s["slots"]:

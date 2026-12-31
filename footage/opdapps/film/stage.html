@@ -33,6 +33,11 @@ body{font-family:Grotesk;font-feature-settings:"ss01";-webkit-font-smoothing:ant
 .note small{display:block;font:700 19px Grotesk;color:var(--accent);margin-bottom:16px}
 .table{width:100%;border-collapse:collapse;font:500 30px/1.2 Grotesk}
 .table td{padding:20px 0;border-top:2px solid var(--line)}.table tr:first-child td{border-top:0}.table td:last-child{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+/* A line of text under a device, and a bar that fills. */
+.label{font:700 30px/1.15 Grotesk;letter-spacing:-.01em;color:var(--ink);text-align:center}
+.label b{display:block;font:500 23px/1.25 Grotesk;letter-spacing:0;opacity:.66}
+.meter{height:44px;border-radius:12px;background:var(--line);overflow:hidden;margin:26px 0 20px}
+.meter i{display:block;height:100%;background:var(--accent);border-radius:12px;width:calc(var(--fill)*1%*var(--grow,1))}
 #says{position:absolute;font-weight:800;letter-spacing:-.022em;text-wrap:balance}
 #says span{transition:none}
 #rail{position:absolute;display:flex;gap:0;font:700 21px Grotesk;white-space:nowrap}
@@ -104,6 +109,7 @@ async function fill(el, slot, shot, t) {
   if (slot.kind === 'browser' && slot.url) el.querySelector('b').textContent = slot.url;
   if (slot.kind === 'photo') { const i = el.firstChild; if (i.getAttribute('src') !== slot.src) { i.src = slot.src; await i.decode() } }
   if (slot.html && el.dataset.html !== slot.html) { el.innerHTML = slot.html; el.dataset.html = slot.html }
+  if (slot.html) el.style.setProperty('--grow', ease((t - shot.t0 - (slot.delay || 0) - .3) / 1.6));
   if (slot.kind === 'term') {
     el.querySelector('span').textContent = slot.title || '';
     const now = slot.start + (t - shot.t0) * slot.speed, said = slot.lines.filter(l => l[0] <= now), box = el.querySelector('.lines'), key = said.length + slot.title;
