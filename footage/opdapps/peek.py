@@ -2,6 +2,8 @@
 
 Shows the code as it is written, then goes back to the chat. Gives OUT/peek-NAME.mp4.
 """
+import os
+import signal
 import subprocess
 import sys
 import time
@@ -19,12 +21,18 @@ def tap(text):
         return True
 
 
+# patience.py takes a chat out of sight for a build that is over, so it waits too.
+waiting = [int(p) for p in subprocess.run(["pgrep", "-f", r"^python3 .*patience\.py"], capture_output=True, text=True).stdout.split()]
+for pid in waiting:
+    os.kill(pid, signal.SIGSTOP)
 take = subprocess.Popen(["adb", "shell", "screenrecord", "--bit-rate", "16000000", "--time-limit", str(seconds + 6), "/sdcard/peek.mp4"])
 time.sleep(3)
 tap("Code")
 time.sleep(seconds - 8)
 tap("Chat")
 take.wait(60)
+for pid in waiting:
+    os.kill(pid, signal.SIGCONT)
 time.sleep(1)
 subprocess.run(["adb", "pull", "/sdcard/peek.mp4", f"{out}/peek-{name}.mp4"], capture_output=True)
 print("peeked", name)
