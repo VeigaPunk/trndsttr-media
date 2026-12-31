@@ -1,0 +1,1 @@
+[["go", "app/index.html?mesa=7"], ["wait", 0.9], ["click", "[data-lang-toggle]"], ["wait", 0.6], ["click", "#campo-nome"], ["type", "Ken"], ["wait", 0.3], ["click", "#form-entrar button[type=submit]"], ["wait", 1.2], ["scroll", 500, 2.2], ["wait", 0.5], ["click", "#app-lista button >> nth=2"], ["wait", 2.2], ["scroll", 300, 1.5], ["wait", 1.5]]

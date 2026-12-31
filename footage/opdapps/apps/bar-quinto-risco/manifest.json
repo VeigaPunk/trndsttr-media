@@ -1,0 +1,26 @@
+{
+  "name": "Bar Quinto Risco — Comanda de mesa",
+  "short_name": "Quinto Risco",
+  "description": "Comanda a lápis do Bar Quinto Risco: entre pela mesa, peça em dois toques e divida a conta. Demonstração: nada é enviado ao bar.",
+  "lang": "pt-BR",
+  "start_url": "./app/index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#14241c",
+  "theme_color": "#14241c",
+  "icons": [
+    {
+      "src": "./icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icone-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

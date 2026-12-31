@@ -1,0 +1,23 @@
+const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
+let [dir, out] = process.argv.slice(2); dir = path.resolve(dir);
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml' };
+const srv = http.createServer((q, r) => { let u = decodeURIComponent(q.url.split('?')[0]); if (u.endsWith('/')) u += 'index.html'; const f = path.join(dir, u);
+  fs.readFile(f, (e, d) => { r.writeHead(e ? 404 : 200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' }); r.end(d) }) }).listen(0);
+(async () => {
+  const b = await chromium.launch(), base = `http://127.0.0.1:${srv.address().port}`;
+  const ctx = await b.newContext({ viewport: { width: 412, height: 892 }, locale: 'pt-BR', hasTouch: true, isMobile: true });
+  const p = await ctx.newPage(); p.on('pageerror', e => console.log('ERR', String(e))); p.on('console', m => m.type() == 'error' && console.log('CON', m.text().slice(0, 200)));
+  await p.goto(base + '/app/index.html?mesa=7', { waitUntil: 'networkidle' });
+  await p.fill('#campo-nome', 'Ken'); await p.click('[data-acao=add-acompanhante]'); await p.locator('#acompanhe input').last().fill('Ana'); await p.locator('#form-entrar button[type=submit]').click();
+  await p.locator('#app-lista button').first().click(); await p.locator('#folha button', { hasText: 'Adicionar' }).click();
+  await p.waitForTimeout(4000);
+  await p.click('[data-vista=comanda]'); await p.waitForTimeout(500);
+  const bt = p.locator('[data-acao=abrir-fechar]'); console.log('btn', await bt.count(), await bt.isVisible());
+  await bt.scrollIntoViewIfNeeded(); await p.waitForTimeout(300);
+  const box = await bt.boundingBox(); console.log(box, await p.evaluate(([x, y]) => { const e = document.elementFromPoint(x, y); return e && (e.id || e.className) }, [box.x + box.width / 2, box.y + box.height / 2]));
+  await bt.click(); await p.waitForTimeout(800);
+  console.log('vista', await p.evaluate(() => [...document.querySelectorAll('[id^=vista-]')].map(e => e.id + ':' + (e.hidden ? 'h' : 'v') + ':' + e.offsetHeight).join(' ')));
+  await p.screenshot({ path: `${out}-h1.png` }); await p.screenshot({ path: `${out}-h1full.png`, fullPage: true });
+  console.log(await p.evaluate(() => document.querySelector('#fechar-conteudo').innerText.replace(/\s+/g, ' ').slice(0, 600)));
+  await b.close(); srv.close();
+})();

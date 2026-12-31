@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="meta.cardapio">Cardápio — Bar Quinto Risco</title>
+<meta name="description" content="Cardápio do Bar Quinto Risco: cervejas de 600 ml, long necks, chope, petiscos, doses e sem álcool. Dezoito itens, cada um com o seu desenho." data-i18n-attr="content:meta.desc.cardapio">
+<meta name="theme-color" content="#14241c">
+<link rel="icon" type="image/svg+xml" href="icone.svg">
+<link rel="apple-touch-icon" href="icone.svg">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="pular" href="#principal" data-i18n="a11y.pular">Pular para o conteúdo</a>
+
+<header class="cabecalho">
+  <div class="envolvido cabecalho__grade">
+    <a class="marca" href="index.html" aria-label="Bar Quinto Risco">
+      <span class="marca__risco" data-marca-risco aria-hidden="true"></span>
+      <span>
+        <span class="marca__nome">Bar Quinto Risco</span>
+        <span class="marca__lema" data-i18n="marca.lema">boteco de esquina</span>
+      </span>
+    </a>
+    <nav class="nav" data-i18n-attr="aria-label:a11y.nav" aria-label="Seções do site">
+      <a href="index.html#quem" data-i18n="nav.quem">Quem somos</a>
+      <a href="index.html#onde" data-i18n="nav.onde">Onde</a>
+      <a href="index.html#horarios" data-i18n="nav.horarios">Horários</a>
+      <a href="index.html#comopedir" data-i18n="nav.comopedir">Como pedir</a>
+      <a href="cardapio.html" aria-current="page" data-i18n="nav.cardapio">Cardápio</a>
+      <a href="app/index.html" data-i18n="nav.comanda">Comanda</a>
+    </nav>
+    <button class="lang" type="button" data-lang-toggle aria-label="Mudar para inglês"><span class="lang__sigla">EN</span></button>
+  </div>
+</header>
+
+<main id="principal">
+  <section class="envolvido cardapio-topo" data-od-id="cardapio-topo">
+    <h1 data-i18n="cardapio.titulo">Cardápio</h1>
+    <p class="cardapio-topo__lead" data-i18n="cardapio.lead">Dezoito itens, preços em reais.</p>
+    <p class="cardapio-topo__sub" data-i18n="cardapio.sub">Do chope de 300 ml à dose de alambique. Busque pelo nome, filtre por tipo e etiqueta. Cada item tem o seu desenho, porque aqui não entra foto.</p>
+  </section>
+
+  <section class="envolvido" data-od-id="cardapio-filtros" aria-label="Busca e filtros" data-i18n-attr="aria-label:cardapio.filtros.rotulo">
+    <div class="filtros">
+      <div class="busca">
+        <label class="filtros__rotulo" for="busca" data-i18n="cardapio.busca.rotulo">Buscar no cardápio</label>
+        <div class="busca__campo">
+          <svg class="busca__icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="10.5" cy="10.5" r="6.5"></circle>
+            <path d="M15.5 15.5 21 21"></path>
+          </svg>
+          <input id="busca" type="text" inputmode="search" enterkeyhint="search" autocomplete="off"
+                 data-i18n-attr="placeholder:cardapio.busca.dica" placeholder="Buscar por nome, sabor ou etiqueta">
+          <button class="busca__limpar" id="limpar-busca" type="button" hidden
+                  data-i18n-attr="aria-label:cardapio.busca.limpar" aria-label="Limpar a busca">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="filtros__linha">
+        <p class="filtros__rotulo" id="rotulo-cat" data-i18n="cardapio.filtro.cat">Filtrar por tipo</p>
+        <div class="chips" id="chips-cat" role="group" aria-labelledby="rotulo-cat"></div>
+      </div>
+
+      <div class="filtros__linha">
+        <p class="filtros__rotulo" id="rotulo-tag" data-i18n="cardapio.filtro.tag">Filtrar por etiqueta</p>
+        <div class="chips" id="chips-tag" role="group" aria-labelledby="rotulo-tag"></div>
+      </div>
+
+      <p class="contagem" id="contagem" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="envolvido" data-od-id="cardapio-lista">
+    <noscript>
+      <p class="aviso-js">O cardápio é desenhado com JavaScript. Ative o JavaScript do navegador para ver os 18 itens, os desenhos e a busca.</p>
+    </noscript>
+    <div class="itens" id="lista"></div>
+
+    <div class="vazio" id="vazio" hidden>
+      <h2 id="vazio-titulo"></h2>
+      <p data-i18n="cardapio.vazio.texto">Tente uma palavra mais curta, o nome do rótulo ou menos filtros. A lousa inteira tem 18 itens.</p>
+      <button class="botao botao--giz" type="button" id="limpar-tudo" data-i18n="cardapio.vazio.botao">Limpar busca e filtros</button>
+    </div>
+
+    <div class="chamada">
+      <h2 data-i18n="cardapio.cta">Pedir da mesa</h2>
+      <p data-i18n="cardapio.cta.texto">A comanda da mesa aceita estes mesmos 18 itens, com os riscos separados por pessoa.</p>
+      <a class="botao botao--lata" href="app/index.html" data-i18n="cardapio.cta">Pedir da mesa</a>
+      <p class="chamada__nota" data-i18n="cardapio.nota">Os 10% do garçom são opcionais e só entram na conta se você marcar na hora de fechar.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape" data-od-id="rodape">
+  <div class="envolvido rodape__grade">
+    <div class="rodape__marca">
+      <span class="marca__risco" data-marca-risco aria-hidden="true"></span>
+      <span>
+        <span class="marca__nome">Bar Quinto Risco</span>
+        <span class="marca__lema" data-i18n="marca.lema">boteco de esquina</span>
+      </span>
+    </div>
+    <p class="rodape__demo" data-i18n="rodape.demo">Demonstração. O Bar Quinto Risco é um boteco fictício: nada do que você pede chega ao bar, a nenhum garçom ou a qualquer sistema.</p>
+    <p class="rodape__leis">
+      <span data-i18n="rodape.moderacao">Beba com moderação.</span>
+      <span aria-hidden="true">·</span>
+      <span data-i18n="rodape.idade">Proibido para menores de 18 anos.</span>
+    </p>
+    <nav class="rodape__links" data-i18n-attr="aria-label:a11y.nav" aria-label="Seções do site">
+      <a href="index.html#quem" data-i18n="nav.quem">Quem somos</a>
+      <a href="index.html#onde" data-i18n="nav.onde">Onde</a>
+      <a href="index.html#horarios" data-i18n="nav.horarios">Horários</a>
+      <a href="cardapio.html" data-i18n="nav.cardapio">Cardápio</a>
+      <a href="app/index.html" data-i18n="nav.comanda">Comanda</a>
+    </nav>
+    <p class="rodape__credito" data-i18n="rodape.credito">Site e comanda feitos em HTML, CSS e JavaScript puros. Funcionam sem internet.</p>
+  </div>
+</footer>
+
+<script src="js/dados.js"></script>
+<script src="js/art.js"></script>
+<script src="js/art-itens.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/cardapio.js"></script>
+</body>
+</html>

@@ -2,10 +2,6 @@
  "music": 0.34,
  "lead": 0.0,
  "tail": 1.6,
- "foot": {
-  "pt": "História fictícia. O bar não existe.",
-  "en": "Fictional story. The bar does not exist."
- },
  "themes": {
   "opd": {
    "ground": "radial-gradient(1200px 900px at 78% 40%,#1d3a32 0%,#12211d 46%,#0c1513 100%)",
@@ -102,13 +98,18 @@
     790,
     110,
     0.98
+   ],
+   "fic": [
+    110,
+    856,
+    1
    ]
   },
   "tall": {
    "solo": [
-    205,
-    620,
-    1.34
+    250,
+    612,
+    1.16
    ],
    "left": [
     44,
@@ -154,6 +155,11 @@
     60,
     660,
     0.69
+   ],
+   "fic": [
+    60,
+    540,
+    1
    ]
   }
  },
@@ -194,6 +200,20 @@
        "start": "@order",
        "end": "@comanda+4",
        "place": "front"
+      },
+      {
+       "key": "fic",
+       "kind": "label",
+       "size": [
+        560,
+        56
+       ],
+       "place": "fic",
+       "z": 8,
+       "html": {
+        "pt": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">História fictícia <span style=\"opacity:.75;font-weight:500\">· o bar não existe</span></span></div>",
+        "en": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">Fictional story <span style=\"opacity:.75;font-weight:500\">· the bar does not exist</span></span></div>"
+       }
       }
      ],
      "says": {
@@ -206,11 +226,7 @@
       "tall": null
      }
     }
-   ],
-   "foot": {
-    "pt": "História fictícia. O bar não existe.",
-    "en": "Fictional story. The bar does not exist."
-   }
+   ]
   },
   {
    "line": "did",
@@ -235,14 +251,24 @@
        "start": 0.6,
        "end": 5.0,
        "place": "solo"
+      },
+      {
+       "key": "fic",
+       "kind": "label",
+       "size": [
+        560,
+        56
+       ],
+       "place": "fic",
+       "z": 8,
+       "html": {
+        "pt": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">História fictícia <span style=\"opacity:.75;font-weight:500\">· o bar não existe</span></span></div>",
+        "en": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">Fictional story <span style=\"opacity:.75;font-weight:500\">· the bar does not exist</span></span></div>"
+       }
       }
      ]
     }
-   ],
-   "foot": {
-    "pt": "História fictícia. O bar não existe.",
-    "en": "Fictional story. The bar does not exist."
-   }
+   ]
   },
   {
    "line": "key",
@@ -273,6 +299,20 @@
        "start": 5.0,
        "end": 9.8,
        "place": "solo"
+      },
+      {
+       "key": "fic",
+       "kind": "label",
+       "size": [
+        560,
+        56
+       ],
+       "place": "fic",
+       "z": 8,
+       "html": {
+        "pt": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">História fictícia <span style=\"opacity:.75;font-weight:500\">· o bar não existe</span></span></div>",
+        "en": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">Fictional story <span style=\"opacity:.75;font-weight:500\">· the bar does not exist</span></span></div>"
+       }
       }
      ]
     },
@@ -305,6 +345,20 @@
          1.06
         ]
        }
+      },
+      {
+       "key": "fic",
+       "kind": "label",
+       "size": [
+        560,
+        56
+       ],
+       "place": "fic",
+       "z": 8,
+       "html": {
+        "pt": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">História fictícia <span style=\"opacity:.75;font-weight:500\">· o bar não existe</span></span></div>",
+        "en": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">Fictional story <span style=\"opacity:.75;font-weight:500\">· the bar does not exist</span></span></div>"
+       }
       }
      ]
     },
@@ -325,14 +379,24 @@
        "start": 11.0,
        "end": 21.4,
        "place": "solo"
+      },
+      {
+       "key": "fic",
+       "kind": "label",
+       "size": [
+        560,
+        56
+       ],
+       "place": "fic",
+       "z": 8,
+       "html": {
+        "pt": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">História fictícia <span style=\"opacity:.75;font-weight:500\">· o bar não existe</span></span></div>",
+        "en": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">Fictional story <span style=\"opacity:.75;font-weight:500\">· the bar does not exist</span></span></div>"
+       }
       }
      ]
     }
-   ],
-   "foot": {
-    "pt": "História fictícia. O bar não existe.",
-    "en": "Fictional story. The bar does not exist."
-   }
+   ]
   },
   {
    "line": "ask",
@@ -371,6 +435,20 @@
        "start": 14.0,
        "end": 23.0,
        "place": "solo"
+      },
+      {
+       "key": "fic",
+       "kind": "label",
+       "size": [
+        560,
+        56
+       ],
+       "place": "fic",
+       "z": 8,
+       "html": {
+        "pt": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">História fictícia <span style=\"opacity:.75;font-weight:500\">· o bar não existe</span></span></div>",
+        "en": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">Fictional story <span style=\"opacity:.75;font-weight:500\">· the bar does not exist</span></span></div>"
+       }
       }
      ]
     },
@@ -391,6 +469,20 @@
        "start": 23.0,
        "end": 27.6,
        "place": "solo"
+      },
+      {
+       "key": "fic",
+       "kind": "label",
+       "size": [
+        560,
+        56
+       ],
+       "place": "fic",
+       "z": 8,
+       "html": {
+        "pt": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">História fictícia <span style=\"opacity:.75;font-weight:500\">· o bar não existe</span></span></div>",
+        "en": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">Fictional story <span style=\"opacity:.75;font-weight:500\">· the bar does not exist</span></span></div>"
+       }
       }
      ]
     },
@@ -425,14 +517,24 @@
          1.06
         ]
        }
+      },
+      {
+       "key": "fic",
+       "kind": "label",
+       "size": [
+        560,
+        56
+       ],
+       "place": "fic",
+       "z": 8,
+       "html": {
+        "pt": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">História fictícia <span style=\"opacity:.75;font-weight:500\">· o bar não existe</span></span></div>",
+        "en": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">Fictional story <span style=\"opacity:.75;font-weight:500\">· the bar does not exist</span></span></div>"
+       }
       }
      ]
     }
-   ],
-   "foot": {
-    "pt": "História fictícia. O bar não existe.",
-    "en": "Fictional story. The bar does not exist."
-   }
+   ]
   },
   {
    "line": "first",
@@ -468,6 +570,20 @@
        "start": 1,
        "end": 41,
        "place": "solo"
+      },
+      {
+       "key": "fic",
+       "kind": "label",
+       "size": [
+        560,
+        56
+       ],
+       "place": "fic",
+       "z": 8,
+       "html": {
+        "pt": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">História fictícia <span style=\"opacity:.75;font-weight:500\">· o bar não existe</span></span></div>",
+        "en": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">Fictional story <span style=\"opacity:.75;font-weight:500\">· the bar does not exist</span></span></div>"
+       }
       }
      ]
     },
@@ -485,7 +601,7 @@
       {
        "key": "b",
        "kind": "browser",
-       "src": "web/bar-ds-site-wide.mp4",
+       "src": "web/bar-ds-wide-LANG.mp4",
        "start": 0.5,
        "end": 9,
        "place": "back",
@@ -502,14 +618,24 @@
        "start": 0.5,
        "end": 9,
        "place": "front"
+      },
+      {
+       "key": "fic",
+       "kind": "label",
+       "size": [
+        560,
+        56
+       ],
+       "place": "fic",
+       "z": 8,
+       "html": {
+        "pt": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">História fictícia <span style=\"opacity:.75;font-weight:500\">· o bar não existe</span></span></div>",
+        "en": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">Fictional story <span style=\"opacity:.75;font-weight:500\">· the bar does not exist</span></span></div>"
+       }
       }
      ]
     }
-   ],
-   "foot": {
-    "pt": "História fictícia. O bar não existe.",
-    "en": "Fictional story. The bar does not exist."
-   }
+   ]
   },
   {
    "line": "polish",
@@ -550,6 +676,20 @@
        "start": 0.4,
        "end": 12.6,
        "place": "solo"
+      },
+      {
+       "key": "fic",
+       "kind": "label",
+       "size": [
+        560,
+        56
+       ],
+       "place": "fic",
+       "z": 8,
+       "html": {
+        "pt": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">História fictícia <span style=\"opacity:.75;font-weight:500\">· o bar não existe</span></span></div>",
+        "en": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">Fictional story <span style=\"opacity:.75;font-weight:500\">· the bar does not exist</span></span></div>"
+       }
       }
      ]
     },
@@ -572,6 +712,20 @@
        "start": 12.6,
        "end": 17.2,
        "place": "solo"
+      },
+      {
+       "key": "fic",
+       "kind": "label",
+       "size": [
+        560,
+        56
+       ],
+       "place": "fic",
+       "z": 8,
+       "html": {
+        "pt": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">História fictícia <span style=\"opacity:.75;font-weight:500\">· o bar não existe</span></span></div>",
+        "en": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">Fictional story <span style=\"opacity:.75;font-weight:500\">· the bar does not exist</span></span></div>"
+       }
       }
      ]
     },
@@ -591,14 +745,24 @@
        "start": 1,
        "end": 46,
        "place": "solo"
+      },
+      {
+       "key": "fic",
+       "kind": "label",
+       "size": [
+        560,
+        56
+       ],
+       "place": "fic",
+       "z": 8,
+       "html": {
+        "pt": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">História fictícia <span style=\"opacity:.75;font-weight:500\">· o bar não existe</span></span></div>",
+        "en": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">Fictional story <span style=\"opacity:.75;font-weight:500\">· the bar does not exist</span></span></div>"
+       }
       }
      ]
     }
-   ],
-   "foot": {
-    "pt": "História fictícia. O bar não existe.",
-    "en": "Fictional story. The bar does not exist."
-   }
+   ]
   },
   {
    "line": "compare",
@@ -648,6 +812,20 @@
        "start": 0.5,
        "place": "right",
        "delay": 0.15
+      },
+      {
+       "key": "fic",
+       "kind": "label",
+       "size": [
+        560,
+        56
+       ],
+       "place": "fic",
+       "z": 8,
+       "html": {
+        "pt": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">História fictícia <span style=\"opacity:.75;font-weight:500\">· o bar não existe</span></span></div>",
+        "en": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">Fictional story <span style=\"opacity:.75;font-weight:500\">· the bar does not exist</span></span></div>"
+       }
       }
      ]
     },
@@ -694,14 +872,24 @@
        "start": "@order",
        "place": "right",
        "delay": 0.15
+      },
+      {
+       "key": "fic",
+       "kind": "label",
+       "size": [
+        560,
+        56
+       ],
+       "place": "fic",
+       "z": 8,
+       "html": {
+        "pt": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">História fictícia <span style=\"opacity:.75;font-weight:500\">· o bar não existe</span></span></div>",
+        "en": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">Fictional story <span style=\"opacity:.75;font-weight:500\">· the bar does not exist</span></span></div>"
+       }
       }
      ]
     }
-   ],
-   "foot": {
-    "pt": "História fictícia. O bar não existe.",
-    "en": "Fictional story. The bar does not exist."
-   }
+   ]
   },
   {
    "line": "app",
@@ -737,6 +925,20 @@
        "start": "@enter",
        "end": "@order",
        "place": "solo"
+      },
+      {
+       "key": "fic",
+       "kind": "label",
+       "size": [
+        560,
+        56
+       ],
+       "place": "fic",
+       "z": 8,
+       "html": {
+        "pt": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">História fictícia <span style=\"opacity:.75;font-weight:500\">· o bar não existe</span></span></div>",
+        "en": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">Fictional story <span style=\"opacity:.75;font-weight:500\">· the bar does not exist</span></span></div>"
+       }
       }
      ]
     },
@@ -757,6 +959,20 @@
        "start": "@order",
        "end": "@more",
        "place": "solo"
+      },
+      {
+       "key": "fic",
+       "kind": "label",
+       "size": [
+        560,
+        56
+       ],
+       "place": "fic",
+       "z": 8,
+       "html": {
+        "pt": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">História fictícia <span style=\"opacity:.75;font-weight:500\">· o bar não existe</span></span></div>",
+        "en": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">Fictional story <span style=\"opacity:.75;font-weight:500\">· the bar does not exist</span></span></div>"
+       }
       }
      ]
     },
@@ -777,6 +993,20 @@
        "start": "@more",
        "end": "@comanda",
        "place": "solo"
+      },
+      {
+       "key": "fic",
+       "kind": "label",
+       "size": [
+        560,
+        56
+       ],
+       "place": "fic",
+       "z": 8,
+       "html": {
+        "pt": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">História fictícia <span style=\"opacity:.75;font-weight:500\">· o bar não existe</span></span></div>",
+        "en": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">Fictional story <span style=\"opacity:.75;font-weight:500\">· the bar does not exist</span></span></div>"
+       }
       }
      ]
     },
@@ -797,6 +1027,20 @@
        "start": "@comanda",
        "end": "@close",
        "place": "solo"
+      },
+      {
+       "key": "fic",
+       "kind": "label",
+       "size": [
+        560,
+        56
+       ],
+       "place": "fic",
+       "z": 8,
+       "html": {
+        "pt": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">História fictícia <span style=\"opacity:.75;font-weight:500\">· o bar não existe</span></span></div>",
+        "en": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">Fictional story <span style=\"opacity:.75;font-weight:500\">· the bar does not exist</span></span></div>"
+       }
       }
      ]
     },
@@ -817,14 +1061,24 @@
        "start": "@close",
        "end": "@end",
        "place": "solo"
+      },
+      {
+       "key": "fic",
+       "kind": "label",
+       "size": [
+        560,
+        56
+       ],
+       "place": "fic",
+       "z": 8,
+       "html": {
+        "pt": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">História fictícia <span style=\"opacity:.75;font-weight:500\">· o bar não existe</span></span></div>",
+        "en": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">Fictional story <span style=\"opacity:.75;font-weight:500\">· the bar does not exist</span></span></div>"
+       }
       }
      ]
     }
-   ],
-   "foot": {
-    "pt": "História fictícia. O bar não existe.",
-    "en": "Fictional story. The bar does not exist."
-   }
+   ]
   },
   {
    "line": "ship",
@@ -832,7 +1086,7 @@
    "brand": "bar",
    "rail": "bar",
    "step": 3,
-   "after": 2.4,
+   "after": 1.9,
    "parts": [
     {
      "at": 0,
@@ -850,6 +1104,20 @@
        "place": "big",
        "z": 1,
        "url": "bar-quinto-risco.vercel.app"
+      },
+      {
+       "key": "fic",
+       "kind": "label",
+       "size": [
+        560,
+        56
+       ],
+       "place": "fic",
+       "z": 8,
+       "html": {
+        "pt": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">História fictícia <span style=\"opacity:.75;font-weight:500\">· o bar não existe</span></span></div>",
+        "en": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">Fictional story <span style=\"opacity:.75;font-weight:500\">· the bar does not exist</span></span></div>"
+       }
       }
      ]
     },
@@ -873,16 +1141,27 @@
        "key": "a",
        "kind": "phone",
        "src": "ship/bar-android.mp4",
-       "start": 0,
-       "place": "front"
+       "start": 3.2,
+       "place": "front",
+       "end": 19.6
+      },
+      {
+       "key": "fic",
+       "kind": "label",
+       "size": [
+        560,
+        56
+       ],
+       "place": "fic",
+       "z": 8,
+       "html": {
+        "pt": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">História fictícia <span style=\"opacity:.75;font-weight:500\">· o bar não existe</span></span></div>",
+        "en": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">Fictional story <span style=\"opacity:.75;font-weight:500\">· the bar does not exist</span></span></div>"
+       }
       }
      ]
     }
-   ],
-   "foot": {
-    "pt": "História fictícia. O bar não existe.",
-    "en": "Fictional story. The bar does not exist."
-   }
+   ]
   },
   {
    "line": "deal",
@@ -923,6 +1202,20 @@
        "start": "@comanda",
        "end": "@end",
        "place": "front"
+      },
+      {
+       "key": "fic",
+       "kind": "label",
+       "size": [
+        560,
+        56
+       ],
+       "place": "fic",
+       "z": 8,
+       "html": {
+        "pt": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">História fictícia <span style=\"opacity:.75;font-weight:500\">· o bar não existe</span></span></div>",
+        "en": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">Fictional story <span style=\"opacity:.75;font-weight:500\">· the bar does not exist</span></span></div>"
+       }
       }
      ],
      "says": {
@@ -935,11 +1228,7 @@
       "tall": null
      }
     }
-   ],
-   "foot": {
-    "pt": "História fictícia. O bar não existe.",
-    "en": "Fictional story. The bar does not exist."
-   }
+   ]
   },
   {
    "line": "get",
@@ -972,14 +1261,24 @@
        "src": "bar/start-2m.mp4",
        "start": 4.2,
        "place": "solo"
+      },
+      {
+       "key": "fic",
+       "kind": "label",
+       "size": [
+        560,
+        56
+       ],
+       "place": "fic",
+       "z": 8,
+       "html": {
+        "pt": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">História fictícia <span style=\"opacity:.75;font-weight:500\">· o bar não existe</span></span></div>",
+        "en": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">Fictional story <span style=\"opacity:.75;font-weight:500\">· the bar does not exist</span></span></div>"
+       }
       }
      ]
     }
-   ],
-   "foot": {
-    "pt": "História fictícia. O bar não existe.",
-    "en": "Fictional story. The bar does not exist."
-   }
+   ]
   }
  ]
 }
