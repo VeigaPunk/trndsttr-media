@@ -24,11 +24,11 @@ APP = "com.opdcode"
 OUT, LANG = Path(sys.argv[1]), sys.argv[2]
 PLAN = json.loads(Path(os.environ.get("FILM_PLAN") or Path(__file__).parent / "plan.json").read_text())
 SAY, MODELS = PLAN[LANG], PLAN["models"]
-KEY = os.environ["OPD_AMR_KEY"]
 NOBODY = {"pt": "Decida você, com bom gosto.", "en": "You decide, with good taste."}[LANG]
 START = time.time()
 # With a scene to join, or FILM_AGAIN set, the app is already set up and OUT has earlier recordings.
 JOINED = "FILM_AGAIN" in os.environ or any(name.startswith("join:") for name in sys.argv[3:])
+KEY = os.environ.get("OPD_AMR_KEY", "\0") if JOINED else os.environ["OPD_AMR_KEY"]  # joining types no key
 events, scene, part, began, recorder, shots = {}, "setup", 0, time.time(), None, 0
 
 if JOINED and (OUT / "events.json").exists():
@@ -246,6 +246,18 @@ def model(name):
     time.sleep(1.5)
 
 
+def effort(name):
+    """How long the model may think, as the plan says: {"effort": {"deepseek-v4.1-flash-1214": "Max"}}. OPD Code 0.4.0 or newer."""
+    level = PLAN.get("effort", {}).get(name)
+    if not level or look(f"{level} effort", exact=True):
+        return
+    press("Effort", 8, then=1.4, exact=True)
+    shot("effort")
+    press(level, 5, then=1.4, exact=True)
+    if not wait(f"{level} effort", 5, exact=True):
+        raise RuntimeError(f"the effort is not {level}")
+
+
 def key():
     for _ in range(12):  # a phone that has just started is busy, and its launcher may hang
         clear()
@@ -346,6 +358,7 @@ def build(name, request, who, look_of=None, minutes=12):
     sh(f"input tap {at[0]} {at[1]}")
     time.sleep(1.2)
     model(who)
+    effort(who)
     shot("ready")
     reach("Build it")
     press("Build it", 15, then=2)
@@ -376,11 +389,42 @@ def leave():
     press("Chat", 5, then=1.5, exact=True, need=False)
 
 
+def tour(name):
+    """Walks through a website or an app as the plan says: full, down N, up N, top, wait S, tap WORDS, at X Y, type WORDS."""
+    for turn, step in enumerate(SAY["tour"][name]):
+        what, _, more = step.partition(" ")
+        if what == "full":
+            press("Full screen", 8, then=4, exact=True, need=False)
+        elif what in ("down", "up"):
+            for _ in range(int(more or 1)):
+                swipe(760 if what == "down" else -760, 1000, x=540)
+                time.sleep(0.7)
+        elif what == "top":
+            for _ in range(8):
+                swipe(-1300, 160, x=540, y=700)
+        elif what == "wait":
+            time.sleep(float(more))
+        elif what == "at":
+            mark(f"tap {more}")
+            sh(f"input tap {more}")
+            time.sleep(1.8)
+        elif what == "type":
+            write(more)
+            hide()
+            time.sleep(1)
+        elif what == "tap" and not press(more, 6, then=1.8, need=False):
+            print(f"no {more} in {name}", flush=True)
+        shot(f"{name}-{turn}-{what}")
+    stop()
+
+
 def try_game(name):
     """A first look at a game inside the app: opens it, starts it and swipes the way a runner is played."""
     time.sleep(4)  # the line with the tokens of this request
     shot("summary-" + name)
     open_page()
+    if "tour" in SAY:
+        return tour(name)
     press("Full screen", 8, then=6, exact=True, need=False)
     spots = SAY.get("spots", {})  # where the buttons are, for a game that does not name them to the phone
     if LANG != "en":  # the phone is in English, and so are its games at first
@@ -411,21 +455,47 @@ def try_game(name):
 
 def runner():
     """The whole game from one request, by DeepSeek."""
+    if "zip" in PLAN:  # the request goes to the project that was imported
+        return polish("runner", "deepseek")
     build("runner", SAY["runner"], MODELS["deepseek"], minutes=35)
     try_game("runner")
 
 
-def polish(name):
+def photos():
+    """A new project from a zip in the phone's downloads, which holds the pictures for the page."""
+    home()
+    rec("photos")
+    time.sleep(1)
+    press("More ways to start", 8, then=1.2, exact=True)
+    shot("home-menu")
+    press("Import a project from a zip file", 6, then=2.5)
+    if not look(PLAN["zip"]):
+        press("Show roots", 6, then=1.2, need=False)
+        press("Downloads", 6, then=1.5, need=False)
+    shot("files")
+    press(PLAN["zip"], 8, then=5)
+    shot("imported")
+    press("Code", 5, then=3, exact=True, need=False)
+    shot("imported-files")
+    press("Chat", 5, then=1.5, exact=True, need=False)
+    stop()
+
+
+def polish(name, who="kimi"):
     """The same game again in the same chat, now with Kimi."""
     leave()
     rec(name)
-    at = look("Model", exact=True)
+    at = look("Model", exact=True) or look("Pick a model")
     mark("tap model")
     sh(f"input tap {at[0]} {at[1]}")
     time.sleep(1.2)
-    model(MODELS["kimi"])
-    shot("kimi")
-    press("What should change?", 8, then=1.2)
+    model(MODELS[who])
+    effort(MODELS[who])
+    shot(who)
+    if not press("What should change?", 6, then=1.2, need=False):  # a chat with nothing in it asks something else
+        at = d(className="android.widget.EditText").center()
+        sh(f"input tap {at[0]} {at[1]}")
+        time.sleep(1.2)
     write(SAY[name])
     shot("asked")
     press("Send", 8, then=2, exact=True)
@@ -472,6 +542,15 @@ def final():
 def open_page():
     if not press("See the page", 8, then=5, need=False):
         press("Preview", 5, then=5, exact=True)
+    want = SAY.get("page", "index.html")  # the preview stays on the file it showed last, which can be a script
+    if "tour" in SAY and not look(want, exact=True) and not look("Full screen", exact=True):
+        at = d.xpath('//*[contains(@text, ".js") or contains(@text, ".css") or contains(@text, ".html")]')
+        if at.exists:
+            x, y = at.center()
+            sh(f"input tap {x} {y}")
+            time.sleep(1.5)
+            shot("which-page")
+            press(want, 5, then=4, need=False)
     shot("page")
 
 
@@ -646,7 +725,7 @@ def usage():
 
 
 failed = []
-SCENES = {"runner": runner, "art": art, "play": play, "fix": fix, "feel": feel, "final": final, "templates": templates, "site": site, "refine": refine, "app": habits, "usage": usage}
+SCENES = {"photos": photos, "runner": runner, "art": art, "play": play, "fix": fix, "feel": feel, "final": final, "templates": templates, "site": site, "refine": refine, "app": habits, "usage": usage}
 def joining(name):
     def step():
         join(name)
@@ -654,7 +733,7 @@ def joining(name):
     return step
 
 
-asked = sys.argv[3:] or [name for name in SCENES if name not in ("fix", "play")]
+asked = sys.argv[3:] or [name for name in SCENES if name not in ("fix", "play", "photos")]
 steps = [joining(name[5:]) if name.startswith("join:") else SCENES[name] for name in asked]
 going = JOINED or os.environ.get("FILM_GO_ON")  # an open chat goes on, with the key already in
 for step in steps if going else (key, *steps):

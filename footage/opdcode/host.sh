@@ -7,7 +7,7 @@ shift 2
 here=$(dirname "$0")
 mkdir -p "$out"
 [ -n "${OPD_AMR_KEY:-}" ] || { echo "OPD_AMR_KEY is not set: add it as a repository secret"; exit 1; }
-curl -sSfL -o /tmp/opd-code.apk https://veigapunk.dev/get/opd-code.apk || exit 1
+curl -sSfL -o /tmp/opd-code.apk "${OPD_CODE_APK:-https://veigapunk.dev/get/opd-code.apk}" || exit 1  # a file:// address films a build that is not released yet
 sha256sum /tmp/opd-code.apk | tee "$out/apk.txt"
 adb install -g /tmp/opd-code.apk  # with its permissions: the question about notifications can come late and cover the app
 adb shell dumpsys package com.opdcode | grep -E 'versionName|versionCode' | tee -a "$out/apk.txt"
@@ -21,7 +21,7 @@ adb logcat -c
 adb logcat -v time '*:W' > /tmp/logcat.txt 2>&1 &
 pip install -q --break-system-packages uiautomator2==3.*
 adb shell am start -W -n com.opdcode/.MainActivity
-timeout 9600 python3 "$here/film.py" "$out" "$lang" "$@"
+timeout "${FILM_LIMIT:-9600}" python3 "$here/film.py" "$out" "$lang" "$@"
 filmed=$?
 # What was made, from the app's own folder.
 adb root; sleep 4
