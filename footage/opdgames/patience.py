@@ -57,7 +57,9 @@ def calm():
                 quiet += 1
             else:  # the chat is out of sight, because someone looks at the code: that says nothing about the model
                 away += 1
-                if away % 30 == 0:
+                if away % 30 == 5:
+                    if not d(text="Chat").exists:  # the page fills the screen, and only this button leads back
+                        d(description="Leave full screen").click_exists(timeout=2)
                     tap("Chat")
         time.sleep(2)
     print(time.strftime("%H:%M:%S"), f"quiet after {(time.time() - began) / 60:.1f} min", flush=True)
