@@ -34,7 +34,7 @@ if file and (time.sleep(2) or tap(file)):
     while time.time() < until:  # a finger that reads, not one that flings
         subprocess.run(["adb", "shell", "input swipe 620 1700 620 900 700"])
         time.sleep(1.1)
-    d.press("back")
+    d(description="Back")[-1].click()  # of the file; the first one leaves the project
     time.sleep(1)
 else:
     time.sleep(seconds - 8)
