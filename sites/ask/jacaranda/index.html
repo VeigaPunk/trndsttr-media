@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Condomínio Jacarandá — Regras de convivência</title>
+<style>
+  @font-face {
+    font-family: "Jost";
+    src: url("/font/jost.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "Albert Sans";
+    src: url("/font/albert-sans.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  :root {
+    --paper: #f8f3eb;
+    --white: #fffdf9;
+    --ink: #281f31;
+    --muted: #62566d;
+    --violet: #4b2a6b;
+    --violet-deep: #2f1b42;
+    --lilac: #d8c5ef;
+    --lilac-pale: #efe7f9;
+    --terracotta: #ad573b;
+    --line: #d9cebf;
+    --line-light: rgba(255, 255, 255, 0.22);
+    --font-display: "Jost", sans-serif;
+    --font-body: "Albert Sans", sans-serif;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  button {
+    font-family: var(--font-display);
+  }
+
+  a {
+    color: var(--violet);
+    text-underline-offset: 0.2em;
+  }
+
+  button {
+    color: inherit;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 3px solid var(--terracotta);
+    outline-offset: 4px;
+  }
+
+  ::selection {
+    background: var(--lilac);
+    color: var(--violet-deep);
+  }
+
+  .skip-link {
+    position: absolute;
+    top: -90px;
+    left: 20px;
+    z-index: 100;
+    padding: 12px 18px;
+    background: var(--violet-deep);
+    color: var(--white);
+    font-family: var(--font-display);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .skip-link:focus {
+    top: 16px;
+  }
+
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow: hidden;
+    background: #d9cbe5;
+  }
+
+  .hero-img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 78% 100%;
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(239, 226, 249, 0.9) 0%, rgba(239, 226, 249, 0.62) 27%, rgba(239, 226, 249, 0) 52%);
+  }
+
+  .hero-copy {
+    position: relative;
+    z-index: 2;
+    width: min(46%, 650px);
+    padding: clamp(44px, 8vh, 96px) 0 48px clamp(24px, 6vw, 96px);
+  }
+
+  .hero h1 {
+    margin: 0 0 1.5rem;
+    color: var(--violet-deep);
+    font-size: clamp(4.2rem, 8.4vw, 9rem);
+    font-weight: 600;
+    line-height: 0.92;
+    letter-spacing: -0.045em;
+  }
+
+  .hero h1 span {
+    display: block;
+  }
+
+  .hero p {
+    max-width: 29rem;
+    margin: 0;
+    color: #3e2e4d;
+    font-size: clamp(1.1rem, 1.45vw, 1.35rem);
+    line-height: 1.5;
+    font-weight: 500;
+  }
+
+  .questions {
+    padding: clamp(42px, 6vw, 76px) clamp(22px, 5vw, 72px) clamp(48px, 6vw, 82px);
+    background: var(--violet);
+    color: #fbf7ff;
+  }
+
+  .questions-inner,
+  .rulebook-inner,
+  .site-footer-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+  }
+
+  .section-heading {
+    margin-bottom: 28px;
+  }
+
+  .section-heading h2 {
+    margin: 0;
+    color: var(--violet-deep);
+    font-size: clamp(2rem, 3.4vw, 3.2rem);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+  }
+
+  .questions .section-heading h2 {
+    color: #fbf7ff;
+  }
+
+  .question-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line-light);
+    border-bottom: 1px solid var(--line-light);
+    list-style: none;
+  }
+
+  .question-list li {
+    border-left: 1px solid var(--line-light);
+  }
+
+  .question-list li:first-child {
+    border-left: 0;
+  }
+
+  .question-list a {
+    display: flex;
+    align-items: flex-end;
+    min-height: 150px;
+    padding: 24px 24px 26px;
+    color: #fbf7ff;
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 1.65vw, 1.75rem);
+    font-weight: 500;
+    line-height: 1.22;
+    text-decoration: none;
+  }
+
+  .question-list a:hover,
+  .question-list a:focus-visible {
+    color: #e8d4ff;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+  }
+
+  .rulebook {
+    padding: clamp(56px, 7vw, 100px) clamp(22px, 5vw, 72px) clamp(72px, 8vw, 120px);
+  }
+
+  .rulebook-intro {
+    max-width: 46rem;
+    margin: -8px 0 42px;
+    color: var(--muted);
+    font-size: 1.1rem;
+  }
+
+  .topic-nav {
+    position: sticky;
+    top: 28px;
+    align-self: start;
+    max-height: calc(100vh - 56px);
+    overflow-y: auto;
+  }
+
+  .guide-layout {
+    display: grid;
+    grid-template-columns: minmax(230px, 0.72fr) minmax(0, 2fr);
+    gap: clamp(48px, 7vw, 108px);
+    align-items: start;
+  }
+
+  .topic-nav-list {
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+    list-style: none;
+  }
+
+  .topic-nav-list li {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .topic-nav-button {
+    position: relative;
+    width: 100%;
+    padding: 17px 28px 17px 0;
+    border: 0;
+    background: transparent;
+    color: var(--violet-deep);
+    font-size: 1.18rem;
+    font-weight: 500;
+    line-height: 1.25;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .topic-nav-button::after {
+    content: "→";
+    position: absolute;
+    right: 2px;
+    top: 15px;
+    color: var(--violet);
+    opacity: 0;
+  }
+
+  .topic-nav-button:hover {
+    color: var(--violet);
+  }
+
+  .topic-nav-button[aria-current="true"] {
+    color: var(--violet);
+    font-weight: 700;
+  }
+
+  .topic-nav-button[aria-current="true"]::after {
+    opacity: 1;
+  }
+
+  .topic {
+    display: none;
+    min-width: 0;
+  }
+
+  .topic.is-open {
+    display: block;
+  }
+
+  .topic-summary {
+    display: none;
+  }
+
+  .topic-body {
+    min-width: 0;
+  }
+
+  .topic-panel-title {
+    margin: 0 0 10px;
+    color: var(--violet-deep);
+    font-size: clamp(2rem, 3vw, 3rem);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .page-meta {
+    margin: 0 0 30px;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  .sections {
+    border-top: 1px solid var(--line);
+  }
+
+  .rule-section {
+    border-bottom: 1px solid var(--line);
+    border-left: 6px solid transparent;
+    padding: 28px 0 34px 26px;
+    scroll-margin-block: 28px;
+  }
+
+  .rule-title {
+    margin: 0 0 14px;
+    color: var(--violet-deep);
+    font-size: clamp(1.4rem, 2vw, 1.75rem);
+    font-weight: 600;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  .rule-body {
+    max-width: 68ch;
+    font-size: 1.125rem;
+    line-height: 1.68;
+    overflow-wrap: break-word;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rule-body > :first-child {
+    margin-top: 0;
+  }
+
+  .rule-body > :last-child {
+    margin-bottom: 0;
+  }
+
+  .rule-body p {
+    margin: 0 0 1em;
+  }
+
+  .rule-body ul {
+    margin: 0 0 1em;
+    padding-left: 1.25em;
+  }
+
+  .rule-body li {
+    margin: 0 0 0.5em;
+    padding-left: 0.2em;
+  }
+
+  .rule-body li::marker {
+    color: var(--terracotta);
+  }
+
+  .num {
+    color: var(--violet-deep);
+    font-family: var(--font-display);
+    font-weight: 650;
+  }
+
+  .table-wrap {
+    max-width: 100%;
+    margin: 0 0 1em;
+    overflow-x: auto;
+  }
+
+  .rule-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .rule-table th,
+  .rule-table td {
+    padding: 13px 16px 13px 0;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+  }
+
+  .rule-table th {
+    color: var(--violet-deep);
+    font-family: var(--font-display);
+    font-weight: 650;
+  }
+
+  .rule-table td:first-child {
+    color: var(--violet-deep);
+    font-family: var(--font-display);
+    font-weight: 600;
+  }
+
+  .rule-table tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .rule-section.found {
+    background: var(--lilac-pale);
+    border-left-color: var(--violet);
+    animation: found-fade 0.5s ease-out both;
+  }
+
+  @keyframes found-fade {
+    from {
+      background-color: rgba(216, 197, 239, 0);
+      border-left-color: rgba(75, 42, 107, 0);
+    }
+    to {
+      background-color: var(--lilac-pale);
+      border-left-color: var(--violet);
+    }
+  }
+
+  .mobile-topic-list {
+    display: none;
+  }
+
+  .status {
+    margin: 0;
+    padding: 22px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+  }
+
+  .status.is-error {
+    color: #8a3e27;
+  }
+
+  .site-footer {
+    padding: clamp(38px, 5vw, 56px) clamp(22px, 5vw, 72px) 120px;
+    border-top: 5px solid var(--terracotta);
+    background: var(--violet-deep);
+    color: #e8ddf1;
+  }
+
+  .site-footer p {
+    max-width: 780px;
+    margin: 0;
+    font-size: 0.95rem;
+  }
+
+  @media (max-width: 899px) {
+    .hero {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      min-height: 100svh;
+    }
+
+    .hero::after {
+      display: none;
+    }
+
+    .hero-copy {
+      order: 1;
+      width: 100%;
+      padding: 30px 22px 28px;
+      background: #d9cbe5;
+    }
+
+    .hero h1 {
+      margin-bottom: 1rem;
+      font-size: clamp(3.5rem, 16vw, 5.6rem);
+    }
+
+    .hero p {
+      max-width: 34rem;
+      font-size: 1.05rem;
+    }
+
+    .hero-img {
+      position: relative;
+      order: 2;
+      flex: 1 0 auto;
+      height: auto;
+      min-height: 48svh;
+    }
+
+    .question-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .question-list li:nth-child(3) {
+      border-left: 0;
+    }
+
+    .question-list li:nth-child(n+3) {
+      border-top: 1px solid var(--line-light);
+    }
+
+    .question-list a {
+      min-height: 124px;
+      padding: 20px;
+      font-size: 1.3rem;
+    }
+
+    .guide-layout {
+      display: block;
+    }
+
+    .topic-nav {
+      display: none;
+    }
+
+    .mobile-topic-list {
+      display: block;
+      border-top: 1px solid var(--line);
+    }
+
+    .mobile-topic {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .mobile-topic .topic {
+      display: block;
+    }
+
+    .mobile-topic .topic-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      width: 100%;
+      padding: 21px 4px;
+      border: 0;
+      background: transparent;
+      color: var(--violet-deep);
+      font-size: 1.35rem;
+      font-weight: 600;
+      line-height: 1.2;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .mobile-topic .topic-summary::after {
+      content: "+";
+      flex: 0 0 auto;
+      color: var(--violet);
+      font-size: 1.7rem;
+      font-weight: 400;
+      line-height: 1;
+    }
+
+    .mobile-topic .topic.is-open .topic-summary::after {
+      content: "−";
+    }
+
+    .mobile-topic .topic-body {
+      display: none;
+      padding: 4px 0 24px;
+    }
+
+    .mobile-topic .topic.is-open .topic-body {
+      display: block;
+    }
+
+    .mobile-topic .topic-panel-title {
+      display: none;
+    }
+
+    .rule-section {
+      padding: 24px 0 28px 18px;
+    }
+
+    .rule-body {
+      font-size: 1.0625rem;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .question-list {
+      grid-template-columns: 1fr;
+    }
+
+    .question-list li,
+    .question-list li:nth-child(3) {
+      border-left: 0;
+      border-top: 1px solid var(--line-light);
+    }
+
+    .question-list li:first-child {
+      border-top: 0;
+    }
+
+    .question-list a {
+      min-height: 0;
+      padding: 19px 2px;
+    }
+
+    .rulebook-intro {
+      margin-bottom: 28px;
+    }
+
+    .rule-body {
+      font-size: 1rem;
+    }
+
+    .rule-table {
+      font-size: 0.92rem;
+    }
+
+    .rule-table th,
+    .rule-table td {
+      padding: 10px 9px 10px 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+  .hero-copy p:last-child, .hero p { text-wrap: balance; }
+  @media (max-width: 999px) { .found p { padding-right: 14px; } }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="hero">
+  <img class="hero-img" src="/img/fachada.svg" alt="Fachada do Condomínio Jacarandá com blocos claros, cobogós e um jacarandá em flor sob um céu lilás.">
+  <div class="hero-copy">
+    <h1 id="site-title">Condomínio <span>Jacarandá</span></h1>
+    <p>As regras de convivência do Condomínio Jacarandá, para moradores dos blocos A, B e C.</p>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="questions" aria-labelledby="questions-title">
+    <div class="questions-inner">
+      <div class="section-heading">
+        <h2 id="questions-title">Dúvidas de hoje</h2>
+      </div>
+      <ul class="question-list">
+        <li><a href="#mudancas-quando-pode">Que dia posso fazer mudança?</a></li>
+        <li><a href="#obras-horario-de-barulho">Até que horas pode furar parede?</a></li>
+        <li><a href="#salao-reserva-do-salao">Como reservo o salão?</a></li>
+        <li><a href="#animais-elevador-e-areas-comuns">Meu cachorro pode ir no elevador social?</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="rulebook" aria-labelledby="rulebook-title">
+    <div class="rulebook-inner">
+      <div class="section-heading">
+        <h2 id="rulebook-title">Regulamento por assunto</h2>
+      </div>
+      <p class="rulebook-intro">Escolha um assunto para consultar todas as suas regras.</p>
+      <div id="guide">
+        <p id="guide-status" class="status" role="status">Carregando as regras…</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <p>Condomínio Jacarandá é um prédio fictício, criado para uma demonstração. As regras são inventadas.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var guideRoot = document.getElementById('guide');
+  var status = document.getElementById('guide-status');
+  var sectionElements = new Map();
+  var topicElements = new Map();
+  var navButtons = new Map();
+  var topicOrder = [];
+  var guideReady = false;
+  var wideQuery = window.matchMedia('(min-width: 900px)');
+  var reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var foundTimers = new WeakMap();
+
+  function createElement(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = text;
+    return node;
+  }
+
+  function createTable(rows) {
+    var wrapper = createElement('div', 'table-wrap');
+    var table = createElement('table', 'rule-table');
+    var thead = document.createElement('thead');
+    var tbody = document.createElement('tbody');
+    var headerRow = document.createElement('tr');
+    var headerCells = String(rows[0] || '').split(' | ');
+    var i;
+
+    headerCells.forEach(function (cellText) {
+      var th = document.createElement('th');
+      th.scope = 'col';
+      th.textContent = cellText;
+      headerRow.appendChild(th);
+    });
+    thead.appendChild(headerRow);
+
+    for (i = 1; i < rows.length; i += 1) {
+      var tr = document.createElement('tr');
+      var cells = String(rows[i] || '').split(' | ');
+      cells.forEach(function (cellText) {
+        var td = document.createElement('td');
+        td.textContent = cellText;
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    }
+
+    table.appendChild(thead);
+    table.appendChild(tbody);
+    wrapper.appendChild(table);
+    return wrapper;
+  }
+
+  function emphasizeNumbers(root) {
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    var nodes = [];
+    var node;
+    var pattern = /(?:R\$ )?\d+(?:[.,:]\d+)*(?:h\d*)?/g;
+
+    while ((node = walker.nextNode())) {
+      if (node.parentElement && node.parentElement.closest('.num')) continue;
+      if (pattern.test(node.nodeValue)) {
+        pattern.lastIndex = 0;
+        nodes.push(node);
+      }
+      pattern.lastIndex = 0;
+    }
+
+    nodes.forEach(function (textNode) {
+      var fragment = document.createDocumentFragment();
+      var text = textNode.nodeValue;
+      var lastIndex = 0;
+      var match;
+      pattern.lastIndex = 0;
+      while ((match = pattern.exec(text))) {
+        fragment.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+        fragment.appendChild(createElement('span', 'num', match[0]));
+        lastIndex = pattern.lastIndex;
+      }
+      fragment.appendChild(document.createTextNode(text.slice(lastIndex)));
+      textNode.parentNode.replaceChild(fragment, textNode);
+    });
+  }
+
+  function renderBlocks(blocks, container) {
+    var index = 0;
+
+    while (index < blocks.length) {
+      var block = blocks[index];
+
+      if (!block) {
+        index += 1;
+        continue;
+      }
+
+      if (block.kind === 'p') {
+        var p = document.createElement('p');
+        p.textContent = block.text;
+        container.appendChild(p);
+        index += 1;
+      } else if (block.kind === 'li') {
+        var ul = document.createElement('ul');
+        while (index < blocks.length && blocks[index] && blocks[index].kind === 'li') {
+          var li = document.createElement('li');
+          li.textContent = blocks[index].text;
+          ul.appendChild(li);
+          index += 1;
+        }
+        container.appendChild(ul);
+      } else if (block.kind === 'row') {
+        var rows = [];
+        while (index < blocks.length && blocks[index] && blocks[index].kind === 'row') {
+          rows.push(blocks[index].text);
+          index += 1;
+        }
+        if (rows.length) container.appendChild(createTable(rows));
+      } else {
+        index += 1;
+      }
+    }
+
+    emphasizeNumbers(container);
+  }
+
+  function createSection(section) {
+    var article = document.createElement('article');
+    article.className = 'rule-section';
+    article.id = section.id;
+
+    article.appendChild(createElement('h3', 'rule-title', section.title));
+
+    var body = createElement('div', 'rule-body');
+    renderBlocks(Array.isArray(section.blocks) ? section.blocks : [], body);
+    article.appendChild(body);
+
+    sectionElements.set(section.id, article);
+    return article;
+  }
+
+  function createTopic(page) {
+    var wrapper = createElement('div', 'mobile-topic');
+    var topic = document.createElement('section');
+    topic.className = 'topic';
+    topic.id = page.id;
+    topic.setAttribute('aria-labelledby', page.id + '-title');
+
+    var summary = document.createElement('button');
+    summary.type = 'button';
+    summary.className = 'topic-summary';
+    summary.setAttribute('aria-expanded', 'false');
+    summary.appendChild(createElement('span', '', page.name));
+
+    var body = createElement('div', 'topic-body');
+    body.appendChild(createElement('h3', 'topic-panel-title', page.name));
+    body.lastChild.id = page.id + '-title';
+
+    var metaParts = [];
+    if (page.source) metaParts.push('Fonte: ' + String(page.source));
+    if (page.updated) metaParts.push('Atualizado em ' + String(page.updated));
+    if (metaParts.length) {
+      body.appendChild(createElement('p', 'page-meta', metaParts.join(' · ')));
+    }
+
+    var sectionsWrap = createElement('div', 'sections');
+    if (Array.isArray(page.sections)) {
+      page.sections.forEach(function (section) {
+        sectionsWrap.appendChild(createSection(section));
+      });
+    }
+    body.appendChild(sectionsWrap);
+
+    summary.addEventListener('click', function () {
+      var willOpen = !topic.classList.contains('is-open');
+      topicElements.forEach(function (item) {
+        item.topic.classList.remove('is-open');
+        item.summary.setAttribute('aria-expanded', 'false');
+      });
+      if (willOpen) {
+        activateTopic(page.id, false);
+        topic.classList.add('is-open');
+        summary.setAttribute('aria-expanded', 'true');
+      } else if (wideQuery.matches) {
+        activateTopic(page.id, true);
+      }
+    });
+
+    topic.appendChild(summary);
+    topic.appendChild(body);
+    wrapper.appendChild(topic);
+
+    topicElements.set(page.id, { topic: topic, summary: summary });
+    topicOrder.push(page.id);
+    return wrapper;
+  }
+
+  function activateTopic(id, onlyOne) {
+    var items = wideQuery.matches || onlyOne;
+    topicElements.forEach(function (item, topicId) {
+      var open = items ? topicId === id : (topicId === id || item.topic.classList.contains('is-open'));
+      item.topic.classList.toggle('is-open', open);
+      item.summary.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+
+    navButtons.forEach(function (button, topicId) {
+      button.setAttribute('aria-current', topicId === id ? 'true' : 'false');
+    });
+  }
+
+  function renderGuide(data) {
+    var pages = data && Array.isArray(data.pages) ? data.pages : [];
+    var layout = createElement('div', 'guide-layout');
+    var nav = createElement('nav', 'topic-nav');
+    nav.setAttribute('aria-label', 'Assuntos do regulamento');
+    var navList = createElement('ul', 'topic-nav-list');
+    var mobileList = createElement('div', 'mobile-topic-list');
+    var panels = createElement('div', 'topic-panels');
+    var fragment = document.createDocumentFragment();
+
+    pages.forEach(function (page) {
+      if (!page || !page.id) return;
+
+      var li = document.createElement('li');
+      var button = createElement('button', 'topic-nav-button', page.name);
+      button.type = 'button';
+      button.setAttribute('aria-current', 'false');
+      button.setAttribute('aria-controls', page.id);
+      button.addEventListener('click', function () {
+        activateTopic(page.id, true);
+      });
+      li.appendChild(button);
+      navList.appendChild(li);
+      navButtons.set(page.id, button);
+
+      var topicNode = createTopic(page);
+      mobileList.appendChild(topicNode);
+
+      var panelPlaceholder = document.createElement('div');
+      panelPlaceholder.className = 'topic-panel-slot';
+      panels.appendChild(panelPlaceholder);
+    });
+
+    nav.appendChild(navList);
+    layout.appendChild(nav);
+    layout.appendChild(panels);
+    fragment.appendChild(layout);
+    fragment.appendChild(mobileList);
+
+    if (status && status.parentNode) status.remove();
+    guideRoot.appendChild(fragment);
+
+    mobileList.querySelectorAll('.mobile-topic').forEach(function (wrapper) {
+      var topic = wrapper.querySelector('.topic');
+      if (topic) topic.parentNode.parentNode;
+    });
+
+    var panelSlots = panels.querySelectorAll('.topic-panel-slot');
+    mobileList.querySelectorAll('.mobile-topic').forEach(function (wrapper, index) {
+      if (panelSlots[index]) panelSlots[index].replaceWith(wrapper);
+    });
+
+    guideRoot.querySelectorAll('.mobile-topic-list').forEach(function (list) {
+      if (!list.children.length) list.remove();
+    });
+
+    guideRoot.querySelectorAll('.topic').forEach(function (topic) {
+      if (getComputedStyle(topic.parentElement).display !== 'none') return;
+    });
+
+    if (topicOrder.length) activateTopic(topicOrder[0], true);
+    guideReady = true;
+    handleHash();
+  }
+
+  function getHashId() {
+    var raw = window.location.hash.slice(1);
+    if (!raw) return '';
+    try {
+      return decodeURIComponent(raw);
+    } catch (error) {
+      return raw;
+    }
+  }
+
+  function openTopicFor(element) {
+    var topic = element.closest('.topic');
+    if (!topic) return;
+    activateTopic(topic.id, true);
+  }
+
+  function highlight(element) {
+    var previous = foundTimers.get(element);
+    if (previous) clearTimeout(previous);
+
+    element.classList.remove('found');
+    void element.offsetWidth;
+    element.classList.add('found');
+
+    var timer = setTimeout(function () {
+      element.classList.remove('found');
+      foundTimers.delete(element);
+    }, 4000);
+
+    foundTimers.set(element, timer);
+  }
+
+  function handleHash() {
+    if (!guideReady) return;
+
+    var id = getHashId();
+    if (!id) return;
+
+    var target = sectionElements.get(id);
+    if (!target) return;
+
+    openTopicFor(target);
+    highlight(target);
+
+    var behavior = reduceMotionQuery.matches ? 'auto' : 'smooth';
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        target.scrollIntoView({ block: 'center', inline: 'nearest', behavior: behavior });
+      });
+    });
+  }
+
+  window.addEventListener('hashchange', handleHash);
+
+  document.querySelector('.question-list').addEventListener('click', function (event) {
+    var link = event.target.closest('a');
+    if (!link || link.hash !== window.location.hash) return;
+    window.setTimeout(handleHash, 0);
+  });
+
+  function handleViewportChange() {
+    if (!guideReady) return;
+    var openTopic = document.querySelector('.topic.is-open');
+    activateTopic(openTopic ? openTopic.id : topicOrder[0], true);
+  }
+
+  if (wideQuery.addEventListener) wideQuery.addEventListener('change', handleViewportChange);
+  else wideQuery.addListener(handleViewportChange);
+
+  fetch('/guide.json')
+    .then(function (response) {
+      if (!response.ok) throw new Error('Falha ao carregar guide.json');
+      return response.json();
+    })
+    .then(function (data) {
+      renderGuide(data);
+    })
+    .catch(function () {
+      if (status) {
+        status.textContent = 'Não foi possível carregar as regras agora. Recarregue a página para tentar de novo.';
+        status.classList.add('is-error');
+      }
+    });
+})();
+</script>
+</body>
+</html>

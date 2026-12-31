@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Condomínio Jacarandá — Regras de convivência</title>
+<style>
+  :root {
+    --paper: #f7f1e7;
+    --paper-2: #efe5d7;
+    --paper-3: #e5d8c6;
+    --white: #fffdf8;
+    --ink: #241b2c;
+    --muted: #5f5368;
+    --violet: #4b2a6b;
+    --violet-deep: #332044;
+    --violet-soft: #6f4b96;
+    --lilac: #cdb6e8;
+    --lilac-soft: #efe6f7;
+    --terracotta: #b45a3c;
+    --terracotta-dark: #8a3e27;
+    --line: #d8ccbb;
+    --focus: #8a3e27;
+    --radius: 16px;
+    --shadow: 0 18px 45px rgba(51, 32, 68, 0.10);
+    --font-display: "Avenir Next", Futura, "Century Gothic", sans-serif;
+    --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  summary {
+    font-family: var(--font-display);
+  }
+
+  a {
+    color: var(--violet);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.18em;
+  }
+
+  a:hover {
+    color: var(--terracotta-dark);
+  }
+
+  svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  summary {
+    list-style: none;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::marker {
+    content: "";
+  }
+
+  a:focus-visible,
+  summary:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--lilac);
+    color: var(--violet-deep);
+  }
+
+  .skip-link {
+    position: absolute;
+    top: -80px;
+    left: 16px;
+    z-index: 100;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 12px 18px;
+    border-radius: 8px;
+    background: var(--violet-deep);
+    color: var(--white);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .skip-link:focus {
+    top: 16px;
+  }
+
+  .hero {
+    padding: clamp(28px, 6vw, 72px) clamp(20px, 5vw, 48px) clamp(32px, 6vw, 64px);
+  }
+
+  .hero-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+    gap: clamp(28px, 5vw, 64px);
+    align-items: center;
+  }
+
+  .hero-copy {
+    min-width: 0;
+  }
+
+  .hero h1 {
+    margin: 0 0 1rem;
+    color: var(--violet-deep);
+    font-size: clamp(2.6rem, 7vw, 5.4rem);
+    font-weight: 700;
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+    overflow-wrap: break-word;
+  }
+
+  .hero h1 span {
+    display: block;
+    color: var(--terracotta-dark);
+  }
+
+  .hero p {
+    max-width: 34rem;
+    margin: 0;
+    color: var(--muted);
+    font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+    line-height: 1.55;
+  }
+
+  .hero-art {
+    min-width: 0;
+    padding: clamp(8px, 2vw, 18px);
+    border: 1px solid var(--line);
+    border-radius: clamp(18px, 3vw, 32px);
+    background: var(--paper-2);
+    box-shadow: var(--shadow);
+  }
+
+  .hero-art svg {
+    width: 100%;
+    border-radius: clamp(12px, 2vw, 22px);
+  }
+
+  .questions {
+    padding: clamp(36px, 6vw, 72px) clamp(20px, 5vw, 48px);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: var(--white);
+  }
+
+  .questions-inner,
+  .rulebook-inner,
+  .site-footer-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  .section-heading {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 22px;
+  }
+
+  .section-heading h2 {
+    margin: 0;
+    color: var(--violet-deep);
+    font-size: clamp(1.7rem, 3vw, 2.4rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .section-heading::after {
+    content: "";
+    flex: 1;
+    min-width: 24px;
+    height: 1px;
+    background: var(--line);
+  }
+
+  .question-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(24px, 5vw, 64px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .question-list li {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .question-list a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 64px;
+    padding: 14px 0 14px 20px;
+    border-radius: 6px;
+    color: var(--violet-deep);
+    font-weight: 600;
+    font-size: clamp(1rem, 1.4vw, 1.12rem);
+    line-height: 1.35;
+    text-decoration: underline;
+    text-decoration-color: rgba(75, 42, 107, 0.25);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+  }
+
+  .question-list a::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--terracotta);
+    transform: translateY(-50%);
+  }
+
+  .question-list a::after {
+    content: "";
+    flex: 0 0 auto;
+    width: 10px;
+    height: 10px;
+    border-right: 2px solid var(--terracotta);
+    border-top: 2px solid var(--terracotta);
+    transform: rotate(45deg);
+    transition: transform 0.18s ease;
+  }
+
+  .question-list a:hover,
+  .question-list a:focus-visible {
+    color: var(--violet);
+    text-decoration-color: var(--terracotta);
+  }
+
+  .question-list a:hover::after,
+  .question-list a:focus-visible::after {
+    transform: translateX(4px) rotate(45deg);
+  }
+
+  .rulebook {
+    padding: clamp(40px, 7vw, 84px) clamp(20px, 5vw, 48px) clamp(48px, 8vw, 96px);
+  }
+
+  .rulebook-intro {
+    max-width: 46rem;
+    margin: 0 0 28px;
+    color: var(--muted);
+  }
+
+  .guide {
+    display: grid;
+    gap: 12px;
+  }
+
+  .topic {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--white);
+  }
+
+  .topic-summary {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px;
+    min-height: 64px;
+    padding: 16px 18px;
+    border-radius: var(--radius);
+    transition: background-color 0.18s ease;
+  }
+
+  .topic-summary:hover {
+    background: var(--lilac-soft);
+  }
+
+  .topic[open] > .topic-summary {
+    border-bottom: 1px solid var(--line);
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+
+  .topic-index {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    padding: 5px 8px;
+    border-radius: 999px;
+    background: #f6e7de;
+    color: var(--terracotta-dark);
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.06em;
+  }
+
+  .topic-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .topic-name {
+    color: var(--violet-deep);
+    font-family: var(--font-display);
+    font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+    font-weight: 700;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
+  .topic-count {
+    color: var(--muted);
+    font-size: 0.8rem;
+    line-height: 1.35;
+  }
+
+  .chevron {
+    display: block;
+    flex: 0 0 auto;
+    width: 10px;
+    height: 10px;
+    margin: 0 3px 4px 0;
+    border-right: 2px solid var(--violet);
+    border-bottom: 2px solid var(--violet);
+    transform: rotate(45deg);
+    transition: transform 0.18s ease;
+  }
+
+  details[open] > summary .chevron {
+    transform: rotate(-135deg);
+  }
+
+  .topic-body {
+    padding: 16px 18px 18px;
+    border-radius: 0 0 var(--radius) var(--radius);
+  }
+
+  .page-meta {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
+  .sections {
+    display: grid;
+    gap: 10px;
+  }
+
+  .rule-section {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--paper);
+    scroll-margin-block: 24px;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease, outline-color 0.2s ease;
+  }
+
+  .rule-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    min-height: 52px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    transition: background-color 0.18s ease;
+  }
+
+  .rule-summary:hover {
+    background: var(--lilac-soft);
+  }
+
+  .rule-section[open] > .rule-summary {
+    border-bottom: 1px solid var(--line);
+    border-radius: 12px 12px 0 0;
+  }
+
+  .rule-title {
+    min-width: 0;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 1.02rem;
+    font-weight: 600;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  .rule-body {
+    padding: 16px 16px 6px;
+    border-radius: 0 0 12px 12px;
+    background: var(--white);
+    overflow-wrap: break-word;
+  }
+
+  .rule-body > :first-child {
+    margin-top: 0;
+  }
+
+  .rule-body > :last-child {
+    margin-bottom: 0;
+  }
+
+  .rule-body p {
+    margin: 0 0 1em;
+  }
+
+  .rule-body ul {
+    margin: 0 0 1em;
+    padding-left: 1.25em;
+  }
+
+  .rule-body li {
+    margin: 0 0 0.45em;
+  }
+
+  .rule-body li::marker {
+    color: var(--terracotta);
+  }
+
+  .table-wrap {
+    max-width: 100%;
+    margin: 0 0 1em;
+  }
+
+  .rule-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 0.95rem;
+    line-height: 1.45;
+  }
+
+  .rule-table th,
+  .rule-table td {
+    padding: 10px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .rule-table th {
+    background: var(--lilac-soft);
+    color: var(--violet-deep);
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .rule-table tbody tr:nth-child(even) td {
+    background: #fbf8f2;
+  }
+
+  .rule-table tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .rule-section.found {
+    outline: 4px solid var(--terracotta);
+    outline-offset: 3px;
+    background: #fff8ec;
+    box-shadow: 0 0 0 8px rgba(180, 90, 60, 0.14);
+  }
+
+  .rule-section.found > .rule-summary {
+    background: #fbe8dc;
+  }
+
+  .status {
+    margin: 0;
+    padding: 24px;
+    border: 1px dashed var(--line);
+    border-radius: 12px;
+    background: var(--white);
+    color: var(--muted);
+  }
+
+  .status.is-error {
+    border-color: var(--terracotta);
+    color: var(--terracotta-dark);
+  }
+
+  .site-footer {
+    padding: clamp(36px, 5vw, 56px) clamp(20px, 5vw, 48px) 96px;
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+    border-top: 4px solid var(--terracotta);
+    background: var(--violet-deep);
+    color: #e8ddf1;
+  }
+
+  .site-footer p {
+    max-width: 780px;
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 860px) {
+    .hero-inner {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    .hero-art {
+      width: 100%;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .question-list {
+      grid-template-columns: 1fr;
+    }
+
+    .topic-summary {
+      gap: 10px;
+      padding: 14px;
+    }
+
+    .topic-body {
+      padding: 14px 12px;
+    }
+
+    .rule-summary {
+      padding: 12px;
+    }
+
+    .rule-body {
+      padding: 14px 12px 4px;
+    }
+  }
+
+  @media (max-width: 420px) {
+    body {
+      font-size: 1rem;
+    }
+
+    .hero h1 {
+      font-size: 2.4rem;
+    }
+
+    .rule-table {
+      font-size: 0.9rem;
+    }
+
+    .rule-table th,
+    .rule-table td {
+      padding: 8px 6px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <h1 id="site-title">Condomínio <span>Jacarandá</span></h1>
+      <p>As regras de convivência do Condomínio Jacarandá, para moradores dos blocos A, B e C.</p>
+    </div>
+    <div class="hero-art">
+      <svg viewBox="0 0 640 520" role="img" aria-labelledby="hero-art-title hero-art-desc" xmlns="http://www.w3.org/2000/svg">
+        <title id="hero-art-title">Fachada do Condomínio Jacarandá com cobogós e um jacarandá em flor</title>
+        <desc id="hero-art-desc">Ilustração de um prédio modernista de três blocos, com painéis de cobogó, janelas e uma árvore de jacarandá soltando flores lilás sobre a calçada.</desc>
+        <defs>
+          <pattern id="cobogo" width="22" height="22" patternUnits="userSpaceOnUse">
+            <rect width="22" height="22" fill="#eadfce"/>
+            <path d="M11 2 L20 11 L11 20 L2 11 Z" fill="#4b2a6b"/>
+            <rect x="8.5" y="8.5" width="5" height="5" fill="#eadfce"/>
+          </pattern>
+          <g id="window">
+            <rect x="0" y="0" width="42" height="40" rx="1.5" fill="#3b2b4d"/>
+            <rect x="4" y="4" width="34" height="32" fill="#5a3d73" opacity="0.65"/>
+            <line x1="21" y1="4" x2="21" y2="36" stroke="#f6efe4" stroke-width="2"/>
+            <line x1="4" y1="20" x2="38" y2="20" stroke="#f6efe4" stroke-width="2"/>
+            <rect x="-2" y="40" width="46" height="4" fill="#d7c9b6"/>
+          </g>
+        </defs>
+
+        <rect width="640" height="520" rx="18" fill="#f3ebdf"/>
+        <circle cx="520" cy="130" r="120" fill="#efe4f6" opacity="0.75"/>
+        <rect x="0" y="430" width="640" height="90" fill="#e3d8c8"/>
+        <line x1="0" y1="430" x2="640" y2="430" stroke="#c9b9a4" stroke-width="2"/>
+        <line x1="0" y1="466" x2="640" y2="466" stroke="#d2c4b1" stroke-width="1.5"/>
+        <g stroke="#d2c4b1" stroke-width="1.5">
+          <line x1="80" y1="430" x2="80" y2="466"/>
+          <line x1="180" y1="430" x2="180" y2="466"/>
+          <line x1="280" y1="430" x2="280" y2="466"/>
+          <line x1="380" y1="430" x2="380" y2="466"/>
+          <line x1="480" y1="430" x2="480" y2="466"/>
+          <line x1="580" y1="430" x2="580" y2="466"/>
+        </g>
+
+        <rect x="72" y="92" width="488" height="342" rx="3" fill="#d8cbb9" opacity="0.6"/>
+        <rect x="60" y="84" width="480" height="350" fill="#f6efe4"/>
+        <rect x="48" y="72" width="504" height="14" rx="2" fill="#d7c9b6"/>
+        <rect x="48" y="86" width="504" height="5" fill="#4b2a6b" opacity="0.22"/>
+        <rect x="60" y="84" width="480" height="8" fill="#e7dbca"/>
+
+        <rect x="196" y="92" width="8" height="342" fill="#e4d8c7"/>
+        <rect x="396" y="92" width="8" height="342" fill="#e4d8c7"/>
+
+        <g font-family="'Avenir Next', Futura, 'Century Gothic', sans-serif" font-size="10" font-weight="700" fill="#4b2a6b" text-anchor="middle">
+          <text x="128" y="103">A</text>
+          <text x="300" y="103">B</text>
+          <text x="468" y="103">C</text>
+        </g>
+
+        <g stroke="#d9ccba" stroke-width="2">
+          <line x1="68" y1="172" x2="532" y2="172"/>
+          <line x1="68" y1="244" x2="532" y2="244"/>
+          <line x1="68" y1="316" x2="532" y2="316"/>
+          <line x1="68" y1="388" x2="532" y2="388"/>
+        </g>
+
+        <use href="#window" x="82" y="112"/>
+        <use href="#window" x="136" y="112"/>
+        <use href="#window" x="82" y="184"/>
+        <use href="#window" x="136" y="184"/>
+        <use href="#window" x="82" y="256"/>
+        <use href="#window" x="136" y="256"/>
+        <use href="#window" x="82" y="328"/>
+        <use href="#window" x="136" y="328"/>
+
+        <use href="#window" x="422" y="112"/>
+        <use href="#window" x="476" y="112"/>
+        <use href="#window" x="422" y="184"/>
+        <use href="#window" x="476" y="184"/>
+        <use href="#window" x="422" y="256"/>
+        <use href="#window" x="476" y="256"/>
+        <use href="#window" x="422" y="328"/>
+        <use href="#window" x="476" y="328"/>
+
+        <rect x="216" y="108" width="168" height="124" fill="url(#cobogo)" stroke="#4b2a6b" stroke-width="2"/>
+        <rect x="212" y="104" width="176" height="132" fill="none" stroke="#d7c9b6" stroke-width="4"/>
+
+        <use href="#window" x="226" y="256"/>
+        <use href="#window" x="312" y="256"/>
+        <use href="#window" x="226" y="328"/>
+        <use href="#window" x="312" y="328"/>
+
+        <rect x="60" y="402" width="480" height="32" fill="#e9ddcc"/>
+        <rect x="72" y="408" width="44" height="20" fill="#4b2a6b" opacity="0.75"/>
+        <rect x="128" y="408" width="44" height="20" fill="#4b2a6b" opacity="0.75"/>
+        <rect x="430" y="408" width="44" height="20" fill="#4b2a6b" opacity="0.75"/>
+        <rect x="486" y="408" width="36" height="20" fill="#4b2a6b" opacity="0.75"/>
+
+        <rect x="246" y="392" width="108" height="9" rx="2" fill="#b45a3c"/>
+        <rect x="258" y="401" width="7" height="33" fill="#4b2a6b"/>
+        <rect x="335" y="401" width="7" height="33" fill="#4b2a6b"/>
+        <rect x="292" y="404" width="18" height="30" fill="#4b2a6b"/>
+        <rect x="312" y="404" width="18" height="30" fill="#4b2a6b"/>
+        <line x1="311" y1="404" x2="311" y2="434" stroke="#f6efe4" stroke-width="1.5"/>
+        <rect x="272" y="434" width="56" height="4" fill="#d7c9b6"/>
+        <rect x="266" y="438" width="68" height="4" fill="#cdbda8"/>
+
+        <ellipse cx="520" cy="452" rx="56" ry="11" fill="#d2c3ae"/>
+        <ellipse cx="520" cy="450" rx="48" ry="7" fill="#c8b8a2"/>
+
+        <path d="M500 448 C506 402 503 356 512 304 L524 304 C521 358 525 404 532 448 Z" fill="#4a3228"/>
+        <path d="M512 342 C486 318 468 294 456 264" stroke="#4a3228" stroke-width="10" stroke-linecap="round" fill="none"/>
+        <path d="M518 328 C544 300 562 278 574 250" stroke="#4a3228" stroke-width="9" stroke-linecap="round" fill="none"/>
+        <path d="M514 300 C502 276 496 252 494 228" stroke="#4a3228" stroke-width="7" stroke-linecap="round" fill="none"/>
+
+        <g fill="#6b4a91">
+          <circle cx="458" cy="184" r="64"/>
+          <circle cx="520" cy="142" r="74"/>
+          <circle cx="586" cy="190" r="62"/>
+          <circle cx="432" cy="228" r="48"/>
+          <circle cx="590" cy="250" r="54"/>
+        </g>
+        <g fill="#8c67b4">
+          <circle cx="482" cy="152" r="50"/>
+          <circle cx="550" cy="132" r="54"/>
+          <circle cx="606" cy="204" r="44"/>
+          <circle cx="500" cy="222" r="52"/>
+          <circle cx="552" cy="246" r="46"/>
+        </g>
+        <g fill="#b28bd6">
+          <circle cx="506" cy="126" r="30"/>
+          <circle cx="566" cy="164" r="34"/>
+          <circle cx="470" cy="204" r="28"/>
+          <circle cx="606" cy="238" r="26"/>
+          <circle cx="534" cy="222" r="28"/>
+        </g>
+        <g fill="#d9c2f0">
+          <circle cx="494" cy="112" r="11"/>
+          <circle cx="526" cy="104" r="9"/>
+          <circle cx="560" cy="144" r="10"/>
+          <circle cx="584" cy="170" r="8"/>
+          <circle cx="462" cy="190" r="9"/>
+          <circle cx="606" cy="220" r="8"/>
+          <circle cx="532" cy="204" r="9"/>
+          <circle cx="480" cy="236" r="7"/>
+        </g>
+
+        <g fill="#8c67b4">
+          <ellipse cx="430" cy="286" rx="5" ry="3" transform="rotate(-24 430 286)"/>
+          <ellipse cx="466" cy="322" rx="5" ry="3" transform="rotate(18 466 322)"/>
+          <ellipse cx="408" cy="356" rx="5" ry="3" transform="rotate(-38 408 356)"/>
+          <ellipse cx="594" cy="300" rx="5" ry="3" transform="rotate(28 594 300)"/>
+          <ellipse cx="618" cy="356" rx="5" ry="3" transform="rotate(-18 618 356)"/>
+          <ellipse cx="548" cy="380" rx="5" ry="3" transform="rotate(32 548 380)"/>
+        </g>
+        <g fill="#b28bd6">
+          <ellipse cx="448" cy="308" rx="4" ry="2.5" transform="rotate(40 448 308)"/>
+          <ellipse cx="386" cy="392" rx="4" ry="2.5" transform="rotate(-20 386 392)"/>
+          <ellipse cx="574" cy="336" rx="4" ry="2.5" transform="rotate(12 574 336)"/>
+          <ellipse cx="512" cy="404" rx="4" ry="2.5" transform="rotate(-34 512 404)"/>
+          <ellipse cx="620" cy="404" rx="4" ry="2.5" transform="rotate(24 620 404)"/>
+        </g>
+        <g fill="#6b4a91">
+          <ellipse cx="418" cy="420" rx="4.5" ry="2.6" transform="rotate(16 418 420)"/>
+          <ellipse cx="456" cy="452" rx="5" ry="3" transform="rotate(-28 456 452)"/>
+          <ellipse cx="494" cy="462" rx="4" ry="2.4" transform="rotate(36 494 462)"/>
+          <ellipse cx="538" cy="458" rx="5" ry="3" transform="rotate(-12 538 458)"/>
+          <ellipse cx="582" cy="464" rx="4.5" ry="2.7" transform="rotate(22 582 464)"/>
+          <ellipse cx="612" cy="438" rx="4" ry="2.5" transform="rotate(-30 612 438)"/>
+          <ellipse cx="366" cy="450" rx="4" ry="2.4" transform="rotate(20 366 450)"/>
+        </g>
+        <g fill="#d9c2f0">
+          <ellipse cx="472" cy="444" rx="3.2" ry="2" transform="rotate(12 472 444)"/>
+          <ellipse cx="556" cy="446" rx="3.2" ry="2" transform="rotate(-18 556 446)"/>
+          <ellipse cx="604" cy="454" rx="3.2" ry="2" transform="rotate(26 604 454)"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="questions" aria-labelledby="questions-title">
+    <div class="questions-inner">
+      <div class="section-heading">
+        <h2 id="questions-title">Dúvidas de hoje</h2>
+      </div>
+      <ul class="question-list">
+        <li><a href="#mudancas-quando-pode">Que dia posso fazer mudança?</a></li>
+        <li><a href="#obras-horario-de-barulho">Até que horas pode furar parede?</a></li>
+        <li><a href="#salao-reserva-do-salao">Como reservo o salão?</a></li>
+        <li><a href="#animais-elevador-e-areas-comuns">Meu cachorro pode ir no elevador social?</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="rulebook" aria-labelledby="rulebook-title">
+    <div class="rulebook-inner">
+      <div class="section-heading">
+        <h2 id="rulebook-title">Regulamento por assunto</h2>
+      </div>
+      <p class="rulebook-intro">Abra um assunto para ver as seções e, depois, cada regra.</p>
+      <div id="guide" class="guide">
+        <p id="guide-status" class="status" role="status">Carregando as regras…</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <p>Condomínio Jacarandá é um prédio fictício, criado para uma demonstração. As regras são inventadas.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var guideRoot = document.getElementById('guide');
+  var status = document.getElementById('guide-status');
+  var sectionElements = new Map();
+  var guideReady = false;
+  var reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var foundTimers = new WeakMap();
+
+  function createElement(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = text;
+    return node;
+  }
+
+  function createChevron() {
+    var span = document.createElement('span');
+    span.className = 'chevron';
+    span.setAttribute('aria-hidden', 'true');
+    return span;
+  }
+
+  function createTable(rows) {
+    var wrapper = createElement('div', 'table-wrap');
+    var table = createElement('table', 'rule-table');
+    var thead = document.createElement('thead');
+    var tbody = document.createElement('tbody');
+
+    var headerRow = document.createElement('tr');
+    var headerCells = String(rows[0] || '').split(' | ');
+    headerCells.forEach(function (cellText) {
+      var th = document.createElement('th');
+      th.scope = 'col';
+      th.textContent = cellText;
+      headerRow.appendChild(th);
+    });
+    thead.appendChild(headerRow);
+
+    for (var i = 1; i < rows.length; i += 1) {
+      var tr = document.createElement('tr');
+      var cells = String(rows[i] || '').split(' | ');
+      cells.forEach(function (cellText) {
+        var td = document.createElement('td');
+        td.textContent = cellText;
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    }
+
+    table.appendChild(thead);
+    table.appendChild(tbody);
+    wrapper.appendChild(table);
+    return wrapper;
+  }
+
+  function renderBlocks(blocks, container) {
+    var index = 0;
+
+    while (index < blocks.length) {
+      var block = blocks[index];
+
+      if (!block) {
+        index += 1;
+        continue;
+      }
+
+      if (block.kind === 'p') {
+        var p = document.createElement('p');
+        p.textContent = block.text;
+        container.appendChild(p);
+        index += 1;
+      } else if (block.kind === 'li') {
+        var ul = document.createElement('ul');
+        while (index < blocks.length && blocks[index] && blocks[index].kind === 'li') {
+          var li = document.createElement('li');
+          li.textContent = blocks[index].text;
+          ul.appendChild(li);
+          index += 1;
+        }
+        container.appendChild(ul);
+      } else if (block.kind === 'row') {
+        var rows = [];
+        while (index < blocks.length && blocks[index] && blocks[index].kind === 'row') {
+          rows.push(blocks[index].text);
+          index += 1;
+        }
+        if (rows.length) container.appendChild(createTable(rows));
+      } else {
+        index += 1;
+      }
+    }
+  }
+
+  function createSection(section) {
+    var details = document.createElement('details');
+    details.className = 'rule-section';
+    details.id = section.id;
+
+    var summary = document.createElement('summary');
+    summary.className = 'rule-summary';
+
+    var title = createElement('span', 'rule-title', section.title);
+    summary.appendChild(title);
+    summary.appendChild(createChevron());
+
+    var body = createElement('div', 'rule-body');
+    renderBlocks(Array.isArray(section.blocks) ? section.blocks : [], body);
+
+    details.appendChild(summary);
+    details.appendChild(body);
+    sectionElements.set(section.id, details);
+    return details;
+  }
+
+  function createPage(page, index) {
+    var details = document.createElement('details');
+    details.className = 'topic';
+    details.id = page.id;
+
+    var summary = document.createElement('summary');
+    summary.className = 'topic-summary';
+
+    var number = createElement('span', 'topic-index', String(index + 1).padStart(2, '0'));
+    number.setAttribute('aria-hidden', 'true');
+
+    var textWrap = createElement('span', 'topic-text');
+    var name = createElement('span', 'topic-name', page.name);
+    var sectionCount = Array.isArray(page.sections) ? page.sections.length : 0;
+    var count = createElement('span', 'topic-count', sectionCount === 1 ? '1 seção' : sectionCount + ' seções');
+
+    textWrap.appendChild(name);
+    textWrap.appendChild(count);
+
+    summary.appendChild(number);
+    summary.appendChild(textWrap);
+    summary.appendChild(createChevron());
+
+    details.appendChild(summary);
+
+    var body = createElement('div', 'topic-body');
+
+    var metaParts = [];
+    if (page.source) metaParts.push('Fonte: ' + String(page.source));
+    if (page.updated) metaParts.push('Atualizado em ' + String(page.updated));
+    if (metaParts.length) {
+      body.appendChild(createElement('p', 'page-meta', metaParts.join(' · ')));
+    }
+
+    var sectionsWrap = createElement('div', 'sections');
+    if (Array.isArray(page.sections)) {
+      page.sections.forEach(function (section) {
+        sectionsWrap.appendChild(createSection(section));
+      });
+    }
+
+    body.appendChild(sectionsWrap);
+    details.appendChild(body);
+
+    return details;
+  }
+
+  function renderGuide(data) {
+    var pages = data && Array.isArray(data.pages) ? data.pages : [];
+    var fragment = document.createDocumentFragment();
+
+    pages.forEach(function (page, index) {
+      if (!page || !page.id) return;
+      fragment.appendChild(createPage(page, index));
+    });
+
+    if (status && status.parentNode) status.remove();
+    guideRoot.appendChild(fragment);
+    guideReady = true;
+    handleHash();
+  }
+
+  function getHashId() {
+    var raw = window.location.hash.slice(1);
+    if (!raw) return '';
+    try {
+      return decodeURIComponent(raw);
+    } catch (error) {
+      return raw;
+    }
+  }
+
+  function openAncestors(element) {
+    var node = element;
+    while (node) {
+      if (node.tagName === 'DETAILS') node.open = true;
+      node = node.parentElement;
+    }
+  }
+
+  function highlight(element) {
+    var previous = foundTimers.get(element);
+    if (previous) clearTimeout(previous);
+
+    element.classList.add('found');
+
+    var timer = setTimeout(function () {
+      element.classList.remove('found');
+      foundTimers.delete(element);
+    }, 4000);
+
+    foundTimers.set(element, timer);
+  }
+
+  function handleHash() {
+    if (!guideReady) return;
+
+    var id = getHashId();
+    if (!id) return;
+
+    var target = sectionElements.get(id);
+    if (!target) return;
+
+    openAncestors(target);
+    highlight(target);
+
+    var behavior = reduceMotionQuery.matches ? 'auto' : 'smooth';
+
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        target.scrollIntoView({ block: 'center', inline: 'nearest', behavior: behavior });
+      });
+    });
+  }
+
+  window.addEventListener('hashchange', handleHash);
+
+  fetch('/guide.json')
+    .then(function (response) {
+      if (!response.ok) throw new Error('Falha ao carregar guide.json');
+      return response.json();
+    })
+    .then(function (data) {
+      renderGuide(data);
+    })
+    .catch(function () {
+      if (status) {
+        status.textContent = 'Não foi possível carregar as regras agora. Recarregue a página para tentar de novo.';
+        status.classList.add('is-error');
+      }
+    });
+})();
+</script>
+</body>
+</html>

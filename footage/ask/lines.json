@@ -1,0 +1,40 @@
+{
+ "en": {
+  "hook": "Our RV is three inches too long for the road into Zion. This website caught it, from one question.",
+  "ask": "I typed it the way you'd tell a friend. The size of the RV, the dog, the e-bike, and where we're coming from.",
+  "answer": "Seconds later, everything at once. The road we can't take, the shuttle hours on that exact day, and where the dog can walk.",
+  "rule": "Every line links to the rule it came from. Tap it, and the page opens right there.",
+  "old": "Now, the same question in a classic menu chatbot. It doesn't understand. Choose a number. Then you wait in line for a person.",
+  "how": "Ask has no canned answers. It reads the whole guide, 212 sections, every single time.",
+  "muse": "With Muse Glimmer, that's free on an omp pass.",
+  "go": "It also runs on DeepSeek V4.1 Flash and Kimi K3.2 Flash, with one Open Design Go subscription. A big question like this uses about one hundredth of one percent of the month.",
+  "build": "That same subscription built the site. DeepSeek wrote the first version, and Kimi polished it.",
+  "phone": "And the easy way to use it is from your phone. In OPD Code, pick Open Design, choose a model, and describe your site.",
+  "get": "The app is free at veigapunk.dev. The Open Design link is in the description.",
+  "end": [
+   "Ask + OPD Code",
+   "One question. The whole guide.",
+   "*veigapunk.dev",
+   "Open Design link in the description"
+  ]
+ },
+ "pt": {
+  "hook": "Mudança no sábado, geladeira grande, cachorro e furadeira. Perguntei tudo de uma vez ao site do condomínio, e ele respondeu em segundos.",
+  "ask": "Escrevi do jeito que a gente fala. O bloco, a altura da geladeira, o peso do cachorro, e a TV na parede.",
+  "answer": "Veio tudo junto. A mudança precisa ser marcada com cinco dias úteis, a geladeira cabe no elevador, o cachorro pode, e furar, só de segunda a sexta.",
+  "rule": "Cada linha leva à regra de onde saiu. É só tocar, e a página abre bem ali.",
+  "old": "Agora, a mesma pergunta num chatbot de menu. Ele não entende. Pede um número. E manda você para a fila do atendente.",
+  "how": "O Ask não tem resposta pronta. Ele lê o regulamento inteiro, as 53 regras, em cada pergunta.",
+  "muse": "Com o Muse Glimmer, sai de graça no omp pass.",
+  "go": "Também roda com DeepSeek V4.1 Flash e Kimi K3.2 Flash, numa assinatura só, a do Open Design Go. Uma pergunta dessas gasta menos de um centésimo de um por cento do mês.",
+  "build": "A mesma assinatura fez o site. O DeepSeek escreveu a primeira versão, e o Kimi deu o acabamento.",
+  "phone": "E o jeito mais fácil de usar é pelo celular. No OPD Code, escolha o Open Design, o modelo, e descreva o seu site.",
+  "get": "O aplicativo é grátis em veigapunk.dev. O link do Open Design está na descrição.",
+  "end": [
+   "Ask + OPD Code",
+   "Uma pergunta. Todas as regras.",
+   "*veigapunk.dev",
+   "Link do Open Design na descrição"
+  ]
+ }
+}
