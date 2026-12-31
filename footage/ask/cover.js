@@ -5,7 +5,7 @@ const says = { en: ["3 INCHES", "TOO LONG", "This website caught it"], pt: ["POD
 (async () => {
   const browser = await chromium.launch();
   for (const lang of ["en", "pt"]) for (const wide of [true, false]) {
-    const [w, h] = wide ? [1280, 720] : [1080, 1920], [one, two, how] = says[lang], big = wide ? 124 : 168;
+    const [w, h] = wide ? [1280, 720] : [1080, 1920], [one, two, how] = says[lang], big = wide ? 124 : lang === "pt" ? 156 : 168;
     const page = await browser.newPage({ viewport: { width: w, height: h } });
     await page.setContent(`<style>*{margin:0;box-sizing:border-box}body{width:${w}px;height:${h}px;overflow:hidden;background:#0c0f12;font-family:"Inter Display",Inter,sans-serif;color:#fff}
       img{position:absolute;${wide ? "inset:0;width:100%;height:100%;object-fit:cover" : "left:30px;top:660px;width:1020px;border-radius:44px"}}
