@@ -479,10 +479,7 @@
     {
      "at": 0,
      "chip": "DeepSeek V4.1 Flash",
-     "clock": [
-      0,
-      820
-     ],
+     "clock": [0, 967],
      "p0": 0,
      "p1": 0.7,
      "slots": [
@@ -498,8 +495,8 @@
     },
     {
      "at": {
-      "pt": "catorze",
-      "en": "fourteen"
+      "pt": "dezesseis",
+      "en": "sixteen"
      },
      "chip": {
       "pt": "O protótipo",
@@ -936,10 +933,7 @@
     {
      "at": 0,
      "chip": "DeepSeek V4.1 Flash",
-     "clock": [
-      0,
-      810
-     ],
+     "clock": [0, 1289],
      "slots": [
       {
        "key": "p3",
@@ -1100,7 +1094,7 @@
        "key": "x2",
        "kind": "phone",
        "src": "web/nacar-ds-days-LANG.mp4",
-       "start": 0.3,
+       "start": 3.4,
        "place": "left"
       },
       {
