@@ -246,6 +246,18 @@ def model(name):
     time.sleep(1.5)
 
 
+def effort(name):
+    """How long the model may think, as the plan says: {"effort": {"deepseek-v4.1-flash-1214": "Max"}}. OPD Code 0.4.0 or newer."""
+    level = PLAN.get("effort", {}).get(name)
+    if not level or look(f"{level} effort", exact=True):
+        return
+    press("Effort", 8, then=1.4, exact=True)
+    shot("effort")
+    press(level, 5, then=1.4, exact=True)
+    if not wait(f"{level} effort", 5, exact=True):
+        raise RuntimeError(f"the effort is not {level}")
+
+
 def key():
     for _ in range(12):  # a phone that has just started is busy, and its launcher may hang
         clear()
@@ -346,6 +358,7 @@ def build(name, request, who, look_of=None, minutes=12):
     sh(f"input tap {at[0]} {at[1]}")
     time.sleep(1.2)
     model(who)
+    effort(who)
     shot("ready")
     reach("Build it")
     press("Build it", 15, then=2)
@@ -477,6 +490,7 @@ def polish(name, who="kimi"):
     sh(f"input tap {at[0]} {at[1]}")
     time.sleep(1.2)
     model(MODELS[who])
+    effort(MODELS[who])
     shot(who)
     if not press("What should change?", 6, then=1.2, need=False):  # a chat with nothing in it asks something else
         at = d(className="android.widget.EditText").center()

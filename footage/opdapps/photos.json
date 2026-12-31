@@ -47,6 +47,22 @@
   "wait": 300,
   "prompt": "Editorial beauty photograph for one consistent series: soft north window light, pale pearl grey and deep abalone green surroundings, natural skin texture, 85 mm lens, shallow depth of field, quiet luxury, no text, no logos, no watermark. A young man with a freshly cut textured copper-red crop, seen in three-quarter view, a hairdresser's hand with a comb finishing the top. Deep abalone green background."
  },
+ "lacquer": {
+  "kind": "Image",
+  "model": "Nano Banana 3",
+  "shape": "1 by 1",
+  "at_most": 0.5,
+  "wait": 300,
+  "prompt": "Editorial beauty photograph for one consistent series: soft north window light, pale pearl grey surroundings, natural skin texture, everything in focus, quiet luxury, no text, no logos, no watermark. One relaxed left hand of a woman seen straight from above, palm down on smooth pale stone, fingers slightly apart and pointing up, all five fingers and all five nails completely visible and sharp, elegant long almond-shaped nails. Every nail is painted in one flat, glossy, pure chroma-key green (#00B140) with a small soft highlight, like a green screen, so that a program can repaint it. Nothing else in the picture is green. Pale pearl grey background, wrist leaving at the bottom edge, lots of empty space around the hand."
+ },
+ "lacquer2": {
+  "kind": "Image",
+  "model": "Nano Banana 3",
+  "shape": "1 by 1",
+  "at_most": 0.5,
+  "wait": 300,
+  "prompt": "Editorial beauty photograph for one consistent series: soft north window light, pale pearl grey surroundings, natural skin texture, everything in focus, quiet luxury, no text, no logos, no watermark. One relaxed left hand of a woman seen straight from above, palm down on smooth pale stone, fingers slightly apart and pointing up, all five fingers and all five nails completely visible and sharp, elegant long almond-shaped nails. Every nail is painted in one flat, glossy, pure chroma-key green (#00B140) with a small soft highlight, like a green screen, so that a program can repaint it. Nothing else in the picture is green. Pale pearl grey background, wrist leaving at the bottom edge, lots of empty space around the hand."
+ },
  "music": {
   "kind": "Audio",
   "model": "ElevenLabs Music V2",
