@@ -6,12 +6,12 @@
   "first": "Ele planeja, escreve cada arquivo e testa o próprio trabalho. Em dezesseis minutos, o protótipo já recebe pedidos.",
   "polish": "Protótipo pronto, é hora do acabamento. Na mesma conversa, troque para o Kimi K3.2 Flash, também no esforço máximo. Passada por passada, ele cuida da arte, do uso e da revisão final.",
   "compare": "À esquerda, o protótipo do DeepSeek. À direita, o mesmo projeto depois do Kimi: um forno aceso, pratos que dão fome e um pedido que você acompanha até a mesa.",
-  "forno": "No Forno Miúdo, você monta o pedido, escolhe a fornada e vê cada prato entrar no forno, assar e chegar à mesa.",
+  "forno": "No Forno Miúdo, você escolhe a fornada, monta o pedido e vê cada prato entrar no forno, assar e chegar à mesa.",
   "ask2": "O segundo projeto é um salão de cabelo e unhas, o Ateliê Nácar. As fotos vieram do OPD Studio, o app irmão que gera imagens. Esta mão tem unhas verdes de propósito: o app encontra cada unha e pinta de novo. Tudo entrou no projeto em um arquivo zip.",
   "polish2": "De novo, o DeepSeek faz o protótipo e o Kimi faz o acabamento. Olha a diferença na mão do Bar de Esmaltes, nas fotos e na agenda.",
-  "nacar": "Você pinta unha por unha, escolhe quem atende, o dia e a hora. E o esmalte vai junto com a reserva.",
-  "ship": "Falta lançar. Os mesmos arquivos viram um app de Android: aqui está o APK, instalado e funcionando. Viram também um IPA, aberto no simulador do iPhone. E os dois sites já estão no ar.",
-  "cost": "Os dois projetos inteiros, do protótipo ao acabamento, gastaram cerca de cinco por cento de uma semana do plano Go. Ele custa dez dólares por mês.",
+  "nacar": "Você escolhe quem atende, o dia e a hora. Depois pinta unha por unha, e o esmalte vai junto com a reserva.",
+  "ship": "Falta lançar. Os mesmos arquivos viram um app de Android: aqui está o APK, instalado e funcionando. Viram também um IPA, aberto no simulador do iPhone. E os dois sites já estão no ar, com os apps para baixar.",
+  "cost": "Os dois projetos inteiros, do protótipo ao acabamento, gastaram cerca de um quinto de uma semana do plano Go. Ele custa dez dólares por mês.",
   "get": "O OPD Code é grátis em veigapunk.dev. O link do Open Design está na descrição."
  },
  "en": {
@@ -21,12 +21,12 @@
   "first": "It plans, writes every file, and tests its own work. In sixteen minutes, the prototype already takes orders.",
   "polish": "The prototype works, so now it gets polished. In the same chat, switch to Kimi K3.2 Flash, also at max effort. It goes pass by pass: art, feel, and a final review.",
   "compare": "On the left, the DeepSeek prototype. On the right, the same project after Kimi: an oven that glows, food that makes you hungry, and an order you can follow to the table.",
-  "forno": "At Forno Miúdo, you build your order, pick a batch, and watch every dish go into the oven, bake, and reach your table.",
+  "forno": "At Forno Miúdo, you pick a batch, build your order, and watch every dish go into the oven, bake, and reach your table.",
   "ask2": "The second project is a hair and nail studio, Ateliê Nácar. The photos came from OPD Studio, the sister app that makes images. This hand has green nails on purpose: the app finds each nail and paints it again. Everything went into the project as a zip file.",
   "polish2": "Again, DeepSeek makes the prototype and Kimi does the polish. Look at the hand in the Lacquer Bar, the photos, and the calendar.",
-  "nacar": "You paint nail by nail, then pick a person, a day and a time. And the lacquer goes with your booking.",
-  "ship": "Now to release them. The same files become an Android app: here's the APK, installed and working. They also become an IPA, open in the iPhone simulator. And both websites are already live.",
-  "cost": "Both projects, from prototype to polish, used about five percent of one week of the Go plan. It costs ten dollars a month.",
+  "nacar": "You pick a person, a day and a time. Then you paint nail by nail, and the lacquer goes with your booking.",
+  "ship": "Now to release them. The same files become an Android app: here's the APK, installed and working. They also become an IPA, open in the iPhone simulator. And both websites are already live, with the apps ready to download.",
+  "cost": "Both projects, from prototype to polish, used about a fifth of one week of the Go plan. It costs ten dollars a month.",
   "get": "OPD Code is free at veigapunk.dev. The Open Design link is in the description."
  }
 }
