@@ -165,7 +165,8 @@ Path(a.out).with_suffix(".srt").write_text("".join(f"{n}\n{stamp(s['t0'])} --> {
 # The sound: the voice in front, the music under it and louder where nobody speaks.
 sound = work / "sound.wav"
 inputs = sum((["-i", str(p)] for _, p in voice), [])
-graph = "".join(f"[{n}]aresample=48000,aformat=channel_layouts=stereo,adelay={int(x * 1000)}|{int(x * 1000)}[v{n}];" for n, (x, _) in enumerate(voice))
+levels = [-18 - float(re.findall(r"I:\s+(-?[\d.]+) LUFS", subprocess.run(["ffmpeg", "-hide_banner", "-i", str(p), "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr)[-1]) for _, p in voice]
+graph = "".join(f"[{n}]volume={levels[n]:.1f}dB,aresample=48000,aformat=channel_layouts=stereo,adelay={int(x * 1000)}|{int(x * 1000)}[v{n}];" for n, (x, _) in enumerate(voice))
 graph += "".join(f"[v{n}]" for n in range(len(voice))) + f"amix=inputs={len(voice)}:normalize=0,apad=whole_dur={end},atrim=0:{end},highpass=f=70,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=2[voice];"
 if a.music:
     inputs += ["-stream_loop", "-1", "-i", str(a.music)]
