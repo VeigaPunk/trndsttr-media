@@ -1,0 +1,226 @@
+/* Forno Miúdo — site (index.html) */
+
+.hero {
+  background-color: var(--bg);
+  background-image: radial-gradient(circle, rgba(28, 63, 148, 0.10) 1.1px, transparent 1.2px);
+  background-size: 20px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.hero__grade {
+  display: grid;
+  gap: var(--sp-5);
+  padding: var(--sp-6) 0 var(--sp-6);
+}
+.hero__texto h1 {
+  font-size: var(--fs-3xl);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  margin: var(--sp-3) 0 0;
+  max-width: 15ch;
+}
+.hero__texto .lead {
+  margin-top: var(--sp-4);
+  font-size: 1.0625rem;
+}
+.hero__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  margin-top: var(--sp-5);
+}
+.hero__acoes .btn { flex: 1 1 13rem; }
+
+.hero__forno {
+  align-self: start;
+  justify-self: center;
+  width: 100%;
+  max-width: 21rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  box-shadow: var(--sombra);
+  padding: var(--sp-4) var(--sp-4) var(--sp-5);
+}
+.forno-arte { filter: drop-shadow(0 6px 14px rgba(18, 42, 99, 0.25)); }
+.forno__painel { margin-top: var(--sp-4); }
+.forno__linha {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-top: 0.35rem;
+}
+.forno__hora {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.forno__tempo {
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.forno__livres {
+  margin-top: 0.4rem;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--cobalt-deep);
+}
+.forno__livres[data-cheia='sim'] { color: var(--ember-ink); }
+
+.legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.9rem;
+  margin-top: var(--sp-4);
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--agate-2);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+.legenda span { display: inline-flex; align-items: center; gap: 0.35rem; }
+.legenda i {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  display: inline-block;
+  border: 2px solid var(--cobalt);
+  background: var(--agate);
+}
+.legenda i.ocupado { background: var(--ink-2); border-color: var(--ink-2); }
+.legenda i.brasa { background: var(--ember); border-color: var(--ember); }
+
+@media (min-width: 860px) {
+  .hero__grade {
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: center;
+    gap: var(--sp-7);
+    padding: var(--sp-8) 0;
+  }
+  .hero__forno { max-width: 23rem; }
+  .hero__texto .lead { font-size: var(--fs-lg); line-height: 1.5; }
+}
+
+/* ───────── seções ───────── */
+.secao { padding: var(--sp-7) 0; }
+.secao + .secao { border-top: 1px solid var(--line); }
+.secao__cabeca { max-width: 34rem; }
+.secao__cabeca h2 { margin-top: var(--sp-2); }
+
+/* passos */
+.passos {
+  margin-top: var(--sp-5);
+  border-top: 1px solid var(--line);
+}
+.passo {
+  display: grid;
+  grid-template-columns: 2.75rem 1fr;
+  gap: var(--sp-3);
+  padding: var(--sp-4) 0;
+  border-bottom: 1px solid var(--line);
+}
+.passo__num {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--cobalt);
+  letter-spacing: -0.03em;
+}
+.passo h3 { margin-bottom: 0.25rem; }
+.passo p { color: var(--ink-2); font-size: var(--fs-md); max-width: 52ch; }
+
+@media (min-width: 900px) {
+  .passos { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 0; gap: 0; }
+  .passo {
+    grid-template-columns: 1fr;
+    gap: var(--sp-2);
+    border-bottom: 0;
+    border-left: 1px solid var(--line);
+    padding: 0 var(--sp-5);
+  }
+  .passo:first-child { padding-left: 0; border-left: 0; }
+  .passo:last-child { padding-right: 0; }
+  .passo__num { font-size: 2.6rem; }
+}
+
+/* a casa */
+.casa__grade { display: grid; gap: var(--sp-5); }
+.casa__texto h2 { margin: var(--sp-2) 0 var(--sp-4); }
+.casa__texto p { color: var(--ink-2); max-width: 58ch; }
+.casa__texto p + p { margin-top: var(--sp-3); }
+.casa__fatos {
+  display: grid;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+.casa__fato {
+  background: var(--surface);
+  padding: var(--sp-4) var(--sp-4);
+}
+.casa__fato b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--cobalt-deep);
+}
+.casa__fato span {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  letter-spacing: 0.01em;
+}
+@media (min-width: 860px) {
+  .casa__grade { grid-template-columns: 0.75fr 1.25fr; align-items: start; gap: var(--sp-7); }
+  .casa__fatos { grid-template-columns: 1fr; }
+  .casa__texto { order: 2; }
+  .casa__fatos { order: 1; }
+}
+
+/* destaques */
+.destaques__grade {
+  display: grid;
+  gap: var(--sp-5);
+  margin-top: var(--sp-5);
+}
+.destaque {
+  display: grid;
+  grid-template-columns: 104px 1fr;
+  gap: var(--sp-4);
+  align-items: center;
+  text-decoration: none;
+  color: inherit;
+}
+.destaque:hover .destaque__nome { color: var(--cobalt); text-decoration: underline; }
+.destaque__arte, .destaque__texto { display: block; }
+.destaque__nome, .destaque__preco, .destaque__hist { display: block; }
+.destaque__nome {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+.destaque__preco { font-size: var(--fs-sm); color: var(--cobalt-deep); font-weight: 600; margin-top: 0.15rem; }
+.destaque__hist { font-size: var(--fs-sm); color: var(--muted); margin-top: 0.35rem; }
+@media (min-width: 860px) {
+  .destaques__grade { grid-template-columns: repeat(3, 1fr); gap: var(--sp-5); }
+  .destaque { grid-template-columns: 1fr; align-items: start; }
+  .destaque > .destaque__arte { max-width: 9.5rem; }
+  .destaque__hist { -webkit-line-clamp: 3; }
+}
+.destaques__pe {
+  margin-top: var(--sp-5);
+  display: flex;
+}

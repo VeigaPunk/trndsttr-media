@@ -63,5 +63,13 @@
     "fill": "#FF000000"
    }
   ]
+ },
+ "film": {
+  "pt": [
+   "wait 2",
+   "shot a",
+   "down 1",
+   "shot b"
+  ]
  }
 }

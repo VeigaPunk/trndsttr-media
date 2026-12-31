@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book — Ateliê Nácar</title>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<meta name="description" content="Book hair and nails at Ateliê Nácar: pick a service, a person, a day and a free time, then keep, move or cancel the appointment.">
+<meta name="theme-color" content="#e6e6e2">
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/app.css">
+</head>
+<body class="app">
+<a class="skip" href="#step-panel" data-i18n="nav.skip"></a>
+
+<header class="app-bar">
+  <a class="app-back" href="../index.html" data-i18n-aria="app.backToSite">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M19 12H6"/><path d="M11 7l-5 5 5 5"/>
+    </svg>
+    <span class="app-brand">Ateliê Nácar</span>
+  </a>
+  <button class="lang-btn" id="lang-app" type="button"></button>
+</header>
+
+<main class="app-main">
+  <section class="view" id="view-book" role="tabpanel" aria-labelledby="tab-book">
+    <div class="app-head">
+      <p class="kicker" id="step-count"></p>
+      <h1 id="step-title" tabindex="-1"></h1>
+      <div class="progress" aria-hidden="true"><span class="progress-bar" id="progress-bar"></span></div>
+    </div>
+    <div id="step-panel" tabindex="-1"></div>
+  </section>
+
+  <section class="view" id="view-appts" role="tabpanel" aria-labelledby="tab-appts" hidden>
+    <div class="app-head">
+      <p class="kicker" data-i18n="pearls.kicker"></p>
+      <h1 data-i18n="appts.title"></h1>
+      <p class="muted" id="appts-count" role="status"></p>
+    </div>
+    <div id="appts-panel"></div>
+  </section>
+</main>
+
+<nav class="tabbar" role="tablist" aria-label="Booking sections" data-i18n-aria="app.tabs" id="tabbar">
+  <button class="tab" id="tab-book" role="tab" aria-controls="view-book" aria-selected="true" type="button" data-i18n="app.tab.book"></button>
+  <button class="tab" id="tab-appts" role="tab" aria-controls="view-appts" aria-selected="false" type="button">
+    <span data-i18n="app.tab.appts"></span>
+    <span class="tab-badge tnum" id="tab-count" aria-hidden="true"></span>
+  </button>
+</nav>
+
+<dialog class="sheet" id="move-dialog" aria-labelledby="move-title">
+  <form method="dialog" class="sheet-inner" id="move-form">
+    <h2 class="sheet-title" id="move-title" data-i18n="appts.moveTitle"></h2>
+    <p class="sheet-intro" id="move-intro"></p>
+    <div id="move-panel"></div>
+    <p class="form-error" id="move-error" role="alert" hidden></p>
+    <div class="sheet-actions">
+      <button class="btn btn--ink" type="button" id="move-save" data-i18n="appts.moveSave"></button>
+      <button class="btn btn--line" type="button" id="move-close" data-i18n="app.close"></button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="sheet" id="cancel-dialog" aria-labelledby="cancel-title">
+  <div class="sheet-inner">
+    <h2 class="sheet-title" id="cancel-title" data-i18n="appts.cancelTitle"></h2>
+    <p class="sheet-intro" id="cancel-body"></p>
+    <div class="sheet-actions">
+      <button class="btn btn--ink" type="button" id="cancel-keep" data-i18n="appts.cancelKeep"></button>
+      <button class="btn btn--line btn--danger" type="button" id="cancel-yes" data-i18n="appts.cancelYes"></button>
+    </div>
+  </div>
+</dialog>
+
+<script src="../data.js"></script>
+<script src="../js/core.js"></script>
+<script src="../js/booking.js"></script>
+<script src="../js/lacquer.js"></script>
+<script src="../js/app.js"></script>
+</body>
+</html>

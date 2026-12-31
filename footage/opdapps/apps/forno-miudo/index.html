@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="site.titulo">Forno Miúdo — seis pratos por fornada</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+  <meta name="description" content="Restaurante fictício com um forno a lenha de seis lugares. Tudo sai em fornadas de vinte em vinte minutos.">
+  <meta name="theme-color" content="#122a63">
+  <link rel="stylesheet" href="vendor/fonts/fonts.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo" data-i18n="pular">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <div class="wrap topo__row">
+      <a class="marca" href="index.html">
+        <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <circle cx="16" cy="16" r="14" fill="var(--agate)" stroke="var(--cobalt)" stroke-width="2.6"/>
+          <circle cx="16" cy="16" r="4.2" fill="var(--ember)"/>
+          <g fill="var(--cobalt-deep)">
+            <circle cx="16" cy="8.4" r="1.9"/>
+            <circle cx="22.6" cy="12.2" r="1.9"/>
+            <circle cx="22.6" cy="19.8" r="1.9"/>
+            <circle cx="16" cy="23.6" r="1.9"/>
+            <circle cx="9.4" cy="19.8" r="1.9"/>
+            <circle cx="9.4" cy="12.2" r="1.9"/>
+          </g>
+        </svg>
+        <span data-i18n="marca">Forno Miúdo</span>
+      </a>
+      <nav class="nav" aria-label="Navegação principal" data-i18n-aria="nav.rotulo">
+        <a href="index.html" aria-current="page" data-i18n="nav.forno">O forno</a>
+        <a href="cardapio.html" data-i18n="nav.cardapio">Cardápio</a>
+        <a href="app/index.html" data-i18n="nav.app">Pedidos</a>
+      </nav>
+      <button class="btn-idioma" type="button" id="btnIdioma" data-idioma-rotulo>
+        <span class="visually-hidden" data-i18n="idioma">English</span>
+        <span aria-hidden="true" data-i18n="idioma.curto">EN</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero" data-od-id="hero">
+      <div class="wrap hero__grade">
+        <div class="hero__texto">
+          <p class="kicker" data-i18n="hero.kicker">Forno a lenha · seis lugares · vinte minutos</p>
+          <h1 data-i18n="hero.titulo">Cabem seis pratos por fornada.</h1>
+          <p class="lead" data-i18n="hero.lead">O forno do Miúdo é pequeno de propósito. Tudo sai de vinte em vinte minutos, e cada fornada tem seis lugares — nem um a mais. O que não cabe hoje espera a próxima.</p>
+          <div class="hero__acoes">
+            <a class="btn btn--brasa" href="app/index.html" data-i18n="hero.ctaApp">Montar meu pedido</a>
+            <a class="btn btn--cobalto" href="cardapio.html" data-i18n="hero.ctaMenu">Ver o cardápio</a>
+          </div>
+        </div>
+
+        <div class="hero__forno">
+          <div id="fornoArte"></div>
+          <div class="forno__painel">
+            <p class="kicker" data-i18n="forno.proxima">Próxima fornada</p>
+            <p class="forno__linha">
+              <span class="forno__hora num" id="fornoHora">--:--</span>
+              <span class="forno__tempo" id="fornoTempo"></span>
+            </p>
+            <p class="forno__livres" id="fornoLivres" aria-live="polite"></p>
+          </div>
+          <p class="legenda">
+            <span><i></i> <span data-i18n="forno.legendaLivre">livre</span></span>
+            <span><i class="ocupado"></i> <span data-i18n="forno.legendaOcupado">ocupado</span></span>
+            <span><i class="brasa"></i> <span data-i18n="forno.legendaBrasa">brasa</span></span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao" data-od-id="como-funciona">
+      <div class="wrap">
+        <div class="secao__cabeca">
+          <p class="kicker" data-i18n="como.kicker">Como funciona</p>
+          <h2 data-i18n="como.titulo">Três passos, seis lugares</h2>
+        </div>
+        <ol class="passos">
+          <li class="passo">
+            <span class="passo__num" aria-hidden="true">1</span>
+            <div>
+              <h3 data-i18n="como.p1t">Escolha os pratos</h3>
+              <p data-i18n="como.p1d">Cada prato do pedido ocupa um lugar no forno. Dois pratos, dois lugares.</p>
+            </div>
+          </li>
+          <li class="passo">
+            <span class="passo__num" aria-hidden="true">2</span>
+            <div>
+              <h3 data-i18n="como.p2t">Pegue uma fornada</h3>
+              <p data-i18n="como.p2d">As fornadas abrem de vinte em vinte minutos. O app mostra quais ainda têm lugar livre e quantos.</p>
+            </div>
+          </li>
+          <li class="passo">
+            <span class="passo__num" aria-hidden="true">3</span>
+            <div>
+              <h3 data-i18n="como.p3t">Acompanhe até a mesa</h3>
+              <p data-i18n="como.p3d">Você vê o prato na fila, entrar no forno, sair e chegar. Sem senha de espera, sem adivinhar o tempo.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="secao" data-od-id="a-casa">
+      <div class="wrap casa__grade">
+        <div class="casa__texto">
+          <p class="kicker" data-i18n="casa.kicker">A casa</p>
+          <h2 data-i18n="casa.titulo">Pequeno de propósito</h2>
+          <p data-i18n="casa.p1">A boca do forno tem um metro e quarenta e a soleira tem seis lugares. Foi construído assim porque a cozinha é do tamanho de uma mesa de jantar e a lenha vem de um sítio a nove quilômetros.</p>
+          <p data-i18n="casa.p2">Não há fritadeira, não há pressa. Entre uma fornada e outra a equipe tira a cinza, abre a massa e põe a mesa.</p>
+        </div>
+        <div class="casa__fatos">
+          <div class="casa__fato">
+            <b>6</b>
+            <span data-i18n="casa.f1">lugares na soleira do forno</span>
+          </div>
+          <div class="casa__fato">
+            <b>20</b>
+            <span data-i18n="casa.f2">minutos entre uma fornada e outra</span>
+          </div>
+          <div class="casa__fato">
+            <b>1</b>
+            <span data-i18n="casa.f3">forno a lenha, sem fritadeira e sem pressa</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao" data-od-id="destaques">
+      <div class="wrap">
+        <div class="secao__cabeca">
+          <p class="kicker" data-i18n="destaques.kicker">Para começar</p>
+          <h2 data-i18n="destaques.titulo">Sempre na primeira fornada</h2>
+        </div>
+        <div class="destaques__grade" id="destaques"></div>
+        <p class="destaques__pe">
+          <a class="btn btn--cobalto" href="cardapio.html" data-i18n="destaques.ver">Ver os catorze pratos</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape" aria-label="Rodapé" data-i18n-aria="rodape.rotulo" data-od-id="rodape">
+    <div class="wrap">
+      <div class="rodape__grade">
+        <div>
+          <p class="rodape__marca" data-i18n="marca">Forno Miúdo</p>
+          <p data-i18n="rodape.horario">De quarta a domingo, das 18h até a última fornada.</p>
+        </div>
+        <div>
+          <p class="rodape__demo" data-i18n="rodape.demo">Demonstração: o Forno Miúdo é um restaurante fictício. Nada aqui é preparado, cobrado ou entregue de verdade.</p>
+        </div>
+      </div>
+      <div class="rodape__nota">
+        <span data-i18n="rodape.feito">Feito em HTML, CSS e JS puros. Sem fotos: cada prato é um desenho em SVG.</span>
+        <a href="cardapio.html" data-i18n="nav.cardapio">Cardápio</a>
+        <a href="app/index.html" data-i18n="nav.app">Pedidos</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="dados.js"></script>
+  <script src="js/pratos.js"></script>
+  <script src="js/forno.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

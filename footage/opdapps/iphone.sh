@@ -1,8 +1,8 @@
 #!/bin/bash
-# Builds the IPA of a wrapped site and films the app in an iPhone simulator, in each language of its film.json.
+# Builds the IPA of a wrapped site and films the app in an iPhone simulator, in each language of "film" in configs/APP.json.
 #   iphone.sh APP_DIR OUT      needs a Mac with Xcode. The build is unsigned; package-ipa.sh signs it ad hoc.
 set -uo pipefail
-dir=$(cd "$1" && pwd); mkdir -p "$2"; out=$(cd "$2" && pwd)
+dir=$(cd "$1" && pwd); plan=$(cd "$(dirname "$0")" && pwd)/configs/$(basename "$dir").json; mkdir -p "$2"; out=$(cd "$2" && pwd)
 cd "$dir/ios"
 name=$(sed -n 's/^name: //p' project.yml); label=$(/usr/libexec/PlistBuddy -c 'Print CFBundleDisplayName' App/Info.plist)
 stamp() { while IFS= read -r line; do printf '%s\t%s\n' "$(python3 -c 'import time; print(f"{time.time():.2f}")')" "$line"; done; }
@@ -28,7 +28,7 @@ xcrun simctl bootstatus "$udid" -b > /dev/null
 xcrun simctl status_bar "$udid" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularMode notSupported
 xcodebuild build-for-testing -project "$name.xcodeproj" -scheme "$name" -destination "id=$udid" -derivedDataPath build/dd -quiet || exit 1
 failed=0
-for lang in $(python3 -c 'import json; print(*json.load(open("../film.json")))'); do
+for lang in $(python3 -c 'import json, sys; print(*json.load(open(sys.argv[1]))["film"])' "$plan"); do
   mkdir -p "$out/shots-$lang"
   xcrun simctl uninstall "$udid" "$(sed -n 's/.*PRODUCT_BUNDLE_IDENTIFIER: \(.*\)/\1/p' project.yml | head -1)" 2> /dev/null
   rm -f "$out/rec.log"
@@ -36,7 +36,7 @@ for lang in $(python3 -c 'import json; print(*json.load(open("../film.json")))')
   recorder=$!
   until grep -qi started "$out/rec.log"; do sleep 0.2; done
   python3 -c 'import time; print(f"FILM\t{time.time():.2f}\trec")' > "$out/marks-$lang.tsv"
-  TEST_RUNNER_SHOTS_DIR=$out/shots-$lang TEST_RUNNER_APP_NAME=$label TEST_RUNNER_STEPS=$(python3 -c 'import json,sys; print("\n".join(json.load(open("../film.json"))[sys.argv[1]]))' "$lang") \
+  TEST_RUNNER_SHOTS_DIR=$out/shots-$lang TEST_RUNNER_APP_NAME=$label TEST_RUNNER_STEPS=$(python3 -c 'import json, sys; print("\n".join(json.load(open(sys.argv[1]))["film"][sys.argv[2]]))' "$plan" "$lang") \
     xcodebuild test-without-building -project "$name.xcodeproj" -scheme "$name" -destination "id=$udid" -derivedDataPath build/dd -collect-test-diagnostics never -parallel-testing-enabled NO > "$out/test-$lang.log" 2>&1 || failed=1
   kill -INT $recorder; wait $recorder
   grep '^FILM' "$out/test-$lang.log" >> "$out/marks-$lang.tsv"

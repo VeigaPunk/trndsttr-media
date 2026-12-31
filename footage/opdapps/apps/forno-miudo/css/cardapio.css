@@ -1,0 +1,200 @@
+/* Forno Miúdo — cardápio: busca, filtros e os catorze pratos desenhados */
+
+.menu-cabeca {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  padding: var(--sp-6) 0 var(--sp-5);
+}
+.menu-cabeca h1 {
+  font-size: clamp(2.15rem, 7.5vw, 3.1rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  margin: var(--sp-2) 0 var(--sp-3);
+  max-width: 16ch;
+}
+.menu-cabeca .lead { font-size: var(--fs-md); }
+
+/* ───────── busca e filtros ───────── */
+.peneira {
+  padding: var(--sp-5) 0 var(--sp-4);
+  border-bottom: 1px solid var(--line);
+}
+.busca { position: relative; max-width: 34rem; }
+.busca input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 3.25rem 0 0.9rem;
+  border: 2px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--agate);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--fs-md);
+  line-height: 1.2;
+}
+.busca input::placeholder { color: var(--muted); opacity: 1; }
+.busca input:focus-visible { border-color: var(--cobalt); outline-offset: 0; }
+.busca__limpar {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  border-radius: var(--r-md);
+  color: var(--cobalt-deep);
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.busca__limpar:hover { background: var(--agate-2); }
+
+.grupo-filtro { margin-top: var(--sp-4); }
+.grupo-filtro__titulo {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.chip {
+  min-height: 44px;
+  padding: 0 0.95rem;
+  background: var(--agate);
+  border: 2px solid var(--line);
+  border-radius: var(--r-pill);
+  color: var(--ink-2);
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.chip:hover { border-color: var(--cobalt); color: var(--cobalt-deep); }
+.chip[aria-pressed='true'] {
+  background: var(--cobalt);
+  border-color: var(--cobalt);
+  color: #fff;
+}
+.chip[aria-pressed='true']:hover { color: #fff; }
+
+.resultado {
+  padding: var(--sp-4) 0 0;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+/* ───────── lista de pratos ───────── */
+.lista-menu {
+  display: grid;
+  gap: var(--sp-5);
+  padding: var(--sp-4) 0 var(--sp-6);
+}
+.prato {
+  display: grid;
+  gap: var(--sp-3);
+  padding: var(--sp-4) var(--sp-3);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  scroll-margin-top: 5rem;
+}
+.prato:target {
+  background: color-mix(in srgb, var(--cobalt) 8%, var(--surface));
+  border-color: var(--cobalt);
+}
+.prato:target .prato__nome { color: var(--cobalt-deep); }
+.prato__cabeca {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: var(--sp-4);
+  align-items: center;
+}
+.prato__arte { max-width: 8rem; }
+.prato__nome {
+  font-size: var(--fs-xl);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+.prato__preco {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin-top: 0.15rem;
+}
+.prato__alergia {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.5rem;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+.prato__hist { color: var(--ink-2); }
+.prato__vars { margin-top: var(--sp-3); }
+.prato__vars_titulo {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.35rem;
+}
+.vars { display: grid; gap: 0.25rem; }
+.vars li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0.2rem 0;
+  border-bottom: 1px dotted var(--line);
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+}
+.vars li:last-child { border-bottom: 0; }
+.vars b { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.prato__acao { margin-top: var(--sp-3); display: flex; }
+.prato__acao .btn { flex: 1 1 auto; }
+
+@media (min-width: 640px) {
+  .prato {
+    grid-template-columns: 118px 1fr;
+    column-gap: var(--sp-5);
+    padding: var(--sp-5);
+    align-items: start;
+  }
+  .prato__cabeca { display: contents; }
+  .prato__arte { grid-row: 1 / span 2; max-width: none; }
+  .prato__info { grid-column: 2; }
+  .prato__corpo { grid-column: 2; }
+}
+@media (min-width: 980px) {
+  .lista-menu { grid-template-columns: 1fr 1fr; gap: var(--sp-5); align-items: start; }
+}
+
+/* ───────── nada encontrado ───────── */
+.vazio {
+  max-width: 34rem;
+  margin: 0 auto var(--sp-6);
+  padding: var(--sp-6) var(--sp-4);
+  background: var(--surface);
+  border: 1px dashed var(--cobalt);
+  border-radius: var(--r-md);
+  text-align: center;
+}
+.vazio h2 { font-size: var(--fs-xl); margin-bottom: 0.4rem; }
+.vazio p { color: var(--ink-2); margin-bottom: var(--sp-4); }
