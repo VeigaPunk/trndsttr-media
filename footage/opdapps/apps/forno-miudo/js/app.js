@@ -826,20 +826,25 @@
 
     elApp.innerHTML =
       '<section class="pedido-tela" aria-labelledby="pedido-status">' +
-        '<header class="pedido-cab">' +
-          '<h1 id="pedido-status" aria-live="polite">' + FM.t(TITULOS[st.idx]) + '</h1>' +
-          '<p class="pedido-contagem" id="pedido-contagem">' + FM.esc(st.contagem) + '</p>' +
-          '<p class="pedido-sub" id="pedido-tempos">' + FM.t('app_demo_40s') + '</p>' +
-          '<div class="barra-assa" id="barra-assa" aria-hidden="true"' + (st.idx === 1 ? '' : ' hidden') + '><span id="barra-assa-preench" style="width:' + st.progresso.toFixed(1) + '%"></span></div>' +
-        '</header>' +
-        '<div id="palco-mesa-wrap">' + cenaInicial + '</div>' +
-        '<p class="palco-legenda" id="palco-legenda">' + FM.t('app_cena_' + st.idx) + '</p>' +
-        '<ol class="linha-tempo">' + etapas + '</ol>' +
-        '<section class="pedido-mesa" id="pedido-mesa"' + (st.idx === 3 ? '' : ' hidden') + '>' +
-          '<h2>' + FM.t('app_feito') + '</h2>' +
-          '<p class="pedido-sub">' + FM.t('app_novo_nota') + '</p>' +
-          '<button class="btn" type="button" id="btn-novo">' + FM.t('app_novo') + '</button>' +
-        '</section>' +
+        /* duas metades: em tela larga ficam lado a lado; no telefone a ordem é título, cena, etapas */
+        '<div class="pedido-lado">' +
+          '<header class="pedido-cab">' +
+            '<h1 id="pedido-status" aria-live="polite">' + FM.t(TITULOS[st.idx]) + '</h1>' +
+            '<p class="pedido-contagem" id="pedido-contagem">' + FM.esc(st.contagem) + '</p>' +
+            '<p class="pedido-sub" id="pedido-tempos">' + FM.t('app_demo_40s') + '</p>' +
+            '<div class="barra-assa" id="barra-assa" aria-hidden="true"' + (st.idx === 1 ? '' : ' hidden') + '><span id="barra-assa-preench" style="width:' + st.progresso.toFixed(1) + '%"></span></div>' +
+          '</header>' +
+          '<ol class="linha-tempo">' + etapas + '</ol>' +
+          '<section class="pedido-mesa" id="pedido-mesa"' + (st.idx === 3 ? '' : ' hidden') + '>' +
+            '<h2>' + FM.t('app_feito') + '</h2>' +
+            '<p class="pedido-sub">' + FM.t('app_novo_nota') + '</p>' +
+            '<button class="btn" type="button" id="btn-novo">' + FM.t('app_novo') + '</button>' +
+          '</section>' +
+        '</div>' +
+        '<div class="pedido-cena">' +
+          '<div id="palco-mesa-wrap">' + cenaInicial + '</div>' +
+          '<p class="palco-legenda" id="palco-legenda">' + FM.t('app_cena_' + st.idx) + '</p>' +
+        '</div>' +
         '<section class="pedido-resumo" aria-label="' + FM.esc(FM.t('app_sacola_rotulo')) + '">' +
           '<h2>' + FM.t('app_sacola_rotulo') + '</h2>' +
           '<ul class="pedido-itens">' + itensHTML(pedido.itens, false, true) + '</ul>' +
