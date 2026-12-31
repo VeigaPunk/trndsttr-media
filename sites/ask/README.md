@@ -24,7 +24,7 @@ DeepSeek V4.1 Flash 1214 wrote the first version of each page and Kimi K3.2 Flas
 Visitors ask Muse Glimmer. DeepSeek and Kimi answer only in a browser that opened a link ending in `#ask=CODE`. No key is here or on these two Vercel projects:
 
 - Muse Glimmer goes through `/relay` of the `muse-helper` worker (sitecast), which holds the omp pass key.
-- DeepSeek and Kimi go through the `ytchan-filming` project, which holds the OpenDesign Go key and trusts only these two sites.
+- DeepSeek and Kimi go through the `ytchan-filming` project, which holds the OpenDesign Go key. It is protected, so each site has to be added there under Deployment Protection, Trusted Sources (production to production).
 
 Settings on each Vercel project: `RELAY_CODE`, `OWNER_HASH` (SHA-256 of the owner's code), `GO_URL`, `MUSE_URL`.
 
