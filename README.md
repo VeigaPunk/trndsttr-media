@@ -325,6 +325,8 @@ Go-Pro allowances (`documented`, accessed 2026-12-11): 10 unlimited items, 14 d 
 
 ## Repository map
 
+The channel's link page is a separate web app with its own dependencies, in [`links/`](links/README.md). The media tool does not use it.
+
 | Path | Authority |
 | --- | --- |
 | [`docs/POSTURE.md`](docs/POSTURE.md) | The adoption gate and the evidence vocabulary |
