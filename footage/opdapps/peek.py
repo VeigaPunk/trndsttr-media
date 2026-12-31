@@ -1,6 +1,6 @@
-"""Films a build that is under way, while film.py waits for its end.   python peek.py OUT NAME [SECONDS]
+"""Films a build that is under way, while film.py waits for its end.   python peek.py OUT NAME [SECONDS] [FILE]
 
-Shows the code as it is written, then goes back to the chat. Gives OUT/peek-NAME.mp4.
+Shows the code as it is written, or opens FILE and reads down it, then goes back to the chat. Gives OUT/peek-NAME.mp4.
 """
 import os
 import signal
@@ -10,7 +10,7 @@ import time
 
 import uiautomator2 as u2
 
-out, name, seconds = sys.argv[1], sys.argv[2], int((sys.argv[3:] or ["40"])[0])
+out, name, seconds, file = sys.argv[1], sys.argv[2], int((sys.argv[3:] or ["40"])[0]), (sys.argv[4:] or [None])[0]
 d = u2.connect()
 
 
@@ -28,7 +28,16 @@ for pid in waiting:
 take = subprocess.Popen(["adb", "shell", "screenrecord", "--bit-rate", "16000000", "--time-limit", str(seconds + 6), "/sdcard/peek.mp4"])
 time.sleep(3)
 tap("Code")
-time.sleep(seconds - 8)
+if file and (time.sleep(2) or tap(file)):
+    time.sleep(2)
+    until = time.time() + seconds - 14
+    while time.time() < until:  # a finger that reads, not one that flings
+        subprocess.run(["adb", "shell", "input swipe 620 1700 620 900 700"])
+        time.sleep(1.1)
+    d.press("back")
+    time.sleep(1)
+else:
+    time.sleep(seconds - 8)
 tap("Chat")
 take.wait(60)
 for pid in waiting:
