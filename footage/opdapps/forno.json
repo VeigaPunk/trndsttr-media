@@ -4,7 +4,8 @@
   "kimi": "kimi-k3.2-flash"
  },
  "effort": {
-  "deepseek-v4.1-flash-1214": "Max"
+  "deepseek-v4.1-flash-1214": "Max",
+  "kimi-k3.2-flash": "Max"
  },
  "pt": {
   "runner": "Crie o site e o app de pedidos do Forno Miúdo, um restaurante fictício com um forno a lenha tão pequeno que só cabem seis pratos por vez. Por isso tudo sai em fornadas, de 20 em 20 minutos, e cada fornada tem seis lugares: essa é a alma da casa e da interface.\n\nTrês telas: index.html, o site; cardapio.html, o cardápio com busca e filtros; app/index.html, o app do celular, onde monto o pedido, escolho a fornada com lugar livre, vejo os lugares se encherem e acompanho os pratos do forno até a mesa.\n\nTodo o conteúdo sai de um só arquivo, dados.js: 14 pratos com nome, história curta, preço, alergênicos e variações.\n\nIdentidade: louça esmaltada brasileira, branco de ágata com borda azul-cobalto, pintinhas e lascas, e só a brasa em laranja. Nada de creme com terracota e nada de foto: cada prato é um desenho em SVG, visto de cima, dentro do prato esmaltado. Letras com caráter.\n\nPortuguês e inglês com um botão. Toques de 44 px, contraste alto, funciona sem internet, pedido nunca some nem duplica. É uma demonstração: diga isso no rodapé e no fim do pedido. HTML, CSS e JS puros, em arquivos separados. Teste e corrija. Decida tudo sozinho.",
