@@ -479,7 +479,10 @@
     {
      "at": 0,
      "chip": "DeepSeek V4.1 Flash",
-     "clock": [0, 967],
+     "clock": [
+      0,
+      967
+     ],
      "p0": 0,
      "p1": 0.7,
      "slots": [
@@ -601,9 +604,9 @@
       {
        "key": "p2",
        "kind": "phone",
-       "src": "forno-max/peek-art-a.mp4",
-       "start": 0.5,
-       "end": 39,
+       "src": "forno-max/art-1.mp4",
+       "start": 30,
+       "end": 148,
        "place": "solo"
       }
      ]
@@ -933,7 +936,10 @@
     {
      "at": 0,
      "chip": "DeepSeek V4.1 Flash",
-     "clock": [0, 1289],
+     "clock": [
+      0,
+      1289
+     ],
      "slots": [
       {
        "key": "p3",
