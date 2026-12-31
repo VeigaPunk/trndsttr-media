@@ -43,6 +43,8 @@ final class Film: XCTestCase {
             switch word[0] {
             case "tap":
                 var hit = find(more)
+                // Scrolling a page that is not drawn yet would carry the button away.
+                for _ in 0 ..< 15 where hit == nil && app.webViews.staticTexts.count == 0 { sleep(2); hit = find(more) }
                 for _ in 0 ..< 6 where hit == nil {
                     app.swipeUp(velocity: 500)
                     usleep(600_000)
