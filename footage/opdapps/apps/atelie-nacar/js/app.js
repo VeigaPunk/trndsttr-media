@@ -557,6 +557,9 @@
     var d = SCH.parseISO(b.date);
     var count = bookings.length;
     var hasLook = !!(b.look && b.look.length === 5);
+    /* a hair visit keeps a picture of hair; the painted hand belongs to nail visits only */
+    var isNails = !s || s.cat === 'nails';
+    var plate = isNails ? null : hairPlate(s, p);
     var filled = count % N.loyalty.total || (count ? N.loyalty.total : 0);
     var pearlMsg = b.gift ? cs.gift : cs.pearlsCount.replace('{n}', count % N.loyalty.total).replace('{total}', N.loyalty.total);
     var newIdx = state.newBarPearlIndex;
@@ -570,12 +573,16 @@
           '<p class="keepsake__when">' + esc(I.dayLong(d)) + '</p>' +
           '<p class="keepsake__time">' + esc(b.time) + '</p>' +
         '</div>' +
-        '<div class="keepsake__canvaswrap"><canvas class="keepsake__canvas" id="keepsakeCanvas" role="img" aria-label="' + esc(N.barPhoto.alt[I.lang]) + '"></canvas></div>' +
+        (isNails
+          ? '<div class="keepsake__canvaswrap"><canvas class="keepsake__canvas" id="keepsakeCanvas" role="img" aria-label="' + esc(N.barPhoto.alt[I.lang]) + '"></canvas></div>'
+          : (plate ? '<figure class="keepsake__photo"><img src="../' + esc(plate.src) + '" width="' + plate.width + '" height="' + plate.height + '" alt="' + esc(I.t(plate.alt)) + '" style="object-position:' + esc(plate.position || '50% 30%') + '" decoding="async"></figure>' : '')) +
         '<div class="keepsake__body">' +
           '<p class="keepsake__line">' + esc(s ? I.t(s.name) : '') + ' · ' + esc(p ? p.name : '') + '</p>' +
           '<p class="keepsake__sub">' + esc(I.minutes(b.minutes)) + ' · ' + esc(I.money(b.price)) + '</p>' +
-          '<p class="keepsake__line">' + esc(cs.paintedLook) + (hasLook ? ': ' + esc(b.look.map(function (id) { var l = lacquerById(id); return l ? I.t(l.name) : ''; }).filter(function (v, i, arr) { return arr.indexOf(v) === i; }).join(', ')) : '') + '</p>' +
-          (!hasLook ? '<p class="keepsake__sub">' + esc(cs.noLookNote) + '</p>' : '') +
+          (isNails
+            ? '<p class="keepsake__line">' + esc(cs.paintedLook) + (hasLook ? ': ' + esc(b.look.map(function (id) { var l = lacquerById(id); return l ? I.t(l.name) : ''; }).filter(function (v, i, arr) { return arr.indexOf(v) === i; }).join(', ')) : '') + '</p>' +
+              (!hasLook ? '<p class="keepsake__sub">' + esc(cs.noLookNote) + '</p>' : '')
+            : (s ? '<p class="keepsake__sub">' + esc(I.t(s.blurb)) + '</p>' : '')) +
           '<div class="keepsake__pearlbox">' +
             stringHTML(Math.min(N.loyalty.total, filled), N.loyalty.total, newIdx) +
             '<p class="keepsake__gift">' + esc(pearlMsg) + '</p>' +
@@ -588,6 +595,15 @@
         '<button type="button" class="btn btn--ghost" data-act="restart">' + esc(cs.whatNext) + '</button>' +
       '</div>' +
     '</div>';
+  }
+
+  /* the picture for a hair visit: the work that matches the service, else the person's own plate */
+  var HAIR_PLATES = { 'curl-couture': 'hair-curls.jpg', 'cut-finish': 'hair-bob.jpg', 'pearl-gloss': 'hair-bob.jpg', 'copper-glaze': 'hair-copper-crop.jpg', 'colour-correction': 'hair-copper-crop.jpg' };
+  function hairPlate(s, p) {
+    var src = (s && HAIR_PLATES[s.id]) || (p && p.photo && p.photo.src) || null;
+    if (!src) return null;
+    for (var i = 0; i < N.gallery.length; i++) if (N.gallery[i].src === src) return N.gallery[i];
+    return null;
   }
 
   function paintKeepsake() {

@@ -480,6 +480,8 @@
 .keepsake__time { font-family: var(--font-display); font-size: clamp(3.2rem, 14vw, 4.6rem); line-height: 0.95; color: #FBF9F5; }
 .keepsake__canvaswrap { margin-inline: 1.35rem; background: #D8D8D2; }
 .keepsake__canvas { display: block; width: 100%; height: auto; }
+.keepsake__photo { margin: 0 1.35rem; background: #D8D8D2; overflow: hidden; }
+.keepsake__photo img { display: block; width: 100%; height: auto; aspect-ratio: 604 / 460; object-fit: cover; }
 .keepsake__body { padding: 1.2rem 1.35rem 1.5rem; display: grid; gap: 0.75rem; }
 .keepsake__line { font-size: 1.0625rem; line-height: 1.45; color: #F5F3ED; }
 .keepsake__sub { font-size: 1rem; line-height: 1.45; color: #C8CFC9; }
