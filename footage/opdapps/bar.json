@@ -3,6 +3,9 @@
   "deepseek": "deepseek-v4.1-flash-1214",
   "kimi": "kimi-k3.2-flash"
  },
+ "effort": {
+  "deepseek-v4.1-flash-1214": "Max"
+ },
  "pt": {
   "runner": "Crie o site e o app de comanda do Bar Quinto Risco, um boteco de esquina fictício. Lá a conta sempre foi marcada a lápis: um risco por cerveja, e o quinto atravessa os quatro. Essa é a alma da casa e da interface.\n\nTrês telas: index.html, o site (quem somos, onde, horários e como pedir da mesa); cardapio.html, o cardápio com busca e filtros; app/index.html, o app do celular. No app eu entro na mesa pelo número (ou por ?mesa=7, que vem do QR da mesa), digo meu nome e adiciono quem está comigo. Peço em dois toques, e o botão principal é \"Mais uma\", que repete a última rodada. A comanda da mesa mostra cada pessoa com seus riscos e seu total, e na hora de fechar eu escolho: cada um paga o seu ou divide igual, com os 10% opcionais.\n\nTodo o conteúdo sai de um só arquivo, dados.js: 18 itens entre cervejas de 600 ml, long necks, chope, petiscos, doses e sem álcool, com nome, descrição curta, preço em reais e etiquetas. Rótulos inventados, nenhuma marca real.\n\nIdentidade: lousa verde-escura escrita a giz, mesa de lata amarela, garrafa âmbar, copo americano e papel pardo de comanda. Nada de foto: cada item é um desenho em SVG. Letras com caráter.\n\nPortuguês e inglês com um botão. Toques de 44 px, contraste alto, funciona sem internet, e a comanda nunca some nem duplica, nem com toque duplo ou recarga. É uma demonstração: nada é enviado ao bar. Diga isso no rodapé e ao fechar a conta, com \"Beba com moderação\" e \"Proibido para menores de 18 anos\". HTML, CSS e JS puros, em arquivos separados. Teste e corrija. Decida tudo sozinho.",
   "tour": {
