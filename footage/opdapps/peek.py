@@ -25,6 +25,10 @@ def tap(text):
 waiting = [int(p) for p in subprocess.run(["pgrep", "-f", r"^python3 .*patience\.py"], capture_output=True, text=True).stdout.split()]
 for pid in waiting:
     os.kill(pid, signal.SIGSTOP)
+if d(description="Leave full screen").click_exists(timeout=1):
+    time.sleep(1)
+if tap("Chat"):
+    time.sleep(1.5)
 take = subprocess.Popen(["adb", "shell", "screenrecord", "--bit-rate", "16000000", "--time-limit", str(seconds + 6), "/sdcard/peek.mp4"])
 time.sleep(3)
 tap("Code")
