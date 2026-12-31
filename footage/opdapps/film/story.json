@@ -1427,8 +1427,8 @@
         ]
        },
        "html": {
-        "pt": "<small>Uma semana do Open Design Go</small><div style='font:800 128px/1 Grotesk;letter-spacing:-.04em'>≈ 5%</div><div class='meter'><i style='--fill:5'></i></div><p>Forno Miúdo e Ateliê Nácar: 2 protótipos no DeepSeek V4.1 Flash e 6 passadas do Kimi K3.2 Flash.</p><p style='opacity:.66;font-size:22px;margin-top:22px'>Estimativa pelos tokens usados, a preços de tabela</p>",
-        "en": "<small>One week of Open Design Go</small><div style='font:800 128px/1 Grotesk;letter-spacing:-.04em'>≈ 5%</div><div class='meter'><i style='--fill:5'></i></div><p>Forno Miúdo and Ateliê Nácar: 2 prototypes on DeepSeek V4.1 Flash and 6 passes of Kimi K3.2 Flash.</p><p style='opacity:.66;font-size:22px;margin-top:22px'>An estimate from the tokens used, at list prices</p>"
+        "pt": "<small>Uma semana do Open Design Go</small><div style='font:800 128px/1 Grotesk;letter-spacing:-.04em'>≈ 20%</div><div class='meter'><i style='--fill:20'></i></div><p>Forno Miúdo e Ateliê Nácar: 2 protótipos no DeepSeek V4.1 Flash e 8 passadas do Kimi K3.2 Flash.</p><p style='opacity:.66;font-size:22px;margin-top:22px'>Estimativa pelos tokens usados, a preços de tabela</p>",
+        "en": "<small>One week of Open Design Go</small><div style='font:800 128px/1 Grotesk;letter-spacing:-.04em'>≈ 20%</div><div class='meter'><i style='--fill:20'></i></div><p>Forno Miúdo and Ateliê Nácar: 2 prototypes on DeepSeek V4.1 Flash and 8 passes of Kimi K3.2 Flash.</p><p style='opacity:.66;font-size:22px;margin-top:22px'>An estimate from the tokens used, at list prices</p>"
        }
       }
      ]
@@ -1447,8 +1447,8 @@
       {
        "key": "e",
        "kind": "phone",
-       "src": "forno/start-2m.mp4",
-       "start": 4.2,
+       "src": "web/vp-LANG.mp4",
+       "start": 0.3,
        "place": "solo"
       }
      ]
