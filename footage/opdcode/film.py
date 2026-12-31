@@ -528,6 +528,15 @@ def final():
 def open_page():
     if not press("See the page", 8, then=5, need=False):
         press("Preview", 5, then=5, exact=True)
+    want = SAY.get("page", "index.html")  # the preview stays on the file it showed last, which can be a script
+    if "tour" in SAY and not look(want, exact=True) and not look("Full screen", exact=True):
+        at = d.xpath('//*[contains(@text, ".js") or contains(@text, ".css") or contains(@text, ".html")]')
+        if at.exists:
+            x, y = at.center()
+            sh(f"input tap {x} {y}")
+            time.sleep(1.5)
+            shot("which-page")
+            press(want, 5, then=4, need=False)
     shot("page")
 
 
