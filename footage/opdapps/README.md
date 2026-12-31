@@ -1,6 +1,6 @@
 # Two apps with websites, made on a phone
 
-Films OPD Code while an Open Design Go subscription makes two apps, turns each result into a website, an APK and an IPA, and cuts everything into one narrated film in Portuguese and English. First used for Forno Miúdo (a restaurant) and Ateliê Nácar (a hair and nail studio) on 2026-12-31.
+Films OPD Code while an Open Design Go subscription makes two apps, turns each result into a website, an APK and an IPA, and cuts everything into one narrated film in Portuguese and English. First used for Forno Miúdo (a restaurant) and Ateliê Nácar (a hair and nail studio) on 2026-12-31. A second film adds what Claude Fable changed in a review afterwards.
 
 | Step | Command |
 | --- | --- |
@@ -12,10 +12,11 @@ Films OPD Code while an Open Design Go subscription makes two apps, turns each r
 | Build the APK | `android.sh apps/NAME OUT`. It is unsigned; `--phone APK` signs a copy for the filming phone only |
 | Build the IPA and film the iPhone app | `iphone.sh apps/NAME OUT`, run by [`opdapps.yml`](../../.github/workflows/opdapps.yml) on a Mac |
 | Film a website, or an app in the browser | `node web.js URL|DIR OUT.mp4 STEPS.json` |
+| Film a before and after | `compare.sh APP STEPS OLD_COMMIT NEW_COMMIT OUT_DIR WIDTH LANG...` |
 | Cut the film | `python film/build.py film/story.json pt wide OUT.mp4 --takes DIR --voice DIR --music FILE` |
 | Make the covers | `node film/cover.js FORNO_SHOT NACAR_SHOT OUT_DIR LANG...` |
 
-`lines.json` holds the narration. `film/story.json` says what each line shows; a part can start at a spoken word, so one story serves both languages. New takes need new times.
+`lines.json` holds the narration. `film/story.json` says what each line shows, and `film/story-polish.json` does it for the second film; a part can start at a spoken word, so one story serves both languages. New takes need new times.
 
 The effort setting needs OPD Code 0.4.0 or newer.
 

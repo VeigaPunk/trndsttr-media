@@ -746,8 +746,8 @@
     },
     {
      "at": {
-      "pt": "só",
-      "en": "only"
+      "pt": "quatro",
+      "en": "four"
      },
      "p0": 0.28,
      "p1": 0.34,
@@ -777,14 +777,14 @@
        "key": "x1",
        "kind": "phone",
        "src": "fable/four-before-LANG.mp4",
-       "start": 30.3,
+       "start": 29.0,
        "place": "left"
       },
       {
        "key": "y1",
        "kind": "phone",
        "src": "fable/four-after-LANG.mp4",
-       "start": 30.3,
+       "start": 29.0,
        "place": "right",
        "delay": 0.15
       }
@@ -807,7 +807,8 @@
        "end": 23.099999999999998,
        "place": "solo"
       }
-     ]
+     ],
+     "lag": 0.35
     },
     {
      "at": {
@@ -840,7 +841,7 @@
     {
      "at": 0,
      "p0": 0.5,
-     "p1": 0.62,
+     "p1": 0.56,
      "slots": [
       {
        "key": "tagl",
@@ -868,7 +869,9 @@
        "kind": "phone",
        "src": "fable/menu-before-LANG.mp4",
        "start": 0.1,
-       "place": "left"
+       "place": "left",
+       "end": 2.6,
+       "slow": true
       },
       {
        "key": "y1",
@@ -876,7 +879,29 @@
        "src": "fable/menu-after-LANG.mp4",
        "start": 0.1,
        "place": "right",
-       "delay": 0.15
+       "delay": 0.15,
+       "end": 2.6,
+       "slow": true
+      }
+     ]
+    },
+    {
+     "at": {
+      "pt": "agora",
+      "en": "now"
+     },
+     "p0": 0.56,
+     "p1": 0.62,
+     "chip": "Claude Fable 5.2",
+     "slots": [
+      {
+       "key": "y1",
+       "kind": "phone",
+       "src": "fable/menu-after-LANG.mp4",
+       "start": 0.1,
+       "end": 2.68,
+       "slow": true,
+       "place": "solo"
       }
      ]
     }
@@ -893,7 +918,7 @@
     {
      "at": 0,
      "p0": 0.62,
-     "p1": 0.75,
+     "p1": 0.69,
      "slots": [
       {
        "key": "tagl",
@@ -920,16 +945,38 @@
        "key": "x1",
        "kind": "phone",
        "src": "fable/cal-before-LANG.mp4",
-       "start": 1.9000000000000001,
-       "place": "left"
+       "start": 2.1,
+       "place": "left",
+       "end": 6.4,
+       "slow": true
       },
       {
        "key": "y1",
        "kind": "phone",
        "src": "fable/cal-after-LANG.mp4",
-       "start": 1.9000000000000001,
+       "start": 2.1,
        "place": "right",
-       "delay": 0.15
+       "delay": 0.15,
+       "end": 6.4,
+       "slow": true
+      }
+     ]
+    },
+    {
+     "at": {
+      "pt": "agora",
+      "en": "now"
+     },
+     "p0": 0.69,
+     "p1": 0.75,
+     "chip": "Claude Fable 5.2",
+     "slots": [
+      {
+       "key": "y1",
+       "kind": "phone",
+       "src": "fable/cal-after-LANG.mp4",
+       "start": 2.4,
+       "place": "solo"
       }
      ]
     }
@@ -1010,7 +1057,18 @@
        "kind": "browser",
        "src": "fable/four-wide-before-LANG.mp4",
        "start": 19.5,
-       "place": "big",
+       "place": {
+        "wide": [
+         866,
+         226,
+         0.735
+        ],
+        "tall": [
+         60,
+         660,
+         0.69
+        ]
+       },
        "z": 1,
        "url": "forno-miudo.vercel.app"
       }
@@ -1033,7 +1091,18 @@
        "kind": "browser",
        "src": "fable/four-wide-after-LANG.mp4",
        "start": 19.5,
-       "place": "big",
+       "place": {
+        "wide": [
+         866,
+         226,
+         0.735
+        ],
+        "tall": [
+         60,
+         660,
+         0.69
+        ]
+       },
        "z": 1,
        "url": "forno-miudo.vercel.app"
       }
