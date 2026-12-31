@@ -6,7 +6,7 @@ import { createHash, timingSafeEqual } from "node:crypto";
 const MODELS = {
   "muse-glimmer-1.5": { name: "Muse Glimmer 1.5", via: "omp pass" },
   "deepseek-v4.1-flash-1214": { name: "DeepSeek V4.1 Flash 1214", via: "OpenDesign Go", owner: true, credit: 0.42, effort: "max", room: 32000 },
-  "kimi-k3.2-flash": { name: "Kimi K3.2 Flash", via: "OpenDesign Go", owner: true, credit: 0.6, effort: "low", room: 4000 },
+  "kimi-k3.2-flash": { name: "Kimi K3.2 Flash", via: "OpenDesign Go", owner: true, credit: 0.6, effort: "max", room: 64000 },
 };
 // US dollars per million tokens, and the plan's own multipliers above (open-design.ai, 2026-12-30).
 const PRICE = { input: 0.3, cached: 0.006, output: 1.2 }, GO_MONTH = 60;

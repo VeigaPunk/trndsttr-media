@@ -9,7 +9,7 @@ import argparse, base64, json, os, re, subprocess, sys, time
 p = argparse.ArgumentParser()
 p.add_argument("model"); p.add_argument("prompt"); p.add_argument("out")
 p.add_argument("--page"); p.add_argument("--shot", nargs="*", default=[]); p.add_argument("--data")
-p.add_argument("--effort", default="low"); p.add_argument("--room", type=int, default=32000)
+p.add_argument("--effort", default="max"); p.add_argument("--room", type=int, default=128000)
 a = p.parse_args()
 
 text = open(a.prompt, encoding="utf-8").read()

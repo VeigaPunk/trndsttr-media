@@ -17,7 +17,7 @@ Two sites built from scratch to show Ask, the small helper button of the VeigaPu
 | `make/assemble.mjs` | Puts one site together in `SITE/public` |
 | `SITE/history/` | Every version of the page as the model wrote it, with its tokens and time |
 
-DeepSeek V4.1 Flash wrote the first version of each page and Kimi K3.2 Flash polished it. `index.html` is the last version with small hand fixes.
+DeepSeek V4.1 Flash 1214 wrote the first version of each page and Kimi K3.2 Flash polished it, both on max effort. `index.html` is the last version with small hand fixes.
 
 ## Models and keys
 
