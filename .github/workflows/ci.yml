@@ -33,3 +33,20 @@ jobs:
           echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
       # Tests, docs and encode counts must be at least as good as on main.
       - run: python scripts/improve.py gate --baseline-ref origin/main
+
+  links:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: links
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: links/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run typecheck
