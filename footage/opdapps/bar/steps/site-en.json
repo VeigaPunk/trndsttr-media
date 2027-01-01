@@ -1,0 +1,1 @@
+[["wait", 0.5], ["click", "[data-lang-toggle]"], ["wait", 0.5], ["scroll", 1500, 4.2], ["wait", 0.4], ["scroll", 1700, 4.4], ["wait", 0.4], ["scroll", 1500, 4], ["wait", 0.4], ["scroll", -1200, 3], ["wait", 1.2]]

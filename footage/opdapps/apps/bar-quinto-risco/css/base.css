@@ -1,0 +1,608 @@
+/* =========================================================
+   Bar Quinto Risco — base
+   Lousa verde-escura, giz, mesa de lata amarela, papel pardo.
+   Tudo que é cor, tipo e espaço sai daqui.
+   ========================================================= */
+
+:root {
+  color-scheme: dark;
+
+  /* lousa */
+  --lousa-900: #0f1b15;
+  --lousa-800: #14241c;
+  --lousa-700: #1b2f26;
+  --lousa-600: #26392f;
+
+  /* giz */
+  --giz: #efe9db;
+  --giz-fraco: #aeb9ad;
+  --linha: color-mix(in srgb, var(--giz) 15%, transparent);
+  --linha-forte: color-mix(in srgb, var(--giz) 34%, transparent);
+
+  /* lata amarela = acento */
+  --lata: #edb62c;
+  --lata-escura: #c9961a;
+
+  /* papel pardo e lápis — uma única família de material */
+  --papel: #c9a97a;
+  --papel-alto: #ddc197;
+  --papel-folha: #d2b084;
+  --papel-caixa: #e6cda2;
+  --papel-caixa-on: #f4e4c4;
+  --papel-regras: #c9a97a;
+  --grafite: #2c2823;
+  --grafite-fraco: #3b352a;
+
+  /* sombra de folha empilhada em cor de papel (nunca sombra preta/cinza) */
+  --sombra-papel: 0 3px 0 #ba9767, 0 6px 0 #9e7b4d;
+  --sombra-papel-forte: 0 3px 0 #ba9767, 0 6px 0 #9e7b4d, 0 9px 0 #7f5f38;
+  --raio-papel: 4px;
+
+  /* garrafa, vidro, estados */
+  --ambar: #c8761f;
+  --ambar-claro: #e6a53c;
+  --ambar-escuro: #7a3f14;
+  --vidro: #cfe0d6;
+  --sucesso: #86c98f;
+  --foco: #f6d97a;
+
+  /* tipografia 100% local: funciona sem internet e sem carregar nada de fora */
+  --display: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
+  --texto: "Segoe UI", Roboto, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+
+  --e1: .25rem;
+  --e2: .5rem;
+  --e3: .75rem;
+  --e4: 1rem;
+  --e5: 1.5rem;
+  --e6: 2rem;
+  --e7: 3rem;
+  --e8: 4.5rem;
+
+  --toque: 44px;
+  --largura: 68rem;
+  --sombra: 0 14px 32px -24px rgba(0, 0, 0, .95);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+body {
+  max-width: 100%;
+  overflow-x: clip;
+  overflow-wrap: break-word;
+}
+[id] { scroll-margin-top: 5rem; }
+
+body {
+  margin: 0;
+  background: var(--lousa-800);
+  color: var(--giz);
+  font-family: var(--texto);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--lata); color: var(--lousa-900); }
+
+/* ---------------- tipografia ---------------- */
+h1, h2, h3, h4 {
+  font-family: var(--display);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+  margin: 0;
+}
+h1 { font-size: clamp(2.5rem, 9.5vw, 4.75rem); }
+h2 { font-size: clamp(1.85rem, 5.4vw, 3rem); font-weight: 600; letter-spacing: -.015em; line-height: 1.08; }
+h3 { font-size: 1.25rem; font-weight: 600; letter-spacing: -.005em; line-height: 1.2; }
+h1 em, h2 em { font-style: italic; font-weight: 500; }
+
+p { margin: 0 0 var(--e4); max-width: 64ch; text-wrap: pretty; }
+p:last-child { margin-bottom: 0; }
+
+strong, b { font-weight: 700; }
+
+.etiqueta {
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--giz-fraco);
+  margin: 0 0 var(--e3);
+}
+
+.sr {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.pular {
+  position: absolute;
+  left: var(--e4);
+  top: -4rem;
+  z-index: 100;
+  min-height: var(--toque);
+  background: var(--lata);
+  color: var(--lousa-900);
+  font-weight: 700;
+  padding: .75rem 1rem;
+  border-radius: .5rem;
+  text-decoration: none;
+  transition: top .15s ease;
+}
+.pular:focus { top: var(--e4); }
+
+:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 3px;
+}
+
+/* anel extra sobre fundos escuros com botão amarelo (evita amarelo no amarelo) */
+.botao--lata:focus-visible, .chip[aria-pressed="true"]:focus-visible, .maisuma:focus-visible {
+  outline-color: #f4efe2;
+  box-shadow: 0 0 0 5px #14241c;
+}
+
+/* em cima do papel pardo, o anel de foco é escuro para continuar visível */
+.recado--papel :focus-visible,
+.regras :focus-visible,
+.item :focus-visible,
+.pedir__item:focus-visible,
+.comanda :focus-visible,
+.fechar :focus-visible,
+.recibo :focus-visible,
+.folha :focus-visible {
+  outline-color: #14241c;
+}
+
+/* Quando a pessoa navega com Tab, .usando-teclado liga um anel garantido
+   em todo elemento focável — inclusive rádios/checkboxes escondidos (caixa a lápis). */
+html.usando-teclado :focus {
+  outline: 3px solid var(--foco);
+  outline-offset: 3px;
+}
+html.usando-teclado .item :focus,
+html.usando-teclado .comanda :focus,
+html.usando-teclado .fechar :focus,
+html.usando-teclado .recibo :focus,
+html.usando-teclado .folha :focus {
+  outline-color: #14241c;
+}
+html.usando-teclado .opcao-papel input:focus {
+  outline: none;
+}
+
+/* ---------------- estrutura ---------------- */
+.envolvido {
+  width: min(100% - 2.5rem, var(--largura));
+  margin-inline: auto;
+}
+
+.secao { padding-block: clamp(3rem, 9vw, 6rem); }
+.secao + .secao { border-top: 1px solid var(--linha); }
+
+/* ---------------- cabeçalho e navegação ---------------- */
+.cabecalho {
+  background: var(--lousa-800);
+  border-bottom: 1px solid var(--linha);
+}
+.cabecalho__grade {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: "marca lang" "nav nav";
+  align-items: center;
+  gap: 0 var(--e4);
+  padding-block: var(--e3) 0;
+}
+
+.marca {
+  grid-area: marca;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e3);
+  min-height: var(--toque);
+  color: inherit;
+  text-decoration: none;
+  justify-self: start;
+}
+.marca__risco {
+  width: 34px;
+  height: 40px;
+  color: var(--giz);
+  flex: none;
+  display: block;
+}
+.marca__risco .riscos { --risco: 34px; gap: 0; }
+.marca__nome {
+  display: block;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.0625rem;
+  line-height: 1.05;
+  letter-spacing: -.01em;
+}
+.marca__lema {
+  display: block;
+  font-size: .875rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--giz-fraco);
+}
+
+.nav {
+  grid-area: nav;
+  display: flex;
+  gap: var(--e4);
+  overflow-x: auto;
+  scrollbar-width: none;
+  font-size: .9375rem;
+  font-weight: 500;
+}
+.nav::-webkit-scrollbar { display: none; }
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--toque);
+  min-width: var(--toque);
+  flex: none; /* fixed by hand after the last pass: with a min-width the links shrank into each other on a phone */
+  justify-content: center;
+  color: var(--giz-fraco);
+  text-decoration: none;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+}
+.nav a:hover { color: var(--giz); }
+.nav a[aria-current="page"] { color: var(--giz); border-bottom-color: var(--giz); }
+
+.lang {
+  grid-area: lang;
+  justify-self: end;
+  min-width: var(--toque);
+  min-height: var(--toque);
+  padding: 0 .9rem;
+  border: 0;
+  background: var(--lousa-700);
+  border-radius: 999px;
+  color: var(--giz);
+  font-family: var(--texto);
+  font-size: .875rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.lang:hover { background: var(--lousa-700); }
+.lang:active { transform: translateY(1px); }
+
+@media (min-width: 60rem) {
+  .cabecalho {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: color-mix(in srgb, var(--lousa-800) 94%, var(--lousa-900));
+    backdrop-filter: blur(10px);
+  }
+  .cabecalho__grade {
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: "marca nav lang";
+    padding-block: var(--e2);
+  }
+  .nav { justify-content: flex-end; gap: var(--e5); }
+}
+
+/* ---------------- botões ---------------- */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: var(--toque);
+  padding: 0 1.25rem;
+  font-family: var(--texto);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: .01em;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: none;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform .12s ease, background-color .15s ease, border-color .15s ease;
+}
+.botao--lata { background: var(--lata); color: var(--lousa-900); font-weight: 800; }
+.botao--lata:hover { background: color-mix(in srgb, var(--lata) 88%, white); }
+.botao--lata:active { background: var(--lata-escura); transform: translateY(2px); }
+.botao--giz { border-color: transparent; background: rgba(255, 255, 255, .06); color: var(--giz); }
+.botao--giz:hover { background: var(--lousa-700); }
+.botao--giz:active { transform: translateY(2px); }
+.botao--papel { background: var(--papel-alto); color: var(--grafite); }
+.botao--papel:hover { background: var(--papel); }
+.botao--papel:active { transform: translateY(2px); }
+.botao--escuro { background: var(--lousa-700); color: var(--giz); }
+.botao--escuro:hover { background: var(--lousa-600); }
+.botao--escuro:active { transform: translateY(2px); }
+.botao--texto {
+  padding: 0 .5rem;
+  color: var(--giz-fraco);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.botao--texto:hover { color: var(--giz); }
+.botao[disabled], .botao[aria-disabled="true"] {
+  opacity: .5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ---------------- rodapé ---------------- */
+.rodape {
+  border-top: 1px solid var(--linha);
+  padding-block: var(--e7) var(--e7);
+  font-size: .9375rem;
+}
+.rodape__grade {
+  display: grid;
+  gap: var(--e5);
+}
+.rodape__marca { display: flex; align-items: center; gap: var(--e3); }
+.rodape__demo { color: var(--giz-fraco); max-width: 62ch; }
+.rodape__leis {
+  font-weight: 700;
+  letter-spacing: .01em;
+  color: var(--giz);
+}
+.rodape__links { display: flex; flex-wrap: wrap; gap: var(--e2) var(--e5); }
+.rodape__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--toque);
+  min-width: var(--toque);
+  color: var(--giz-fraco);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+.rodape__links a:hover { color: var(--giz); border-bottom-color: var(--giz); }
+.rodape__credito { font-size: .8125rem; letter-spacing: .01em; color: var(--giz-fraco); }
+
+/* ---------------- riscos (a marca da casa) ---------------- */
+.riscos {
+  --risco: 30px;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: .3rem .5rem;
+  min-width: 0;
+  max-width: 100%;
+}
+.riscos__bloco {
+  width: var(--risco);
+  height: auto;
+  display: block;
+  overflow: visible;
+  flex: none;
+}
+.risco {
+  fill: none;
+  stroke: var(--grafite);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.risco-sombra {
+  fill: none;
+  stroke: var(--grafite);
+  stroke-linecap: round;
+  opacity: .16;
+}
+.risco--quinto { stroke: var(--grafite); }
+.risco-quinto-sombra { fill: none; stroke: var(--grafite); stroke-linecap: round; opacity: .22; }
+
+.marca__risco .risco,
+.riscos--giz .risco { stroke: var(--giz); }
+.marca__risco .risco--quinto,
+.riscos--giz .risco--quinto { stroke: var(--lata); }
+.marca__risco .risco-sombra,
+.marca__risco .risco-quinto-sombra { display: none; }
+
+/* lápis riscando um por vez (animação curta, disparada só nos traços novos) */
+.risco.risco-novo {
+  stroke-dasharray: 10;
+  stroke-dashoffset: 10;
+  animation: risco-traco .2s cubic-bezier(.3, .7, .3, 1) forwards;
+}
+.risco-sombra.risco-sombra-novo {
+  opacity: 0;
+  animation: risco-sombra-aparece .2s ease-out forwards;
+}
+.risco.risco--quinto-novo {
+  stroke-dasharray: 10;
+  stroke-dashoffset: 10;
+  animation: quintorisco .24s cubic-bezier(.2, .75, .25, 1) forwards;
+}
+.risco-quinto-sombra.risco-quinto-sombra-novo {
+  opacity: 0;
+  animation: quintosombra .24s ease-out forwards;
+}
+@keyframes risco-traco { to { stroke-dashoffset: 0; } }
+@keyframes risco-sombra-aparece { to { opacity: .16; } }
+@keyframes quintorisco { to { stroke-dashoffset: 0; } }
+@keyframes quintosombra { to { opacity: .22; } }
+
+/* ---------------- paleta dos desenhos ---------------- */
+.f-ambar { fill: var(--ambar); }
+.f-ambar-claro { fill: var(--ambar-claro); }
+.f-ambar-escuro { fill: var(--ambar-escuro); }
+.f-lousa { fill: var(--lousa-700); }
+.f-lousa-700 { fill: var(--lousa-700); }
+.f-lousa-900 { fill: var(--lousa-900); }
+.f-lata { fill: var(--lata); }
+.f-papel { fill: var(--papel); }
+.f-papel-alto { fill: var(--papel-alto); }
+.f-giz { fill: var(--giz); }
+.f-grafite { fill: var(--grafite); }
+.f-vidro { fill: var(--vidro); }
+
+.o-20 { fill-opacity: .2; }
+.o-35 { fill-opacity: .35; }
+.o-55 { fill-opacity: .55; }
+.o-75 { fill-opacity: .75; }
+
+.s-grafite, .s-giz, .s-ambar, .s-lousa {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.s-grafite { stroke: var(--grafite); }
+.s-giz { stroke: var(--giz); }
+.s-ambar { stroke: var(--ambar); }
+.s-lousa { stroke: var(--lousa-700); }
+.stroke-suave { stroke-opacity: .55; }
+.stroke-fraco { stroke-opacity: .3; }
+
+/* ---------------- utilidades ---------------- */
+.kicker {
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--giz-fraco);
+  margin: 0 0 var(--e3);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e2);
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--toque);
+  padding: 0 var(--e4);
+  border: 0;
+  border-radius: 999px;
+  background: var(--lousa-700);
+  color: var(--giz);
+  font-family: var(--texto);
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color .15s ease, color .15s ease;
+}
+.chip:hover { background: var(--lousa-600); }
+.chip[aria-pressed="true"] {
+  background: var(--lata);
+  color: var(--lousa-900);
+  font-weight: 700;
+}
+.chip--etiqueta { font-size: .9375rem; }
+
+.recado {
+  border-radius: 8px;
+  padding: var(--e4);
+  font-size: .9375rem;
+  line-height: 1.5;
+}
+
+.aviso-js {
+  background: var(--lousa-700);
+  border-radius: 6px;
+  padding: var(--e4);
+  margin-block: var(--e4);
+  font-size: 1rem;
+  color: var(--giz);
+}
+
+/* ---------------- campo de busca (site e app) ---------------- */
+.busca { display: grid; gap: var(--e2); }
+.busca__campo { position: relative; display: flex; align-items: center; }
+.busca__icone {
+  position: absolute;
+  left: .95rem;
+  width: 20px;
+  height: 20px;
+  stroke: var(--giz-fraco);
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+.busca input {
+  width: 100%;
+  min-height: 52px;
+  min-width: 0;
+  padding: 0 3rem 0 2.85rem;
+  font-family: var(--texto);
+  font-size: 1rem;
+  color: var(--giz);
+  background: var(--lousa-700);
+  border: 0;
+  border-bottom: 2px solid rgba(239, 233, 219, .35);
+  border-radius: 10px 10px 0 0;
+}
+.busca__campo { min-width: 0; }
+.busca input::placeholder { color: color-mix(in srgb, var(--giz-fraco) 85%, transparent); }
+.busca input:focus-visible { border-color: var(--foco); outline-offset: 1px; }
+.busca__limpar {
+  position: absolute;
+  right: .35rem;
+  width: var(--toque);
+  height: var(--toque);
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--giz-fraco);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.busca__limpar:hover { color: var(--giz); background: var(--lousa-600); }
+.busca__limpar svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; }
+.recado--papel {
+  background: var(--papel);
+  color: var(--grafite);
+  font-weight: 500;
+}
+.recado--erro {
+  background: color-mix(in srgb, #b3261e 78%, var(--lousa-800));
+  color: #fff3f1;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+  .risco.risco-novo, .risco.risco--quinto-novo {
+    animation: none !important;
+    stroke-dasharray: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+  .risco-sombra.risco-sombra-novo { animation: none !important; opacity: .16 !important; }
+  .risco-quinto-sombra.risco-quinto-sombra-novo { animation: none !important; opacity: .22 !important; }
+  .item:hover, .item:hover .item__arte svg { transform: none !important; }
+}

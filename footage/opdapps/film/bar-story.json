@@ -1,0 +1,1284 @@
+{
+ "music": 0.34,
+ "lead": 0.0,
+ "tail": 1.6,
+ "themes": {
+  "opd": {
+   "ground": "radial-gradient(1200px 900px at 78% 40%,#1d3a32 0%,#12211d 46%,#0c1513 100%)",
+   "ink": "#eefaf5",
+   "paper": "#0f1a17",
+   "accent": "#86efc6",
+   "accent-soft": "#86efc6",
+   "card": "#182722",
+   "line": "#2b3d37"
+  },
+  "bar": {
+   "ground": "radial-gradient(1300px 900px at 76% 38%,#24402f 0%,#14241c 48%,#0c1611 100%)",
+   "ink": "#efe9db",
+   "paper": "#0f1b15",
+   "accent": "#edb62c",
+   "accent-soft": "#edb62c",
+   "card": "#1b2f26",
+   "line": "#2f4539"
+  }
+ },
+ "brands": {
+  "opd": {
+   "name": "OPD Code"
+  },
+  "bar": {
+   "name": "Bar Quinto Risco",
+   "icon": "icons/bar.png"
+  }
+ },
+ "steps": {
+  "bar": {
+   "pt": [
+    "Pedido",
+    "Protótipo: DeepSeek",
+    "Acabamento: Kimi",
+    "App e site"
+   ],
+   "en": [
+    "Request",
+    "Prototype: DeepSeek",
+    "Polish: Kimi",
+    "App and website"
+   ]
+  }
+ },
+ "places": {
+  "wide": {
+   "solo": [
+    1270,
+    32,
+    0.94
+   ],
+   "left": [
+    985,
+    96,
+    0.76
+   ],
+   "right": [
+    1445,
+    96,
+    0.76
+   ],
+   "tagl": [
+    965,
+    948,
+    1
+   ],
+   "tagr": [
+    1425,
+    948,
+    1
+   ],
+   "back": [
+    850,
+    150,
+    0.86
+   ],
+   "front": [
+    1490,
+    330,
+    0.66
+   ],
+   "near": [
+    960,
+    96,
+    0.86
+   ],
+   "term": [
+    900,
+    200,
+    1.0
+   ],
+   "big": [
+    790,
+    110,
+    0.98
+   ],
+   "fic": [
+    110,
+    856,
+    1
+   ]
+  },
+  "tall": {
+   "solo": [
+    250,
+    612,
+    1.16
+   ],
+   "left": [
+    44,
+    740,
+    0.97
+   ],
+   "right": [
+    551,
+    740,
+    0.97
+   ],
+   "tagl": [
+    76,
+    640,
+    1
+   ],
+   "tagr": [
+    583,
+    640,
+    1
+   ],
+   "back": [
+    60,
+    660,
+    0.69
+   ],
+   "front": [
+    590,
+    980,
+    0.86
+   ],
+   "near": [
+    60,
+    680,
+    0.96
+   ],
+   "term": [
+    50,
+    650,
+    1.0
+   ],
+   "big": [
+    60,
+    660,
+    0.69
+   ],
+   "fic": [
+    60,
+    540,
+    1
+   ]
+  }
+ },
+ "shots": [
+  {
+   "line": "hook",
+   "theme": "bar",
+   "brand": "bar",
+   "strong": {
+    "pt": [
+     "app",
+     "cerveja",
+     "mesa"
+    ],
+    "en": [
+     "app",
+     "beers",
+     "table"
+    ]
+   },
+   "parts": [
+    {
+     "at": 0,
+     "slots": [
+      {
+       "key": "b",
+       "kind": "browser",
+       "src": "web/bar-site-LANG.mp4",
+       "start": 0.4,
+       "place": "back",
+       "z": 1,
+       "url": "bar-quinto-risco.vercel.app"
+      },
+      {
+       "key": "p",
+       "kind": "phone",
+       "src": "web/bar-app-LANG.mp4",
+       "start": "@order",
+       "end": "@comanda+4",
+       "place": "front"
+      },
+      {
+       "key": "fic",
+       "kind": "label",
+       "size": [
+        560,
+        56
+       ],
+       "place": "fic",
+       "z": 8,
+       "html": {
+        "pt": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">História fictícia <span style=\"opacity:.75;font-weight:500\">· o bar não existe</span></span></div>",
+        "en": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">Fictional story <span style=\"opacity:.75;font-weight:500\">· the bar does not exist</span></span></div>"
+       }
+      }
+     ],
+     "says": {
+      "wide": [
+       110,
+       null,
+       680,
+       62
+      ],
+      "tall": null
+     }
+    }
+   ]
+  },
+  {
+   "line": "did",
+   "theme": "opd",
+   "brand": "opd",
+   "strong": {
+    "pt": [
+     "celular"
+    ],
+    "en": [
+     "phone"
+    ]
+   },
+   "parts": [
+    {
+     "at": 0,
+     "slots": [
+      {
+       "key": "p2",
+       "kind": "phone",
+       "src": "bar/start-1.mp4",
+       "start": 0.6,
+       "end": 5.0,
+       "place": "solo"
+      },
+      {
+       "key": "fic",
+       "kind": "label",
+       "size": [
+        560,
+        56
+       ],
+       "place": "fic",
+       "z": 8,
+       "html": {
+        "pt": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">História fictícia <span style=\"opacity:.75;font-weight:500\">· o bar não existe</span></span></div>",
+        "en": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">Fictional story <span style=\"opacity:.75;font-weight:500\">· the bar does not exist</span></span></div>"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": "key",
+   "theme": "opd",
+   "brand": "opd",
+   "strong": {
+    "pt": [
+     "OPD",
+     "Code",
+     "Open",
+     "Design"
+    ],
+    "en": [
+     "OPD",
+     "Code",
+     "Open",
+     "Design"
+    ]
+   },
+   "parts": [
+    {
+     "at": 0,
+     "slots": [
+      {
+       "key": "p2",
+       "kind": "phone",
+       "src": "bar/start-1.mp4",
+       "start": 5.0,
+       "end": 9.8,
+       "place": "solo"
+      },
+      {
+       "key": "fic",
+       "kind": "label",
+       "size": [
+        560,
+        56
+       ],
+       "place": "fic",
+       "z": 8,
+       "html": {
+        "pt": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">História fictícia <span style=\"opacity:.75;font-weight:500\">· o bar não existe</span></span></div>",
+        "en": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">Fictional story <span style=\"opacity:.75;font-weight:500\">· the bar does not exist</span></span></div>"
+       }
+      }
+     ]
+    },
+    {
+     "at": {
+      "pt": "cole",
+      "en": "paste"
+     },
+     "chip": {
+      "pt": "Chave do Open Design",
+      "en": "Open Design key"
+     },
+     "slots": [
+      {
+       "key": "p2",
+       "kind": "phone",
+       "src": "bar/start-2m.mp4",
+       "start": 0.0,
+       "end": 3.6,
+       "place": "solo",
+       "push": {
+        "wide": [
+         0.5,
+         0.62,
+         1.16
+        ],
+        "tall": [
+         0.5,
+         0.55,
+         1.06
+        ]
+       }
+      },
+      {
+       "key": "fic",
+       "kind": "label",
+       "size": [
+        560,
+        56
+       ],
+       "place": "fic",
+       "z": 8,
+       "html": {
+        "pt": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">História fictícia <span style=\"opacity:.75;font-weight:500\">· o bar não existe</span></span></div>",
+        "en": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">Fictional story <span style=\"opacity:.75;font-weight:500\">· the bar does not exist</span></span></div>"
+       }
+      }
+     ]
+    },
+    {
+     "at": {
+      "pt": "escolha",
+      "en": "pick"
+     },
+     "chip": {
+      "pt": "Lista de modelos",
+      "en": "Model list"
+     },
+     "slots": [
+      {
+       "key": "p2",
+       "kind": "phone",
+       "src": "bar/runner-1.mp4",
+       "start": 11.0,
+       "end": 21.4,
+       "place": "solo"
+      },
+      {
+       "key": "fic",
+       "kind": "label",
+       "size": [
+        560,
+        56
+       ],
+       "place": "fic",
+       "z": 8,
+       "html": {
+        "pt": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">História fictícia <span style=\"opacity:.75;font-weight:500\">· o bar não existe</span></span></div>",
+        "en": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">Fictional story <span style=\"opacity:.75;font-weight:500\">· the bar does not exist</span></span></div>"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": "ask",
+   "theme": "opd",
+   "brand": "opd",
+   "rail": "bar",
+   "step": 0,
+   "strong": {
+    "pt": [
+     "DeepSeek",
+     "V4.1",
+     "Flash",
+     "esforço",
+     "máximo"
+    ],
+    "en": [
+     "DeepSeek",
+     "V4.1",
+     "Flash",
+     "max",
+     "effort"
+    ]
+   },
+   "parts": [
+    {
+     "at": 0,
+     "chip": {
+      "pt": "Escolhendo o modelo",
+      "en": "Picking the model"
+     },
+     "slots": [
+      {
+       "key": "p2",
+       "kind": "phone",
+       "src": "bar/runner-1.mp4",
+       "start": 14.0,
+       "end": 23.0,
+       "place": "solo"
+      },
+      {
+       "key": "fic",
+       "kind": "label",
+       "size": [
+        560,
+        56
+       ],
+       "place": "fic",
+       "z": 8,
+       "html": {
+        "pt": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">História fictícia <span style=\"opacity:.75;font-weight:500\">· o bar não existe</span></span></div>",
+        "en": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">Fictional story <span style=\"opacity:.75;font-weight:500\">· the bar does not exist</span></span></div>"
+       }
+      }
+     ]
+    },
+    {
+     "at": {
+      "pt": "esforço",
+      "en": "max"
+     },
+     "chip": {
+      "pt": "Esforço: Max",
+      "en": "Effort: Max"
+     },
+     "slots": [
+      {
+       "key": "p2",
+       "kind": "phone",
+       "src": "bar/runner-1.mp4",
+       "start": 23.0,
+       "end": 27.6,
+       "place": "solo"
+      },
+      {
+       "key": "fic",
+       "kind": "label",
+       "size": [
+        560,
+        56
+       ],
+       "place": "fic",
+       "z": 8,
+       "html": {
+        "pt": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">História fictícia <span style=\"opacity:.75;font-weight:500\">· o bar não existe</span></span></div>",
+        "en": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">Fictional story <span style=\"opacity:.75;font-weight:500\">· the bar does not exist</span></span></div>"
+       }
+      }
+     ]
+    },
+    {
+     "at": {
+      "pt": "descrevi",
+      "en": "described"
+     },
+     "theme": "bar",
+     "brand": "bar",
+     "chip": {
+      "pt": "O pedido",
+      "en": "The request"
+     },
+     "slots": [
+      {
+       "key": "p2",
+       "kind": "phone",
+       "src": "bar/runner-1.mp4",
+       "start": 2.4,
+       "end": 10.6,
+       "place": "solo",
+       "push": {
+        "wide": [
+         0.5,
+         0.3,
+         1.14
+        ],
+        "tall": [
+         0.5,
+         0.3,
+         1.06
+        ]
+       }
+      },
+      {
+       "key": "fic",
+       "kind": "label",
+       "size": [
+        560,
+        56
+       ],
+       "place": "fic",
+       "z": 8,
+       "html": {
+        "pt": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">História fictícia <span style=\"opacity:.75;font-weight:500\">· o bar não existe</span></span></div>",
+        "en": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">Fictional story <span style=\"opacity:.75;font-weight:500\">· the bar does not exist</span></span></div>"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": "first",
+   "theme": "bar",
+   "brand": "bar",
+   "rail": "bar",
+   "step": 1,
+   "strong": {
+    "pt": [
+     "vinte",
+     "minutos"
+    ],
+    "en": [
+     "twenty",
+     "minutes"
+    ]
+   },
+   "parts": [
+    {
+     "at": 0,
+     "chip": "DeepSeek V4.1 Flash",
+     "clock": [
+      0,
+      1220
+     ],
+     "p0": 0,
+     "p1": 0.7,
+     "slots": [
+      {
+       "key": "p2",
+       "kind": "phone",
+       "src": "bar/peek-runner-a.mp4",
+       "start": 1,
+       "end": 41,
+       "place": "solo"
+      },
+      {
+       "key": "fic",
+       "kind": "label",
+       "size": [
+        560,
+        56
+       ],
+       "place": "fic",
+       "z": 8,
+       "html": {
+        "pt": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">História fictícia <span style=\"opacity:.75;font-weight:500\">· o bar não existe</span></span></div>",
+        "en": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">Fictional story <span style=\"opacity:.75;font-weight:500\">· the bar does not exist</span></span></div>"
+       }
+      }
+     ]
+    },
+    {
+     "at": {
+      "pt": "vinte",
+      "en": "twenty"
+     },
+     "chip": {
+      "pt": "O protótipo",
+      "en": "The prototype"
+     },
+     "p0": 0.7,
+     "slots": [
+      {
+       "key": "b",
+       "kind": "browser",
+       "src": "web/bar-ds-wide-LANG.mp4",
+       "start": 0.5,
+       "end": 9,
+       "place": "back",
+       "z": 1,
+       "url": {
+        "pt": "Prévia no OPD Code",
+        "en": "Preview in OPD Code"
+       }
+      },
+      {
+       "key": "p2",
+       "kind": "phone",
+       "src": "web/bar-ds-app-LANG.mp4",
+       "start": 0.5,
+       "end": 9,
+       "place": "front"
+      },
+      {
+       "key": "fic",
+       "kind": "label",
+       "size": [
+        560,
+        56
+       ],
+       "place": "fic",
+       "z": 8,
+       "html": {
+        "pt": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">História fictícia <span style=\"opacity:.75;font-weight:500\">· o bar não existe</span></span></div>",
+        "en": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">Fictional story <span style=\"opacity:.75;font-weight:500\">· the bar does not exist</span></span></div>"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": "polish",
+   "theme": "bar",
+   "brand": "bar",
+   "rail": "bar",
+   "step": 2,
+   "strong": {
+    "pt": [
+     "Kimi",
+     "K3.2",
+     "Flash",
+     "esforço",
+     "máximo"
+    ],
+    "en": [
+     "Kimi",
+     "K3.2",
+     "Flash",
+     "max",
+     "effort"
+    ]
+   },
+   "parts": [
+    {
+     "at": 0,
+     "chip": {
+      "pt": "Mesma conversa, outro modelo",
+      "en": "Same chat, another model"
+     },
+     "p0": 0,
+     "p1": 0.25,
+     "slots": [
+      {
+       "key": "p2",
+       "kind": "phone",
+       "src": "bar/art-1.mp4",
+       "start": 0.4,
+       "end": 12.6,
+       "place": "solo"
+      },
+      {
+       "key": "fic",
+       "kind": "label",
+       "size": [
+        560,
+        56
+       ],
+       "place": "fic",
+       "z": 8,
+       "html": {
+        "pt": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">História fictícia <span style=\"opacity:.75;font-weight:500\">· o bar não existe</span></span></div>",
+        "en": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">Fictional story <span style=\"opacity:.75;font-weight:500\">· the bar does not exist</span></span></div>"
+       }
+      }
+     ]
+    },
+    {
+     "at": {
+      "pt": "também",
+      "en": "also"
+     },
+     "chip": {
+      "pt": "Esforço: Max",
+      "en": "Effort: Max"
+     },
+     "p0": 0.25,
+     "p1": 0.4,
+     "slots": [
+      {
+       "key": "p2",
+       "kind": "phone",
+       "src": "bar/art-1.mp4",
+       "start": 12.6,
+       "end": 17.2,
+       "place": "solo"
+      },
+      {
+       "key": "fic",
+       "kind": "label",
+       "size": [
+        560,
+        56
+       ],
+       "place": "fic",
+       "z": 8,
+       "html": {
+        "pt": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">História fictícia <span style=\"opacity:.75;font-weight:500\">· o bar não existe</span></span></div>",
+        "en": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">Fictional story <span style=\"opacity:.75;font-weight:500\">· the bar does not exist</span></span></div>"
+       }
+      }
+     ]
+    },
+    {
+     "at": {
+      "pt": "arte",
+      "en": "art"
+     },
+     "chip": "Kimi K3.2 Flash",
+     "p0": 0.4,
+     "p1": 0.8,
+     "slots": [
+      {
+       "key": "p2",
+       "kind": "phone",
+       "src": "bar/peek-art-b.mp4",
+       "start": 1,
+       "end": 46,
+       "place": "solo"
+      },
+      {
+       "key": "fic",
+       "kind": "label",
+       "size": [
+        560,
+        56
+       ],
+       "place": "fic",
+       "z": 8,
+       "html": {
+        "pt": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">História fictícia <span style=\"opacity:.75;font-weight:500\">· o bar não existe</span></span></div>",
+        "en": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">Fictional story <span style=\"opacity:.75;font-weight:500\">· the bar does not exist</span></span></div>"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": "compare",
+   "theme": "bar",
+   "brand": "bar",
+   "rail": "bar",
+   "step": 2,
+   "after": 0.8,
+   "parts": [
+    {
+     "at": 0,
+     "p0": 0.8,
+     "p1": 0.9,
+     "slots": [
+      {
+       "key": "tagl",
+       "kind": "label",
+       "html": {
+        "pt": "Protótipo<b>DeepSeek V4.1 Flash</b>",
+        "en": "Prototype<b>DeepSeek V4.1 Flash</b>"
+       },
+       "place": "tagl",
+       "z": 3
+      },
+      {
+       "key": "tagr",
+       "kind": "label",
+       "html": {
+        "pt": "Acabamento<b>Kimi K3.2 Flash</b>",
+        "en": "Polish<b>Kimi K3.2 Flash</b>"
+       },
+       "place": "tagr",
+       "z": 3,
+       "delay": 0.15
+      },
+      {
+       "key": "x1",
+       "kind": "phone",
+       "src": "web/bar-ds-site-LANG.mp4",
+       "start": 0.5,
+       "place": "left"
+      },
+      {
+       "key": "y1",
+       "kind": "phone",
+       "src": "web/bar-phone-LANG.mp4",
+       "start": 0.5,
+       "place": "right",
+       "delay": 0.15
+      },
+      {
+       "key": "fic",
+       "kind": "label",
+       "size": [
+        560,
+        56
+       ],
+       "place": "fic",
+       "z": 8,
+       "html": {
+        "pt": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">História fictícia <span style=\"opacity:.75;font-weight:500\">· o bar não existe</span></span></div>",
+        "en": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">Fictional story <span style=\"opacity:.75;font-weight:500\">· the bar does not exist</span></span></div>"
+       }
+      }
+     ]
+    },
+    {
+     "at": {
+      "pt": "direita",
+      "en": "right"
+     },
+     "p0": 0.9,
+     "p1": 1,
+     "slots": [
+      {
+       "key": "tagl",
+       "kind": "label",
+       "html": {
+        "pt": "Protótipo<b>DeepSeek V4.1 Flash</b>",
+        "en": "Prototype<b>DeepSeek V4.1 Flash</b>"
+       },
+       "place": "tagl",
+       "z": 3
+      },
+      {
+       "key": "tagr",
+       "kind": "label",
+       "html": {
+        "pt": "Acabamento<b>Kimi K3.2 Flash</b>",
+        "en": "Polish<b>Kimi K3.2 Flash</b>"
+       },
+       "place": "tagr",
+       "z": 3,
+       "delay": 0.15
+      },
+      {
+       "key": "x1",
+       "kind": "phone",
+       "src": "web/bar-ds-app-LANG.mp4",
+       "start": 2.0,
+       "place": "left"
+      },
+      {
+       "key": "y1",
+       "kind": "phone",
+       "src": "web/bar-app-LANG.mp4",
+       "start": "@order",
+       "place": "right",
+       "delay": 0.15
+      },
+      {
+       "key": "fic",
+       "kind": "label",
+       "size": [
+        560,
+        56
+       ],
+       "place": "fic",
+       "z": 8,
+       "html": {
+        "pt": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">História fictícia <span style=\"opacity:.75;font-weight:500\">· o bar não existe</span></span></div>",
+        "en": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">Fictional story <span style=\"opacity:.75;font-weight:500\">· the bar does not exist</span></span></div>"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": "app",
+   "theme": "bar",
+   "brand": "bar",
+   "after": 2.6,
+   "strong": {
+    "pt": [
+     "dois",
+     "toques",
+     "Mais",
+     "uma"
+    ],
+    "en": [
+     "two",
+     "taps",
+     "One",
+     "more"
+    ]
+   },
+   "parts": [
+    {
+     "at": 0,
+     "chip": {
+      "pt": "Entrar na mesa",
+      "en": "Join the table"
+     },
+     "slots": [
+      {
+       "key": "y1",
+       "kind": "phone",
+       "src": "web/bar-app-LANG.mp4",
+       "start": "@enter",
+       "end": "@order",
+       "place": "solo"
+      },
+      {
+       "key": "fic",
+       "kind": "label",
+       "size": [
+        560,
+        56
+       ],
+       "place": "fic",
+       "z": 8,
+       "html": {
+        "pt": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">História fictícia <span style=\"opacity:.75;font-weight:500\">· o bar não existe</span></span></div>",
+        "en": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">Fictional story <span style=\"opacity:.75;font-weight:500\">· the bar does not exist</span></span></div>"
+       }
+      }
+     ]
+    },
+    {
+     "at": {
+      "pt": "pede",
+      "en": "order"
+     },
+     "chip": {
+      "pt": "Pedir em dois toques",
+      "en": "Order in two taps"
+     },
+     "slots": [
+      {
+       "key": "y1",
+       "kind": "phone",
+       "src": "web/bar-app-LANG.mp4",
+       "start": "@order",
+       "end": "@more",
+       "place": "solo"
+      },
+      {
+       "key": "fic",
+       "kind": "label",
+       "size": [
+        560,
+        56
+       ],
+       "place": "fic",
+       "z": 8,
+       "html": {
+        "pt": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">História fictícia <span style=\"opacity:.75;font-weight:500\">· o bar não existe</span></span></div>",
+        "en": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">Fictional story <span style=\"opacity:.75;font-weight:500\">· the bar does not exist</span></span></div>"
+       }
+      }
+     ]
+    },
+    {
+     "at": {
+      "pt": "botão",
+      "en": "one"
+     },
+     "chip": {
+      "pt": "Mais uma",
+      "en": "One more"
+     },
+     "slots": [
+      {
+       "key": "y1",
+       "kind": "phone",
+       "src": "web/bar-app-LANG.mp4",
+       "start": "@more",
+       "end": "@comanda",
+       "place": "solo"
+      },
+      {
+       "key": "fic",
+       "kind": "label",
+       "size": [
+        560,
+        56
+       ],
+       "place": "fic",
+       "z": 8,
+       "html": {
+        "pt": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">História fictícia <span style=\"opacity:.75;font-weight:500\">· o bar não existe</span></span></div>",
+        "en": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">Fictional story <span style=\"opacity:.75;font-weight:500\">· the bar does not exist</span></span></div>"
+       }
+      }
+     ]
+    },
+    {
+     "at": {
+      "pt": "cada",
+      "en": "everyone"
+     },
+     "chip": {
+      "pt": "A comanda da mesa",
+      "en": "The table's tab"
+     },
+     "slots": [
+      {
+       "key": "y1",
+       "kind": "phone",
+       "src": "web/bar-app-LANG.mp4",
+       "start": "@comanda",
+       "end": "@close",
+       "place": "solo"
+      },
+      {
+       "key": "fic",
+       "kind": "label",
+       "size": [
+        560,
+        56
+       ],
+       "place": "fic",
+       "z": 8,
+       "html": {
+        "pt": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">História fictícia <span style=\"opacity:.75;font-weight:500\">· o bar não existe</span></span></div>",
+        "en": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">Fictional story <span style=\"opacity:.75;font-weight:500\">· the bar does not exist</span></span></div>"
+       }
+      }
+     ]
+    },
+    {
+     "at": {
+      "pt": "fechar",
+      "en": "pay"
+     },
+     "chip": {
+      "pt": "Fechar a conta",
+      "en": "Close the tab"
+     },
+     "slots": [
+      {
+       "key": "y1",
+       "kind": "phone",
+       "src": "web/bar-app-LANG.mp4",
+       "start": "@close",
+       "end": "@end",
+       "place": "solo"
+      },
+      {
+       "key": "fic",
+       "kind": "label",
+       "size": [
+        560,
+        56
+       ],
+       "place": "fic",
+       "z": 8,
+       "html": {
+        "pt": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">História fictícia <span style=\"opacity:.75;font-weight:500\">· o bar não existe</span></span></div>",
+        "en": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">Fictional story <span style=\"opacity:.75;font-weight:500\">· the bar does not exist</span></span></div>"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": "ship",
+   "theme": "bar",
+   "brand": "bar",
+   "rail": "bar",
+   "step": 3,
+   "after": 3.6,
+   "parts": [
+    {
+     "at": 0,
+     "p1": 0.5,
+     "chip": {
+      "pt": "Site no ar",
+      "en": "Live website"
+     },
+     "slots": [
+      {
+       "key": "b3",
+       "kind": "browser",
+       "src": "web/bar-site-LANG.mp4",
+       "start": 0.4,
+       "place": "big",
+       "z": 1,
+       "url": "bar-quinto-risco.vercel.app"
+      },
+      {
+       "key": "fic",
+       "kind": "label",
+       "size": [
+        560,
+        56
+       ],
+       "place": "fic",
+       "z": 8,
+       "html": {
+        "pt": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">História fictícia <span style=\"opacity:.75;font-weight:500\">· o bar não existe</span></span></div>",
+        "en": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">Fictional story <span style=\"opacity:.75;font-weight:500\">· the bar does not exist</span></span></div>"
+       }
+      }
+     ]
+    },
+    {
+     "at": {
+      "pt": "app",
+      "en": "android"
+     },
+     "p0": 0.5,
+     "p1": 1,
+     "chip": "APK",
+     "slots": [
+      {
+       "key": "t",
+       "kind": "term",
+       "title": "Bar Quinto Risco, Android",
+       "log": "build/android.tsv",
+       "place": "term"
+      },
+      {
+       "key": "a",
+       "kind": "phone",
+       "src": "ship/bar-android.mp4",
+       "start": 3.2,
+       "place": "front",
+       "end": 17.2
+      },
+      {
+       "key": "fic",
+       "kind": "label",
+       "size": [
+        560,
+        56
+       ],
+       "place": "fic",
+       "z": 8,
+       "html": {
+        "pt": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">História fictícia <span style=\"opacity:.75;font-weight:500\">· o bar não existe</span></span></div>",
+        "en": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">Fictional story <span style=\"opacity:.75;font-weight:500\">· the bar does not exist</span></span></div>"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": "deal",
+   "theme": "bar",
+   "brand": "bar",
+   "after": 0.6,
+   "strong": {
+    "pt": [
+     "cerveja",
+     "graça",
+     "mil",
+     "reais"
+    ],
+    "en": [
+     "free",
+     "beers",
+     "thousand",
+     "reais"
+    ]
+   },
+   "parts": [
+    {
+     "at": 0,
+     "slots": [
+      {
+       "key": "b",
+       "kind": "browser",
+       "src": "web/bar-site-LANG.mp4",
+       "start": 6,
+       "place": "back",
+       "z": 1,
+       "url": "bar-quinto-risco.vercel.app"
+      },
+      {
+       "key": "y1",
+       "kind": "phone",
+       "src": "web/bar-app-LANG.mp4",
+       "start": "@comanda",
+       "end": "@end",
+       "place": "front"
+      },
+      {
+       "key": "fic",
+       "kind": "label",
+       "size": [
+        560,
+        56
+       ],
+       "place": "fic",
+       "z": 8,
+       "html": {
+        "pt": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">História fictícia <span style=\"opacity:.75;font-weight:500\">· o bar não existe</span></span></div>",
+        "en": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">Fictional story <span style=\"opacity:.75;font-weight:500\">· the bar does not exist</span></span></div>"
+       }
+      }
+     ],
+     "says": {
+      "wide": [
+       110,
+       null,
+       680,
+       62
+      ],
+      "tall": null
+     }
+    }
+   ]
+  },
+  {
+   "line": "get",
+   "theme": "opd",
+   "brand": "opd",
+   "after": 2.2,
+   "strong": {
+    "pt": [
+     "OPD",
+     "Code",
+     "grátis",
+     "Open",
+     "Design"
+    ],
+    "en": [
+     "OPD",
+     "Code",
+     "free",
+     "Open",
+     "Design"
+    ]
+   },
+   "parts": [
+    {
+     "at": 0,
+     "slots": [
+      {
+       "key": "e",
+       "kind": "phone",
+       "src": "bar/start-2m.mp4",
+       "start": 4.2,
+       "place": "solo"
+      },
+      {
+       "key": "fic",
+       "kind": "label",
+       "size": [
+        560,
+        56
+       ],
+       "place": "fic",
+       "z": 8,
+       "html": {
+        "pt": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">História fictícia <span style=\"opacity:.75;font-weight:500\">· o bar não existe</span></span></div>",
+        "en": "<div style=\"text-align:left\"><span style=\"display:inline-block;padding:9px 22px;border:2px solid #edb62c;border-radius:999px;color:#edb62c;font:700 25px Grotesk;white-space:nowrap\">Fictional story <span style=\"opacity:.75;font-weight:500\">· the bar does not exist</span></span></div>"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

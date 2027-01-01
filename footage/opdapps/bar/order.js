@@ -1,0 +1,28 @@
+const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
+let [dir, out] = process.argv.slice(2); dir = path.resolve(dir);
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml' };
+const srv = http.createServer((q, r) => { let u = decodeURIComponent(q.url.split('?')[0]); if (u.endsWith('/')) u += 'index.html'; const f = path.join(dir, u);
+  fs.readFile(f, (e, d) => { r.writeHead(e ? 404 : 200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' }); r.end(d) }) }).listen(0);
+(async () => {
+  const b = await chromium.launch(), base = `http://127.0.0.1:${srv.address().port}`;
+  const ctx = await b.newContext({ viewport: { width: 412, height: 892 }, locale: 'pt-BR', hasTouch: true, isMobile: true });
+  const p = await ctx.newPage(); p.on('pageerror', e => console.log('ERR', String(e)));
+  await p.goto(base + '/app/index.html?mesa=7', { waitUntil: 'networkidle' });
+  const shot = async n => { await p.waitForTimeout(700); await p.screenshot({ path: `${out}-g${n}.png` }) };
+  const T = async (n, f) => { try { await f() } catch (e) { console.log('FAIL', n, String(e).split('\n')[0].slice(0, 200)) } };
+  await T('in', async () => { await p.fill('#campo-nome', 'Ken'); await p.click('[data-acao=add-acompanhante]'); await p.locator('#acompanhe input').last().fill('Ana'); await p.locator('#form-entrar button[type=submit]').click(); });
+  await T('add', async () => { await p.locator('#app-lista button').first().click(); await p.locator('#folha button', { hasText: 'Adicionar' }).click(); });
+  for (let i = 0; i < 4; i++) await T('mais' + i, async () => { await p.waitForTimeout(1300); await p.click('#btn-maisuma'); });
+  await T('dbl', async () => { await p.waitForTimeout(1500); await p.dblclick('#btn-maisuma'); });
+  await T('comanda', async () => { await p.click('[data-vista=comanda]'); }); await shot(1);
+  console.log('riscos', await p.evaluate(() => document.querySelector('#comanda-conteudo').innerText.replace(/\s+/g, ' ').slice(0, 200)));
+  await p.reload({ waitUntil: 'networkidle' }); await shot(2);
+  console.log('after reload', await p.evaluate(() => document.body.innerText.replace(/\s+/g, ' ').slice(0, 260)));
+  await T('cont', async () => { const c = p.locator('[data-acao=continuar-comanda]'); if (await c.isVisible()) await c.click(); await p.click('[data-vista=comanda]', { timeout: 3000 }); });
+  await T('fechar', async () => { await p.locator('button', { hasText: 'Fechar a conta' }).first().click({ timeout: 3000 }); }); await shot(3);
+  console.log('fechar', await p.evaluate(() => (document.querySelector('#fechar-conteudo') || document.body).innerText.replace(/\s+/g, ' ').slice(0, 500)));
+  await p.screenshot({ path: `${out}-g3full.png`, fullPage: true });
+  await T('en', async () => { await p.locator('header button', { hasText: 'EN' }).click({ timeout: 3000 }); }); await shot(4);
+  console.log('en', await p.evaluate(() => document.body.innerText.replace(/\s+/g, ' ').slice(0, 300)));
+  await b.close(); srv.close();
+})();

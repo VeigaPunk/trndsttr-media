@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="meta.app">Comanda de mesa — Bar Quinto Risco</title>
+<meta name="description" content="A comanda do Bar Quinto Risco: entre pelo número da mesa, peça em dois toques e feche a conta do jeito que a mesa quiser." data-i18n-attr="content:meta.desc.app">
+<meta name="theme-color" content="#14241c">
+<link rel="icon" type="image/svg+xml" href="../icone.svg">
+<link rel="apple-touch-icon" href="../icone.svg">
+<link rel="manifest" href="../manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Quinto Risco">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/app.css">
+</head>
+<body class="app">
+
+<a class="pular" href="#principal" data-i18n="a11y.pular">Pular para o conteúdo</a>
+
+<header class="app-topo">
+  <a class="marca marca--mini" href="../index.html" aria-label="Bar Quinto Risco">
+    <span class="marca__risco" data-marca-risco aria-hidden="true"></span>
+    <span class="marca__nome">Quinto Risco</span>
+  </a>
+  <div class="app-topo__acoes">
+    <span class="app-topo__lapis" id="topo-lapis" aria-hidden="true"></span>
+    <button class="lang" type="button" data-lang-toggle aria-label="Mudar para inglês"><span class="lang__sigla">EN</span></button>
+  </div>
+</header>
+
+<main id="principal" class="app-corpo">
+  <div class="aviso-barra" id="aviso-barra" role="status" aria-live="polite" aria-atomic="true" hidden>
+    <span class="aviso-barra__marca" id="aviso-marca" aria-hidden="true"></span>
+    <span class="aviso-barra__texto" id="aviso-texto"></span>
+  </div>
+  <p class="recado recado--erro" id="aviso-salvar" role="alert" hidden data-i18n="app.aviso.salvar">Não consegui salvar neste navegador. A comanda vale só até você fechar a aba.</p>
+
+  <noscript id="aviso-noscript">
+    <p class="aviso-js" data-i18n="app.noscript">A comanda precisa de JavaScript para guardar os riscos neste celular. Ative o JavaScript e recarregue a página.</p>
+  </noscript>
+
+  <!-- ============ tela 1: entrar na mesa ============ -->
+  <section class="tela" id="tela-entrar" aria-labelledby="entrar-titulo">
+    <h1 id="entrar-titulo" data-i18n="app.entrar.titulo">Qual é a sua mesa?</h1>
+    <p class="app-sub" data-i18n="app.entrar.sub">Digite o número que está no suporte da mesa. Se você chegou pelo QR, ele já vem preenchido.</p>
+    <div class="entrar-lapis" id="entrar-lapis" aria-hidden="true"></div>
+
+    <div class="recado recado--papel" id="entrar-conflito" hidden>
+      <p id="conflito-texto"></p>
+      <button class="botao botao--grafite" type="button" data-acao="continuar-comanda" id="btn-continuar"></button>
+    </div>
+
+    <form id="form-entrar" novalidate>
+      <div class="campo">
+        <label class="campo__rotulo" for="campo-mesa" data-i18n="app.entrar.mesa.rotulo">Número da mesa</label>
+        <input class="campo__entrada campo__entrada--mesa" id="campo-mesa" name="mesa" type="text"
+               inputmode="numeric" autocomplete="off" maxlength="2"
+               aria-describedby="dica-mesa erro-mesa">
+        <p class="campo__dica" id="dica-mesa" data-i18n="app.entrar.mesa.dica">De 1 a 99, como está na placa.</p>
+        <p class="campo__erro" id="erro-mesa" role="alert" hidden></p>
+      </div>
+
+      <div class="campo">
+        <label class="campo__rotulo" for="campo-nome" data-i18n="app.entrar.nome.rotulo">Seu nome</label>
+        <input class="campo__entrada" id="campo-nome" name="nome" type="text" maxlength="24"
+               autocomplete="given-name" enterkeyhint="next"
+               aria-describedby="dica-nome erro-nome">
+        <p class="campo__dica" id="dica-nome" data-i18n="app.entrar.nome.dica">É o nome que fica em cima da sua coluna de riscos.</p>
+        <p class="campo__erro" id="erro-nome" role="alert" hidden></p>
+      </div>
+
+      <fieldset class="campo campo--grupo">
+        <legend class="campo__rotulo" data-i18n="app.entrar.acompanhe.titulo">Quem está com você</legend>
+        <p class="campo__dica" data-i18n="app.entrar.acompanhe.dica">Opcional. Cada pessoa ganha a própria coluna de riscos.</p>
+        <ul class="acompanhe" id="acompanhe"></ul>
+        <button class="botao botao--sub-lapis botao--pequeno" type="button" data-acao="add-acompanhante" data-i18n="app.entrar.add">Adicionar pessoa</button>
+      </fieldset>
+
+      <button class="botao botao--lata botao--bloco" type="submit" data-i18n="app.entrar.abrir">Abrir a comanda</button>
+    </form>
+
+    <footer class="app-rodape">
+      <p class="app-rodape__aviso"><strong data-i18n="rodape.moderacao">Beba com moderação.</strong> <span data-i18n="rodape.idade">Proibido para menores de 18 anos.</span></p>
+      <p class="app-rodape__demo" data-i18n="app.entrar.demo">Demonstração: nada é enviado ao bar nem a nenhum garçom. A comanda fica guardada só neste celular.</p>
+    </footer>
+  </section>
+
+  <!-- ============ tela 2: mesa ============ -->
+  <section class="tela" id="tela-mesa" hidden>
+    <div class="mesa-topo">
+      <div class="mesa-topo__texto">
+        <h1 id="mesa-titulo" data-i18n="app.mesa.mesa07">Mesa 07</h1>
+        <p class="mesa-topo__hora" id="mesa-hora"></p>
+      </div>
+      <button class="botao botao--texto" type="button" data-acao="trocar-mesa" data-i18n="app.mesa.trocar">trocar de mesa</button>
+    </div>
+
+    <!-- cardápio -->
+    <div class="app-painel" id="vista-pedir">
+      <div class="busca busca--app">
+        <label class="sr" for="app-busca" data-i18n="cardapio.busca.rotulo">Buscar no cardápio</label>
+        <div class="busca__campo">
+          <svg class="busca__icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5 21 21"></path>
+          </svg>
+          <input id="app-busca" type="text" inputmode="search" enterkeyhint="search" autocomplete="off"
+                 data-i18n-attr="placeholder:cardapio.busca.dica" placeholder="Buscar por nome, sabor ou etiqueta">
+        </div>
+      </div>
+      <div class="chips chips--app" id="app-chips" role="group"
+           data-i18n-attr="aria-label:cardapio.filtro.cat" aria-label="Filtrar por tipo"></div>
+      <div class="pedir-lista" id="app-lista"></div>
+    </div>
+
+    <!-- comanda -->
+    <div class="app-painel" id="vista-comanda" hidden>
+      <div id="comanda-conteudo"></div>
+    </div>
+
+    <!-- fechar -->
+    <div class="app-painel" id="vista-fechar" hidden>
+      <div id="fechar-conteudo"></div>
+    </div>
+  </section>
+</main>
+
+<!-- barra fixa: mais uma + abas -->
+<div class="app-barra" id="app-barra" hidden>
+  <div class="app-barra__interno">
+    <button class="maisuma" id="btn-maisuma" type="button" data-acao="mais-uma">
+      <span class="maisuma__risco" id="maisuma-risco" aria-hidden="true"></span>
+      <span class="maisuma__texto">
+        <span class="maisuma__rotulo" id="btn-maisuma-rotulo" data-i18n="app.maisuma">Mais uma</span>
+        <span class="maisuma__sub" id="maisuma-sub"></span>
+      </span>
+      <svg class="maisuma__seta" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
+    <nav class="abas" data-i18n-attr="aria-label:app.abas.rotulo" aria-label="Telas da comanda">
+      <button class="aba" type="button" data-acao="ir" data-vista="pedir">
+        <span data-i18n="app.aba.pedir">Cardápio</span>
+      </button>
+      <button class="aba" type="button" data-acao="ir" data-vista="comanda">
+        <span data-i18n="app.aba.comanda">Comanda</span>
+        <span class="aba__conta" id="aba-conta" hidden></span>
+      </button>
+      <button class="aba" type="button" data-acao="ir" data-vista="fechar" data-aba-fechar hidden>
+        <span data-i18n="app.aba.fechar">Fechar</span>
+      </button>
+    </nav>
+  </div>
+</div>
+
+<!-- folha (item, confirmação) -->
+<div class="folha-fundo" id="folha-fundo" hidden>
+  <div class="folha" id="folha" role="dialog" aria-modal="true" aria-labelledby="folha-titulo" tabindex="-1"></div>
+</div>
+
+<script src="../js/dados.js"></script>
+<script src="../js/art.js"></script>
+<script src="../js/art-itens.js"></script>
+<script src="../js/i18n.js"></script>
+<script src="../js/comanda.js"></script>
+<script src="../js/app.js"></script>
+</body>
+</html>

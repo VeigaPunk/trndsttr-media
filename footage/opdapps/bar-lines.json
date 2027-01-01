@@ -1,0 +1,32 @@
+{
+ "pt": {
+  "hook": "Ontem eu fui num bar e pensei: por que não criar um app pra galera pedir cerveja e manter a conta organizada, direto da mesa?",
+  "did": "Então olha o que a gente fez. Tudo pelo celular.",
+  "key": "Este é o OPD Code, o jeito fácil de usar a assinatura Go do Open Design no celular. Cole a sua chave uma vez, escolha um modelo e comece a criar.",
+  "ask": "Para o protótipo, DeepSeek V4.1 Flash, no esforço máximo. Descrevi o bar: um boteco onde a conta se marca a lápis, um risco por cerveja.",
+  "first": "Ele planejou, escreveu cada arquivo e testou o próprio trabalho. Em vinte minutos, o protótipo já tinha site, cardápio e comanda.",
+  "polish": "Na mesma conversa, troquei para o Kimi K3.2 Flash, também no esforço máximo, para o acabamento: arte, uso e revisão final.",
+  "compare": "À esquerda, o protótipo. À direita, o mesmo projeto depois do Kimi.",
+  "app": "Agora você senta, entra na mesa e pede em dois toques. O botão Mais uma repete a rodada. Cada um vê os próprios riscos, e na hora de fechar, a conta já vem dividida.",
+  "ship": "Os mesmos arquivos viraram um site no ar e um app de Android.",
+  "deal": "Mostrei pro dono. Ele curtiu a ideia, me liberou cerveja de graça até o fim do mês e ainda me pagou mil reais pelo app e pelo site.",
+  "get": "O OPD Code é grátis em veigapunk.dev. O link do Open Design está na descrição."
+ },
+ "en": {
+  "hook": "Yesterday I went to a bar and thought: why not build an app so people can order beers and keep their tab neat and tidy, right from their table?",
+  "did": "So here's what we did. All on a phone.",
+  "key": "This is OPD Code, the easy way to use your Open Design Go subscription on your phone. Paste your key once, pick a model, and start building.",
+  "ask": "For the prototype, DeepSeek V4.1 Flash, at max effort. I described the bar: a corner bar that counts every beer in pencil, one stroke each.",
+  "first": "It planned, wrote every file, and tested its own work. In twenty minutes, the prototype had a website, a menu and a tab.",
+  "polish": "In the same chat, I switched to Kimi K3.2 Flash, also at max effort, for the polish: art, feel, and a final review.",
+  "compare": "On the left, the prototype. On the right, the same project after Kimi.",
+  "app": "Now you sit down, join your table, and order in two taps. The One more button repeats the round. Everyone sees their own strokes, and when it's time to pay, the bill is already split.",
+  "ship": "The same files became a live website and an Android app.",
+  "deal": "I showed it to the owner. He loved the idea, gave me free beers for the rest of the month, and paid me a thousand reais for the app and the website.",
+  "get": "OPD Code is free at veigapunk.dev. The Open Design link is in the description."
+ },
+ "label": {
+  "pt": "História fictícia. O bar não existe.",
+  "en": "Fictional story. The bar does not exist."
+ }
+}
