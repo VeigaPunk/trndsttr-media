@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Virada 2027 · the whole Earth at midnight, in your browser</title>
+<meta name="description" content="Happy New Year. The whole Earth in your browser: NASA imagery from orbit, then any city from OpenStreetMap with terrain, buildings and fireworks. Fly or walk anywhere.">
+<meta property="og:title" content="Virada 2027 · the whole Earth at midnight">
+<meta property="og:description" content="Fly or walk anywhere on Earth and light the sky. Built from open data, in your browser.">
+<meta property="og:image" content="og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#05060c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2305060c'/%3E%3Cg stroke='%23ffc45a' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M32 12v10M32 42v10M12 32h10M42 32h10M18 18l7 7M39 39l7 7M46 18l-7 7M25 39l-7 7'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="ui">
+  <header>
+    <div id="brand"><b>VIRADA</b> 2027</div>
+    <div id="status"></div>
+  </header>
+  <div id="hero">
+    <h1 data-en="Happy New Year" data-pt="Feliz Ano Novo">Happy New Year</h1>
+    <p data-en="The whole Earth at midnight, in your browser. Pick a city, or tap anywhere on the planet." data-pt="A Terra inteira à meia-noite, no seu navegador. Escolha uma cidade ou toque em qualquer lugar do planeta.">The whole Earth at midnight, in your browser.</p>
+  </div>
+  <div id="place"><div id="placeName"></div><div id="placeSub"></div></div>
+  <div id="hint"></div>
+  <div id="here"><button id="hereBtn"></button></div>
+  <footer>
+    <div id="globeBar" class="bar">
+      <form id="search"><input id="q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="go"><button type="submit" aria-label="Go">→</button></form>
+      <div id="chips"></div>
+      <div class="row">
+        <button id="replay" class="pill" data-en="▶ Watch 2027 arrive" data-pt="▶ Veja 2027 chegar"></button>
+        <button id="random" class="pill" data-en="Surprise me" data-pt="Me surpreenda"></button>
+      </div>
+    </div>
+    <div id="localBar" class="bar">
+      <div class="row">
+        <button id="toGlobe" class="pill" data-en="◯ Orbit" data-pt="◯ Órbita"></button>
+        <button id="walk" class="pill" data-en="Walk" data-pt="Andar"></button>
+        <button id="digits" class="pill gold">2027</button>
+        <button id="finale" class="pill" data-en="Finale" data-pt="Gran finale"></button>
+      </div>
+    </div>
+    <div id="corner">
+      <button id="sound" class="icon" aria-label="Sound">♪</button>
+      <button id="lang" class="icon">PT</button>
+      <button id="info" class="icon" aria-label="About">i</button>
+    </div>
+  </footer>
+  <div id="pad"><button id="fwd">▲</button><button id="back">▼</button></div>
+  <div id="timeline"><div id="tlClock"></div><div id="tlCity"></div><div id="tlBar"><i></i></div></div>
+  <div id="loading"><span></span></div>
+  <div id="fade"></div>
+  <dialog id="about">
+    <h2>Virada 2027</h2>
+    <p data-en="“Virada” is what Brazilians call the turn of the year. This page draws the planet from orbit and then any place on it, at midnight, with fireworks you can launch yourself." data-pt="A virada do ano, no planeta inteiro. Esta página desenha a Terra vista da órbita e depois qualquer lugar dela, à meia-noite, com fogos que você mesmo pode soltar."></p>
+    <ul>
+      <li data-en="From orbit: NASA Blue Marble and NASA Black Marble (VIIRS night lights), via NASA GIBS. The sun is where it really is for the time shown." data-pt="Da órbita: NASA Blue Marble e NASA Black Marble (luzes noturnas do VIIRS), via NASA GIBS. O sol está onde realmente está na hora mostrada."></li>
+      <li data-en="On the ground: buildings, streets and water are © OpenStreetMap contributors, served as vector tiles by OpenFreeMap (OpenMapTiles schema). Where OpenStreetMap has no height for a building, one is guessed." data-pt="No chão: prédios, ruas e água são © colaboradores do OpenStreetMap, servidos em vector tiles pelo OpenFreeMap (esquema OpenMapTiles). Onde o OpenStreetMap não tem a altura de um prédio, ela é estimada."></li>
+      <li data-en="Terrain: Mapzen Terrain Tiles on AWS Open Data (SRTM, GMTED, ETOPO1 and others)." data-pt="Relevo: Mapzen Terrain Tiles no AWS Open Data (SRTM, GMTED, ETOPO1 e outros)."></li>
+      <li data-en="Cities and time zones: Natural Earth. Place search: Nominatim (OpenStreetMap)." data-pt="Cidades e fusos: Natural Earth. Busca de lugares: Nominatim (OpenStreetMap)."></li>
+      <li data-en="Windows, street lamps, traffic, stars and every firework are drawn by shaders, not data. The shows are imagined, not a record of the real ones. Sounds are synthesised in your browser." data-pt="Janelas, postes, trânsito, estrelas e todos os fogos são desenhados por shaders, não são dados. Os shows são imaginados, não um registro dos reais. Os sons são sintetizados no seu navegador."></li>
+      <li data-en="Rendering: Three.js (MIT), earcut (ISC). Built by Claude Fable 5.2 in Claude Code for @veigapunk." data-pt="Renderização: Three.js (MIT), earcut (ISC). Feito pelo Claude Fable 5.2 no Claude Code para @veigapunk."></li>
+    </ul>
+    <p class="keys" data-en="Drag to look · W A S D or arrows to move · Q/E down/up · Shift faster · click to launch a shell" data-pt="Arraste para olhar · W A S D ou setas para mover · Q/E desce/sobe · Shift acelera · clique para soltar um fogo"></p>
+    <form method="dialog"><button class="pill" data-en="Close" data-pt="Fechar"></button></form>
+  </dialog>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
