@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The old way and Ask | Zion, plainly</title>
+<style>
+@font-face { font-family: Head; src: url(/font/national-park.woff2) format("woff2"); font-weight: 100 900; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; }
+body { display: grid; grid-template-rows: auto 1fr; background: #f3e8d6; color: #2b1a14; font: 16px/1.45 system-ui, sans-serif; }
+header { padding: 20px 32px 12px; font: 600 17px/1.3 Head, sans-serif; } header a { color: #8c2f1b; text-underline-offset: 3px; }
+main { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; padding: 8px 32px 32px; min-height: 0; }
+section { display: grid; grid-template-rows: auto 1fr; min-height: 0; }
+h1, h2 { font: 600 clamp(26px, 3vw, 44px)/1.1 Head, sans-serif; padding-bottom: 14px; }
+.old, .new { min-height: 0; overflow: hidden; border-radius: 10px; }
+.old { display: grid; grid-template-rows: auto 1fr auto auto; background: #fff; border: 1px solid #0002; color: #222; font-family: Arial, Helvetica, sans-serif; }
+.new { background: #121311; }
+.bar { padding: 12px 16px; background: #3a6ea5; color: #fff; font-weight: 700; } .bar small { display: block; font-weight: 400; }
+#old-log { overflow-y: auto; padding: 16px; background: #eef1f4; min-height: 0; }
+.msg { width: fit-content; max-width: 82%; margin-bottom: 8px; padding: 9px 12px; border-radius: 12px; background: #fff; border: 1px solid #0001; }
+.me { margin-left: auto; background: #3a6ea5; color: #fff; }
+.options { display: grid; gap: 6px; justify-items: start; margin: 4px 0 12px; } .options button { min-height: 44px; padding: 8px 14px; font: inherit; color: #1d4f82; background: #fff; border: 1px solid #1d4f82; border-radius: 20px; cursor: pointer; }
+.typing i { display: inline-block; width: 7px; height: 7px; margin-right: 4px; border-radius: 50%; background: #888; animation: t 1s infinite; } .typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes t { 50% { opacity: .25; } }
+#old-form { display: flex; border-top: 1px solid #0002; } #old-form input { flex: 1; min-width: 0; min-height: 48px; padding: 0 16px; border: 0; font: inherit; } #old-form button { min-width: 80px; border: 0; background: #fff; color: #1d4f82; font: 700 16px Arial; cursor: pointer; }
+.note { padding: 8px 16px; font-size: 13px; color: #555; background: #fff; border-top: 1px solid #0001; }
+:focus-visible { outline: 3px solid #8c2f1b; outline-offset: -3px; }
+@media (max-width: 760px) { body { height: auto; } main { grid-template-columns: 1fr; padding: 8px 16px 24px; } .old, .new { height: 70vh; } header { padding: 16px 16px 8px; } }
+@media (prefers-reduced-motion: reduce) { .typing i { animation: none; } }
+</style>
+</head>
+<body>
+<header><a href="/">Zion, plainly</a></header>
+<main>
+<section aria-labelledby="a"><h1 id="a">The old way</h1><div class="old">
+<div class="bar">Park Assistant<small>Automated replies</small></div><div id="old-log" role="log" tabindex="0"></div>
+<form id="old-form"><input aria-label="Type a message" placeholder="Type a message" autocomplete="off"><button>Send</button></form><p class="note">A recreation of a typical menu chatbot, written for this comparison. It is not the park's.</p></div></section>
+<section aria-labelledby="b"><h2 id="b">Ask</h2><div class="new"><site-ask inline></site-ask></div></section>
+</main>
+<script>window.OLD_BOT = {"start": {"say": ["Hi! I'm the Park Assistant. Please choose an option:"], "options": [["1. Hours", "hours"], ["2. Fees", "fees"], ["3. Pets", "pets"], ["4. Vehicles", "cars"], ["5. Talk to an agent", "agent"]]}, "hours": {"say": ["The park is open every day. Did that answer your question?"], "options": [["1. Yes", "end"], ["2. No", "agent"]]}, "fees": {"say": ["Fees vary. Please see our Fees page. Did that answer your question?"], "options": [["1. Yes", "end"], ["2. No", "agent"]]}, "pets": {"say": ["Pets are allowed in some areas of the park. Did that answer your question?"], "options": [["1. Yes", "end"], ["2. No", "agent"]]}, "cars": {"say": ["Some vehicles have restrictions. Please see our Vehicles page. Did that answer your question?"], "options": [["1. Yes", "end"], ["2. No", "agent"]]}, "miss": {"say": ["Sorry, I didn't understand that. Please choose an option from 1 to 5."], "options": [["1. Hours", "hours"], ["2. Fees", "fees"], ["3. Pets", "pets"], ["4. Vehicles", "cars"], ["5. Talk to an agent", "agent"]]}, "agent": {"say": ["I'll transfer you to an agent.", "All agents are busy. You are number 14 in line."]}, "queue": {"say": ["Thanks for waiting. You are number 14 in line."]}, "end": {"say": ["Great! Have a nice day."]}};</script>
+<script src="/ask/old.js"></script>
+<script src="/ask/ask.js" defer></script>
+</body>
+</html>

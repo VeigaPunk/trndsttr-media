@@ -1,0 +1,251 @@
+{
+ "background": "#0c0f12",
+ "accent": "#ffd84d",
+ "duck": 0.3,
+ "beds": {
+  "bed": {
+   "file": "music.wav",
+   "gain": -9
+  }
+ },
+ "shots": [
+  {
+   "line": "hook",
+   "look": "site",
+   "bed": "bed",
+   "chip": "Ask",
+   "film": [
+    [
+     "LANG-FRAME/ask.mp4",
+     "sent-1.6",
+     "done+0.6",
+     1.7,
+     0
+    ],
+    [
+     "LANG-FRAME/ask.mp4",
+     "tap0-0.5",
+     "shown0-0.2",
+     1.1,
+     0
+    ]
+   ]
+  },
+  {
+   "line": "ask",
+   "look": "site",
+   "bed": "bed",
+   "chip": "Ask",
+   "film": [
+    [
+     "LANG-FRAME/ask.mp4",
+     "open",
+     "sent+0.2",
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "line": "answer",
+   "look": "site",
+   "bed": "bed",
+   "chip": {
+    "pt": "Muse Glimmer 1.5 · ao vivo",
+    "en": "Muse Glimmer 1.5 · live"
+   },
+   "film": [
+    [
+     "LANG-FRAME/ask.mp4",
+     "first",
+     "done",
+     0.5,
+     0
+    ],
+    [
+     "LANG-FRAME/ask.mp4",
+     "done",
+     "end-0.3",
+     1.5,
+     0
+    ]
+   ]
+  },
+  {
+   "line": "rule",
+   "look": "site",
+   "bed": "bed",
+   "chip": {
+    "pt": "A regra, na página",
+    "en": "The rule, on the page"
+   },
+   "film": [
+    [
+     "LANG-FRAME/ask.mp4",
+     "tap0-0.6",
+     "shown0-0.3",
+     1,
+     0
+    ],
+    [
+     "LANG-FRAME/ask.mp4",
+     "tap1-0.7",
+     "shown1-0.3",
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "line": "old",
+   "look": "site",
+   "bed": "bed",
+   "chip": {
+    "pt": "Chatbot de menu (recriação)",
+    "en": "Menu chatbot (a recreation)"
+   },
+   "film": [
+    [
+     "LANG-FRAME/old.mp4",
+     "start",
+     "refused",
+     1.1,
+     0
+    ],
+    [
+     "LANG-FRAME/old.mp4",
+     "refused",
+     "queue",
+     1.3,
+     0
+    ]
+   ],
+   "accent": "#ff8f7a"
+  },
+  {
+   "line": "how",
+   "look": "site",
+   "bed": "bed",
+   "chip": {
+    "pt": "53 regras em cada pergunta",
+    "en": "212 sections in every question"
+   },
+   "film": [
+    [
+     "LANG-FRAME/guide.mp4",
+     "start",
+     "end",
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "line": "muse",
+   "look": "site",
+   "bed": "bed",
+   "chip": {
+    "pt": "Muse Glimmer 1.5 · omp pass",
+    "en": "Muse Glimmer 1.5 · omp pass"
+   },
+   "film": [
+    [
+     "LANG-FRAME/ask.mp4",
+     "end-1.7",
+     "end-0.05",
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "line": "go",
+   "look": "site",
+   "bed": "bed",
+   "chip": "Open Design Go",
+   "film": [
+    [
+     "LANG-FRAME/models.mp4",
+     "pick0-0.9",
+     "cost0",
+     1,
+     1
+    ],
+    [
+     "LANG-FRAME/models.mp4",
+     "pick1-0.6",
+     "cost1",
+     1.1,
+     1
+    ]
+   ]
+  },
+  {
+   "line": "build",
+   "look": "site",
+   "bed": "bed",
+   "chip": {
+    "pt": "DeepSeek, depois Kimi",
+    "en": "DeepSeek, then Kimi"
+   },
+   "film": [
+    [
+     "LANG-FRAME/polish.mp4",
+     0,
+     "end+0.3",
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "line": "phone",
+   "look": "app",
+   "bed": "bed",
+   "chip": "OPD Code · Open Design Go",
+   "film": [
+    [
+     "opdcode-LANG.mp4",
+     14,
+     17.8,
+     1.5,
+     0
+    ],
+    [
+     "opdcode-LANG.mp4",
+     20,
+     23,
+     1.1,
+     0
+    ],
+    [
+     "opdcode-LANG.mp4",
+     25,
+     27.8,
+     1,
+     0
+    ],
+    [
+     "opdcode-LANG.mp4",
+     29.5,
+     33,
+     1.2,
+     0
+    ]
+   ],
+   "accent": "#86dfc9"
+  },
+  {
+   "line": "get",
+   "look": "app",
+   "bed": "bed",
+   "end": true,
+   "hold": 1.2,
+   "accent": "#86dfc9",
+   "pair": [
+    "LANG-tall/still.jpg",
+    "opdcode-LANG.jpg"
+   ]
+  }
+ ]
+}
