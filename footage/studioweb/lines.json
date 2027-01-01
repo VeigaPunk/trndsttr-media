@@ -1,0 +1,34 @@
+{
+ "pt": {
+  "hook": "Tudo isto agora roda no navegador. É o novo Studio do Open Design.",
+  "ask": "Você escreve uma frase e escolhe o estúdio: anúncios, filmes, animação, design ou jogos.",
+  "system": "No Design Studio, você escolhe um sistema pronto, com as cores e as letras. São mais de 150. Depois, o estilo e o tema.",
+  "template": "Dá para começar de um modelo: páginas, slides, e até cenas em 3D, ao vivo.",
+  "open": "Abra qualquer um e veja funcionando antes de usar.",
+  "game": "O Game Studio faz jogos e anúncios jogáveis.",
+  "motion": "O Motion Studio faz vídeos que continuam editáveis.",
+  "share": "E na comunidade, você publica uma página de graça, ou remixa a de outra pessoa.",
+  "sign": "Para criar, você entra com a sua conta, e escolhe o modelo.",
+  "phone": "E no celular? A assinatura Open Design Go também funciona no OPD Code.",
+  "build": "Você cola a chave, descreve a ideia, e o DeepSeek escreve tudo ali, no telefone.",
+  "result": "Este site de restaurante ficou pronto em 16 minutos, com o DeepSeek no esforço máximo.",
+  "close": "O link do Open Design está na descrição, e o OPD Code é grátis.",
+  "end": ["Open Design Studio", "Novo, direto no navegador.", "No celular: OPD Code, grátis.", "*Links na descrição"]
+ },
+ "en": {
+  "hook": "All of this now runs in your browser. It's the new Open Design Studio.",
+  "ask": "You write one sentence and pick a studio: ads, film, motion, design, or games.",
+  "system": "In Design Studio, you pick a ready-made system, with its colors and type. There are more than 150. Then the style and the theme.",
+  "template": "Or start from a template: pages, slides, even live 3D scenes.",
+  "open": "Open any of them and see it working before you use it.",
+  "game": "Game Studio makes games and playable ads.",
+  "motion": "Motion Studio makes videos you can still edit.",
+  "share": "And in the community, you can publish a page for free, or remix someone else's.",
+  "sign": "To create, you sign in and choose the model.",
+  "phone": "What about your phone? An Open Design Go subscription also works in OPD Code.",
+  "build": "Paste your key, describe the idea, and DeepSeek writes the whole thing right there on the phone.",
+  "result": "This restaurant website was ready in 16 minutes, with DeepSeek at max effort.",
+  "close": "The Open Design link is in the description, and OPD Code is free.",
+  "end": ["Open Design Studio", "New, right in the browser.", "On your phone: OPD Code, free.", "*Links in the description"]
+ }
+}
